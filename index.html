@@ -616,7 +616,9 @@ onclick="setMode('search',this)">
 </button>
 
 <button class="tab"
-onclick="openPost()">
+id="offerRideHeroButton"
+onclick="openPost()"
+style="display:none">
 ➕ Offer a ride
 </button>
 
@@ -888,6 +890,9 @@ function updateLoginUI() {
     const offerButton =
         document.getElementById("offerRideNavButton");
 
+    const offerHeroButton =
+        document.getElementById("offerRideHeroButton");
+
     if (loginButton) {
         loginButton.style.display =
             currentUser ? "none" : "inline-block";
@@ -910,6 +915,14 @@ function updateLoginUI() {
              currentRole === "driver" &&
              !isRideMitraAdmin)
             ? "inline-block" : "none";
+    }
+
+    if (offerHeroButton) {
+        offerHeroButton.style.display =
+            (currentUser &&
+             currentRole === "driver" &&
+             !isRideMitraAdmin)
+            ? "inline-flex" : "none";
     }
 }
 
