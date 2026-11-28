@@ -1424,7 +1424,23 @@ async function postRide(event) {
         showToast("Please login with a Driver account.");
         return;
     }
+    // CHECK DRIVER VERIFICATION
+    const { data: verification, error: verificationError } =
+        await supabaseClient
+            .from("driver_verifications")
+            .select("status")
+            .eq("user_id", currentUser.id)
+            .maybeSingle();
 
+    if (verificationError) {
+        showToast("Unable to check Driver verification.");
+        return;
+    }
+
+    if (!verification || verification.status !== "verified") {
+        showToast("Your Driver account is not verified. Please submit documents and wait for approval.");
+        return;
+    }
         const from = document.getElementById("postFrom").value.trim();
     const to = document.getElementById("postTo").value.trim();
     const rideDate = document.getElementById("postDate").value;
