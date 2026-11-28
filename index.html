@@ -2413,19 +2413,21 @@ async function loadPassengerBookings() {
                 r => Number(r.id) === Number(booking.ride_id)
             );
 
-            const status = (booking.status || "pending").toLowerCase();
+            const actions = `
+    ${status === "pending" ? `
+        <button class="btn primary full"
+            onclick="editPassengerBooking(${Number(booking.id)})">
+            Edit Booking
+        </button>
+    ` : ""}
 
-            const actions = status === "pending" ? `
-                <button class="btn primary full"
-                    onclick="editPassengerBooking(${Number(booking.id)})">
-                    Edit Booking
-                </button>
-
-                <button class="btn outline full"
-                    onclick="cancelPassengerBooking(${Number(booking.id)})">
-                    Cancel Booking
-                </button>
-            ` : "";
+    ${["pending", "accepted"].includes(status) ? `
+        <button class="btn outline full"
+            onclick="cancelPassengerBooking(${Number(booking.id)})">
+            Cancel Booking
+        </button>
+    ` : ""}
+`;
 
             return `
                 <div class="ride-card" style="margin:12px 0">
