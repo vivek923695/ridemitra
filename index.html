@@ -580,7 +580,12 @@ main section{padding:35px 0}
 <button class="btn outline" id="loginNavButton"
     onclick="openLogin()">Login / Signup</button>
 
-<button class="btn primary" onclick="openPost()">+ Offer a ride</button>
+<button class="btn primary"
+id="offerRideNavButton"
+onclick="openPost()"
+style="display:none">
++ Offer a ride
+</button>
 
 <button class="btn outline" id="adminNavButton"
     onclick="openAdminDashboard()" style="display:none">Admin Panel</button>
@@ -865,24 +870,44 @@ function openLogin() {
     document.getElementById("authModal").classList.add("show");
 }
 function closeLogin() {
-    document.getElementById("authModal").classList.remove("show");
-}
+    function updateLoginUI() {
 
-function updateLoginUI() {
-    const loginButton = document.getElementById("loginNavButton");
-    const logoutButton = document.getElementById("logoutNavButton");
-    const adminButton = document.getElementById("adminNavButton");
+    const loginButton =
+        document.getElementById("loginNavButton");
 
-    if (adminButton) adminButton.style.display =
-        (currentUser && isRideMitraAdmin) ? "inline-block" : "none";
+    const logoutButton =
+        document.getElementById("logoutNavButton");
 
-    if (currentUser) {
-        loginButton.style.display = "none";
-        logoutButton.style.display = "inline-block";
-    } else {
-        loginButton.style.display = "inline-block";
-        logoutButton.style.display = "none";
+    const adminButton =
+        document.getElementById("adminNavButton");
+
+    const offerButton =
+        document.getElementById("offerRideNavButton");
+
+    if (loginButton) {
+        loginButton.style.display =
+            currentUser ? "none" : "inline-block";
     }
+
+    if (logoutButton) {
+        logoutButton.style.display =
+            currentUser ? "inline-block" : "none";
+    }
+
+    if (adminButton) {
+        adminButton.style.display =
+            (currentUser && isRideMitraAdmin)
+            ? "inline-block" : "none";
+    }
+
+    if (offerButton) {
+        offerButton.style.display =
+            (currentUser &&
+             currentRole === "driver" &&
+             !isRideMitraAdmin)
+            ? "inline-block" : "none";
+    }
+}
 }
 
 async function checkAdminAccess() {
