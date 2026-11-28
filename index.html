@@ -1857,6 +1857,10 @@ onclick="showAdminTab('users',this)">
 
 <button class="admin-tab"
 onclick="showAdminTab('settings',this)">
+    <button class="admin-tab"
+    onclick="showAdminTab('verification',this)">
+    🪪 Driver Verification
+    </button>
 ⚙️ Settings
 </button>
 
@@ -2171,7 +2175,30 @@ Refresh Rides
 
 </div>
 </div>
+<!-- DRIVER VERIFICATION MANAGEMENT -->
+<div id="adminView-verification" class="admin-view">
 
+    <div class="panel">
+
+        <h2>🪪 Driver Verification Management</h2>
+
+        <button class="btn primary"
+                onclick="loadAdminVerifications()">
+            ↻ Refresh Verification Requests
+        </button>
+
+        <div id="adminVerificationMessage"
+             style="margin:15px 0;">
+            Click Refresh to load requests.
+        </div>
+
+        <div id="adminVerificationList">
+            No verification requests loaded.
+        </div>
+
+    </div>
+
+</div>
 <div id="adminView-settings"
 class="admin-view">
 
