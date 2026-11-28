@@ -1530,14 +1530,20 @@ async function submitDriverVerification(event) {
         const licensePath = await uploadDocument(license, "license");
         const rcPath = await uploadDocument(rc, "vehicle_rc");
 
-        const { error } = await supabaseClient
+                const { error } = await supabaseClient
             .from("driver_verifications")
-            .insert([{
+            .upsert({
                 user_id: userId,
                 driver_license_path: licensePath,
                 vehicle_rc_path: rcPath,
-                status: "pending"
-            }]);
+                status: "pending",
+                admin_note: null,
+                reviewed_by: null,
+                reviewed_at: null,
+                updated_at: new Date().toISOString()
+            }, {
+                onConflict: "user_id"
+            });
 
         if (error) throw error;
 
@@ -1584,7 +1590,8 @@ async function loadDriverVerificationStatus() {
             "Verification Status: " + status +
             (data.admin_note ? " | Admin Note: " + data.admin_note : "");
 
-        form.style.display = "none";
+        form.style.display =
+    data.status === "rejected" ? "block" : "none";
 
     } catch (error) {
         console.error("Verification status error:", error);
