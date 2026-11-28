@@ -1536,7 +1536,45 @@ async function submitDriverVerification(event) {
         console.error("Verification error:", error);
         showToast("Submission failed: " + error.message);
     }
-}       
+}   
+    // LOAD DRIVER VERIFICATION STATUS
+async function loadDriverVerificationStatus() {
+
+    const statusBox = document.getElementById("driverVerificationStatus");
+    const form = document.getElementById("driverVerificationForm");
+
+    if (!currentUser || currentRole !== "driver") return;
+
+    statusBox.textContent = "Verification Status: Loading...";
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("driver_verifications")
+            .select("status, admin_note")
+            .eq("user_id", currentUser.id)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            statusBox.textContent = "Verification Status: NOT SUBMITTED";
+            form.style.display = "block";
+            return;
+        }
+
+        const status = data.status.toUpperCase();
+
+        statusBox.textContent =
+            "Verification Status: " + status +
+            (data.admin_note ? " | Admin Note: " + data.admin_note : "");
+
+        form.style.display = "none";
+
+    } catch (error) {
+        console.error("Verification status error:", error);
+        statusBox.textContent = "Unable to load verification status.";
+    }
+}
  // =====================================
 // RIDEMITRA BOOKING SYSTEM
 // =====================================
@@ -2203,6 +2241,7 @@ async function openDashboard() {
         driverBox.style.display = "block";
 
         await loadDriverBookings();
+        await loadDriverVerificationStatus();
 
     }
 
