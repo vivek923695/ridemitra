@@ -2563,26 +2563,48 @@ async function editPassengerBooking(id) {
 
 // CANCEL PENDING BOOKING
 
+// CANCEL BOOKING - SECURE RPC
+
 async function cancelPassengerBooking(id) {
+
+    if (!currentUser) {
+        showToast("Please login first.");
+        return;
+    }
 
     if (!confirm("Are you sure you want to cancel this booking?")) {
         return;
     }
 
-    const { error } = await supabaseClient
-        .from("booking_requests")
-        .update({ status: "cancelled" })
-        .eq("id", id)
-        .eq("passenger_id", currentUser.id)
-        .eq("status", "pending");
+    try {
 
-    if (error) {
+        const { data, error } = await supabaseClient.rpc(
+            "cancel_booking",
+            {
+                p_booking_id: Number(id)
+            }
+        );
+
+        if (error) throw error;
+
+        const result = String(data || "");
+
+        if (result !== "Booking cancelled successfully") {
+            showToast(result || "Unable to cancel booking.");
+            return;
+        }
+
+        showToast("Booking cancelled successfully!");
+
+        await loadPassengerBookings();
+
+    } catch (error) {
+
+        console.error("Cancel booking error:", error);
+
         showToast("Cancel failed: " + error.message);
-        return;
-    }
 
-    showToast("Booking cancelled successfully!");
-    await loadPassengerBookings();
+    }
 }
 
   // =====================================
