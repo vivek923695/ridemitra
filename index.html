@@ -870,7 +870,11 @@ function openLogin() {
     document.getElementById("authModal").classList.add("show");
 }
 function closeLogin() {
-    function updateLoginUI() {
+    document.getElementById("authModal")
+        .classList.remove("show");
+}
+
+function updateLoginUI() {
 
     const loginButton =
         document.getElementById("loginNavButton");
@@ -907,7 +911,6 @@ function closeLogin() {
              !isRideMitraAdmin)
             ? "inline-block" : "none";
     }
-}
 }
 
 async function checkAdminAccess() {
