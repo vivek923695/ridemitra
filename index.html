@@ -1471,7 +1471,72 @@ vehicle_image_url: photoUrl
         showToast(error.message || "Unable to publish ride.");
     }
 }
-       
+// DRIVER DOCUMENT VERIFICATION
+async function submitDriverVerification(event) {
+    event.preventDefault();
+
+    if (!currentUser || currentRole !== "driver") {
+        showToast("Please login as Driver.");
+        return;
+    }
+
+    const license = document.getElementById("driverLicenseFile").files[0];
+    const rc = document.getElementById("vehicleRcFile").files[0];
+
+    if (!license || !rc) {
+        showToast("Both documents are required.");
+        return;
+    }
+
+    const allowed = ["image/jpeg", "image/png", "application/pdf"];
+
+    if (![license, rc].every(file =>
+        allowed.includes(file.type) && file.size <= 10 * 1024 * 1024
+    )) {
+        showToast("Use JPG, PNG or PDF. Maximum 10 MB each.");
+        return;
+    }
+
+    try {
+        const userId = currentUser.id;
+
+        const uploadDocument = async (file, name) => {
+            const path = `${userId}/${Date.now()}_${name}`;
+
+            const { error } = await supabaseClient.storage
+                .from("driver-verification-docs")
+                .upload(path, file, { upsert: false });
+
+            if (error) throw error;
+            return path;
+        };
+
+        const licensePath = await uploadDocument(license, "license");
+        const rcPath = await uploadDocument(rc, "vehicle_rc");
+
+        const { error } = await supabaseClient
+            .from("driver_verifications")
+            .insert([{
+                user_id: userId,
+                driver_license_path: licensePath,
+                vehicle_rc_path: rcPath,
+                status: "pending"
+            }]);
+
+        if (error) throw error;
+
+        document.getElementById("driverVerificationStatus").textContent =
+            "Verification Status: PENDING";
+
+        document.getElementById("driverVerificationForm").reset();
+
+        showToast("Documents submitted successfully!");
+
+    } catch (error) {
+        console.error("Verification error:", error);
+        showToast("Submission failed: " + error.message);
+    }
+}       
  // =====================================
 // RIDEMITRA BOOKING SYSTEM
 // =====================================
@@ -1657,6 +1722,43 @@ async function confirmBooking() {
     </div>
 
 </div>
+   <!-- DRIVER DOCUMENT VERIFICATION -->
+<div id="driverVerificationPanel"
+     style="margin:25px 0;padding:20px;border:1px solid #ddd;border-radius:12px;">
+
+    <h3>🚗 Driver Verification</h3>
+
+    <p>Upload both documents to verify your Driver account.</p>
+
+    <form id="driverVerificationForm"
+          onsubmit="submitDriverVerification(event)">
+
+        <div class="field">
+            <label>DRIVING LICENCE (REQUIRED)</label>
+            <input type="file"
+                   id="driverLicenseFile"
+                   accept="image/jpeg,image/png,application/pdf"
+                   required>
+        </div>
+
+        <div class="field">
+            <label>VEHICLE RC (REQUIRED)</label>
+            <input type="file"
+                   id="vehicleRcFile"
+                   accept="image/jpeg,image/png,application/pdf"
+                   required>
+        </div>
+
+        <button class="btn primary full" type="submit">
+            Submit for Verification
+        </button>
+    </form>
+
+    <div id="driverVerificationStatus"
+         style="margin-top:15px;">
+        Verification Status: Not Submitted
+    </div>
+</div>     
 
 <!-- PASSENGER DASHBOARD -->
 <div id="passengerDashboard" style="display:none">
