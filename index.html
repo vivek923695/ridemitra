@@ -2412,8 +2412,9 @@ async function loadPassengerBookings() {
             const ride = rides.find(
                 r => Number(r.id) === Number(booking.ride_id)
             );
+const status = (booking.status || "pending").toLowerCase();
 
-            const actions = `
+const actions = `
     ${status === "pending" ? `
         <button class="btn primary full"
             onclick="editPassengerBooking(${Number(booking.id)})">
