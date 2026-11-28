@@ -2679,6 +2679,7 @@ async function loadAdminRides() {
             .limit(50);
 
         if (error) throw error;
+        rideMitraAdminRides = data || [];
 
         if (!data || data.length === 0) {
             box.innerHTML =
@@ -2697,6 +2698,7 @@ async function loadAdminRides() {
             <th>Date</th>
             <th>Seats</th>
             <th>Price</th>
+            <th>Action</th>
         </tr>
         </thead>
 
@@ -2727,7 +2729,13 @@ async function loadAdminRides() {
             <td>
                 ₹${Number(ride.price_per_seat || 0)}
             </td>
-
+<td>
+    <button class="btn outline"
+        type="button"
+        onclick="deleteAdminRide(${Number(ride.id)})"
+        Delete Ride
+    </button>
+</td>
         </tr>
 
         `).join("")}
