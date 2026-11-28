@@ -1631,27 +1631,27 @@ async function confirmBooking() {
 
     <div class="panel">
 
-        <div class="tabs">
-            <button class="tab active"
-                onclick="showDashboardTab('driver',this)">
-                Driver Bookings
-            </button>
+        <!-- DRIVER DASHBOARD -->
+<div id="driverDashboard" style="display:none">
 
-            <button class="tab"
-                onclick="showDashboardTab('passenger',this)">
-                My Bookings
-            </button>
-        </div>
+    <h3>Driver Booking Requests</h3>
 
-        <div id="driverDashboard">
-            <h3>Booking Requests Received</h3>
-            <div id="driverBookings">Loading...</div>
-        </div>
+    <div id="driverBookings">
+        Loading...
+    </div>
 
-        <div id="passengerDashboard" style="display:none">
-            <h3>My Booking History</h3>
-            <div id="passengerBookings">Loading...</div>
-        </div>
+</div>
+
+<!-- PASSENGER DASHBOARD -->
+<div id="passengerDashboard" style="display:none">
+
+    <h3>My Booking History</h3>
+
+    <div id="passengerBookings">
+        Loading...
+    </div>
+
+</div>
 
     </div>
 </div>
@@ -2067,19 +2067,46 @@ async function openDashboard() {
         return;
     }
 
-    const section = document.getElementById("dashboardSection");
+    const driverBox =
+        document.getElementById("driverDashboard");
+
+    const passengerBox =
+        document.getElementById("passengerDashboard");
+
+    const section =
+        document.getElementById("dashboardSection");
+
+    driverBox.style.display = "none";
+    passengerBox.style.display = "none";
+
+    if (currentRole === "driver") {
+
+        driverBox.style.display = "block";
+
+        await loadDriverBookings();
+
+    }
+
+    else if (currentRole === "passenger") {
+
+        passengerBox.style.display = "block";
+
+        await loadPassengerBookings();
+
+    }
+
+    else {
+
+        showToast("Invalid account role.");
+        return;
+
+    }
 
     section.style.display = "block";
 
     section.scrollIntoView({
-        behavior:"smooth"
+        behavior: "smooth"
     });
-
-    if (currentRole === "driver") {
-        await loadDriverBookings();
-    } else {
-        await loadPassengerBookings();
-    }
 }
 
 
