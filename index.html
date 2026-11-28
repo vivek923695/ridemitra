@@ -1856,12 +1856,13 @@ onclick="showAdminTab('users',this)">
 </button>
 
 <button class="admin-tab"
-onclick="showAdminTab('settings',this)">
-    <button class="admin-tab"
+    onclick="showAdminTab('settings',this)">
+    ⚙️ Settings
+</button>
+
+<button class="admin-tab"
     onclick="showAdminTab('verification',this)">
     🪪 Driver Verification
-    </button>
-⚙️ Settings
 </button>
 
 </aside>
@@ -2778,7 +2779,161 @@ async function cancelPassengerBooking(id) {
 
     }
 }
+// =====================================
+// DRIVER VERIFICATION - ADMIN
+// =====================================
 
+async function loadAdminVerifications() {
+
+    const box = document.getElementById("adminVerificationList");
+    const message = document.getElementById("adminVerificationMessage");
+
+    if (!currentUser || !isRideMitraAdmin) {
+        message.textContent = "Admin access required.";
+        return;
+    }
+
+    box.innerHTML = "Loading verification requests...";
+    message.textContent = "";
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "driver-verification-admin",
+            {
+                body: { action: "list" }
+            }
+        );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        const records = data.verifications || [];
+
+        if (!records.length) {
+            box.innerHTML = "<p>No verification requests found.</p>";
+            message.textContent = "Total requests: 0";
+            return;
+        }
+
+        box.innerHTML = records.map(record => `
+            <div class="panel" style="margin:15px 0;padding:15px;">
+                <h3>Driver Verification #${Number(record.id)}</h3>
+
+                <p><b>User ID:</b> ${record.user_id}</p>
+                <p><b>Status:</b> ${record.status.toUpperCase()}</p>
+                <p><b>Submitted:</b> ${new Date(record.created_at).toLocaleString()}</p>
+
+                <button class="btn outline"
+                    onclick="openAdminVerificationDoc(${Number(record.id)},'license')">
+                    View Driving Licence
+                </button>
+
+                <button class="btn outline"
+                    onclick="openAdminVerificationDoc(${Number(record.id)},'rc')">
+                    View Vehicle RC
+                </button>
+
+                ${record.status === "pending" ? `
+                    <div style="margin-top:15px;">
+                        <button class="btn primary"
+                            onclick="reviewAdminVerification(${Number(record.id)},'verified')">
+                            Approve
+                        </button>
+
+                        <button class="btn outline"
+                            onclick="reviewAdminVerification(${Number(record.id)},'rejected')">
+                            Reject
+                        </button>
+                    </div>
+                ` : ""}
+
+                ${record.admin_note ? `<p><b>Admin Note:</b> ${record.admin_note}</p>` : ""}
+            </div>
+        `).join("");
+
+        message.textContent = "Total requests: " + records.length;
+
+    } catch (error) {
+        console.error(error);
+        box.innerHTML = "Unable to load verification requests.";
+        message.textContent = error.message;
+    }
+}
+
+
+// OPEN PRIVATE DOCUMENT
+async function openAdminVerificationDoc(id, type) {
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "driver-verification-admin",
+            {
+                body: {
+                    action: "document_url",
+                    verification_id: Number(id),
+                    document_type: type
+                }
+            }
+        );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        if (!data.signed_url) {
+            throw new Error("Document link not available.");
+        }
+
+        window.open(data.signed_url, "_blank");
+
+    } catch (error) {
+        console.error(error);
+        showToast("Document error: " + error.message);
+    }
+}
+
+
+// APPROVE OR REJECT DRIVER
+async function reviewAdminVerification(id, status) {
+
+    let note = "";
+
+    if (status === "rejected") {
+        note = prompt("Enter rejection reason:");
+        if (note === null) return;
+
+        if (!note.trim()) {
+            showToast("Rejection reason is required.");
+            return;
+        }
+    } else {
+        if (!confirm("Approve this Driver verification?")) return;
+    }
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "driver-verification-admin",
+            {
+                body: {
+                    action: "review",
+                    verification_id: Number(id),
+                    status: status,
+                    admin_note: note
+                }
+            }
+        );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        showToast("Driver verification " + status.toUpperCase() + " successfully.");
+
+        await loadAdminVerifications();
+
+    } catch (error) {
+        console.error(error);
+        showToast("Review failed: " + error.message);
+    }
+    }
   // =====================================
 // ADMIN DASHBOARD TAB NAVIGATION
 // =====================================
@@ -2817,6 +2972,9 @@ function showAdminTab(tab, button) {
     if (tab === "users") {
     loadAdminUsers();
     }
+    if (tab === "verification") {
+    loadAdminVerifications();
+}
 }
 
 
