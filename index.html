@@ -555,6 +555,122 @@ main section{padding:35px 0}
         grid-template-columns: 1fr !important;
     }
 }
+    /* RIDEMITRA PREMIUM HOMEPAGE */
+
+:root {
+  --navy: #071f3b;
+  --green: #00c389;
+  --light: #eafff6;
+}
+
+body {
+  background: #f5f8fc;
+}
+
+header {
+  background: var(--navy);
+  border-bottom: 2px solid var(--green);
+}
+
+.logo {
+  color: white !important;
+  text-shadow: 0 3px 8px #0008;
+  transform: perspective(500px) rotateX(5deg);
+}
+
+.logo-name {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.logo-name b {
+  color: var(--green);
+  text-shadow: 0 0 12px #00c38988;
+}
+
+.logo-tag {
+  color: #c4e9df;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, #00c38935, transparent 35%),
+    linear-gradient(120deg, #071f3b, #103e59);
+  padding: 75px 0;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: var(--green);
+  text-shadow: 0 0 20px #00c38955;
+}
+
+.hero .intro {
+  color: #d1e3ed;
+}
+
+.hero-card {
+  border: 1px solid #ffffff35;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 20px 55px #0004;
+}
+
+.badge {
+  background: #00c38922;
+  color: #65ffd0;
+  border: 1px solid #00c38966;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #00c389, #008f68);
+  color: white;
+  box-shadow: 0 5px 15px #00c38935;
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+}
+
+.art-box {
+  border: 1px solid #00c38955;
+  box-shadow: 0 20px 50px #0004;
+  transform: perspective(700px) rotateY(-5deg);
+}
+
+.art-box .bigcar {
+  font-size: 90px;
+  filter: drop-shadow(0 12px 8px #071f3b55);
+}
+
+.pill {
+  color: #071f3b;
+  border: 1px solid #00c38955;
+}
+
+.heading h2 {
+  color: var(--navy);
+}
+
+.ride-card {
+  transition: .3s;
+}
+
+.ride-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #071f3b20;
+}
+
+.footer {
+  background: #071f3b;
+  border-top: 3px solid #00c389;
+}
 </style>
 </head>
 
