@@ -6879,17 +6879,99 @@ menu.classList.remove("active");
     .classList.add("active");
 }
 
-function continuePassengerLogin() {
-  const phone = document
-    .getElementById("passengerPhone")
-    .value.trim();
+async function passengerEmailLogin() {
 
-  if (!/^[6-9]\d{9}$/.test(phone)) {
-    alert("Please enter a valid 10-digit mobile number.");
+  const email = document.getElementById("passengerEmail").value.trim();
+  const password = document.getElementById("passengerPassword").value;
+  const message = document.getElementById("passengerEmailMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter email and password.";
     return;
   }
 
-  alert("Mobile number accepted. OTP login integration is the next step.");
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+    currentRole = currentUser.user_metadata?.role || null;
+
+    if (currentRole !== "passenger") {
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      currentRole = null;
+      throw new Error("Please use a Passenger account.");
+    }
+
+    await checkAdminAccess();
+    updateLoginUI();
+
+    document.getElementById("passengerWelcome")
+      .classList.remove("active");
+
+    message.textContent = "Login successful!";
+
+    await renderRides();
+
+  } catch (error) {
+    message.textContent = error.message || "Login failed.";
+  }
+}
+
+async function passengerEmailSignup() {
+
+  const email = document.getElementById("passengerEmail").value.trim();
+  const password = document.getElementById("passengerPassword").value;
+  const message = document.getElementById("passengerEmailMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter email and password.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: { role: "passenger" }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      currentUser = data.user;
+      currentRole = "passenger";
+
+      await checkAdminAccess();
+      updateLoginUI();
+
+      document.getElementById("passengerWelcome")
+        .classList.remove("active");
+
+      await renderRides();
+
+      message.textContent = "Account created successfully!";
+
+    } else {
+      message.textContent =
+        "Account created. Please verify your email, then login.";
+    }
+
+  } catch (error) {
+    message.textContent = error.message || "Signup failed.";
+  }
 }
     </script>
 </body>
