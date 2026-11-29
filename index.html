@@ -2226,6 +2226,17 @@ Refresh Rides
         id="adminAuditSearch"
         placeholder="Search Admin Email or User Email"
         oninput="filterAdminAuditLogs()">
+    <input
+    type="date"
+    id="adminAuditFromDate"
+    aria-label="Date From"
+    onchange="filterAdminAuditLogs()">
+
+<input
+    type="date"
+    id="adminAuditToDate"
+    aria-label="Date To"
+    onchange="filterAdminAuditLogs()">
 
     <select
         id="adminAuditFilter"
