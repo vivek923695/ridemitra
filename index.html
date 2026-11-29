@@ -3249,15 +3249,17 @@ async function loadAdminBookings() {
         <table class="admin-table">
 
         <thead>
-        <tr>
-            <th>ID</th>
-            <th>Passenger</th>
-            <th>Phone</th>
-            <th>Route</th>
-            <th>Seats</th>
-            <th>Status</th>
-            <th>Action</th>
-        </tr>
+<tr>
+    <th>ID</th>
+    <th>Passenger</th>
+    <th>Phone</th>
+    <th>Route</th>
+    <th>Driver</th>
+    <th>Travel Date</th>
+    <th>Seats</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
         </thead>
 
         <tbody>
@@ -3283,19 +3285,21 @@ async function loadAdminBookings() {
             : status;
 
             return `
-            <tr>
-                <td>#${Number(b.id)}</td>
-                <td>${escapeHTML(b.passenger_name || "")}</td>
-                <td>${escapeHTML(b.passenger_phone || "")}</td>
-                <td>
-                ${escapeHTML(b.from_city || "")}
-                →
-                ${escapeHTML(b.to_city || "")}
-                </td>
-                <td>${Number(b.seats_requested || 1)}</td>
-                <td>${escapeHTML(status)}</td>
-                <td>${action}</td>
-            </tr>
+            <tr data-travel-date="${escapeHTML(String(b.ride_date || "").slice(0,10))}">
+    <td>#${Number(b.id)}</td>
+    <td>${escapeHTML(b.passenger_name || "")}</td>
+    <td>${escapeHTML(b.passenger_phone || "")}</td>
+    <td>
+        ${escapeHTML(b.from_city || "")}
+        →
+        ${escapeHTML(b.to_city || "")}
+    </td>
+    <td>${escapeHTML(b.driver_name || "")}</td>
+    <td>${escapeHTML(b.ride_date ? new Date(b.ride_date).toLocaleDateString("en-IN") : "—")}</td>
+    <td>${Number(b.seats_requested || 1)}</td>
+    <td>${escapeHTML(status)}</td>
+    <td>${action}</td>
+</tr>
             `;
 
         }).join("")}
@@ -3319,76 +3323,66 @@ async function loadAdminBookings() {
 // =====================================
 // ADMIN BOOKING SEARCH AND FILTER
 // =====================================
-
 function filterAdminBookings() {
 
-    const searchInput = document.getElementById(
-        "adminBookingSearch"
-    );
-
-    const statusFilter = document.getElementById(
-        "adminBookingStatusFilter"
-    );
-
-    const countBox = document.getElementById(
-        "adminBookingCount"
-    );
-
-    const table = document.querySelector(
-        "#adminBookingsTable tbody"
-    );
-
-    if (!table) {
-        if (countBox) {
-            countBox.textContent = "Bookings: 0";
-        }
-        return;
-    }
-
     const search = (
-        searchInput ? searchInput.value : ""
+        document.getElementById("adminBookingSearch")?.value || ""
     ).toLowerCase().trim();
 
     const selectedStatus = (
-        statusFilter ? statusFilter.value : "all"
+        document.getElementById("adminBookingStatusFilter")?.value || "all"
     ).toLowerCase();
 
-    const rows = Array.from(table.querySelectorAll("tr"));
+    const dateFrom =
+        document.getElementById("adminBookingDateFrom")?.value || "";
 
+    const dateTo =
+        document.getElementById("adminBookingDateTo")?.value || "";
+
+    const countBox = document.getElementById("adminBookingCount");
+
+    const table = document.querySelector("#adminBookingsTable tbody");
+
+    if (!table) {
+        if (countBox) countBox.textContent = "Bookings: 0";
+        return;
+    }
+
+    const rows = Array.from(table.querySelectorAll("tr"));
     let visibleCount = 0;
 
     rows.forEach(row => {
 
         const rowText = row.innerText.toLowerCase();
+        const rowStatus = row.cells[7]?.innerText.toLowerCase().trim() || "";
+        const travelDate = row.dataset.travelDate || "";
 
-        const statusCell = row.cells[5];
-
-        const rowStatus = statusCell
-            ? statusCell.innerText.toLowerCase().trim()
-            : "";
-
-        const matchesSearch =
-            rowText.includes(search);
+        const matchesSearch = rowText.includes(search);
 
         const matchesStatus =
-            selectedStatus === "all" ||
-            rowStatus === selectedStatus;
+            selectedStatus === "all" || rowStatus === selectedStatus;
+
+        const matchesFrom =
+            !dateFrom || (travelDate && travelDate >= dateFrom);
+
+        const matchesTo =
+            !dateTo || (travelDate && travelDate <= dateTo);
 
         const show =
-            matchesSearch && matchesStatus;
+            matchesSearch &&
+            matchesStatus &&
+            matchesFrom &&
+            matchesTo;
 
         row.style.display = show ? "" : "none";
 
-        if (show) {
-            visibleCount++;
-        }
+        if (show) visibleCount++;
 
     });
 
     if (countBox) {
         countBox.textContent =
-            "Bookings: " + visibleCount +
-            " / " + rows.length;
+            "Bookings: " + visibleCount + " / " + rows.length;
     }
 }
 // =====================================
