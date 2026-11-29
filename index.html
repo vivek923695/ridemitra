@@ -1320,6 +1320,90 @@ width: 100%;
 min-height: 42px;
 }
 }
+    /* PASSENGER WELCOME PAGE */
+
+.passenger-welcome {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  overflow-y: auto;
+  background: #f8f9fb;
+  padding: 75px 25px 35px;
+}
+
+.passenger-welcome.active {
+  display: block;
+}
+
+.passenger-welcome h1 {
+  color: #101b75;
+  font-size: 38px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.passenger-welcome .subtitle {
+  color: #625b55;
+  font-size: 18px;
+  margin-bottom: 55px;
+}
+
+.passenger-login-card {
+  background: white;
+  border-radius: 30px;
+  padding: 30px 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.05);
+}
+
+.passenger-login-card label {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.passenger-phone-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 18px;
+  padding: 12px;
+  gap: 12px;
+}
+
+.passenger-phone-box strong {
+  border-right: 1px solid #ddd;
+  padding-right: 12px;
+  font-size: 18px;
+}
+
+.passenger-phone-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  font-size: 17px;
+  padding: 10px 0;
+}
+
+.passenger-continue {
+  width: 100%;
+  margin-top: 28px;
+  padding: 19px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(100deg,#ff9b35,#ffb46e);
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.verified-network {
+  text-align: center;
+  margin-top: 65px;
+  color: #27833c;
+  font-weight: 800;
+}
 </style>
 </head>
 
@@ -1441,7 +1525,7 @@ Logout
 
 </div>
     
-    <button class="get-started-btn" onclick="openLogin()">
+    <button class="get-started-btn" onclick="openPassengerPage()">
   Get Started →
     </button>
     </div>
@@ -1788,7 +1872,47 @@ currently excluded and must follow the approved pricing policy.
 <p>Travel Together, Save Together.</p>
 </div>
 </footer>
+<!-- PASSENGER WELCOME PAGE -->
 
+<section class="passenger-welcome" id="passengerWelcome">
+
+  <h1>Welcome to<br>RideMitra</h1>
+
+  <p class="subtitle">
+    Enter your phone number to continue.
+  </p>
+
+  <div class="passenger-login-card">
+
+    <label>Mobile Number</label>
+
+    <div class="passenger-phone-box">
+      <strong>+91</strong>
+
+      <input
+        type="tel"
+        id="passengerPhone"
+        maxlength="10"
+        inputmode="numeric"
+        placeholder="Enter your mobile number">
+    </div>
+
+    <button class="passenger-continue"
+            onclick="continuePassengerLogin()">
+      Continue
+    </button>
+
+  </div>
+
+  <div class="verified-network">
+    🛡 Verified Network
+  </div>
+
+  <p style="text-align:center;margin-top:65px;color:#d99a48">
+    Terms and Conditions &nbsp; • &nbsp; Privacy Policy
+  </p>
+
+</section>
 <div class="modal" id="authModal">
 <div class="modal-box">
 <h2 id="authTitle">Login / Signup</h2>
@@ -6737,6 +6861,23 @@ if (menu && toggle &&
 menu.classList.remove("active");
 }
 });
+    function openPassengerPage() {
+  document.getElementById("passengerWelcome")
+    .classList.add("active");
+}
+
+function continuePassengerLogin() {
+  const phone = document
+    .getElementById("passengerPhone")
+    .value.trim();
+
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    alert("Please enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  alert("Mobile number accepted. OTP login integration is the next step.");
+}
     </script>
 </body>
 </html>
