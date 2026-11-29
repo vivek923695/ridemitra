@@ -2077,7 +2077,19 @@ Refresh Rides
         <option value="accepted">Accepted</option>
         <option value="rejected">Rejected</option>
         <option value="cancelled">Cancelled</option>
+        <option value="completed">Completed</option>
       </select>
+        <input
+    type="date"
+    id="adminBookingDateFrom"
+    aria-label="Travel date from"
+    onchange="filterAdminBookings()">
+
+<input
+    type="date"
+    id="adminBookingDateTo"
+    aria-label="Travel date to"
+    onchange="filterAdminBookings()">
 
       <span class="admin-status" id="adminBookingCount">Bookings: —</span>
     </div>
