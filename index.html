@@ -1417,7 +1417,94 @@ background: #d9f2df;
 color: #087b35;
 font-weight: 800;
 }
+   /* THREE SEPARATE LOGIN PAGES */
+
+.role-login-page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  overflow-y: auto;
+  padding: 35px 20px;
+  background: linear-gradient(160deg,#eaf5ff,#ffffff,#e0f7eb);
+}
+
+.role-login-page.active {
+  display: block;
+}
+
+.role-login-box {
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 28px 22px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px rgba(0,50,100,.13);
+}
+
+.role-brand {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.role-brand img {
+  max-width: 270px;
+  width: 85%;
+  height: auto;
+}
+
+.role-login-box h2 {
+  text-align: center;
+  color: #092b70;
+  font-size: 27px;
+}
+
+.role-login-box input {
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  border: 1px solid #cbdbea;
+  border-radius: 13px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+.role-login-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(100deg,#0751d5,#092b80);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.role-back-btn {
+  display: block;
+  margin: 20px auto 0;
+  border: none;
+  background: transparent;
+  color: #087b42;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.role-choice {
+  width: 100%;
+  padding: 20px;
+  margin: 10px 0;
+  border: 1px solid #d5e7f5;
+  border-radius: 18px;
+  background: white;
+  color: #092b70;
+  font-size: 19px;
+  font-weight: 800;
+  text-align: left;
+} 
 </style>
+    
 </head>
 
 <body>
@@ -1538,7 +1625,7 @@ Logout
 
 </div>
     
-    <button class="get-started-btn" onclick="openPassengerPage()">
+    <button class="get-started-btn" onclick="openRoleLoginPage()">
   Get Started →
     </button>
     </div>
@@ -1856,6 +1943,121 @@ currently excluded and must follow the approved pricing policy.
         <button class="btn primary full" type="submit">
             Submit for Verification
         </button>
+        <!-- ROLE SELECTION PAGE -->
+
+<section class="role-login-page" id="roleLoginChooser">
+
+  <div class="role-login-box">
+
+    <div class="role-brand">
+      <img src="assets/ridemitra-logo.svg" alt="RideMitra">
+    </div>
+
+    <h2>Welcome to RideMitra</h2>
+    <p style="text-align:center;color:#607080">
+      Select your account type
+    </p>
+
+    <button class="role-choice"
+      onclick="showLoginPage('passengerWelcome')">
+      👥 Passenger Login →
+    </button>
+
+    <button class="role-choice"
+      onclick="showLoginPage('driverLoginPage')">
+      🚗 Driver Login →
+    </button>
+
+    <button class="role-choice"
+      onclick="showLoginPage('adminLoginPage')">
+      🛡 Admin Login →
+    </button>
+
+  </div>
+</section>
+
+
+<!-- DRIVER LOGIN PAGE -->
+
+<section class="role-login-page" id="driverLoginPage">
+
+  <div class="role-login-box">
+
+    <div class="role-brand">
+      <img src="assets/ridemitra-logo.svg" alt="RideMitra">
+    </div>
+
+    <h2>Driver Login</h2>
+    <p style="text-align:center;color:#607080">
+      Offer rides, manage bookings and earn.
+    </p>
+
+    <input type="email" id="driverEmail"
+      placeholder="Driver Email">
+
+    <input type="password" id="driverPassword"
+      placeholder="Password">
+
+    <button class="role-login-btn"
+      onclick="driverEmailLogin()">
+      Login as Driver
+    </button>
+
+    <button class="role-login-btn"
+      style="background:linear-gradient(100deg,#087b42,#05ad42)"
+      onclick="driverEmailSignup()">
+      Create Driver Account
+    </button>
+
+    <p id="driverLoginMessage"
+      style="text-align:center;color:#087b42"></p>
+
+    <button class="role-back-btn"
+      onclick="backToRoleLogin()">
+      ← Back
+    </button>
+
+  </div>
+</section>
+
+
+<!-- ADMIN LOGIN PAGE -->
+
+<section class="role-login-page" id="adminLoginPage">
+
+  <div class="role-login-box">
+
+    <div class="role-brand">
+      <img src="assets/ridemitra-logo.svg" alt="RideMitra">
+    </div>
+
+    <h2>Admin Login</h2>
+    <p style="text-align:center;color:#607080">
+      Secure RideMitra Administration
+    </p>
+
+    <input type="email" id="adminEmail"
+      placeholder="Admin Email">
+
+    <input type="password" id="adminPassword"
+      placeholder="Admin Password">
+
+    <button class="role-login-btn"
+      style="background:linear-gradient(100deg,#6520a8,#321064)"
+      onclick="adminEmailLogin()">
+      Login as Admin
+    </button>
+
+    <p id="adminLoginMessage"
+      style="text-align:center;color:#087b42"></p>
+
+    <button class="role-back-btn"
+      onclick="backToRoleLogin()">
+      ← Back
+    </button>
+
+  </div>
+</section>
     </form>
 
     <div id="driverVerificationStatus"
@@ -7029,6 +7231,159 @@ async function passengerEmailSignup() {
 
   } catch (error) {
     message.textContent = error.message || "Signup failed.";
+  }
+}
+    // THREE ROLE LOGIN PAGES
+
+function openRoleLoginPage() {
+  showLoginPage("roleLoginChooser");
+}
+
+function showLoginPage(pageId) {
+
+  const pages = [
+    "roleLoginChooser",
+    "passengerWelcome",
+    "driverLoginPage",
+    "adminLoginPage"
+  ];
+
+  pages.forEach(id => {
+    document.getElementById(id)?.classList.remove("active");
+  });
+
+  document.getElementById(pageId)?.classList.add("active");
+}
+
+function backToRoleLogin() {
+  showLoginPage("roleLoginChooser");
+}
+
+
+// DRIVER LOGIN
+
+async function driverEmailLogin() {
+
+  const email = document.getElementById("driverEmail").value.trim();
+  const password = document.getElementById("driverPassword").value;
+  const message = document.getElementById("driverLoginMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter email and password.";
+    return;
+  }
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    if (data.user.user_metadata?.role !== "driver") {
+      await supabaseClient.auth.signOut();
+      throw new Error("Please use a Driver account.");
+    }
+
+    currentUser = data.user;
+    currentRole = "driver";
+
+    await checkAdminAccess();
+    updateLoginUI();
+
+    showLoginPage("roleLoginChooser");
+    await renderRides();
+
+    message.textContent = "Driver login successful.";
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+
+// DRIVER SIGNUP
+
+async function driverEmailSignup() {
+
+  const email = document.getElementById("driverEmail").value.trim();
+  const password = document.getElementById("driverPassword").value;
+  const message = document.getElementById("driverLoginMessage");
+
+  if (!email || password.length < 6) {
+    message.textContent = "Enter email and password (minimum 6 characters).";
+    return;
+  }
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { role: "driver" }
+        }
+      });
+
+    if (error) throw error;
+
+    message.textContent = data.session
+      ? "Driver account created successfully."
+      : "Account created. Verify your email before login.";
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+
+// ADMIN LOGIN
+
+async function adminEmailLogin() {
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminLoginMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter admin email and password.";
+    return;
+  }
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+    currentRole = data.user.user_metadata?.role || null;
+
+    await checkAdminAccess();
+
+    if (!isRideMitraAdmin) {
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      currentRole = null;
+      throw new Error("Admin access denied.");
+    }
+
+    updateLoginUI();
+
+    showLoginPage("roleLoginChooser");
+
+    message.textContent = "Admin login successful.";
+
+  } catch (error) {
+    message.textContent = error.message;
   }
 }
     </script>
