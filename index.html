@@ -4186,6 +4186,7 @@ async function loadAdminAuditLogs() {
             ? data.logs
             : [];
         rideMitraAuditLogs = logs;
+        updateAdminAuditSummary(logs);
 
         if (logs.length === 0) {
 
@@ -4296,7 +4297,33 @@ async function loadAdminAuditLogs() {
 // =====================================
 
 let rideMitraAuditLogs = [];
+function updateAdminAuditSummary(logs) {
 
+    const counts = {
+        user_role_changed: 0,
+        user_blocked: 0,
+        user_unblocked: 0,
+        ride_deleted: 0
+    };
+
+    logs.forEach(log => {
+        if (counts[log.action] !== undefined) {
+            counts[log.action]++;
+        }
+    });
+
+    document.getElementById("auditRoleChanges").textContent =
+        counts.user_role_changed;
+
+    document.getElementById("auditBlocked").textContent =
+        counts.user_blocked;
+
+    document.getElementById("auditUnblocked").textContent =
+        counts.user_unblocked;
+
+    document.getElementById("auditRideDeleted").textContent =
+        counts.ride_deleted;
+}
 function filterAdminAuditLogs() {
 
     const search =
