@@ -2347,7 +2347,61 @@ function showDashboardTab(type,button) {
 // =====================================
 // 27. DRIVER BOOKINGS
 // =====================================
+// =====================================
+// TRIP COMPLETION FUNCTIONS
+// =====================================
 
+async function markDriverTripCompleted(bookingId) {
+
+if (!confirm("Are you sure this trip is completed?")) return;
+
+try {
+
+    const { data, error } = await supabaseClient.rpc(
+        "driver_mark_trip_completed",
+        { p_booking_id: bookingId }
+    );
+
+    if (error) throw error;
+
+    showToast(data || "Driver completion recorded.");
+
+    await loadDriverBookings();
+
+} catch (error) {
+
+    console.error(error);
+    showToast(error.message || "Unable to complete trip.");
+
+}
+
+}
+
+async function confirmPassengerTripCompleted(bookingId) {
+
+if (!confirm("Confirm that your trip is completed?")) return;
+
+try {
+
+    const { data, error } = await supabaseClient.rpc(
+        "passenger_confirm_trip_completed",
+        { p_booking_id: bookingId }
+    );
+
+    if (error) throw error;
+
+    showToast(data || "Passenger confirmation recorded.");
+
+    await loadPassengerBookings();
+
+} catch (error) {
+
+    console.error(error);
+    showToast(error.message || "Unable to confirm trip.");
+
+}
+
+}
 async function loadDriverBookings() {
 
     const box = document.getElementById("driverBookings");
@@ -2397,6 +2451,12 @@ async function loadDriverBookings() {
             );
 
             const status = booking.status || "pending";
+            const tripCompletionAction =
+status === "accepted" && !booking.driver_completed_at
+? "<button class="btn primary full" onclick="markDriverTripCompleted(${Number(booking.id)})"> Mark Trip Completed </button>"
+: (booking.driver_completed_at
+? "<p><b>Driver:</b> Trip completion marked</p>"
+: "");
 
             return `
                 <div class="ride-card" style="margin:12px 0">
@@ -2434,7 +2494,7 @@ async function loadDriverBookings() {
                         `
                         : ""
                     }
-
+${tripCompletionAction}
                 </div>
             `;
 
@@ -2573,7 +2633,7 @@ async function loadPassengerBookings() {
 
         const { data: bookings, error } = await supabaseClient
             .from("booking_requests")
-            .select("id, ride_id, passenger_name, passenger_phone, seats_requested, status, created_at")
+            .select("id, ride_id, passenger_name, passenger_phone, seats_requested, status, created_at, driver_completed_at, passenger_confirmed_at, completed_at")
             .eq("passenger_id", currentUser.id)
             .order("created_at", { ascending: false });
 
@@ -2621,6 +2681,18 @@ const actions = `
             Cancel Booking
         </button>
     ` : ""}
+        ${["accepted", "completed"].includes(status) && booking.driver_completed_at && !booking.passenger_confirmed_at ? `
+        <button class="btn primary full"
+            onclick="confirmPassengerTripCompleted(${Number(booking.id)})">
+            Confirm Trip Completed
+        </button>
+    ` : ""}
+
+    ${booking.driver_completed_at ? "<p><b>Driver:</b> Trip completion marked</p>" : ""}
+
+    ${booking.passenger_confirmed_at ? "<p><b>Passenger:</b> Completion confirmed</p>" : ""}
+
+    ${booking.completed_at ? "<p><b>Trip Status:</b> COMPLETED</p>" : ""}
 `;
 
             return `
