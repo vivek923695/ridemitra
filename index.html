@@ -2451,8 +2451,7 @@ async function loadDriverBookings() {
             );
 
             const status = booking.status || "pending";
-            const tripCompletionAction =
-status === "accepted" && !booking.driver_completed_at
+            
 const tripCompletionAction =
     status === "accepted" && !booking.driver_completed_at
     ? `<button class="btn primary full"
