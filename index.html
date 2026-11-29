@@ -767,6 +767,90 @@ header {
     margin-top: 35px;
   }
 }
+    /* RIDEMITRA MOBILE PREMIUM DESIGN */
+
+@media (max-width:600px) {
+
+  body {
+    overflow-x:hidden;
+  }
+
+  .hero {
+    padding:30px 0;
+    background:linear-gradient(
+      180deg,
+      #e0f2ff 0%,
+      #c9f1df 55%,
+      #16865e 100%
+    );
+  }
+
+  .hero-grid {
+    display:block;
+  }
+
+  .hero-content {
+    text-align:center;
+    width:100%;
+  }
+
+  .hero-content h1 {
+    font-size:34px;
+    line-height:1.2;
+    margin:20px 0;
+  }
+
+  .hero-content h1 span {
+    display:block;
+    color:#087d58;
+  }
+
+  .hero-content .intro {
+    font-size:14px;
+    line-height:1.6;
+  }
+
+  .hero-actions {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:22px;
+  }
+
+  .hero-actions .btn {
+    width:100%;
+    min-height:48px;
+  }
+
+  .hero-features {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:22px;
+  }
+
+  .art {
+    display:none;
+  }
+
+  .premium-search {
+    margin-top:25px;
+    padding:18px;
+  }
+
+  .form-grid {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .field input,
+  .field select {
+    width:100%;
+    min-height:46px;
+  }
+
+}
 </style>
 </head>
 
@@ -881,62 +965,45 @@ style="display:none">
 </div>
 </header>
 
+<!-- RIDEMITRA NEW MOBILE HERO SECTION -->
+
 <section class="hero premium-hero">
   <div class="container">
 
-    <div class="hero-grid">
+    <div class="hero-content">
 
-      <div class="hero-content">
+      <span class="badge">
+        TRAVEL SMARTER • TRAVEL TOGETHER
+      </span>
 
-        <span class="badge">
-          🤝 TRAVEL SMARTER • TRAVEL TOGETHER
-        </span>
+      <h1>
+        Turn Your Daily Commute
+        <span>into Cost Savings.</span>
+      </h1>
 
-        <h1>
-          Your Journey.<br>
-          Your <span>Mitra.</span>
-        </h1>
+      <p class="intro">
+        Share your journey, save money and travel
+        together with verified people.
+      </p>
 
-        <p class="intro">
-          Find people going your way. Share your ride,
-          save money and make every journey memorable.
-        </p>
+      <div class="hero-actions">
 
-        <div class="hero-actions">
-          <button class="btn primary"
-            onclick="openLogin()">
-            🔍 Book a Ride
-          </button>
+        <button class="btn primary"
+          onclick="openLogin()">
+          Book a Ride
+        </button>
 
-          <button class="btn outline"
-            onclick="openPost()">
-            🚗 Offer a Ride
-          </button>
-        </div>
-
-        <div class="hero-features">
-          <span>✓ Affordable Travel</span>
-          <span>✓ Verified Community</span>
-          <span>✓ Easy Booking</span>
-        </div>
+        <button class="btn outline"
+          onclick="openPost()">
+          Offer a Ride
+        </button>
 
       </div>
 
-      <div class="art">
-
-        <div class="pill one">💸 Share Travel Costs</div>
-
-        <div class="art-box">
-          <div class="bigcar">🚙</div>
-          <h3>Travel Together</h3>
-          <p>Good journeys are better with a Mitra.</p>
-          <div style="color:var(--green);font-weight:800">
-            Your Ride. Your People.
-          </div>
-        </div>
-
-        <div class="pill two">🌱 Save More • Travel More</div>
-
+      <div class="hero-features">
+        <span>✓ Verified Users</span>
+        <span>✓ Transparent Fares</span>
+        <span>✓ Corporate & Individual Rides</span>
       </div>
 
     </div>
@@ -944,7 +1011,6 @@ style="display:none">
     <div class="hero-card premium-search">
 
       <h2>Find Your Perfect Ride</h2>
-      <p>Where would you like to go?</p>
 
       <form id="searchForm"
         class="form-grid"
@@ -952,12 +1018,14 @@ style="display:none">
 
         <div class="field">
           <label>FROM</label>
-          <input id="searchFrom" placeholder="Starting city">
+          <input id="searchFrom"
+            placeholder="Starting city">
         </div>
 
         <div class="field">
           <label>TO</label>
-          <input id="searchTo" placeholder="Destination">
+          <input id="searchTo"
+            placeholder="Destination">
         </div>
 
         <div class="field">
@@ -976,7 +1044,7 @@ style="display:none">
         </div>
 
         <button class="btn primary full wide">
-          🔍 Search Rides
+          Search Rides
         </button>
 
       </form>
