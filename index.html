@@ -555,121 +555,153 @@ main section{padding:35px 0}
         grid-template-columns: 1fr !important;
     }
 }
-    /* RIDEMITRA PREMIUM HOMEPAGE */
+    /* RIDEMITRA PREMIUM DESIGN V3 */
 
 :root {
-  --navy: #071f3b;
-  --green: #00c389;
-  --light: #eafff6;
+  --navy: #061b35;
+  --green: #00c995;
+  --light: #eafff7;
 }
 
 body {
-  background: #f5f8fc;
+  background: #f4f8fc;
+  font-family: Arial, sans-serif;
 }
 
 header {
-  background: var(--navy);
-  border-bottom: 2px solid var(--green);
+  background: linear-gradient(135deg, #061b35, #103b57);
+  border-bottom: 3px solid var(--green);
+  box-shadow: 0 5px 25px #061b3540;
 }
 
 .logo {
   color: white !important;
-  text-shadow: 0 3px 8px #0008;
-  transform: perspective(500px) rotateX(5deg);
+  text-shadow: 0 5px 10px #0008;
+  transform: perspective(600px) rotateY(-8deg);
 }
 
 .logo-name {
-  font-size: 27px;
+  font-size: 30px;
   font-weight: 900;
-  letter-spacing: .5px;
+  letter-spacing: -1px;
 }
 
 .logo-name b {
   color: var(--green);
-  text-shadow: 0 0 12px #00c38988;
+  text-shadow: 0 0 15px #00c99588;
 }
 
 .logo-tag {
-  color: #c4e9df;
+  color: #d0eee5;
+  font-weight: 600;
 }
 
 .hero {
   background:
-    radial-gradient(circle at 85% 20%, #00c38935, transparent 35%),
-    linear-gradient(120deg, #071f3b, #103e59);
-  padding: 75px 0;
+    radial-gradient(circle at 80% 20%, #00c99540, transparent 35%),
+    linear-gradient(135deg, #061b35, #07515a);
+  padding: 85px 0;
 }
 
 .hero h1 {
   color: white;
-  font-size: clamp(42px, 6vw, 68px);
+  font-size: clamp(42px, 6vw, 72px);
   font-weight: 900;
+  line-height: 1.12;
 }
 
 .hero h1 span {
   color: var(--green);
-  text-shadow: 0 0 20px #00c38955;
+  text-shadow: 0 0 25px #00c99566;
 }
 
 .hero .intro {
-  color: #d1e3ed;
+  color: #d6e8f0;
+  font-size: 20px;
+  line-height: 1.7;
 }
 
 .hero-card {
-  border: 1px solid #ffffff35;
   background: white;
-  border-radius: 22px;
-  box-shadow: 0 20px 55px #0004;
+  border-radius: 28px;
+  border: 1px solid #ffffff80;
+  box-shadow: 0 25px 65px #00172e55;
+  padding: 30px;
 }
 
 .badge {
-  background: #00c38922;
-  color: #65ffd0;
-  border: 1px solid #00c38966;
+  background: #00c99520;
+  color: #00a77b;
+  border: 1px solid #00c99566;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-weight: 800;
 }
 
 .btn.primary {
-  background: linear-gradient(135deg, #00c389, #008f68);
+  background: linear-gradient(135deg, #00c995, #008e68);
   color: white;
-  box-shadow: 0 5px 15px #00c38935;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px #00c99545;
+  font-weight: 800;
+  transition: .3s;
 }
 
 .btn.primary:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #00c99566;
 }
 
 .art-box {
-  border: 1px solid #00c38955;
-  box-shadow: 0 20px 50px #0004;
-  transform: perspective(700px) rotateY(-5deg);
+  border: 1px solid #00c99566;
+  border-radius: 25px;
+  box-shadow: 0 25px 55px #0005;
+  transform: perspective(900px) rotateY(-5deg);
 }
 
 .art-box .bigcar {
-  font-size: 90px;
-  filter: drop-shadow(0 12px 8px #071f3b55);
+  font-size: 100px;
+  filter: drop-shadow(0 15px 10px #061b3566);
 }
 
 .pill {
-  color: #071f3b;
-  border: 1px solid #00c38955;
+  color: var(--navy);
+  border: 1px solid #00c99566;
+  border-radius: 25px;
 }
 
 .heading h2 {
   color: var(--navy);
+  font-weight: 900;
 }
 
 .ride-card {
+  border-radius: 20px;
   transition: .3s;
 }
 
 .ride-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px #071f3b20;
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px #061b3525;
 }
 
 .footer {
-  background: #071f3b;
-  border-top: 3px solid #00c389;
+  background: linear-gradient(135deg, #061b35, #103b57);
+  border-top: 3px solid var(--green);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 50px 0;
+  }
+
+  .hero-card {
+    padding: 20px;
+  }
+
+  .logo-name {
+    font-size: 26px;
+  }
 }
 </style>
 </head>
