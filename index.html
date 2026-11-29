@@ -4353,59 +4353,77 @@ function renderAdminAuditLogs(logs) {
     message.textContent = "Showing " + logs.length + " audit records.";
 }
 
-function exportAdminAuditLogs() {
 
-    const logs = Array.isArray(rideMitraAuditLogs)
-        ? rideMitraAuditLogs
-        : [];
+  function exportAdminAuditLogs() {
 
-    if (logs.length === 0) {
-        showToast("No audit records loaded. Refresh Logs first.");
-        return;
-    }
+const logs = Array.isArray(rideMitraAuditLogs)
+    ? rideMitraAuditLogs
+    : [];
 
-    const headers = [
-        "Action",
-        "Admin Email",
-        "Target Email",
-        "Date"
-    ];
+if (logs.length === 0) {
+    showToast("No audit records loaded. Refresh Logs first.");
+    return;
+}
 
-    const escapeCSV = value =>
-        '"' + String(value ?? "").replace(/"/g, '""') + '"';
+const headers = [
+    "Action",
+    "Admin Email",
+    "Target Email",
+    "Date & Time (IST)"
+];
 
-    const rows = logs.map(log => [
+const escapeCSV = value =>
+    '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+const rows = logs.map(log => {
+
+    const date = log.created_at
+        ? new Date(log.created_at).toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        })
+        : "";
+
+    return [
         log.action || "",
         log.admin_email || "",
         log.target_email || log.target_user_id || "",
-        log.created_at || ""
-    ]);
+        date
+    ];
+});
 
-    const csvContent = "\uFEFF" +
-        [headers, ...rows]
-            .map(row => row.map(escapeCSV).join(","))
-            .join("\r\n");
+const csvContent = "\uFEFF" +
+    [headers, ...rows]
+        .map(row => row.map(escapeCSV).join(","))
+        .join("\r\n");
 
-    const blob = new Blob(
-        [csvContent],
-        { type: "text/csv;charset=utf-8;" }
-    );
+const blob = new Blob(
+    [csvContent],
+    { type: "text/csv;charset=utf-8;" }
+);
 
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
 
-    link.href = url;
-    link.download = "RideMitra_Audit_Logs.csv";
+link.href = url;
+link.download = "RideMitra_Audit_Logs_IST.csv";
 
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
 
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+setTimeout(() => URL.revokeObjectURL(url), 2000);
 
-    showToast("CSV download started.");
+showToast("IST Audit CSV downloaded.");
+
 }
-    // =====================================
+// =====================================
 // STEP 6: ADVANCED DASHBOARD REPORTS
 // =====================================
 
