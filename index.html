@@ -2453,10 +2453,15 @@ async function loadDriverBookings() {
             const status = booking.status || "pending";
             const tripCompletionAction =
 status === "accepted" && !booking.driver_completed_at
-? "<button class="btn primary full" onclick="markDriverTripCompleted(${Number(booking.id)})"> Mark Trip Completed </button>"
-: (booking.driver_completed_at
-? "<p><b>Driver:</b> Trip completion marked</p>"
-: "");
+const tripCompletionAction =
+    status === "accepted" && !booking.driver_completed_at
+    ? `<button class="btn primary full"
+        onclick="markDriverTripCompleted(${Number(booking.id)})">
+        Mark Trip Completed
+       </button>`
+    : (booking.driver_completed_at
+        ? "<p><b>Driver:</b> Trip completion marked</p>"
+        : "");
 
             return `
                 <div class="ride-card" style="margin:12px 0">
