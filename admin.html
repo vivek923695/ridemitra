@@ -1,1 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | RideMitra</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(150deg,#e8f1ff,#f4fff8);
+  color:#172b4d;
+}
+.header{
+  background:linear-gradient(110deg,#092b61,#123d9e);
+  padding:20px;
+  color:#fff;
+  text-align:center;
+  border-radius:0 0 24px 24px;
+}
+.header img{
+  width:210px;
+  max-width:75%;
+  background:#fff;
+  padding:8px;
+  border-radius:12px;
+}
+.header h1{font-size:25px;margin:15px 0 5px}
+.header p{margin:0;color:#dbe7f5}
+.container{max-width:440px;margin:35px auto;padding:0 18px}
+.card{
+  background:#fff;
+  padding:28px 23px;
+  border-radius:24px;
+  box-shadow:0 12px 35px #102b5918;
+}
+.badge{
+  width:68px;height:68px;border-radius:50%;
+  display:grid;place-items:center;
+  margin:-2px auto 15px;
+  background:#f0eaff;color:#54209a;font-size:32px;
+}
+h2{text-align:center;color:#102b59;margin:8px 0}
+.subtitle{text-align:center;color:#718096;font-size:14px;margin:0 0 25px}
+label{display:block;font-weight:700;color:#102b59;margin:16px 0 8px}
+input{
+  width:100%;padding:15px;
+  border:1px solid #cbdbea;border-radius:12px;font-size:16px;
+}
+button{
+  width:100%;padding:15px;border:0;
+  border-radius:13px;font-size:16px;
+  font-weight:700;cursor:pointer;
+}
+.login{
+  margin-top:22px;color:white;
+  background:linear-gradient(110deg,#6520a8,#321064);
+}
+.back{margin-top:12px;background:#edf2fa;color:#123c83}
+#message{
+  min-height:22px;text-align:center;
+  margin:16px 0 0;color:#b42318;
+  font-size:14px;overflow-wrap:anywhere;
+}
+.note{
+  text-align:center;color:#7b8794;
+  font-size:12px;margin-top:22px;line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <img src="assets/ridemitra-logo.svg" alt="RideMitra">
+  <h1>Admin Portal</h1>
+  <p>Secure RideMitra Administration</p>
+</header>
+
+<main class="container">
+<section class="card">
+
+  <div class="badge">🛡️</div>
+  <h2>Admin Login</h2>
+  <p class="subtitle">
+    Sign in with your authorized administrator account.
+  </p>
+
+  <form id="adminLoginForm">
+
+    <label for="adminEmail">Admin Email</label>
+    <input
+      id="adminEmail"
+      type="email"
+      autocomplete="username"
+      placeholder="Enter admin email"
+      required
+    >
+
+    <label for="adminPassword">Password</label>
+    <input
+      id="adminPassword"
+      type="password"
+      autocomplete="current-password"
+      placeholder="Enter password"
+      required
+    >
+
+    <button class="login" type="submit" id="loginButton">
+      Login as Admin
+    </button>
+
+  </form>
+
+  <p id="message" role="status"></p>
+
+  <button class="back" type="button"
+    onclick="location.href='index.html'">
+    ← Back to RideMitra
+  </button>
+
+  <p class="note">
+    🔒 Admin access is restricted to accounts authorized
+    in RideMitra's admin_users list.
+    There is no public admin sign-up.
+  </p>
+
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL="https://kokxrkrwdsogdtookepb.supabase.co";
+
+const SUPABASE_KEY="sb_publishable_KraLjOOY3GBGeNJwbo-vFQ_njFkMSTS";
+
+const supabaseClient=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("adminLoginForm")
+.addEventListener("submit",adminLogin);
+
+async function adminLogin(event){
+
+  event.preventDefault();
+
+  const email=document.getElementById("adminEmail").value.trim();
+  const password=document.getElementById("adminPassword").value;
+
+  const message=document.getElementById("message");
+  const button=document.getElementById("loginButton");
+
+  message.style.color="#b42318";
+  message.textContent="";
+  button.disabled=true;
+  button.textContent="Checking...";
+
+  try{
+
+    const {data,error}=await supabaseClient.auth
+      .signInWithPassword({email,password});
+
+    if(error) throw error;
+
+    const {data:adminRecord,error:adminError}=await supabaseClient
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id",data.user.id)
+      .maybeSingle();
+
+    if(adminError) throw adminError;
+
+    if(!adminRecord){
+
+      await supabaseClient.auth.signOut();
+
+      throw new Error(
+        "Admin access denied. This account is not authorized."
+      );
+    }
+
+    message.style.color="#078b4b";
+    message.textContent=
+      "Admin login successful. Opening Admin Panel...";
+
+    setTimeout(()=>{
+      location.href="index.html?openAdmin=1";
+    },700);
+
+  }catch(error){
+
+    message.textContent=
+      error.message||"Admin login failed.";
+
+  }finally{
+
+    button.disabled=false;
+    button.textContent="Login as Admin";
+
+  }
+}
+</script>
+
+</body>
+</html>
