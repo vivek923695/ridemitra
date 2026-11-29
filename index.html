@@ -7177,7 +7177,7 @@ async function passengerEmailLogin() {
 
     message.textContent = "Login successful!";
 
-    await renderRides();
+window.location.href = "account.html";
 
   } catch (error) {
     message.textContent = error.message || "Login failed.";
@@ -7221,7 +7221,7 @@ async function passengerEmailSignup() {
       document.getElementById("passengerWelcome")
         .classList.remove("active");
 
-      await renderRides();
+      window.location.href = "account.html";
 
       message.textContent = "Account created successfully!";
 
