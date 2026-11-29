@@ -1957,6 +1957,17 @@ onclick="loadAdminStats()">
     </div>
 
 </div>
+    <div class="panel" style="margin-top:20px">
+
+    <h2>🏁 Completed Trips Report</h2>
+
+    <div id="adminCompletedTrips">
+        <div class="empty">
+            Loading completed trips...
+        </div>
+    </div>
+
+    </div>
     <!-- STEP 6.3 DRIVER PERFORMANCE -->
 
 <div class="panel" style="margin-top:20px">
@@ -4308,7 +4319,8 @@ async function loadAdminDashboardReports() {
 
     const activityBox =
         document.getElementById("adminRecentActivity");
-
+const completedTripsBox =
+    document.getElementById("adminCompletedTrips");
     try {
 
         const { data, error } =
@@ -4453,7 +4465,47 @@ renderAdminDriverPerformance(data.driver_performance || []);
                 `).join("") || "No recent activity.";
 
         }
+// COMPLETED TRIPS DETAILED REPORT
 
+if (completedTripsBox) {
+
+    const trips = data.completed_trips || [];
+
+    completedTripsBox.innerHTML = trips.length
+        ? trips.map(item => `
+
+        <div style="
+            padding:15px;
+            margin-bottom:12px;
+            background:#f4f9f7;
+            border-radius:12px;
+            border:1px solid var(--border);
+        ">
+
+            <h3>Booking #${Number(item.booking_id)}</h3>
+
+            <p><b>Driver:</b>
+                ${escapeHTML(item.driver_name)}</p>
+
+            <p><b>Passenger:</b>
+                ${escapeHTML(item.passenger_name)}</p>
+
+            <p><b>Route:</b>
+                ${escapeHTML(item.route)}</p>
+
+            <p><b>Travel Date:</b>
+                ${escapeHTML(item.travel_date || "—")}</p>
+
+            <p style="color:#15966d">
+                <b>Status: COMPLETED ✓</b>
+            </p>
+
+        </div>
+
+        `).join("")
+        : "No completed trips found.";
+
+}
     } catch(error) {
 
         console.error(
