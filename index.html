@@ -1044,7 +1044,82 @@ style="display:none">
 </div>
 </section>
 </main>
+<!-- =====================================
+     23. USER DASHBOARD
+===================================== -->
 
+<section id="dashboardSection" style="display:none;padding:40px 0">
+<div class="container">
+
+    <div class="heading">
+        <h2>My Dashboard</h2>
+        <p>Manage your rides and booking requests.</p>
+    </div>
+
+    <div class="panel">
+
+        <!-- DRIVER DASHBOARD -->
+<div id="driverDashboard" style="display:none">
+
+    <h3>Driver Booking Requests</h3>
+
+    <div id="driverBookings">
+        Loading...
+    </div>
+
+   <!-- DRIVER DOCUMENT VERIFICATION -->
+<div id="driverVerificationPanel"
+     style="margin:25px 0;padding:20px;border:1px solid #ddd;border-radius:12px;">
+
+    <h3>🚗 Driver Verification</h3>
+
+    <p>Upload both documents to verify your Driver account.</p>
+
+    <form id="driverVerificationForm"
+          onsubmit="submitDriverVerification(event)">
+
+        <div class="field">
+            <label>DRIVING LICENCE (REQUIRED)</label>
+            <input type="file"
+                   id="driverLicenseFile"
+                   accept="image/jpeg,image/png,application/pdf"
+                   required>
+        </div>
+
+        <div class="field">
+            <label>VEHICLE RC (REQUIRED)</label>
+            <input type="file"
+                   id="vehicleRcFile"
+                   accept="image/jpeg,image/png,application/pdf"
+                   required>
+        </div>
+
+        <button class="btn primary full" type="submit">
+            Submit for Verification
+        </button>
+    </form>
+
+    <div id="driverVerificationStatus"
+         style="margin-top:15px;">
+        Verification Status: Not Submitted
+    </div>
+</div>
+</div>
+
+<!-- PASSENGER DASHBOARD -->
+<div id="passengerDashboard" style="display:none">
+
+    <h3>My Booking History</h3>
+
+    <div id="passengerBookings">
+        Loading...
+    </div>
+
+</div>
+
+    </div>
+</div>
+</section>
 <footer class="footer">
 <div class="container">
 <h3>RideMitra</h3>
@@ -2055,83 +2130,6 @@ async function confirmBooking() {
     }
 }
 </script>
-<!-- =====================================
-     23. USER DASHBOARD
-===================================== -->
-
-<section id="dashboardSection" style="display:none;padding:40px 0">
-<div class="container">
-
-    <div class="heading">
-        <h2>My Dashboard</h2>
-        <p>Manage your rides and booking requests.</p>
-    </div>
-
-    <div class="panel">
-
-        <!-- DRIVER DASHBOARD -->
-<div id="driverDashboard" style="display:none">
-
-    <h3>Driver Booking Requests</h3>
-
-    <div id="driverBookings">
-        Loading...
-    </div>
-
-
-   <!-- DRIVER DOCUMENT VERIFICATION -->
-<div id="driverVerificationPanel"
-     style="margin:25px 0;padding:20px;border:1px solid #ddd;border-radius:12px;">
-
-    <h3>🚗 Driver Verification</h3>
-
-    <p>Upload both documents to verify your Driver account.</p>
-
-    <form id="driverVerificationForm"
-          onsubmit="submitDriverVerification(event)">
-
-        <div class="field">
-            <label>DRIVING LICENCE (REQUIRED)</label>
-            <input type="file"
-                   id="driverLicenseFile"
-                   accept="image/jpeg,image/png,application/pdf"
-                   required>
-        </div>
-
-        <div class="field">
-            <label>VEHICLE RC (REQUIRED)</label>
-            <input type="file"
-                   id="vehicleRcFile"
-                   accept="image/jpeg,image/png,application/pdf"
-                   required>
-        </div>
-
-        <button class="btn primary full" type="submit">
-            Submit for Verification
-        </button>
-    </form>
-
-    <div id="driverVerificationStatus"
-         style="margin-top:15px;">
-        Verification Status: Not Submitted
-    </div>
-</div>    
-</div>
-
-<!-- PASSENGER DASHBOARD -->
-<div id="passengerDashboard" style="display:none">
-
-    <h3>My Booking History</h3>
-
-    <div id="passengerBookings">
-        Loading...
-    </div>
-
-</div>
-
-    </div>
-</div>
-</section>
 
 <!-- =====================================
      24. ADMIN DASHBOARD
