@@ -4289,7 +4289,9 @@ async function loadAdminAuditLogs() {
             "Showing " + logs.length +
             " latest audit records.";
 
-    } catch (error) {
+    }
+        filterAdminAuditLogs();
+    catch (error) {
 
         console.error("Audit log error:", error);
 
@@ -4359,17 +4361,31 @@ function filterAdminAuditLogs() {
             (log.target_email || "").toLowerCase();
 
         const matchesSearch =
-            admin.includes(search) || target.includes(search);
+            admin.includes(search) ||
+            target.includes(search);
 
         const matchesAction =
-            action === "all" || log.action === action;
+            action === "all" ||
+            log.action === action;
 
-        const logDate = log.created_at
-            ? new Date(log.created_at)
-                .toLocaleDateString("en-CA", {
-                    timeZone: "Asia/Kolkata"
-                })
-            : "";
+        let logDate = "";
+
+        if (log.created_at) {
+            const parts = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Asia/Kolkata",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit"
+            }).formatToParts(new Date(log.created_at));
+
+            const get = type =>
+                parts.find(p => p.type === type)?.value || "";
+
+            logDate =
+                get("year") + "-" +
+                get("month") + "-" +
+                get("day");
+        }
 
         const matchesFrom =
             !fromDate || logDate >= fromDate;
@@ -4385,8 +4401,6 @@ function filterAdminAuditLogs() {
 
     renderAdminAuditLogs(filtered);
 }
-
-function renderAdminAuditLogs(logs) {
 
     const box = document.getElementById("adminAuditLogs");
     const message = document.getElementById("adminAuditMessage");
