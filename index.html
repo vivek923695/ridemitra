@@ -904,7 +904,7 @@ style="display:none">
 
         <div class="hero-actions">
           <button class="btn primary"
-            onclick="setMode('search',document.querySelector('.tab'))">
+            onclick="bookRideAction()">
             🔍 Book a Ride
           </button>
 
@@ -1224,7 +1224,25 @@ function setMode(mode, button) {
             mode === "post" ? "grid" : "none";
     }
 }
+function bookRideAction() {
+    const searchForm = document.getElementById("searchForm");
 
+    if (!searchForm) {
+        showToast("Search form not found.");
+        return;
+    }
+
+    setMode("search", null);
+
+    searchForm.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    setTimeout(() => {
+        document.getElementById("searchFrom")?.focus();
+    }, 500);
+}
 function openPost() {
     if (!currentUser) {
         showToast("Please login as a driver first.");
