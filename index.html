@@ -4167,10 +4167,11 @@ async function loadAdminAuditLogs() {
         }
 
         const labels = {
-            user_role_changed: "Role Changed",
-            user_blocked: "User Blocked",
-            user_unblocked: "User Unblocked"
-        };
+    user_role_changed: "Role Changed",
+    user_blocked: "User Blocked",
+    user_unblocked: "User Unblocked",
+    ride_deleted: "Ride Deleted"
+};
 
         box.innerHTML = logs.map(log => {
 
@@ -4193,7 +4194,17 @@ async function loadAdminAuditLogs() {
 
             } else if (log.action === "user_unblocked") {
 
-                changeText = "Account unblocked";
+    changeText = "Account unblocked";
+
+} else if (log.action === "ride_deleted") {
+
+    const ride = oldValue;
+
+    changeText =
+        "Ride #" + Number(ride.ride_id || 0) + ": " +
+        (ride.from_city || "—") + " → " +
+        (ride.to_city || "—") +
+        " | Driver: " + (ride.driver_name || "—");
 
             }
 
@@ -4297,10 +4308,11 @@ function renderAdminAuditLogs(logs) {
     }
 
     const labels = {
-        user_role_changed: "Role Changed",
-        user_blocked: "User Blocked",
-        user_unblocked: "User Unblocked"
-    };
+    user_role_changed: "Role Changed",
+    user_blocked: "User Blocked",
+    user_unblocked: "User Unblocked",
+    ride_deleted: "Ride Deleted"
+};
 
     box.innerHTML = logs.map(log => {
 
@@ -4316,7 +4328,14 @@ function renderAdminAuditLogs(logs) {
         } else if (log.action === "user_blocked") {
             changeText = "Account blocked";
         } else if (log.action === "user_unblocked") {
-            changeText = "Account unblocked";
+    changeText = "Account unblocked";
+} else if (log.action === "ride_deleted") {
+    const ride = oldValue;
+    changeText =
+        "Ride #" + Number(ride.ride_id || 0) + ": " +
+        (ride.from_city || "—") + " → " +
+        (ride.to_city || "—") +
+        " | Driver: " + (ride.driver_name || "—");
         }
 
         return `
