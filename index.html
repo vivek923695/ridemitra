@@ -4288,10 +4288,8 @@ async function loadAdminAuditLogs() {
         message.textContent =
             "Showing " + logs.length +
             " latest audit records.";
-
-    }
-        filterAdminAuditLogs();
-    catch (error) {
+filterAdminAuditLogs();
+    }catch (error) {
 
         console.error("Audit log error:", error);
 
