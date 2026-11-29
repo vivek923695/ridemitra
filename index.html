@@ -2471,9 +2471,21 @@ supabaseClient.auth.onAuthStateChange((event,session) => {
     if (currentUser) setTimeout(() => checkAdminAccess(),0);
 });
 
-document.addEventListener("DOMContentLoaded",async () => {
+document.addEventListener("DOMContentLoaded", async () => {
     await loadCurrentUser();
     await renderRides();
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("openAdmin") === "1") {
+        await openAdminDashboard();
+        window.history.replaceState({}, document.title, "index.html");
+    }
+
+    if (params.get("openPost") === "1") {
+        openPost();
+        window.history.replaceState({}, document.title, "index.html");
+    }
 });
 // =====================================
 // 11. UPLOAD VEHICLE PHOTO TO STORAGE
