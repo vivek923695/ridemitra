@@ -4344,10 +4344,19 @@ function filterAdminAuditLogs() {
     const action =
         document.getElementById("adminAuditFilter")?.value || "all";
 
+    const fromDate =
+        document.getElementById("adminAuditFromDate")?.value || "";
+
+    const toDate =
+        document.getElementById("adminAuditToDate")?.value || "";
+
     const filtered = rideMitraAuditLogs.filter(log => {
 
-        const admin = (log.admin_email || "").toLowerCase();
-        const target = (log.target_email || "").toLowerCase();
+        const admin =
+            (log.admin_email || "").toLowerCase();
+
+        const target =
+            (log.target_email || "").toLowerCase();
 
         const matchesSearch =
             admin.includes(search) || target.includes(search);
@@ -4355,7 +4364,23 @@ function filterAdminAuditLogs() {
         const matchesAction =
             action === "all" || log.action === action;
 
-        return matchesSearch && matchesAction;
+        const logDate = log.created_at
+            ? new Date(log.created_at)
+                .toLocaleDateString("en-CA", {
+                    timeZone: "Asia/Kolkata"
+                })
+            : "";
+
+        const matchesFrom =
+            !fromDate || logDate >= fromDate;
+
+        const matchesTo =
+            !toDate || logDate <= toDate;
+
+        return matchesSearch &&
+               matchesAction &&
+               matchesFrom &&
+               matchesTo;
     });
 
     renderAdminAuditLogs(filtered);
