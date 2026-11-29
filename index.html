@@ -2189,6 +2189,35 @@ Refresh Rides
             ↻ Refresh Logs
         </button>
     </div>
+    <!-- ADVANCED SECURITY ACTION SUMMARY -->
+
+<div id="adminAuditSummary"
+     style="display:grid;
+     grid-template-columns:repeat(2,1fr);
+     gap:12px;
+     margin:18px 0;">
+
+    <div class="admin-stat-card">
+        <h2 id="auditRoleChanges">0</h2>
+        <strong>Role Changes</strong>
+    </div>
+
+    <div class="admin-stat-card">
+        <h2 id="auditBlocked">0</h2>
+        <strong>Users Blocked</strong>
+    </div>
+
+    <div class="admin-stat-card">
+        <h2 id="auditUnblocked">0</h2>
+        <strong>Users Unblocked</strong>
+    </div>
+
+    <div class="admin-stat-card">
+        <h2 id="auditRideDeleted">0</h2>
+        <strong>Rides Deleted</strong>
+    </div>
+
+</div>
     <!-- STEP 6.8: AUDIT SEARCH AND FILTER -->
 <div class="admin-booking-tools">
 
