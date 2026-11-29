@@ -2346,47 +2346,48 @@ async function openDashboard() {
         return;
     }
 
-    const driverBox =
-        document.getElementById("driverDashboard");
+    // Hide Offer Ride form and show Search Ride form
+    setMode("search", document.querySelector(".tab"));
 
-    const passengerBox =
-        document.getElementById("passengerDashboard");
+    const section = document.getElementById("dashboardSection");
+    const driverBox = document.getElementById("driverDashboard");
+    const passengerBox = document.getElementById("passengerDashboard");
 
-    const section =
-        document.getElementById("dashboardSection");
-
-    driverBox.style.display = "none";
-    passengerBox.style.display = "none";
-
-    if (currentRole === "driver") {
-
-        driverBox.style.display = "block";
-
-        await loadDriverBookings();
-        await loadDriverVerificationStatus();
-
-    }
-
-    else if (currentRole === "passenger") {
-
-        passengerBox.style.display = "block";
-
-        await loadPassengerBookings();
-
-    }
-
-    else {
-
-        showToast("Invalid account role.");
+    if (!section || !driverBox || !passengerBox) {
+        showToast("Dashboard section not found.");
         return;
-
     }
 
     section.style.display = "block";
+    driverBox.style.display = "none";
+    passengerBox.style.display = "none";
 
     section.scrollIntoView({
-        behavior: "smooth"
+        behavior: "smooth",
+        block: "start"
     });
+
+    try {
+
+        if (currentRole === "driver") {
+            driverBox.style.display = "block";
+
+            await loadDriverBookings();
+            await loadDriverVerificationStatus();
+
+        } else if (currentRole === "passenger") {
+            passengerBox.style.display = "block";
+
+            await loadPassengerBookings();
+
+        } else {
+            showToast("Invalid account role.");
+        }
+
+    } catch (error) {
+        console.error("Dashboard Error:", error);
+        showToast("Dashboard Error: " + error.message);
+    }
 }
 
 
