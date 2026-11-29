@@ -1,1 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account | RideMitra</title>
 
+<style>
+:root {
+  --navy:#102b59;
+  --green:#078b4b;
+  --ink:#172b4d;
+}
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fa;
+  color:var(--ink);
+}
+
+.topbar {
+  background:linear-gradient(110deg,#092b61,#123d9e);
+  color:white;
+  padding:16px;
+  border-radius:0 0 22px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand img {
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  background:white;
+  border-radius:50%;
+  padding:3px;
+}
+
+.brand strong {font-size:21px}
+.brand span {color:#31c878}
+
+.brand small {
+  display:block;
+  font-size:11px;
+  color:#dbe7f5;
+  margin-top:3px;
+}
+
+.topbar button {
+  border:1px solid #ffffff80;
+  background:transparent;
+  color:white;
+  border-radius:20px;
+  padding:9px 13px;
+}
+
+.wrap {
+  max-width:720px;
+  margin:auto;
+  padding:0 16px 100px;
+}
+
+h1 {
+  font-size:25px;
+  margin:22px 18px 14px;
+}
+
+.profile {
+  background:linear-gradient(120deg,#fff8ef,#f0f1fb);
+  border-radius:25px;
+  padding:24px 20px 16px;
+  box-shadow:0 8px 28px #0b2e5910;
+}
+
+.avatar {
+  width:86px;
+  height:86px;
+  border-radius:50%;
+  margin:0 auto 18px;
+  background:#e4e9ed;
+  border:7px solid #d2d8dc;
+  display:grid;
+  place-items:center;
+  font-size:42px;
+}
+
+.user-name {
+  text-align:center;
+  font-size:24px;
+  font-weight:700;
+  margin:0 0 12px;
+}
+
+.contact {
+  font-size:14px;
+  color:#6c625a;
+  margin:8px 0;
+}
+
+.quick {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:20px;
+}
+
+.quick a {
+  background:#f4f6fa;
+  border-radius:15px;
+  padding:14px 4px;
+  text-align:center;
+  text-decoration:none;
+  color:#10245e;
+  font-size:13px;
+  font-weight:700;
+}
+
+.quick b {
+  display:block;
+  font-size:23px;
+  margin-bottom:7px;
+}
+
+.section-title {
+  font-size:20px;
+  margin:28px 0 12px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.tile {
+  background:white;
+  border-radius:20px;
+  padding:18px 12px;
+  text-align:center;
+  box-shadow:0 5px 18px #142d5010;
+  min-height:105px;
+}
+
+.tile .ico {font-size:24px}
+
+.tile strong {
+  display:block;
+  font-size:20px;
+  color:#10245e;
+  margin:7px 0 3px;
+}
+
+.tile small {color:#7c8794}
+
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+
+.action {
+  border:0;
+  border-radius:14px;
+  padding:14px;
+  font-weight:700;
+  font-size:14px;
+  color:white;
+  background:linear-gradient(110deg,#0c3e9c,#10245e);
+}
+
+.action.green {
+  background:linear-gradient(110deg,#19b95a,#08783e);
+}
+
+.bottom {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  box-shadow:0 -5px 25px #152e5015;
+  display:flex;
+  justify-content:space-around;
+  padding:12px 5px calc(12px + env(safe-area-inset-bottom));
+  z-index:5;
+}
+
+.bottom a {
+  color:#243a78;
+  text-decoration:none;
+  font-size:12px;
+  text-align:center;
+  font-weight:700;
+}
+
+.bottom span {
+  display:block;
+  font-size:21px;
+  margin-bottom:3px;
+}
+
+@media(max-width:380px) {
+  .quick {grid-template-columns:repeat(2,1fr)}
+  .brand strong {font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/ridemitra-logo.svg" alt="RideMitra logo">
+    <div>
+      <strong>Ride<span>Mitra</span></strong>
+      <small>Travel Together, Save Together.</small>
+    </div>
+  </div>
+  <button onclick="logout()">Logout ↗</button>
+</header>
+
+<main class="wrap">
+
+<h1>My Account</h1>
+
+<section class="profile">
+
+  <div class="avatar">👤</div>
+
+  <p class="user-name" id="userName">
+    RideMitra Member ✓
+  </p>
+
+  <p class="contact">
+    ✉ <span id="userEmail">Loading account...</span>
+  </p>
+
+  <p class="contact" id="userPhone" hidden>
+    ☎ <span></span>
+  </p>
+
+  <div class="quick">
+    <a href="#wallet"><b>▣</b>Wallet</a>
+    <a href="#kyc"><b>♢</b>KYC</a>
+    <a href="index.html#dashboardSection"><b>🚘</b>My Rides</a>
+    <a href="#earnings"><b>₹</b>Earnings</a>
+  </div>
+
+</section>
+
+<h2 class="section-title">Your impact</h2>
+
+<section class="grid">
+
+  <div class="tile">
+    <div class="ico">✨</div>
+    <strong>0</strong>
+    <small>Impact score</small>
+  </div>
+
+  <div class="tile">
+    <div class="ico">🚘</div>
+    <strong>0</strong>
+    <small>Rides completed</small>
+  </div>
+
+  <div class="tile">
+    <div class="ico">🌿</div>
+    <strong>0.0</strong>
+    <small>kg CO₂ saved</small>
+  </div>
+
+  <div class="tile">
+    <div class="ico">☒</div>
+    <strong>2</strong>
+    <small>Free cancellations</small>
+  </div>
+
+  <div class="tile">
+    <div class="ico">▤</div>
+    <strong>FREE</strong>
+    <small>Membership</small>
+  </div>
+
+</section>
+
+<h2 class="section-title">Manage your account</h2>
+
+<section class="grid">
+
+  <a class="tile" id="wallet"
+     href="index.html#dashboardSection"
+     style="text-decoration:none;color:inherit">
+    <div class="ico">💳</div>
+    <strong>My Wallet</strong>
+    <small>View wallet details</small>
+  </a>
+
+  <a class="tile" id="kyc"
+     href="index.html#dashboardSection"
+     style="text-decoration:none;color:inherit">
+    <div class="ico">🛡️</div>
+    <strong>KYC Verification</strong>
+    <small>Account verification</small>
+  </a>
+
+  <a class="tile"
+     href="index.html#dashboardSection"
+     style="text-decoration:none;color:inherit">
+    <div class="ico">🚗</div>
+    <strong>My Rides</strong>
+    <small>Ride history</small>
+  </a>
+
+  <a class="tile" id="earnings"
+     href="index.html#dashboardSection"
+     style="text-decoration:none;color:inherit">
+    <div class="ico">₹</div>
+    <strong>Earnings</strong>
+    <small>Payment summary</small>
+  </a>
+
+  <a class="tile" href="#offers"
+     style="text-decoration:none;color:inherit">
+    <div class="ico">🎁</div>
+    <strong>Offers & Promos</strong>
+    <small>Available offers</small>
+  </a>
+
+  <a class="tile" href="#refer"
+     style="text-decoration:none;color:inherit">
+    <div class="ico">🤝</div>
+    <strong>Refer & Earn</strong>
+    <small>Invite your friends</small>
+  </a>
+
+</section>
+
+<div class="actions">
+  <button class="action"
+    onclick="location.href='index.html'">
+    Find a Ride
+  </button>
+
+  <button class="action green"
+    onclick="logout()">
+    Logout
+  </button>
+</div>
+
+</main>
+
+<nav class="bottom">
+  <a href="index.html"><span>⌂</span>Home</a>
+  <a href="index.html#rides"><span>🚘</span>Rides</a>
+  <a href="index.html#dashboardSection"><span>▤</span>Bookings</a>
+  <a href="#wallet"><span>▣</span>Wallet</a>
+  <a href="account.html"><span>♙</span>Account</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+"https://kokxrkrwdsogdtookepb.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_KraLjOOY3GBGeNJwbo-vFQ_njFkMSTS";
+
+const supabaseClient =
+window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function loadAccount() {
+
+  const {data,error} =
+  await supabaseClient.auth.getSession();
+
+  if(error || !data.session) {
+    location.replace("index.html");
+    return;
+  }
+
+  const user = data.session.user;
+  const meta = user.user_metadata || {};
+
+  document.getElementById("userName").textContent =
+    meta.full_name ||
+    meta.name ||
+    user.email?.split("@")[0] ||
+    "RideMitra Member";
+
+  document.getElementById("userEmail").textContent =
+    user.email || "Email not available";
+
+  if(user.phone) {
+    const row = document.getElementById("userPhone");
+    row.hidden = false;
+    row.querySelector("span").textContent = user.phone;
+  }
+}
+
+async function logout() {
+  await supabaseClient.auth.signOut();
+  location.replace("index.html");
+}
+
+loadAccount();
+
+</script>
+</body>
+</html>
