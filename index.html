@@ -4494,7 +4494,17 @@ if (completedTripsBox) {
                 ${escapeHTML(item.route)}</p>
 
             <p><b>Travel Date:</b>
-                ${escapeHTML(item.travel_date || "—")}</p>
+    ${item.travel_date
+        ? new Date(item.travel_date).toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        })
+        : "—"}
+</p>
 
             <p style="color:#15966d">
                 <b>Status: COMPLETED ✓</b>
