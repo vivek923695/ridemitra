@@ -1889,42 +1889,61 @@ currently excluded and must follow the approved pricing policy.
 
 <section class="passenger-welcome" id="passengerWelcome">
 
-  <h1>Welcome to<br>RideMitra</h1>
 
-  <p class="subtitle">
-    Enter your phone number to continue.
-  </p>
+<section class="passenger-welcome" id="passengerWelcome">  <h1>Welcome to<br>RideMitra</h1>  <p class="subtitle" id="passengerAuthSubtitle">
+    Login to continue your journey.
+  </p>  <div class="passenger-login-card"><div style="display:flex;gap:10px;margin-bottom:25px">
 
-  <div class="passenger-login-card">
+  <button type="button" id="passengerLoginTab"
+    onclick="switchPassengerAuthMode('login')"
+    style="flex:1;padding:13px;border:0;border-radius:12px;
+    background:#087b42;color:white;font-weight:800">
+    Login
+  </button>
 
-    <label>Mobile Number</label>
+  <button type="button" id="passengerSignupTab"
+    onclick="switchPassengerAuthMode('signup')"
+    style="flex:1;padding:13px;border:1px solid #b9e2c8;
+    border-radius:12px;background:#f1faf4;color:#087b42;
+    font-weight:800">
+    Sign Up
+  </button>
 
-    <div class="passenger-phone-box">
-      <strong>+91</strong>
+</div>
 
-      <input
-        type="tel"
-        id="passengerPhone"
-        maxlength="10"
-        inputmode="numeric"
-        placeholder="Enter your mobile number">
-    </div>
+<label>Email Address</label>
 
-    <button class="passenger-continue"
-            onclick="continuePassengerLogin()">
-      Continue
-    </button>
+<input type="email" id="passengerEmail"
+  placeholder="Enter your email"
+  autocomplete="email"
+  style="width:100%;padding:16px;border:1px solid #b9e2c8;
+  border-radius:14px;font-size:16px;box-sizing:border-box">
 
-  </div>
+<label style="display:block;margin-top:22px">
+  Password
+</label>
 
-  <div class="verified-network">
+<input type="password" id="passengerPassword"
+  placeholder="Enter password"
+  autocomplete="current-password"
+  style="width:100%;padding:16px;border:1px solid #b9e2c8;
+  border-radius:14px;font-size:16px;box-sizing:border-box">
+
+<button class="passenger-continue"
+  id="passengerAuthSubmit"
+  onclick="passengerEmailLogin()">
+  Login
+</button>
+
+<p id="passengerEmailMessage"
+  style="color:#087b42;text-align:center;margin-top:15px">
+</p>
+
+  </div>  <div class="verified-network">
     🛡 Verified Network
-  </div>
-
-  <p style="text-align:center;margin-top:65px;color:#d99a48">
+  </div>  <p style="text-align:center;margin-top:65px;color:#b58a45">
     Terms and Conditions &nbsp; • &nbsp; Privacy Policy
-  </p>
-
+  </p></section>
 </section>
 <div class="modal" id="authModal">
 <div class="modal-box">
@@ -6874,6 +6893,48 @@ if (menu && toggle &&
 menu.classList.remove("active");
 }
 });
+    let passengerAuthMode = "login";
+
+function switchPassengerAuthMode(mode) {
+
+passengerAuthMode = mode;
+
+const loginTab = document.getElementById("passengerLoginTab");
+const signupTab = document.getElementById("passengerSignupTab");
+const submit = document.getElementById("passengerAuthSubmit");
+const subtitle = document.getElementById("passengerAuthSubtitle");
+const password = document.getElementById("passengerPassword");
+
+if (mode === "login") {
+
+loginTab.style.background = "#087b42";
+loginTab.style.color = "#fff";
+
+signupTab.style.background = "#f1faf4";
+signupTab.style.color = "#087b42";
+
+submit.innerText = "Login";
+submit.onclick = passengerEmailLogin;
+subtitle.innerText = "Login to continue your journey.";
+password.autocomplete = "current-password";
+
+} else {
+
+signupTab.style.background = "#087b42";
+signupTab.style.color = "#fff";
+
+loginTab.style.background = "#f1faf4";
+loginTab.style.color = "#087b42";
+
+submit.innerText = "Create Account";
+submit.onclick = passengerEmailSignup;
+subtitle.innerText = "Create your Passenger account.";
+password.autocomplete = "new-password";
+
+}
+
+document.getElementById("passengerEmailMessage").textContent = "";
+    }
     function openPassengerPage() {
   document.getElementById("passengerWelcome")
     .classList.add("active");
