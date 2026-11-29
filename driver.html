@@ -1,1 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Driver Login | RideMitra</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(150deg,#e8f1ff,#f5fff9);
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(110deg,#092b61,#123d9e);
+  padding: 18px;
+  color: white;
+  text-align: center;
+}
+
+.header img {
+  width: 230px;
+  background: white;
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.container {
+  max-width: 440px;
+  margin: 35px auto;
+  padding: 25px;
+}
+
+.login-card {
+  background: white;
+  padding: 28px 22px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #123c9b18;
+}
+
+h2 {
+  text-align: center;
+  color: #102b59;
+  font-size: 28px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #d5e3f4;
+  border-radius: 12px;
+  background: #f3f7ff;
+  color: #123c9b;
+  font-weight: bold;
+}
+
+.tabs button.active {
+  background: #123c9b;
+  color: white;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #102b59;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #cbdbea;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(110deg,#123c9b,#092b61);
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#message {
+  text-align: center;
+  color: #078b4b;
+  margin-top: 18px;
+}
+
+.back {
+  display: block;
+  margin: 20px auto;
+  border: none;
+  background: transparent;
+  color: #123c9b;
+  font-size: 16px;
+}
+
+.footer {
+  text-align: center;
+  color: #718096;
+  font-size: 13px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <img src="assets/ridemitra-logo.svg"
+       alt="RideMitra Logo">
+  <h2 style="color:white">Driver Portal</h2>
+  <p>Drive Together, Earn Together.</p>
+</header>
+
+<div class="container">
+
+<div class="login-card">
+
+  <h2 id="title">Driver Login</h2>
+
+  <p class="subtitle" id="subtitle">
+    Login to manage your rides.
+  </p>
+
+  <div class="tabs">
+    <button type="button"
+      id="loginTab"
+      class="active"
+      onclick="setMode('login')">
+      Login
+    </button>
+
+    <button type="button"
+      id="signupTab"
+      onclick="setMode('signup')">
+      Sign Up
+    </button>
+  </div>
+
+  <label>Email Address</label>
+  <input type="email"
+    id="email"
+    placeholder="Enter your email">
+
+  <label>Password</label>
+  <input type="password"
+    id="password"
+    placeholder="Enter password">
+
+  <button type="button"
+    class="submit-btn"
+    id="submitBtn"
+    onclick="driverLogin()">
+    Login as Driver
+  </button>
+
+  <p id="message"></p>
+
+</div>
+
+<button class="back"
+  onclick="location.href='index.html'">
+  ← Back to RideMitra
+</button>
+
+<div class="footer">
+  🛡 Verified Driver Network
+  <br><br>
+  Terms & Conditions • Privacy Policy
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+"https://kokxrkrwdsogdtookepb.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_KraLjOOY3GBGeNJwbo-vFQ_njFkMSTS";
+
+const supabaseClient =
+window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let mode = "login";
+
+function setMode(value) {
+
+  mode = value;
+
+  document.getElementById("loginTab")
+    .classList.toggle("active",value==="login");
+
+  document.getElementById("signupTab")
+    .classList.toggle("active",value==="signup");
+
+  document.getElementById("title").innerText =
+    value==="login" ? "Driver Login" : "Create Driver Account";
+
+  document.getElementById("subtitle").innerText =
+    value==="login"
+    ? "Login to manage your rides."
+    : "Register as a RideMitra Driver.";
+
+  document.getElementById("submitBtn").innerText =
+    value==="login" ? "Login as Driver" : "Create Account";
+
+  document.getElementById("submitBtn").onclick =
+    value==="login" ? driverLogin : driverSignup;
+
+  document.getElementById("message").innerText = "";
+}
+
+async function driverLogin() {
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  if (!email || !password) {
+    message.innerText = "Enter email and password.";
+    return;
+  }
+
+  try {
+
+    const {data,error} =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    if (data.user.user_metadata?.role !== "driver") {
+      await supabaseClient.auth.signOut();
+      throw new Error("Please use a Driver account.");
+    }
+
+    message.innerText = "Login successful!";
+
+    setTimeout(() => {
+      location.href = "index.html";
+    },700);
+
+  } catch(error) {
+    message.innerText = error.message;
+  }
+}
+
+async function driverSignup() {
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  if (!email || password.length < 6) {
+    message.innerText =
+      "Enter valid email and password (minimum 6 characters).";
+    return;
+  }
+
+  try {
+
+    const {data,error} =
+      await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { role: "driver" }
+        }
+      });
+
+    if (error) throw error;
+
+    message.innerText = data.session
+      ? "Driver account created successfully."
+      : "Verify your email, then login.";
+
+  } catch(error) {
+    message.innerText = error.message;
+  }
+}
+
+</script>
+
+</body>
+</html>
