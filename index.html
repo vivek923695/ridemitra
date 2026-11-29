@@ -3474,8 +3474,9 @@ async function loadAdminStats() {
             ["Total Rides",data.total_rides,"🛣️"],
             ["Total Bookings",data.total_bookings,"📋"],
             ["Pending",data.pending_bookings,"⏳"],
-            ["Accepted",data.accepted_bookings,"✅"],
-            ["Rejected",data.rejected_bookings,"❌"]
+["Accepted",data.accepted_bookings,"✅"],
+["Completed Trips",data.completed_bookings,"🏁"],
+["Rejected",data.rejected_bookings,"❌"]
         ];
 
         box.innerHTML = stats.map(item => `
