@@ -4347,8 +4347,12 @@ async function loadAdminDashboardReports() {
                             Bookings: ${Number(item.bookings)}
                         </p>
 
-                        <p>
+                                                <p>
                             Accepted: ${Number(item.accepted)}
+                        </p>
+
+                        <p>
+                            Completed Trips: ${Number(item.completed || 0)} 🏁
                         </p>
 
                         <p>
@@ -4358,6 +4362,11 @@ async function loadAdminDashboardReports() {
                         <p>
                             Rejected: ${Number(item.rejected)}
                         </p>
+
+                        <p>
+                            Cancelled: ${Number(item.cancelled || 0)}
+                        </p>
+                        
 
                     </div>
 
