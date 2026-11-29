@@ -709,13 +709,10 @@ header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #00c995, #087b69);
-  color: white;
-  font-size: 25px;
-  box-shadow: 0 6px 15px #00c99555;
+  width: 58px;
+  height: 64px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 5px 8px #00c99555);
 }
 
 .hero-actions {
@@ -779,7 +776,16 @@ header {
 <div class="container nav">
 
     <a class="logo" href="#">
-        <span class="ridemitra-logo-icon">📍</span>
+        <span class="ridemitra-logo-icon">
+<svg viewBox="0 0 64 72" width="54" height="60" aria-label="RideMitra car location logo">
+  <path d="M32 2C15 2 4 14 4 29c0 19 28 41 28 41s28-22 28-41C60 14 49 2 32 2Z" fill="#00b987"/>
+  <circle cx="32" cy="28" r="17" fill="white"/>
+  <path d="M17 31l3-9c.5-1.5 2-2.5 4-2.5h16c2 0 3.5 1 4 2.5l3 9v7H17z" fill="#082b48"/>
+  <path d="M22 29l2-6h16l2 6z" fill="#68c9e9"/>
+  <circle cx="24" cy="37" r="3" fill="#00b987"/>
+  <circle cx="40" cy="37" r="3" fill="#00b987"/>
+</svg>
+        </span>
         <span>
             <span class="logo-name">Ride<b>Mitra</b></span>
             <div class="logo-tag">
