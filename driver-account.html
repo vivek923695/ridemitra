@@ -869,8 +869,14 @@ async function openDriverPanel(type){
       if(!bookings?.length){box.innerHTML="<p>No booking requests yet.</p>";return;}
       box.innerHTML=bookings.map(b=>{
         const ride=rides.find(r=>String(r.id)===String(b.ride_id));
+        const rideDateTime=ride?.ride_date ? new Date(ride.ride_date) : null;
+        const validRideDateTime=rideDateTime && !Number.isNaN(rideDateTime.getTime());
+        const rideDate=validRideDateTime ? rideDateTime.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) : "Not available";
+        const rideTime=validRideDateTime ? rideDateTime.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true}) : "Not available";
         return `<article class="tile" style="text-align:left;margin:10px 0">
           <h3>${safeDriverPanel(ride?.from_city||"—")} → ${safeDriverPanel(ride?.to_city||"—")}</h3>
+          <p><b>Ride Date:</b> ${safeDriverPanel(rideDate)}</p>
+          <p><b>Departure Time:</b> ${safeDriverPanel(rideTime)}</p>
           <p><b>Booking ID:</b> #${Number(b.id)}</p>
           <p><b>Passenger:</b> ${safeDriverPanel(b.passenger_name||"Passenger")}</p>
           <p><b>Phone:</b> ${safeDriverPanel(b.passenger_phone||"Not provided")}</p>
