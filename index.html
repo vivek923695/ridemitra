@@ -770,6 +770,110 @@ header .menu-toggle { color:#12334b !important; }
 .rm-auth-brand b{color:#19a875}
 .rm-auth-brand small{display:block;margin-top:5px;color:#617783;font-size:clamp(8px,2vw,11px);font-weight:700;letter-spacing:0;white-space:nowrap}
 @media(max-width:390px){.rm-auth-header{min-height:78px;padding:8px 9px;gap:6px}.rm-auth-menu,.rm-auth-home{flex-basis:52px;width:52px;height:46px}.rm-auth-menu{font-size:31px}.rm-auth-home{font-size:22px}.rm-auth-brand{gap:5px}.rm-auth-brand img{width:42px;height:50px;flex-basis:42px}.rm-auth-brand span{font-size:20px}.rm-auth-brand small{font-size:7px}}
+
+/* FINAL PASSENGER LOGIN HEADER: HOME LEFT, RIDEMITRA BRAND CENTER */
+.passenger-welcome .rm-passenger-home-header .container.nav{
+  position:relative !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  max-width:none !important;
+  min-height:84px !important;
+  box-sizing:border-box !important;
+  padding:8px 72px !important;
+}
+.passenger-welcome .rm-passenger-home-header .menu-toggle,
+.passenger-welcome .rm-passenger-home-header .nav-menu{
+  display:none !important;
+}
+.passenger-welcome .rm-passenger-home-header .logo{
+  position:absolute !important;
+  left:50% !important;
+  top:50% !important;
+  transform:translate(-50%,-50%) !important;
+  order:2 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 1 auto !important;
+  width:max-content !important;
+  max-width:calc(100% - 140px) !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+.passenger-welcome .rm-passenger-home-header .rm-passenger-home-button{
+  position:absolute !important;
+  left:14px !important;
+  right:auto !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  order:1 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:48px !important;
+  min-width:48px !important;
+  height:44px !important;
+  flex:0 0 48px !important;
+  margin:0 !important;
+}
+.passenger-welcome .rm-passenger-home-button svg{
+  display:block !important;
+  width:25px !important;
+  height:25px !important;
+}
+@media(max-width:700px){
+  .passenger-welcome .rm-passenger-home-header .container.nav{
+    min-height:84px !important;
+    height:84px !important;
+    padding:0 68px !important;
+    gap:0 !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo{
+    max-width:calc(100% - 132px) !important;
+    gap:6px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon,
+  .passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon svg{
+    width:42px !important;
+    height:52px !important;
+    flex:0 0 42px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo-name{
+    font-size:20px !important;
+    white-space:nowrap !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo-tag{
+    font-size:8px !important;
+    white-space:nowrap !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .rm-passenger-home-button{
+    left:12px !important;
+    width:48px !important;
+    min-width:48px !important;
+    height:44px !important;
+  }
+}
+@media(max-width:390px){
+  .passenger-welcome .rm-passenger-home-header .container.nav{
+    padding:0 60px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo{
+    max-width:calc(100% - 116px) !important;
+    gap:4px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon,
+  .passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon svg{
+    width:36px !important;
+    height:46px !important;
+    flex-basis:36px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo-name{font-size:18px !important;}
+  .passenger-welcome .rm-passenger-home-header .logo-tag{font-size:7px !important;}
+  .passenger-welcome .rm-passenger-home-header .rm-passenger-home-button{left:9px !important;}
+}
+
 </style>      
 <style>
 :root{
