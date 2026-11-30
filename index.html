@@ -7391,9 +7391,9 @@ async function adminEmailLogin() {
 
     updateLoginUI();
 
-    showLoginPage("roleLoginChooser");
+    message.textContent = "Admin login successful. Redirecting...";
 
-    message.textContent = "Admin login successful.";
+window.location.href = "admin-dashboard.html";
 
   } catch (error) {
     message.textContent = error.message;
