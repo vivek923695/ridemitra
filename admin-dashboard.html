@@ -849,6 +849,72 @@ header .logo {
 @media(max-width:700px){.rm-site-header .rm-site-nav > .rm-site-menu-toggle{flex-basis:84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;height:52px!important;min-height:52px!important;font-size:34px!important;}}
 @media(max-width:390px){.rm-site-header .rm-site-nav > .rm-site-menu-toggle{flex-basis:74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;height:48px!important;min-height:48px!important;font-size:30px!important;}}
 
+
+
+
+/* RIDE MANAGEMENT — CLEAN RESPONSIVE LAYOUT */
+#adminSection #adminView-rides,
+#adminSection #adminView-rides .panel,
+#adminSection #adminView-rides .admin-content{min-width:0;max-width:100%;box-sizing:border-box}
+#adminSection #adminView-rides .panel>h2{margin:0 0 14px;font-size:clamp(22px,4vw,30px);line-height:1.2}
+#adminSection #adminView-rides>.panel>.btn.primary{min-height:46px;padding:11px 20px;margin:0 0 8px}
+#adminSection #adminView-rides .admin-booking-tools{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px) auto;
+ align-items:center;gap:10px;margin:14px 0 18px;width:100%;min-width:0;
+}
+#adminSection #adminView-rides .admin-booking-tools input{
+ width:100%;min-width:0;max-width:none;min-height:48px;padding:12px 16px;
+ border:1px solid #d9e5e0;border-radius:13px;background:#fff;font-size:16px;
+}
+#adminSection #adminView-rides .admin-booking-tools select{
+ width:100%;min-width:0;max-width:none;min-height:48px;padding:10px 14px;
+ border:1px solid #d9e5e0;border-radius:13px;background:#f7faf9;font-size:16px;
+}
+#adminSection #adminView-rides #adminRideCount{justify-self:end;white-space:nowrap;font-size:13px}
+#adminSection #adminView-rides .admin-rides-list{width:100%;min-width:0}
+#adminSection #adminView-rides .admin-rides-table-wrap{width:100%;max-width:100%;overflow-x:auto;border-radius:14px}
+#adminSection #adminView-rides .admin-rides-table{width:100%;min-width:900px}
+#adminSection #adminView-rides .admin-driver-report{width:100%;margin-top:14px}
+#adminSection #adminView-rides .admin-driver-report-details{
+ border:1px solid #dfeae5;border-radius:15px;background:#f8fcfa;overflow:hidden;
+}
+#adminSection #adminView-rides .admin-driver-report-details>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:15px 16px;cursor:pointer;list-style:none;color:#12334b;font-weight:800;
+}
+#adminSection #adminView-rides .admin-driver-report-details>summary::-webkit-details-marker{display:none}
+#adminSection #adminView-rides .admin-driver-report-details>summary:after{content:"＋";font-size:20px;color:#079b70}
+#adminSection #adminView-rides .admin-driver-report-details[open]>summary:after{content:"−"}
+#adminSection #adminView-rides .admin-report-count{margin-left:auto;padding:5px 10px;border-radius:20px;background:#e4f7ef;color:#087b58;font-size:12px}
+#adminSection #adminView-rides .admin-driver-report-content{padding:0 14px 12px}
+#adminSection #adminView-rides .admin-driver-report-head,
+#adminSection #adminView-rides .admin-driver-report-row{
+ display:grid;grid-template-columns:minmax(0,1fr) 65px 85px;gap:10px;align-items:center;
+ padding:10px 8px;border-top:1px solid #e6efeb;font-size:14px;
+}
+#adminSection #adminView-rides .admin-driver-report-head{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#718096;font-weight:800}
+#adminSection #adminView-rides .admin-driver-report-row strong{overflow-wrap:anywhere}
+#adminSection #adminView-rides .admin-driver-report-row span{text-align:center;font-weight:700;color:#087b70}
+#adminSection #adminView-rides .admin-rides-table td .admin-booking-action{margin:3px 4px 3px 0;min-height:38px}
+@media(max-width:700px){
+ #adminSection #adminView-rides .admin-booking-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+ #adminSection #adminView-rides .admin-booking-tools input{grid-column:1/-1}
+ #adminSection #adminView-rides #adminRideCount{justify-self:stretch;text-align:center;grid-column:1/-1}
+ #adminSection #adminView-rides .admin-rides-table{min-width:0}
+ #adminSection #adminView-rides .admin-rides-table tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px}
+ #adminSection #adminView-rides .admin-rides-table td{min-width:0}
+ #adminSection #adminView-rides .admin-rides-table td:last-child{display:flex;flex-wrap:wrap;gap:6px}
+ #adminSection #adminView-rides .admin-rides-table td:last-child .admin-booking-action{flex:1 1 90px;margin:0}
+}
+@media(max-width:360px){
+ #adminSection #adminView-rides .admin-booking-tools{grid-template-columns:1fr}
+ #adminSection #adminView-rides .admin-booking-tools input,
+ #adminSection #adminView-rides #adminRideCount{grid-column:1}
+ #adminSection #adminView-rides #adminRideCount{text-align:left}
+ #adminSection #adminView-rides .admin-driver-report-head,
+ #adminSection #adminView-rides .admin-driver-report-row{grid-template-columns:minmax(0,1fr) 42px 62px;gap:6px;font-size:12px}
+}
+
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -1078,13 +1144,15 @@ Refresh Rides
 
 </div>
 
+<div id="adminRidesList" class="admin-rides-list">
+<div class="empty">Loading rides...</div>
+</div>
+
 <div
     id="adminDriverReport"
-    class="admin-booking-tools"
+    class="admin-driver-report"
+    aria-live="polite"
 >
-</div>
-<div id="adminRidesList">
-<div class="empty">Loading rides...</div>
 </div>
 
 </div>
@@ -3756,45 +3824,37 @@ function renderAdminRides(rides) {
 // =====================================
 
 function renderAdminDriverReport() {
-
-    const box =
-        document.getElementById("adminDriverReport");
-
+    const box = document.getElementById("adminDriverReport");
     if (!box) return;
 
     const reports = {};
-
     rideMitraAdminRides.forEach(ride => {
-
         const driver = ride.driver_name || "Unknown";
-
-        if (!reports[driver]) {
-            reports[driver] = {
-                rides: 0,
-                bookings: 0
-            };
-        }
-
-        reports[driver].rides++;
-
-        reports[driver].bookings +=
-            Number(ride.bookings?.total || 0);
-
+        if (!reports[driver]) reports[driver] = { rides: 0, bookings: 0 };
+        reports[driver].rides += 1;
+        reports[driver].bookings += Number(ride.bookings?.total || 0);
     });
 
+    const rows = Object.entries(reports).sort((a,b) => b[1].rides - a[1].rides);
     box.innerHTML = `
-        <div class="panel" style="width:100%">
-            <h3>Driver-wise Ride Report</h3>
-
-            ${Object.entries(reports).map(([name, data]) => `
-                <p>
-                    <b>${escapeHTML(name)}</b>
-                    — Rides: ${data.rides}
-                    | Bookings: ${data.bookings}
-                </p>
-            `).join("") || "No driver records found."}
-
+      <details class="admin-driver-report-details">
+        <summary>
+          <span>🏆 Driver-wise Ride Report</span>
+          <span class="admin-report-count">${rows.length} drivers</span>
+        </summary>
+        <div class="admin-driver-report-content">
+          ${rows.length ? `
+            <div class="admin-driver-report-head"><span>Driver</span><span>Rides</span><span>Bookings</span></div>
+            ${rows.map(([name,data]) => `
+              <div class="admin-driver-report-row">
+                <strong>${escapeHTML(name)}</strong>
+                <span>${data.rides}</span>
+                <span>${data.bookings}</span>
+              </div>
+            `).join("")}
+          ` : '<div class="empty">No driver records found.</div>'}
         </div>
+      </details>
     `;
 }
 
