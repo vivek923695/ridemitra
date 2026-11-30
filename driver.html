@@ -115,13 +115,6 @@ h1 span{color:#19a875}
     <button type="button" class="submit-btn" id="submitBtn" onclick="driverLogin()">Login as Driver</button>
     <p id="message" role="status" aria-live="polite"></p>
 
-    <div class="otp-box" id="driverOtpBox">
-      <div class="field" style="margin:0">
-        <label for="driverOtp">SMS Verification Code</label>
-        <input type="text" id="driverOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit code">
-      </div>
-      <button type="button" class="submit-btn" onclick="verifyDriverPhoneOtp()">Verify Mobile Number</button>
-    </div>
   </section>
 </main>
 
@@ -137,7 +130,6 @@ const SUPABASE_URL="https://kokxrkrwdsogdtookepb.supabase.co";
 const SUPABASE_KEY="sb_publishable_KraLjOOY3GBGeNJwbo-vFQ_njFkMSTS";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let mode="login";
-let pendingDriverPhone="";
 
 function setMode(value){
   mode=value;
@@ -153,7 +145,6 @@ function setMode(value){
   document.getElementById("password").autocomplete=value==="login"?"current-password":"new-password";
   document.querySelectorAll(".signup-extra").forEach(el=>el.style.display=value==="signup"?"block":"none");
   document.getElementById("forgotRow").style.display=value==="login"?"block":"none";
-  document.getElementById("driverOtpBox").style.display="none";
   document.getElementById("message").textContent="";
 }
 function toggleDriverPassword(){
@@ -199,31 +190,16 @@ async function driverSignup(){
   if(password!==confirm){message.textContent="Passwords do not match.";document.getElementById("confirmPassword").focus();return;}
   try{
     const phone=normalizeDriverPhone(mobile);
-    const options={data:{role:"driver",full_name:name,name:name,phone:phone,mobile:mobile}};
-    const payload=email?{email,password,options}:{phone,password,options};
-    const {data,error}=await supabaseClient.auth.signUp(payload);
-    if(error)throw error;
-    if(email){
-      message.textContent=data.session?"Driver account created successfully.":"Account created. Please verify your email, then login.";
-    }else{
-      pendingDriverPhone=phone;
-      document.getElementById("driverOtpBox").style.display="block";
-      message.textContent="Enter the SMS verification code sent to your mobile number.";
-      document.getElementById("driverOtp").focus();
+    if(!email){
+      message.textContent="Mobile OTP verification is temporarily disabled. Please enter an email address to create your account; your mobile number will be saved in your profile.";
+      document.getElementById("email").focus();
+      return;
     }
-  }catch(error){message.textContent=error.message||"Unable to create your account.";}
-}
-async function verifyDriverPhoneOtp(){
-  const token=document.getElementById("driverOtp").value.trim();
-  const message=document.getElementById("message");
-  if(!pendingDriverPhone||!/^\d{6}$/.test(token)){message.textContent="Enter the 6-digit SMS verification code.";return;}
-  try{
-    const {data,error}=await supabaseClient.auth.verifyOtp({phone:pendingDriverPhone,token,type:"sms"});
+    const options={data:{role:"driver",full_name:name,name:name,phone:phone,mobile:mobile}};
+    const {data,error}=await supabaseClient.auth.signUp({email,password,options});
     if(error)throw error;
-    if(data.user?.user_metadata?.role!=="driver"){await supabaseClient.auth.signOut();throw new Error("Please use a Driver account.");}
-    message.textContent="Mobile verified! Opening Driver Account...";
-    setTimeout(()=>location.replace("driver-account.html"),250);
-  }catch(error){message.textContent=error.message||"Mobile verification failed.";}
+    message.textContent=data.session?"Driver account created successfully.":"Account created. Please verify your email, then login.";
+  }catch(error){message.textContent=error.message||"Unable to create your account.";}
 }
 async function driverForgotPassword(){
   const identity=document.getElementById("email").value.trim();
