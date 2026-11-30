@@ -3311,6 +3311,46 @@ body{padding-top:84px !important;}
  .passenger-welcome .rm-passenger-home-header .rm-passenger-home-button{flex-basis:42px !important;width:42px !important;}
 }
 
+
+/* WELCOME PAGE HEADER: HOME LEFT, BRANDING CENTER, NO HAMBURGER */
+#roleLoginChooser .rm-welcome-home-header .container.nav{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:100px!important;box-sizing:border-box!important;padding:0 86px!important;
+}
+#roleLoginChooser .rm-welcome-home-header .menu-toggle,
+#roleLoginChooser .rm-welcome-home-header .nav-menu{display:none!important;}
+#roleLoginChooser .rm-welcome-home-header .logo{
+ position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;
+ width:max-content!important;max-width:calc(100% - 150px)!important;min-width:0!important;margin:0!important;gap:9px!important;
+}
+#roleLoginChooser .rm-welcome-home-header .rm-home-header-button{
+ position:absolute!important;left:14px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;
+ order:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 58px!important;width:58px!important;min-width:58px!important;height:58px!important;min-height:58px!important;
+ padding:10px!important;border-radius:50%!important;
+}
+#roleLoginChooser .rm-home-header-button svg{display:block!important;width:30px!important;height:30px!important;}
+@media(max-width:700px){
+ #roleLoginChooser .rm-welcome-home-header .container.nav{min-height:100px!important;height:100px!important;padding:0 76px!important;}
+ #roleLoginChooser .rm-welcome-home-header .logo{max-width:calc(100% - 140px)!important;gap:7px!important;}
+ #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon,
+ #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon svg{width:54px!important;height:66px!important;flex:0 0 54px!important;}
+ #roleLoginChooser .rm-welcome-home-header .logo-name{font-size:clamp(21px,5.5vw,28px)!important;white-space:nowrap!important;}
+ #roleLoginChooser .rm-welcome-home-header .logo-tag{font-size:clamp(7px,2vw,10px)!important;white-space:nowrap!important;}
+ #roleLoginChooser .rm-welcome-home-header .rm-home-header-button{left:12px!important;flex-basis:58px!important;width:58px!important;min-width:58px!important;height:58px!important;min-height:58px!important;}
+}
+@media(max-width:390px){
+ #roleLoginChooser .rm-welcome-home-header .container.nav{padding:0 68px!important;}
+ #roleLoginChooser .rm-welcome-home-header .logo{max-width:calc(100% - 126px)!important;gap:5px!important;}
+ #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon,
+ #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon svg{width:45px!important;height:56px!important;flex-basis:45px!important;}
+ #roleLoginChooser .rm-welcome-home-header .logo-name{font-size:19px!important;}
+ #roleLoginChooser .rm-welcome-home-header .logo-tag{font-size:7px!important;}
+ #roleLoginChooser .rm-welcome-home-header .rm-home-header-button{left:9px!important;width:52px!important;min-width:52px!important;height:52px!important;min-height:52px!important;flex-basis:52px!important;}
+ #roleLoginChooser .rm-home-header-button svg{width:27px!important;height:27px!important;}
+}
+
 </style>
     
 </head>
@@ -3344,10 +3384,7 @@ body{padding-top:84px !important;}
   </span>
 </a>
 
-    <button class="menu-toggle" type="button"
-onclick="toggleRideMitraMenu()" aria-label="Open menu">
-☰
-</button>
+    <!-- Hamburger menu removed; Home button is positioned on the left. -->
 
 
     
