@@ -3967,7 +3967,11 @@ function closeAdminDashboard() {
     window.location.href = "index.html";
 }
 async function initializeRideMitraAdmin(){
- if(sessionStorage.getItem("ridemitra_admin_login_confirmed")!=="1"){
+ const adminLoginTicket=sessionStorage.getItem("ridemitra_admin_login_confirmed")==="1";
+ // Consume the ticket immediately so refresh, revisit, or direct URL entry cannot reuse it.
+ sessionStorage.removeItem("ridemitra_admin_login_confirmed");
+ if(!adminLoginTicket){
+  await supabaseClient.auth.signOut();
   window.location.replace("admin.html");
   return;
  }
@@ -4018,6 +4022,12 @@ async function initializeRideMitraAdmin(){
   if(status){status.style.display="block";status.textContent="Unable to verify admin access: "+error.message;status.classList.add("error");}
  }
 }
+window.addEventListener("pageshow",event=>{
+ if(event.persisted){
+  sessionStorage.removeItem("ridemitra_admin_login_confirmed");
+  window.location.replace("admin.html");
+ }
+});
 document.addEventListener("DOMContentLoaded",()=>{
  const status=document.createElement("div");
  status.id="adminStatusMessage";status.className="status";status.style.margin="16px auto";status.style.maxWidth="1200px";
