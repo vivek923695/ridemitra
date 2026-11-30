@@ -343,6 +343,57 @@ body{padding-top:84px !important;}
 }
 
 
+
+/* DRIVER LOGIN HEADER: remove both side buttons and left-align RideMitra branding */
+.rm-site-nav{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  position:relative!important;
+  min-height:84px!important;
+  height:84px!important;
+  padding:0 18px!important;
+  gap:0!important;
+}
+.rm-site-nav .rm-site-menu-toggle,
+.rm-site-nav .rm-site-home-btn{
+  display:none!important;
+}
+.rm-site-nav .rm-site-brand{
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  transform:none!important;
+  order:0!important;
+  margin:0!important;
+  width:auto!important;
+  max-width:100%!important;
+  flex:0 1 auto!important;
+  justify-content:flex-start!important;
+  z-index:1!important;
+}
+@media(max-width:700px){
+  .rm-site-nav{
+    min-height:84px!important;
+    height:84px!important;
+    padding:0 18px!important;
+  }
+  .rm-site-nav .rm-site-brand{
+    gap:7px!important;
+    max-width:100%!important;
+  }
+}
+@media(max-width:390px){
+  .rm-site-nav{
+    min-height:78px!important;
+    height:78px!important;
+    padding:0 14px!important;
+  }
+  .rm-site-nav .rm-site-brand-name{font-size:20px!important;}
+  .rm-site-nav .rm-site-brand-tag{font-size:8px!important;}
+}
+
 </style>
 </head>
 
