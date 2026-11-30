@@ -754,7 +754,7 @@ async function loadDriverRides(userId) {
     const rideIds = rides.map(ride => ride.id);
     const { data: bookings, error: bookingError } = await supabaseClient
       .from("booking_requests")
-      .select("id,ride_id,passenger_name,passenger_phone,seats_requested,status,created_at")
+      .select("id,ride_id,passenger_name,passenger_phone,seats_requested,status,created_at,fare_per_seat,toll_share_per_seat,gst_amount,total_fare,platform_commission")
       .in("ride_id", rideIds)
       .order("created_at", { ascending: false });
     if (bookingError) throw bookingError;
@@ -999,7 +999,7 @@ async function openDriverPanel(type){
       await loadDriverRides(user.id);
       box.innerHTML=document.getElementById("driverRidesList").innerHTML;
     }else if(type==="bookings"){
-      const {data:rides,error:ridesError}=await supabaseClient.from("rides").select("id,from_city,to_city,ride_date").eq("owner_id",user.id);
+      const {data:rides,error:ridesError}=await supabaseClient.from("rides").select("id,from_city,to_city,ride_date,price_per_seat").eq("owner_id",user.id);
       if(ridesError)throw ridesError;
       const ids=(rides||[]).map(r=>r.id);
       if(!ids.length){box.innerHTML="<p>No booking requests yet.</p>";return;}
@@ -1008,6 +1008,9 @@ async function openDriverPanel(type){
       if(!bookings?.length){box.innerHTML="<p>No booking requests yet.</p>";return;}
       box.innerHTML=bookings.map(b=>{
         const ride=rides.find(r=>String(r.id)===String(b.ride_id));
+        const bookingSeats=Number(b.seats_requested||1);
+        const bookingFarePerSeat=Number(b.fare_per_seat??ride?.price_per_seat??0);
+        const bookingTotalFare=Number(b.total_fare??(bookingFarePerSeat*bookingSeats));
         const rideDateTime=ride?.ride_date ? new Date(ride.ride_date) : null;
         const validRideDateTime=rideDateTime && !Number.isNaN(rideDateTime.getTime());
         const rideDate=validRideDateTime ? rideDateTime.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) : "Not available";
@@ -1019,7 +1022,12 @@ async function openDriverPanel(type){
           <p><b>Booking ID:</b> #${Number(b.id)}</p>
           <p><b>Passenger:</b> ${safeDriverPanel(b.passenger_name||"Passenger")}</p>
           <p><b>Phone:</b> ${safeDriverPanel(b.passenger_phone||"Not provided")}</p>
-          <p><b>Seats:</b> ${Number(b.seats_requested||1)}</p>
+          <p><b>Seats:</b> ${bookingSeats}</p>
+          <p><b>Fare per seat:</b> ₹${bookingFarePerSeat.toFixed(2)}</p>
+          <p><b>Total booking fare:</b> <strong style="color:#087b4e">₹${bookingTotalFare.toFixed(2)}</strong></p>
+          ${Number(b.toll_share_per_seat||0)>0?`<p><b>Toll share per seat:</b> ₹${Number(b.toll_share_per_seat).toFixed(2)}</p>`:""}
+          ${Number(b.gst_amount||0)>0?`<p><b>GST included:</b> ₹${Number(b.gst_amount).toFixed(2)}</p>`:""}
+          ${Number(b.platform_commission||0)>0?`<p><b>Platform commission:</b> ₹${Number(b.platform_commission).toFixed(2)}</p>`:""}
           <p><b>Status:</b> ${safeDriverPanel(String(b.status||"pending").toUpperCase())}</p>
           ${String(b.status||"pending").toLowerCase()==="pending"?`<button class="action green" type="button" onclick="acceptDriverBooking(${Number(b.id)});openDriverPanel('bookings')">Accept</button> <button class="action" type="button" onclick="rejectDriverBooking(${Number(b.id)});openDriverPanel('bookings')">Reject</button>`:""}
         </article>`;
