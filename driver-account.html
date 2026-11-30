@@ -415,10 +415,11 @@ body{padding-top:84px !important;}
 .verification-doc-info small{font-size:12px}
 .verification-view{padding:8px 9px;font-size:12px}
 .verification-rating{grid-template-columns:1fr auto;gap:8px;padding:12px}
-.verification-rating-label{font-size:14px}
-.verification-rating-value{font-size:20px;grid-column:1}
-.verification-stars{font-size:19px;grid-column:2;grid-row:1 / span 2}
-.verification-rating-count{font-size:11px;text-align:left}
+.verification-rating-label{font-size:13px}
+.verification-rating-value{font-size:20px;grid-column:1;grid-row:2}
+.verification-rating>div:last-child{grid-column:2;grid-row:1 / span 2}
+.verification-stars{font-size:18px;text-align:right}
+.verification-rating-count{font-size:11px;text-align:right}
 .verification-date{padding:12px;font-size:12px}
 }
 @media(max-width:420px){.verification-showcase{padding:11px}.verification-main{padding:13px}.verification-stamp{width:105px;height:105px;flex-basis:105px}.verification-docs{padding:6px 10px}.verification-doc-row{gap:8px}.verification-doc-info strong{font-size:12px}.verification-view{padding:8px;font-size:12px}.verification-rating{padding:12px}}
@@ -997,12 +998,12 @@ async function openDriverPanel(type){
           </div>
 
           <div class="verification-rating">
+            <div class="verification-rating-label">⭐ Driver Rating</div>
+            <div class="verification-rating-value">${hasRating?driverRating.toFixed(1)+" / 5":"Not rated yet"}</div>
             <div>
-              <div class="verification-rating-label">⭐ Driver Rating</div>
-              <div class="verification-rating-value">${hasRating?driverRating.toFixed(1)+" / 5":"Not rated yet"}</div>
-              ${hasRating?`<div class="verification-rating-count">${ratingCount} ${ratingCount===1?"Rating":"Ratings"}</div>`:""}
+              <div class="verification-stars" aria-label="${hasRating?driverRating.toFixed(1)+" out of 5 stars":"No ratings yet"}">${ratingStars}</div>
+              <div class="verification-rating-count">${hasRating?ratingCount+" "+(ratingCount===1?"Rating":"Ratings"):"No ratings yet"}</div>
             </div>
-            <div class="verification-stars" aria-label="${hasRating?driverRating.toFixed(1)+" out of 5 stars":"No ratings yet"}">${ratingStars}</div>
           </div>
 
           <div class="verification-date">
