@@ -2141,6 +2141,148 @@ header .menu-toggle {
   header .get-started-btn { padding:8px 8px !important;font-size:10px !important; }
 }
 
+
+/* APPROVED HOMEPAGE PREVIEW — BIGGER FULL-FIT ORIGINAL RIDEMITRA BRAND */
+header {
+  padding:0 !important;
+  border-radius:24px !important;
+}
+header .container.nav {
+  min-height:112px !important;
+  height:112px !important;
+  width:100% !important;
+  max-width:1400px !important;
+  padding:0 20px !important;
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+}
+header .logo {
+  display:flex !important;
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  width:auto !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:10px !important;
+  margin:0 !important;
+  transform:none !important;
+}
+header .ridemitra-logo-icon,
+header .ridemitra-logo-icon svg {
+  display:block !important;
+  width:60px !important;
+  height:70px !important;
+  flex:0 0 60px !important;
+}
+header .logo-name {
+  display:block !important;
+  font-size:32px !important;
+  line-height:1 !important;
+  font-weight:900 !important;
+  letter-spacing:-1px !important;
+  white-space:nowrap !important;
+}
+header .logo-tag {
+  display:block !important;
+  font-size:12px !important;
+  line-height:1.25 !important;
+  white-space:nowrap !important;
+}
+header .menu-toggle {
+  display:flex !important;
+  order:0 !important;
+  flex:0 0 44px !important;
+  width:44px !important;
+  height:48px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  margin:0 !important;
+  padding:0 !important;
+  font-size:34px !important;
+  line-height:1 !important;
+}
+header .logo { order:1 !important; }
+header .get-started-btn {
+  display:inline-flex !important;
+  order:2 !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:50px !important;
+  margin:0 !important;
+  padding:11px 18px !important;
+  font-size:15px !important;
+  line-height:1.1 !important;
+  white-space:nowrap !important;
+}
+header .nav-menu {
+  z-index:100000 !important;
+}
+@media(min-width:701px) {
+  header .menu-toggle { display:none !important; }
+  header .container.nav { min-height:116px !important;height:116px !important; }
+  header .logo { order:0 !important; }
+}
+@media(max-width:700px) {
+  header {
+    padding:0 !important;
+    border-radius:22px !important;
+  }
+  header .container.nav {
+    min-height:104px !important;
+    height:104px !important;
+    padding:0 12px !important;
+    gap:7px !important;
+  }
+  header .menu-toggle {
+    flex:0 0 34px !important;
+    width:34px !important;
+    height:42px !important;
+    font-size:29px !important;
+  }
+  header .logo {
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    gap:7px !important;
+  }
+  header .ridemitra-logo-icon,
+  header .ridemitra-logo-icon svg {
+    width:50px !important;
+    height:60px !important;
+    flex-basis:50px !important;
+  }
+  header .logo-name {
+    font-size:clamp(21px,6.3vw,27px) !important;
+    letter-spacing:-.8px !important;
+  }
+  header .logo-tag {
+    font-size:clamp(8px,2.5vw,10px) !important;
+    white-space:normal !important;
+    line-height:1.15 !important;
+  }
+  header .get-started-btn {
+    min-height:44px !important;
+    padding:9px 11px !important;
+    font-size:clamp(11px,3.1vw,13px) !important;
+  }
+}
+@media(max-width:370px) {
+  header .container.nav { padding:0 8px !important;gap:5px !important; }
+  header .ridemitra-logo-icon,
+  header .ridemitra-logo-icon svg {
+    width:43px !important;height:53px !important;flex-basis:43px !important;
+  }
+  header .logo-name { font-size:20px !important; }
+  header .logo-tag { font-size:7px !important; }
+  header .get-started-btn { padding:8px 8px !important;font-size:10px !important; }
+  header .menu-toggle { flex-basis:30px !important;width:30px !important;font-size:26px !important; }
+}
+
 </style>
     
 </head>
