@@ -2536,6 +2536,38 @@ header .menu-toggle, header .get-started-btn {
   header .container.nav { min-height:76px !important;height:76px !important; }
 }
 
+
+/* SCROLL FIX: PIN HOMEPAGE HEADER TO VIEWPORT */
+html {
+  scroll-padding-top:92px !important;
+}
+body {
+  padding-top:0 !important;
+}
+body > header,
+header:first-of-type {
+  position:fixed !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  width:100% !important;
+  z-index:99999 !important;
+  margin:0 !important;
+  transform:none !important;
+  box-sizing:border-box !important;
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+body {
+  padding-top:84px !important;
+}
+@media(max-width:700px) {
+  body { padding-top:80px !important; }
+}
+@media(max-width:380px) {
+  body { padding-top:76px !important; }
+}
+
 </style>
     
 </head>
