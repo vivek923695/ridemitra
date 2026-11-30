@@ -1575,7 +1575,7 @@ Refresh Rides
     <div class="admin-payments-filters">
       <input id="adminPaymentSearch" type="search" placeholder="Search transaction, booking or user" oninput="filterAdminPayments()">
       <select id="adminPaymentStatus" onchange="filterAdminPayments()"><option value="all">All statuses</option><option value="success">Successful</option><option value="pending">Pending</option><option value="failed">Failed</option><option value="refunded">Refunded</option></select>
-      <select id="adminPaymentType" onchange="filterAdminPayments()"><option value="all">All payment types</option><option value="passenger">Passenger payment</option><option value="refund">Refund</option><option value="payout">Driver payout</option></select>
+      <select id="adminPaymentType" onchange="filterAdminPayments()"><option value="all">All payment types</option><option value="passenger">Passenger payment</option><option value="refund">Refund</option></select>
     </div>
     <div class="admin-payments-table-wrap" id="adminPaymentsTable"><div class="admin-payment-empty">No payment data loaded.</div></div>
     <div class="admin-payments-footnote">Security: this panel is read-only. Refunds and driver payouts must be executed through a verified payment gateway and server-side admin authorization. No payment or refund is initiated from this screen.</div>
@@ -1809,10 +1809,7 @@ async function reviewAdminVerification(id, status) {
 
 
 // =====================================
-// PAYMENT MANAGEMENT (READ ONLY)
-// Requires a secure Supabase RPC named admin_list_payments.
-// Expected rows: id, booking_id, user_id, amount, currency, status,
-// payment_type, payment_method, created_at, gateway_payment_id, commission_amount.
+// PAYMENT MANAGEMENT — LIVE READ-ONLY TRANSACTION VIEW
 let rideMitraAdminPayments = [];
 
 function adminPaymentValue(value, currency) {
@@ -1827,8 +1824,8 @@ function filterAdminPayments() {
     const type = document.getElementById("adminPaymentType")?.value || "all";
     const rows = rideMitraAdminPayments.filter(p => {
         const pStatus = String(p.status || "pending").toLowerCase();
-        const pType = String(p.payment_type || "passenger").toLowerCase();
-        const haystack = [p.id,p.booking_id,p.user_id,p.gateway_payment_id,p.payment_method].join(" ").toLowerCase();
+        const pType = pStatus === "refunded" ? "refund" : "passenger";
+        const haystack = [p.id,p.booking_id,p.user_id,p.passenger_name,p.gateway_order_id,p.gateway_payment_id,p.payment_method,p.provider].join(" ").toLowerCase();
         return haystack.includes(q) && (status === "all" || pStatus === status) && (type === "all" || pType === type);
     });
     renderAdminPayments(rows);
@@ -1837,16 +1834,16 @@ function renderAdminPayments(rows) {
     const box = document.getElementById("adminPaymentsTable");
     if (!box) return;
     if (!rows.length) {
-        box.innerHTML = '<div class="admin-payment-empty">No transactions match the selected filters.</div>';
+        box.innerHTML = '<div class="admin-payment-empty">No matching transactions found.</div>';
         return;
     }
     const esc = value => escapeHTML(value == null || value === "" ? "—" : String(value));
-    box.innerHTML = `<table class="admin-payments-table"><thead><tr><th>Transaction</th><th>Booking</th><th>User ID</th><th>Type</th><th>Amount</th><th>Status</th><th>Method</th><th>Date</th></tr></thead><tbody>` +
+    box.innerHTML = `<table class="admin-payments-table"><thead><tr><th>Transaction</th><th>Booking</th><th>Passenger</th><th>User ID</th><th>Amount</th><th>Status</th><th>Gateway</th><th>Payment ID</th><th>Date</th></tr></thead><tbody>` +
       rows.map(p => {
         const status = String(p.status || "pending").toLowerCase();
         const statusClass = ["success","pending","failed","refunded"].includes(status) ? status : "";
         const date = p.created_at && !Number.isNaN(new Date(p.created_at).getTime()) ? new Date(p.created_at).toLocaleString("en-IN") : "—";
-        return `<tr><td>${esc(p.gateway_payment_id || p.id)}</td><td>${esc(p.booking_id)}</td><td>${esc(p.user_id)}</td><td>${esc(p.payment_type || "passenger")}</td><td>${adminPaymentValue(p.amount,p.currency)}</td><td><span class="admin-payment-badge ${statusClass}">${esc(status)}</span></td><td>${esc(p.payment_method)}</td><td>${esc(date)}</td></tr>`;
+        return `<tr><td>#${esc(p.id)}</td><td>#${esc(p.booking_id)}</td><td>${esc(p.passenger_name)}</td><td>${esc(p.user_id)}</td><td>${adminPaymentValue(p.amount,p.currency)}</td><td><span class="admin-payment-badge ${statusClass}">${esc(status)}</span></td><td>${esc(p.provider)}</td><td>${esc(p.gateway_payment_id || p.gateway_order_id)}</td><td>${esc(date)}</td></tr>`;
       }).join("") + "</tbody></table>";
 }
 async function loadAdminPayments() {
@@ -1860,28 +1857,29 @@ async function loadAdminPayments() {
     if (refresh) { refresh.disabled = true; refresh.textContent = "Loading…"; }
     if (box) box.innerHTML = '<div class="admin-payment-empty">Loading payment records…</div>';
     try {
-        const { data, error } = await supabaseClient.rpc("admin_list_payments");
+        const { data, error } = await supabaseClient.functions.invoke("admin-payment-management", { body: { action: "list" } });
         if (error) throw error;
-        rideMitraAdminPayments = Array.isArray(data) ? data : [];
+        if (data?.error) throw new Error(data.error);
+        rideMitraAdminPayments = Array.isArray(data?.payments) ? data.payments : [];
         const rows = rideMitraAdminPayments;
-        const successful = rows.filter(p => String(p.status).toLowerCase() === "success");
-        const pending = rows.filter(p => String(p.status).toLowerCase() === "pending");
-        const failed = rows.filter(p => String(p.status).toLowerCase() === "failed");
-        const refunded = rows.filter(p => String(p.status).toLowerCase() === "refunded");
-        const sum = (list, key) => list.reduce((n,p) => n + Number(p[key] || 0), 0);
+        const successful = rows.filter(p => p.status === "success");
+        const pending = rows.filter(p => p.status === "pending");
+        const failed = rows.filter(p => p.status === "failed");
+        const refunded = rows.filter(p => p.status === "refunded");
+        const sum = (list,key) => list.reduce((n,p) => n + Number(p[key] || 0), 0);
         document.getElementById("paymentStatTotal").textContent = rows.length;
         document.getElementById("paymentStatSuccess").textContent = adminPaymentValue(sum(successful,"amount"));
         document.getElementById("paymentStatPending").textContent = pending.length;
         document.getElementById("paymentStatFailed").textContent = failed.length;
         document.getElementById("paymentStatRefunds").textContent = adminPaymentValue(sum(refunded,"amount"));
-        document.getElementById("paymentStatCommission").textContent = adminPaymentValue(sum(successful,"commission_amount"));
-        if (notice) notice.textContent = "Loaded " + rows.length + " payment record(s). Values are calculated from the returned payment records.";
+        document.getElementById("paymentStatCommission").textContent = "Not set";
+        if (notice) notice.textContent = "Loaded " + rows.length + " transaction(s). Commission and driver payouts are not yet configured.";
         filterAdminPayments();
     } catch (error) {
         console.error("Admin payments error:", error);
         rideMitraAdminPayments = [];
-        if (box) box.innerHTML = '<div class="admin-payment-empty">Payment records are not connected yet. Configure the secure admin_list_payments RPC and its admin-only access policy before using live payment data.</div>';
-        if (notice) notice.textContent = "Payment data source unavailable: " + (error.message || "Unknown error");
+        if (box) box.innerHTML = '<div class="admin-payment-empty">Unable to load payment records. Check the admin payment service and try again.</div>';
+        if (notice) notice.textContent = error.message || "Payment data source unavailable.";
     } finally {
         if (refresh) { refresh.disabled = false; refresh.textContent = "↻ Refresh"; }
     }
@@ -1891,7 +1889,7 @@ function exportAdminPaymentsCSV() {
         showToast("No payment records available to export.");
         return;
     }
-    const columns = ["id","booking_id","user_id","payment_type","amount","currency","status","payment_method","gateway_payment_id","commission_amount","created_at"];
+    const columns = ["id","booking_id","passenger_name","user_id","amount","currency","status","raw_status","provider","gateway_order_id","gateway_payment_id","failure_reason","refund_id","created_at"];
     const quote = value => '"' + String(value ?? "").replace(/"/g,'""') + '"';
     const csv = [columns.join(","), ...rideMitraAdminPayments.map(p => columns.map(k => quote(p[k])).join(","))].join("\r\n");
     const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));
