@@ -6388,7 +6388,12 @@ async function passengerEmailLogin() {
 
     message.textContent = "Login successful!";
 
-window.location.href = "account.html";
+    // Keep the passenger on the Find a Ride page after login.
+    const ridesSection = document.getElementById("availableRides");
+    if (ridesSection) {
+      ridesSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    await renderRides();
 
   } catch (error) {
     message.textContent = error.message || "Login failed.";
