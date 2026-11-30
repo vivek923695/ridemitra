@@ -2113,6 +2113,37 @@ header {
   }
 
 }
+/* ADVANCED TRIP CALCULATOR - RESPONSIVE UI */
+.trip-calculator-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.trip-card-heading{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.trip-heading-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#e6f8ef;font-size:23px}
+.trip-card-heading h3{margin:0;color:#12334b;font-size:21px}
+.trip-card-heading small,.trip-field small,.trip-field-hint{color:#778894;font-size:12px}
+.trip-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:22px}
+.trip-presets button{min-height:44px;border:1px solid #dce8e3;border-radius:12px;background:#f7fbf9;color:#126b4c;padding:10px;font-size:12px;font-weight:850;cursor:pointer}
+.trip-presets button:active{background:#e3f7eb;border-color:#19a875}
+.trip-field-hint{display:block;margin-top:5px}
+.trip-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.trip-field{min-width:0;display:flex;flex-direction:column;gap:7px}
+.trip-field label{font-size:13px;font-weight:850;color:#345366}
+.trip-field input,.trip-field select{width:100%;min-width:0;min-height:46px;border:1px solid #d7e5df;border-radius:12px;background:#fff;padding:10px 12px;color:#12334b;font-size:16px}
+.trip-field small{line-height:1.3}
+.trip-config-note{margin-top:18px;padding:12px 14px;border-radius:13px;background:#f2f7fb;color:#617383;font-size:12px;line-height:1.55}
+.trip-calc-error{min-height:0;color:#b42318;font-size:13px;font-weight:750;margin-top:8px}
+.trip-result-group{padding:16px 0;border-top:1px solid #e8efec}
+.trip-result-group h4{margin:0 0 13px;color:#087d58;font-size:14px;font-weight:900}
+.trip-result-group .fare-row{margin:13px 0;font-size:13px}
+.trip-row-total{padding-top:11px;border-top:1px dashed #dce8e3;font-weight:900}
+.trip-row-total strong{color:#087d58!important}
+.trip-passenger-total{padding:15px;background:#eef9f3;border-radius:16px}
+.trip-passenger-total h2{font-size:26px}
+.trip-per-seat{text-align:right}
+.trip-per-seat h2{font-size:22px;color:#087d58}
+.trip-result-group .fare-total{margin-top:16px}
+.trip-result-group .fare-total h2{font-size:25px}
+@media(max-width:850px){.trip-calculator-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.trip-form-grid{grid-template-columns:1fr 1fr;gap:11px}.trip-field label{font-size:12px}.trip-field input,.trip-field select{padding:9px;font-size:16px}.trip-result-group{padding:13px 0}.trip-result-group .fare-row{font-size:12px}.trip-passenger-total{padding:12px}.trip-result-group .fare-total h2{font-size:22px}}
+@media(max-width:360px){.trip-form-grid{grid-template-columns:1fr}.trip-passets{grid-template-columns:1fr}}
     /* RIDEMITRA PREMIUM HEADER */
 
 header {
@@ -3757,178 +3788,131 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
   </div>
 </section>
 
-    <!-- RIDEMITRA ADVANCED TRIP CALCULATOR -->
-
+    <!-- RIDEMITRA ADVANCED TRIP & FARE CALCULATOR -->
 <section id="earningsCalculator" class="trip-calculator">
+  <div class="container">
+    <div class="heading">
+      <h2>Advanced Trip Calculator</h2>
+      <p>Estimate passenger fare, fuel expense and driver earnings before the journey.</p>
+    </div>
 
-<div class="container">
+    <div class="trip-calculator-layout">
+      <div class="trip-input-card">
+        <div class="trip-card-heading"><span class="trip-heading-icon">⚙️</span><div><h3>Trip Details</h3><small>Enter your journey information</small></div></div>
 
-<div class="heading">
-  <h2>Trip Fare Calculator</h2>
-  <p>Calculate your estimated ride fare instantly.</p>
-</div>
+        <div class="trip-presets" aria-label="Distance presets">
+          <button type="button" onclick="setTripDistance(8)">City · 8 km</button>
+          <button type="button" onclick="setTripDistance(25)">Commute · 25 km</button>
+          <button type="button" onclick="setTripDistance(150)">Intercity · 150 km</button>
+          <button type="button" onclick="setTripDistance(500)">Highway · 500 km</button>
+        </div>
 
-<div class="trip-input-card">
+        <div class="slider-group">
+          <div class="slider-heading"><label for="tripDistance">Total trip distance</label><span id="distanceValue">8 km</span></div>
+          <input type="range" id="tripDistance" min="1" max="2000" value="8" step="1">
+        </div>
+        <div class="slider-group">
+          <div class="slider-heading"><label for="tripSeats">Passenger seats booked</label><span id="seatsValue">1</span></div>
+          <input type="range" id="tripSeats" min="1" max="4" value="1" step="1">
+          <small class="trip-field-hint">Toll is shared equally among the booked seats.</small>
+        </div>
+        <div class="slider-group">
+          <div class="slider-heading"><label for="tripToll">Total route toll</label><span id="tollValue">₹0</span></div>
+          <input type="range" id="tripToll" min="0" max="5000" step="10" value="0">
+        </div>
 
-<h3>⚙ TRIP INPUTS</h3>
+        <div class="trip-form-grid">
+          <div class="trip-field">
+            <label for="tripVehicleType">Vehicle type</label>
+            <select id="tripVehicleType">
+              <option value="Hatchback" data-capacity="4">Hatchback · 4 seats</option>
+              <option value="Sedan" data-capacity="4">Sedan · 4 seats</option>
+              <option value="SUV" data-capacity="5">SUV · 5 seats</option>
+            </select>
+          </div>
+          <div class="trip-field">
+            <label for="tripFuelType">Fuel type</label>
+            <select id="tripFuelType">
+              <option value="Petrol" selected>Petrol</option>
+              <option value="Diesel">Diesel</option>
+              <option value="CNG">CNG</option>
+              <option value="Electric">Electric</option>
+            </select>
+          </div>
+          <div class="trip-field">
+            <label for="tripMileage">Mileage / efficiency</label>
+            <input type="number" id="tripMileage" value="18" min="0.1" max="1000" step="0.1">
+            <small id="tripMileageUnit">km per litre</small>
+          </div>
+          <div class="trip-field">
+            <label for="tripFuelPrice">Fuel price (₹)</label>
+            <input type="number" id="tripFuelPrice" value="105" min="0.1" max="10000" step="0.1">
+            <small id="tripFuelUnit">per litre</small>
+          </div>
+          <div class="trip-field">
+            <label for="tripRate">Base fare per km / seat (₹)</label>
+            <input type="number" id="tripRate" value="9" min="0.1" max="500" step="0.5">
+          </div>
+          <div class="trip-field">
+            <label for="seatMultiplier">Fare multiplier</label>
+            <select id="seatMultiplier">
+              <option value="0.8">0.8× · Saver</option>
+              <option value="0.9">0.9× · Budget</option>
+              <option value="1" selected>1.0× · Standard</option>
+              <option value="1.2">1.2× · Comfort</option>
+              <option value="1.5">1.5× · Peak</option>
+              <option value="2">2.0× · Premium</option>
+            </select>
+          </div>
+          <div class="trip-field">
+            <label for="tripCommission">Driver commission (%)</label>
+            <input type="number" id="tripCommission" value="0" min="0" max="50" step="0.5">
+          </div>
+          <div class="trip-field">
+            <label for="tripGst">GST on passenger fare (%)</label>
+            <input type="number" id="tripGst" value="0" min="0" max="28" step="0.5">
+          </div>
+        </div>
+        <div class="trip-config-note">Fuel price and mileage are editable estimates, not live market rates. Commission and GST start at 0%; change them only according to RideMitra's approved pricing and tax policy.</div>
+        <div id="tripCalcError" class="trip-calc-error" role="alert" aria-live="polite"></div>
+      </div>
 
-<div class="trip-presets">
+      <div class="fare-result-card">
+        <div class="fare-title">
+          <div><small>LIVE CALCULATION</small><h3>Trip Cost Breakdown</h3></div>
+          <span class="parity-badge">ESTIMATE</span>
+        </div>
+        <div class="fare-vehicle" id="fareVehicle">HATCHBACK · PETROL · ₹9/km</div>
 
-<button type="button" onclick="setTripDistance(8)">CITY (8 KM)</button>
+        <div class="trip-result-group">
+          <h4>Journey expenses</h4>
+          <div class="fare-row"><span>Estimated fuel required</span><strong id="fuelQuantity">0.44 L</strong></div>
+          <div class="fare-row"><span>Fuel cost</span><strong id="fuelCost">₹46.67</strong></div>
+          <div class="fare-row"><span>Route toll (total)</span><strong id="tripTollCost">₹0</strong></div>
+          <div class="fare-row trip-row-total"><span>Total trip operating cost</span><strong id="operatingCost">₹46.67</strong></div>
+        </div>
 
-<button type="button" onclick="setTripDistance(25)">COMMUTE (25 KM)</button>
+        <div class="trip-result-group">
+          <h4>Passenger fare</h4>
+          <div class="fare-row"><span>Base fare per seat</span><strong id="baseFare">₹72</strong></div>
+          <div class="fare-row"><span>Toll share per booked seat</span><strong id="tollPerSeat">₹0</strong></div>
+          <div class="fare-row"><span>Passenger fare (before GST)</span><strong id="fareBeforeGst">₹72</strong></div>
+          <div class="fare-row"><span>GST (estimated)</span><strong id="gstAmount">₹0</strong></div>
+          <div class="fare-total trip-passenger-total"><div><small>TOTAL FOR ALL BOOKED SEATS</small><h2 id="passengerTotal">₹72</h2></div><div class="trip-per-seat"><small>FARE PER SEAT</small><h2 id="farePerSeat">₹72</h2></div></div>
+        </div>
 
-<button type="button" onclick="setTripDistance(150)">INTERCITY (150 KM)</button>
-
-<button type="button" onclick="setTripDistance(500)">HIGHWAY (500 KM)</button>
-
-</div>
-
-<div class="slider-group">
-
-<div class="slider-heading">
-<label>DISTANCE</label>
-<span id="distanceValue">8 KM</span>
-</div>
-
-<input type="range" id="tripDistance"
-min="1" max="1000" value="8">
-
-</div>
-
-<div class="slider-group">
-
-<div class="slider-heading">
-<label>PASSENGER SEATS BOOKED</label>
-<span id="seatsValue">1</span>
-</div>
-
-<input type="range" id="tripSeats"
-min="1" max="4" value="1">
-
-</div>
-
-<div class="slider-group">
-
-<div class="slider-heading">
-<label>ROUTE TOLL (TOTAL)</label>
-<span id="tollValue">₹0</span>
-</div>
-
-<input type="range" id="tripToll"
-min="0" max="2000" step="10" value="0">
-
-</div>
-
-<div class="slider-group">
-
-<div class="slider-heading">
-<label>SEAT MULTIPLIER</label>
-<span id="multiplierValue">1.0x</span>
-</div>
-
-<input type="range" id="seatMultiplier"
-min="0.5" max="2" step="0.1" value="1">
-
-</div>
-
-<h4>VEHICLE TYPE</h4>
-
-<div class="vehicle-options">
-
-<button type="button" class="vehicle-option active"
-data-capacity="4" data-vehicle="Hatchback Petrol">
-HATCHBACK · 4 SEATS
-</button>
-
-<button type="button" class="vehicle-option"
-data-capacity="4" data-vehicle="Sedan Petrol">
-SEDAN · 4 SEATS
-</button>
-
-<button type="button" class="vehicle-option"
-data-capacity="4" data-vehicle="Sedan EV">
-SEDAN EV · 4 SEATS
-</button>
-
-<button type="button" class="vehicle-option"
-data-capacity="5" data-vehicle="SUV">
-SUV · 5 SEATS
-</button>
-
-</div>
-
-<div class="field rate-field">
-<label>BASE RATE PER KM (₹)</label>
-<input type="number" id="tripRate"
-value="9" min="0.1" max="500" step="0.5">
-</div>
-
-</div>
-
-<!-- LIVE FARE ESTIMATE -->
-
-<div class="fare-result-card">
-
-<div class="fare-title">
-<div>
-<small>LIVE FARE ESTIMATE</small>
-<h3>YOUR RIDE COST</h3>
-</div>
-
-<span class="parity-badge">ESTIMATE</span>
-</div>
-
-<div class="fare-vehicle" id="fareVehicle">
-₹9 /km · HATCHBACK PETROL
-</div>
-
-<div class="fare-row">
-<span>Base Fare (1 Seat)</span>
-<strong id="baseFare">₹72</strong>
-</div>
-
-<div class="fare-row">
-<span>Toll Per Seat</span>
-<strong id="tollPerSeat">₹0</strong>
-</div>
-
-<div class="fare-row">
-<span>Platform Fee</span>
-<strong>₹0</strong>
-</div>
-
-<div class="fare-row">
-<span>GST</span>
-<strong>₹0</strong>
-</div>
-
-<hr>
-
-<div class="fare-total">
-
-<div>
-<small>PASSENGER TOTAL</small>
-<h2 id="passengerTotal">₹72</h2>
-</div>
-
-<div class="driver-payout">
-<small>DRIVER PAYOUT</small>
-<h2 id="driverPayout">₹72</h2>
-</div>
-
-</div>
-
-<p class="fare-note">
-Estimated calculation only. Platform fee and GST are
-currently excluded and must follow the approved pricing policy.
-</p>
-
-</div>
-
-</div>
+        <div class="trip-result-group">
+          <h4>Driver earnings</h4>
+          <div class="fare-row"><span>Base fare collected</span><strong id="driverBaseFare">₹72</strong></div>
+          <div class="fare-row"><span>Platform commission</span><strong id="commissionAmount">₹0</strong></div>
+          <div class="fare-row"><span>Toll reimbursement</span><strong id="driverToll">₹0</strong></div>
+          <div class="fare-total"><div><small>DRIVER PAYOUT</small><h2 id="driverPayout">₹72</h2></div><div class="driver-payout"><small>NET AFTER FUEL & TOLL*</small><h2 id="driverNet">₹25.33</h2></div></div>
+        </div>
+        <p class="fare-note">*Estimated driver net = driver payout minus fuel and toll expenses. It excludes maintenance, insurance, depreciation, parking and other costs. GST is an estimate based on the percentage entered; confirm the applicable tax treatment before launch.</p>
+      </div>
+    </div>
+  </div>
 </section>
-
 <section id="supportCenter" class="info-section">
   <div class="container">
     <div class="heading">
@@ -6228,143 +6212,119 @@ async function cancelPassengerBooking(id) {
 // =====================================
 // Admin management functions have moved to admin-dashboard.html.
 
-/* RIDEMITRA TRIP FARE CALCULATOR */
+/* RIDEMITRA ADVANCED TRIP & FARE CALCULATOR */
+let selectedVehicleCapacity=4;
+let selectedVehicleName="Hatchback";
 
-let selectedVehicleCapacity = 4;
-let selectedVehicleName = "Hatchback Petrol";
+const tripFuelDefaults={
+  Petrol:{mileage:18,price:105,mileageUnit:"km per litre",fuelUnit:"per litre"},
+  Diesel:{mileage:22,price:92,mileageUnit:"km per litre",fuelUnit:"per litre"},
+  CNG:{mileage:24,price:80,mileageUnit:"km per kg",fuelUnit:"per kg"},
+  Electric:{mileage:6,price:8,mileageUnit:"km per kWh",fuelUnit:"per kWh"}
+};
 
-function setTripDistance(distance) {
-
-  document.getElementById("tripDistance").value = distance;
-
+function tripElement(id){return document.getElementById(id);}
+function tripMoney(value){
+  return "₹"+Number(value).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function tripNumber(id){return Number(tripElement(id).value);}
+function setTripDistance(distance){
+  const input=tripElement("tripDistance");
+  input.value=Math.max(Number(input.min),Math.min(Number(input.max),Number(distance)||1));
   updateTripCalculator();
 }
 
-document.querySelectorAll(".vehicle-option").forEach(button => {
-
-  button.addEventListener("click", function() {
-
-    document.querySelectorAll(".vehicle-option")
-      .forEach(btn => btn.classList.remove("active"));
-
-    this.classList.add("active");
-
-    selectedVehicleCapacity = Number(this.dataset.capacity);
-
-    selectedVehicleName = this.dataset.vehicle;
-
-    document.getElementById("tripSeats").max =
-      selectedVehicleCapacity;
-
-    if (Number(document.getElementById("tripSeats").value) >
-        selectedVehicleCapacity) {
-
-      document.getElementById("tripSeats").value =
-        selectedVehicleCapacity;
-    }
-
-    updateTripCalculator();
-
-  });
-
-});
-
-[
-  "tripDistance",
-  "tripSeats",
-  "tripToll",
-  "seatMultiplier",
-  "tripRate"
-].forEach(id => {
-
-  document.getElementById(id).addEventListener(
-    "input",
-    updateTripCalculator
-  );
-
-});
-
-function updateTripCalculator() {
-
-  const distance = Number(
-    document.getElementById("tripDistance").value
-  );
-
-  const seats = Number(
-    document.getElementById("tripSeats").value
-  );
-
-  const toll = Number(
-    document.getElementById("tripToll").value
-  );
-
-  const multiplier = Number(
-    document.getElementById("seatMultiplier").value
-  );
-
-  const rate = Number(
-    document.getElementById("tripRate").value
-  );
-
-  if (
-    !Number.isFinite(distance) ||
-    !Number.isFinite(seats) ||
-    !Number.isFinite(toll) ||
-    !Number.isFinite(multiplier) ||
-    !Number.isFinite(rate) ||
-    distance <= 0 ||
-    seats < 1 ||
-    seats > selectedVehicleCapacity ||
-    toll < 0 ||
-    multiplier <= 0 ||
-    rate <= 0
-  ) {
-    return;
-  }
-
-  const baseFare = distance * rate * multiplier;
-
-  const tollPerSeat = toll / selectedVehicleCapacity;
-
-  const totalPerSeat = baseFare + tollPerSeat;
-
-  const passengerTotal = totalPerSeat * seats;
-
-  const driverPayout = passengerTotal;
-
-  const money = value =>
-    "₹" + value.toLocaleString("en-IN", {
-      maximumFractionDigits: 2
-    });
-
-  document.getElementById("distanceValue").innerText =
-    distance + " KM";
-
-  document.getElementById("seatsValue").innerText = seats;
-
-  document.getElementById("tollValue").innerText =
-    money(toll);
-
-  document.getElementById("multiplierValue").innerText =
-    multiplier.toFixed(1) + "x";
-
-  document.getElementById("fareVehicle").innerText =
-    "₹" + rate + " /km · " + selectedVehicleName.toUpperCase();
-
-  document.getElementById("baseFare").innerText =
-    money(baseFare);
-
-  document.getElementById("tollPerSeat").innerText =
-    money(tollPerSeat);
-
-  document.getElementById("passengerTotal").innerText =
-    money(passengerTotal);
-
-  document.getElementById("driverPayout").innerText =
-    money(driverPayout);
-
+function updateTripVehicle(){
+  const vehicleSelect=tripElement("tripVehicleType");
+  const selected=vehicleSelect.options[vehicleSelect.selectedIndex];
+  selectedVehicleName=selected.value;
+  selectedVehicleCapacity=Number(selected.dataset.capacity)||4;
+  const seats=tripElement("tripSeats");
+  seats.max=String(selectedVehicleCapacity);
+  if(Number(seats.value)>selectedVehicleCapacity)seats.value=String(selectedVehicleCapacity);
+  updateTripCalculator();
 }
 
+function updateTripFuelDefaults(){
+  const type=tripElement("tripFuelType").value;
+  const preset=tripFuelDefaults[type];
+  if(!preset)return;
+  tripElement("tripMileage").value=preset.mileage;
+  tripElement("tripFuelPrice").value=preset.price;
+  tripElement("tripMileageUnit").textContent=preset.mileageUnit;
+  tripElement("tripFuelUnit").textContent=preset.fuelUnit;
+  updateTripCalculator();
+}
+
+function updateTripCalculator(){
+  const distance=tripNumber("tripDistance");
+  const seats=tripNumber("tripSeats");
+  const toll=tripNumber("tripToll");
+  const multiplier=tripNumber("seatMultiplier");
+  const rate=tripNumber("tripRate");
+  const mileage=tripNumber("tripMileage");
+  const fuelPrice=tripNumber("tripFuelPrice");
+  const commissionRate=tripNumber("tripCommission");
+  const gstRate=tripNumber("tripGst");
+  const error=tripElement("tripCalcError");
+
+  const values=[distance,seats,toll,multiplier,rate,mileage,fuelPrice,commissionRate,gstRate];
+  const invalid=values.some(value=>!Number.isFinite(value))||
+    distance<=0||seats<1||seats>selectedVehicleCapacity||toll<0||
+    multiplier<=0||rate<=0||mileage<=0||fuelPrice<=0||
+    commissionRate<0||commissionRate>50||gstRate<0||gstRate>28;
+
+  if(invalid){
+    error.textContent="Please enter valid values. Seats must not exceed the selected vehicle capacity.";
+    return;
+  }
+  error.textContent="";
+
+  const fuelType=tripElement("tripFuelType").value;
+  const fuelQuantity=distance/mileage;
+  const fuelCost=fuelQuantity*fuelPrice;
+  const operatingCost=fuelCost+toll;
+
+  const baseFarePerSeat=distance*rate*multiplier;
+  const baseFareTotal=baseFarePerSeat*seats;
+  const tollPerSeat=toll/seats;
+  const passengerFareBeforeGst=baseFareTotal+toll;
+  const gstAmount=passengerFareBeforeGst*gstRate/100;
+  const passengerTotal=passengerFareBeforeGst+gstAmount;
+  const farePerSeat=passengerTotal/seats;
+
+  const commissionAmount=baseFareTotal*commissionRate/100;
+  const driverPayout=baseFareTotal-commissionAmount+toll;
+  const driverNet=driverPayout-operatingCost;
+
+  const quantityUnit=fuelType==="Electric"?"kWh":fuelType==="CNG"?"kg":"L";
+  tripElement("distanceValue").textContent=distance+" km";
+  tripElement("seatsValue").textContent=String(seats);
+  tripElement("tollValue").textContent=tripMoney(toll);
+  tripElement("fareVehicle").textContent=selectedVehicleName.toUpperCase()+" · "+fuelType.toUpperCase()+" · "+tripMoney(rate)+"/km/seat";
+  tripElement("fuelQuantity").textContent=fuelQuantity.toFixed(2)+" "+quantityUnit;
+  tripElement("fuelCost").textContent=tripMoney(fuelCost);
+  tripElement("tripTollCost").textContent=tripMoney(toll);
+  tripElement("operatingCost").textContent=tripMoney(operatingCost);
+  tripElement("baseFare").textContent=tripMoney(baseFarePerSeat);
+  tripElement("tollPerSeat").textContent=tripMoney(tollPerSeat);
+  tripElement("fareBeforeGst").textContent=tripMoney(passengerFareBeforeGst);
+  tripElement("gstAmount").textContent=tripMoney(gstAmount);
+  tripElement("passengerTotal").textContent=tripMoney(passengerTotal);
+  tripElement("farePerSeat").textContent=tripMoney(farePerSeat);
+  tripElement("driverBaseFare").textContent=tripMoney(baseFareTotal);
+  tripElement("commissionAmount").textContent=tripMoney(commissionAmount);
+  tripElement("driverToll").textContent=tripMoney(toll);
+  tripElement("driverPayout").textContent=tripMoney(driverPayout);
+  tripElement("driverNet").textContent=tripMoney(driverNet);
+}
+
+tripElement("tripVehicleType").addEventListener("change",updateTripVehicle);
+tripElement("tripFuelType").addEventListener("change",updateTripFuelDefaults);
+["tripDistance","tripSeats","tripToll","seatMultiplier","tripRate","tripMileage","tripFuelPrice","tripCommission","tripGst"].forEach(id=>{
+  tripElement(id).addEventListener("input",updateTripCalculator);
+  tripElement(id).addEventListener("change",updateTripCalculator);
+});
 updateTripCalculator();
 </script>
 <script>
