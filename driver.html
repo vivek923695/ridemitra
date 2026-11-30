@@ -237,6 +237,41 @@ body{padding-top:84px !important;}
  .rm-site-home-btn{flex-basis:74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;height:48px!important;min-height:48px!important;}
  .rm-site-home-btn svg{width:33px!important;height:33px!important;flex-basis:33px!important;}
 }
+
+/* BRANDING SIZE — MATCH HOMEPAGE HEADER EXACTLY */
+.rm-site-brand{gap:10px!important;}
+.rm-site-brand .ridemitra-logo-icon,
+.rm-site-brand .ridemitra-logo-icon svg{
+  width:52px!important;height:60px!important;flex:0 0 52px!important;
+}
+.rm-site-brand-name{
+  font-size:clamp(20px,3vw,30px)!important;
+  line-height:1.05!important;letter-spacing:-.5px!important;
+  font-weight:900!important;white-space:nowrap!important;
+}
+.rm-site-brand-tag{
+  font-size:11px!important;line-height:1.25!important;
+  white-space:nowrap!important;font-weight:700!important;
+}
+@media(max-width:700px){
+  .rm-site-brand{gap:7px!important;}
+  .rm-site-brand .ridemitra-logo-icon,
+  .rm-site-brand .ridemitra-logo-icon svg{
+    width:44px!important;height:54px!important;flex:0 0 44px!important;
+  }
+  .rm-site-brand-name{font-size:20px!important;letter-spacing:-.5px!important;}
+  .rm-site-brand-tag{font-size:9px!important;line-height:1.2!important;}
+}
+@media(max-width:390px){
+  .rm-site-brand{gap:6px!important;}
+  .rm-site-brand .ridemitra-logo-icon,
+  .rm-site-brand .ridemitra-logo-icon svg{
+    width:44px!important;height:54px!important;flex:0 0 44px!important;
+  }
+  .rm-site-brand-name{font-size:20px!important;}
+  .rm-site-brand-tag{font-size:8px!important;}
+}
+
 </style>
 </head>
 
