@@ -4776,14 +4776,17 @@ ${ride.vehicle_image_url ? `
                 <p><b>Price per seat:</b>
                     ₹${Number(ride.price_per_seat)}
                 </p>
-                ${Number(ride.seats_available) > 0 && (!currentUser || currentRole === "passenger") && (!currentUser || ride.owner_id !== currentUser.id)
-                  ? `
-                    <button class="btn primary full" onclick="startRideBooking(${Number(ride.id)})">
-                      ${currentUser ? "Book Now" : "Login to Book"}
-                    </button>
-                  `
-                  : (currentUser && currentRole === "driver" ? '<p class="empty">Passenger login required to book.</p>' : '<p class="empty">No seats available.</p>')
-                }                ${currentUser &&
+                ${Number(ride.seats_available) <= 0
+                    ? '<p class="empty">No seats available.</p>'
+                    : (!currentUser
+                        ? `<button class="btn primary full" onclick="startRideBooking(${Number(ride.id)})">Login to Book</button>`
+                        : (currentRole === "passenger" && ride.owner_id !== currentUser.id
+                            ? `<button class="btn primary full" onclick="startRideBooking(${Number(ride.id)})">Book Now</button>`
+                            : (ride.owner_id === currentUser.id
+                                ? '<p class="empty">You cannot book your own ride.</p>'
+                                : '<p class="empty">Please login with a passenger account to book.</p>')))
+                }
+                ${currentUser &&
                   currentRole === "driver" &&
                   ride.owner_id === currentUser.id
                     ? `
