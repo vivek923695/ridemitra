@@ -341,10 +341,11 @@ body{padding-top:84px !important;}
 /* ADVANCED ADMIN DASHBOARD */
 
 .admin-shell {
-    display: grid;
-    grid-template-columns: 230px 1fr;
-    gap: 18px;
-    align-items: start;
+    display: block;
+    width: 100%;
+}
+.admin-sidebar {
+    display: none !important;
 }
 
 .admin-sidebar {
@@ -761,7 +762,7 @@ header .logo {
 .btn.outline{background:#fff;color:#12334b;border:1px solid #b9d8cd;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:1000000;background:#12334b;color:white;padding:12px 18px;border-radius:12px;display:none;max-width:90%;box-shadow:0 8px 25px #0003}
 .toast.show{display:block}
-@media(max-width:800px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{position:static;display:flex;overflow-x:auto;gap:5px}.admin-sidebar h3{display:none}.admin-tab{white-space:nowrap;width:auto;flex:0 0 auto}.admin-content .rides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.admin-shell{display:block}.admin-sidebar{display:none!important}.admin-content .rides{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.admin-content .rides{grid-template-columns:1fr 1fr}.panel{padding:14px}.admin-sidebar{padding:10px}}
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
@@ -779,7 +780,17 @@ header .logo {
       <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
       <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
     </svg>
-  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks" aria-label="Admin overview menu"><a href="#adminOverview" onclick="closeAdminOverviewMenu()">📊 Admin Overview</a><a href="#adminModules" onclick="closeAdminOverviewMenu()">🧭 All Admin Dashboards</a><a href="#adminView-overview">📈 Overview &amp; Analytics</a><a href="#adminView-rides">🚗 Ride Management</a><a href="#adminView-bookings">📋 Booking Management</a><a href="#adminView-users">👥 User Management</a><a href="#adminView-verification">🪪 Driver Verification</a><a href="#adminView-settings">⚙️ Admin Settings</a><a href="#adminAuditLogs">🔐 Security &amp; Audit Logs</a><button type="button" id="refreshBtn">↻ Refresh Dashboard</button><button type="button" id="logoutBtn">Logout</button></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header><main>
+  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks" aria-label="Admin overview menu">
+<a href="#adminView-overview" onclick="openAdminMenuTab('overview');return false;">📈 Overview &amp; Analytics</a>
+<a href="#adminView-rides" onclick="openAdminMenuTab('rides');return false;">🚗 Ride Management</a>
+<a href="#adminView-bookings" onclick="openAdminMenuTab('bookings');return false;">📋 Booking Management</a>
+<a href="#adminView-users" onclick="openAdminMenuTab('users');return false;">👥 User Management</a>
+<a href="#adminView-verification" onclick="openAdminMenuTab('verification');return false;">🪪 Driver Verification</a>
+<a href="#adminView-settings" onclick="openAdminMenuTab('settings');return false;">⚙️ Admin Settings</a>
+<a href="#adminAuditLogs" onclick="openAdminMenuTab('users','audit');return false;">🔐 Security &amp; Audit Logs</a>
+<button type="button" id="refreshBtn">↻ Refresh Dashboard</button>
+<button type="button" id="logoutBtn">Logout</button>
+</nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header><main>
 <section id="adminSection"
 style="display:block;padding:35px 0;background:#eef7f4">
 
@@ -1284,6 +1295,18 @@ function closeAdminOverviewMenu(){
  const menu=document.getElementById("rmSiteLinks");
  const button=document.querySelector(".rm-site-menu-toggle");
  if(menu)menu.classList.remove("open");if(button)button.setAttribute("aria-expanded","false");
+}
+function openAdminMenuTab(tab,subtab){
+ const tabButton=Array.from(document.querySelectorAll("#adminSection .admin-tab"))
+  .find(button=>(button.getAttribute("onclick")||"").includes("'" + tab + "'"));
+ if(!tabButton){showToast("Admin section not found.");closeAdminOverviewMenu();return;}
+ showAdminTab(tab,tabButton);
+ closeAdminOverviewMenu();
+ if(subtab==="audit"){
+  setTimeout(()=>document.getElementById("adminAuditLogs")?.scrollIntoView({behavior:"smooth",block:"start"}),100);
+ }else{
+  setTimeout(()=>document.getElementById("adminView-"+tab)?.scrollIntoView({behavior:"smooth",block:"start"}),100);
+ }
 }
 document.addEventListener("click",event=>{
  const menu=document.getElementById("rmSiteLinks"),button=document.querySelector(".rm-site-menu-toggle");
