@@ -355,6 +355,21 @@ body{padding-top:84px !important;}
   .rm-site-header .rm-site-nav .rm-site-brand-tag{font-size:8px!important;}
 }
 
+.quick a,.quick button{background:#f4f6fa;border:0;border-radius:15px;padding:14px 4px;text-align:center;text-decoration:none;color:#102b59;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.quick button b{display:block;font-size:23px;margin-bottom:7px}
+.driver-panel-tile{width:100%;border:0;font-family:inherit;cursor:pointer;color:inherit}
+.bottom a,.bottom button{flex:1;color:#243a78;text-decoration:none;font-size:12px;text-align:center;font-weight:700;border:0;background:transparent;font-family:inherit;cursor:pointer;padding:0 2px}
+.bottom button span{display:block;font-size:21px;margin-bottom:3px}
+.driver-panel-modal{display:none;position:fixed;inset:0;z-index:1000002;background:rgba(8,24,48,.58);padding:14px;align-items:center;justify-content:center}
+.driver-panel-modal.open{display:flex}
+.driver-panel-card{width:100%;max-width:650px;max-height:84vh;overflow:auto;background:#f8fffb;border-radius:22px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.driver-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.driver-panel-head h2{margin:0;color:#12334b;font-size:22px}
+.driver-panel-close{border:0;border-radius:50%;width:38px;height:38px;background:#e2f4eb;color:#087b58;font-size:24px;cursor:pointer}
+.driver-panel-content .tile{margin:10px 0}
+.driver-panel-content p{overflow-wrap:anywhere}
+@media(max-width:480px){.driver-panel-modal{padding:9px}.driver-panel-card{padding:15px;border-radius:18px;max-height:87vh}}
+
 </style>
 </head>
 
@@ -422,23 +437,10 @@ body{padding-top:84px !important;}
   </p>
 
   <div class="quick">
-
-    <a href="#myRidesSection" onclick="loadDriverRides()">
-      <b>🚘</b>My Rides
-    </a>
-
-    <a href="index.html#dashboardSection">
-      <b>▤</b>Bookings
-    </a>
-
-    <a href="index.html#dashboardSection">
-      <b>♢</b>Verification
-    </a>
-
-    <a href="#earnings">
-      <b>₹</b>Earnings
-    </a>
-
+    <button type="button" onclick="openDriverPanel('rides')"><b>🚘</b>My Rides</button>
+    <button type="button" onclick="openDriverPanel('bookings')"><b>▤</b>Bookings</button>
+    <button type="button" onclick="openDriverPanel('verification')"><b>♢</b>Verification</button>
+    <button type="button" onclick="openDriverPanel('earnings')"><b>₹</b>Earnings</button>
   </div>
 
   <p id="statusMessage"></p>
@@ -486,29 +488,18 @@ body{padding-top:84px !important;}
 
 <section class="grid">
 
-  <a class="tile" href="#myRidesSection" onclick="loadDriverRides()">
-    <div class="ico">🚗</div>
-    <strong>My Rides</strong>
-    <small>View and manage posted rides</small>
-  </a>
-
-  <a class="tile" href="index.html#dashboardSection">
-    <div class="ico">📋</div>
-    <strong>Booking Requests</strong>
-    <small>Manage passenger requests</small>
-  </a>
-
-  <a class="tile" href="index.html#dashboardSection">
-    <div class="ico">🛡️</div>
-    <strong>Driver Verification</strong>
-    <small>Driving licence and vehicle RC</small>
-  </a>
-
-  <a class="tile" id="earnings" href="index.html#dashboardSection">
-    <div class="ico">₹</div>
-    <strong>Earnings</strong>
-    <small>Payment summary</small>
-  </a>
+  <button class="tile driver-panel-tile" type="button" onclick="openDriverPanel('rides')">
+    <div class="ico">🚗</div><strong>My Rides</strong><small>View and manage posted rides</small>
+  </button>
+  <button class="tile driver-panel-tile" type="button" onclick="openDriverPanel('bookings')">
+    <div class="ico">📋</div><strong>Booking Requests</strong><small>Manage passenger requests</small>
+  </button>
+  <button class="tile driver-panel-tile" type="button" onclick="openDriverPanel('verification')">
+    <div class="ico">🛡️</div><strong>Driver Verification</strong><small>Driving licence and vehicle RC</small>
+  </button>
+  <button class="tile driver-panel-tile" type="button" onclick="openDriverPanel('earnings')">
+    <div class="ico">₹</div><strong>Earnings</strong><small>Payment summary</small>
+  </button>
 
 </section>
 
@@ -527,28 +518,22 @@ body{padding-top:84px !important;}
 </main>
 
 <nav class="bottom">
-
-  <a href="index.html">
-    <span>⌂</span>Home
-  </a>
-
-  <a href="#myRidesSection" onclick="loadDriverRides()">
-    <span>🚘</span>My Rides
-  </a>
-
-  <a href="index.html#dashboardSection">
-    <span>▤</span>Bookings
-  </a>
-
-  <a href="index.html?openPost=1">
-    <span>＋</span>Offer Ride
-  </a>
-
-  <a href="driver-account.html">
-    <span>♙</span>Account
-  </a>
-
+  <a href="index.html"><span>⌂</span>Home</a>
+  <button type="button" onclick="openDriverPanel('rides')"><span>🚘</span>My Rides</button>
+  <button type="button" onclick="openDriverPanel('bookings')"><span>▤</span>Bookings</button>
+  <button type="button" onclick="offerRide()"><span>＋</span>Offer Ride</button>
+  <button type="button" onclick="openDriverPanel('account')"><span>♙</span>Account</button>
 </nav>
+
+<div class="driver-panel-modal" id="driverPanelModal" role="dialog" aria-modal="true" aria-labelledby="driverPanelTitle" onclick="if(event.target===this)closeDriverPanel()">
+  <div class="driver-panel-card">
+    <div class="driver-panel-head">
+      <h2 id="driverPanelTitle">Driver Account</h2>
+      <button type="button" class="driver-panel-close" onclick="closeDriverPanel()" aria-label="Close">×</button>
+    </div>
+    <div class="driver-panel-content" id="driverPanelContent"></div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -849,6 +834,84 @@ async function publishDriverRide(event) {
     button.textContent = "Publish Ride";
   }
 }
+
+function closeDriverPanel(){
+  const modal=document.getElementById("driverPanelModal");
+  if(modal)modal.classList.remove("open");
+  document.body.style.overflow="";
+}
+function safeDriverPanel(value){
+  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+async function openDriverPanel(type){
+  const modal=document.getElementById("driverPanelModal");
+  const title=document.getElementById("driverPanelTitle");
+  const box=document.getElementById("driverPanelContent");
+  const titles={rides:"My Rides",bookings:"Booking Requests",verification:"Driver Verification",earnings:"Earnings",account:"My Account",logout:"Confirm Logout"};
+  title.textContent=titles[type]||"Driver Account";
+  box.innerHTML="<p style='text-align:center;padding:20px'>Loading...</p>";
+  modal.classList.add("open");
+  document.body.style.overflow="hidden";
+  try{
+    const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+    if(sessionError||!sessionData.session)throw new Error("Your session has expired. Please log in again.");
+    const user=sessionData.session.user;
+    if(type==="rides"){
+      await loadDriverRides(user.id);
+      box.innerHTML=document.getElementById("driverRidesList").innerHTML;
+    }else if(type==="bookings"){
+      const {data:rides,error:ridesError}=await supabaseClient.from("rides").select("id,from_city,to_city,ride_date").eq("owner_id",user.id);
+      if(ridesError)throw ridesError;
+      const ids=(rides||[]).map(r=>r.id);
+      if(!ids.length){box.innerHTML="<p>No booking requests yet.</p>";return;}
+      const {data:bookings,error}=await supabaseClient.from("booking_requests").select("id,ride_id,passenger_name,passenger_phone,seats_requested,status,created_at").in("ride_id",ids).order("created_at",{ascending:false});
+      if(error)throw error;
+      if(!bookings?.length){box.innerHTML="<p>No booking requests yet.</p>";return;}
+      box.innerHTML=bookings.map(b=>{
+        const ride=rides.find(r=>String(r.id)===String(b.ride_id));
+        return `<article class="tile" style="text-align:left;margin:10px 0">
+          <h3>${safeDriverPanel(ride?.from_city||"—")} → ${safeDriverPanel(ride?.to_city||"—")}</h3>
+          <p><b>Booking ID:</b> #${Number(b.id)}</p>
+          <p><b>Passenger:</b> ${safeDriverPanel(b.passenger_name||"Passenger")}</p>
+          <p><b>Phone:</b> ${safeDriverPanel(b.passenger_phone||"Not provided")}</p>
+          <p><b>Seats:</b> ${Number(b.seats_requested||1)}</p>
+          <p><b>Status:</b> ${safeDriverPanel(String(b.status||"pending").toUpperCase())}</p>
+          ${String(b.status||"pending").toLowerCase()==="pending"?`<button class="action green" type="button" onclick="acceptDriverBooking(${Number(b.id)});openDriverPanel('bookings')">Accept</button> <button class="action" type="button" onclick="rejectDriverBooking(${Number(b.id)});openDriverPanel('bookings')">Reject</button>`:""}
+        </article>`;
+      }).join("");
+    }else if(type==="verification"){
+      const {data,error}=await supabaseClient.from("driver_verifications").select("*").eq("user_id",user.id).maybeSingle();
+      if(error)throw error;
+      box.innerHTML=`<article class="tile" style="text-align:left">
+        <h3>🛡️ Driver Verification</h3>
+        <p><b>Status:</b> ${safeDriverPanel(String(data?.status||"PENDING").toUpperCase())}</p>
+        <p>Driving licence and vehicle RC verification status.</p>
+        <p style="color:#71838b">Verification document management will be available here.</p>
+      </article>`;
+    }else if(type==="earnings"){
+      box.innerHTML="<article class='tile' style='text-align:left'><h3>₹ Earnings</h3><p>Your completed-trip earnings and payout summary will appear here when the payment and payout system is connected.</p></article>";
+    }else if(type==="account"){
+      const name=user.user_metadata?.full_name||user.user_metadata?.name||"Driver";
+      box.innerHTML=`<article class="tile" style="text-align:left">
+        <h3>${safeDriverPanel(name)}</h3>
+        <p><b>Email:</b> ${safeDriverPanel(user.email||"Not added")}</p>
+        <p><b>Mobile:</b> ${safeDriverPanel(user.phone||user.user_metadata?.phone||user.user_metadata?.mobile||"Not added")}</p>
+        <p><b>Account Type:</b> Driver</p>
+        <button class="action" type="button" onclick="closeDriverPanel();openDriverPanel('logout')">Logout</button>
+      </article>`;
+    }else if(type==="logout"){
+      box.innerHTML="<p>Are you sure you want to log out of your Driver account?</p><div class='actions'><button class='action' type='button' onclick='closeDriverPanel()'>Cancel</button><button class='action green' type='button' onclick='confirmDriverLogout()'>Yes, Logout</button></div>";
+    }
+  }catch(error){
+    box.innerHTML="<p>Unable to load: "+safeDriverPanel(error.message)+"</p>";
+  }
+}
+async function confirmDriverLogout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){document.getElementById("driverPanelContent").innerHTML="<p>"+safeDriverPanel(error.message)+"</p>";return;}
+  location.replace("index.html");
+}
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDriverPanel();});
 
 async function logout() {
 
