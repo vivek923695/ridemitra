@@ -781,7 +781,11 @@ header .menu-toggle { color:#12334b !important; }
 }
 
 
-/* PASSENGER LOGIN FORM MOBILE POLISH */
+/* PASSENGER SIGNUP EXTRA FIELDS */
+.passenger-signup-extra{margin-top:16px}
+.passenger-signup-extra label{display:block;margin-bottom:8px;font-weight:750;color:#12334b}
+.passenger-signup-extra input{width:100%;min-width:0;box-sizing:border-box}
+\n/* PASSENGER LOGIN FORM MOBILE POLISH */
 .passenger-welcome .subtitle{margin-bottom:12px!important}
 .passenger-login-card{padding:24px 20px!important}
 .passenger-login-card input{min-width:0;max-width:100%}
@@ -4113,7 +4117,21 @@ currently excluded and must follow the approved pricing policy.
 
 </div>
 
-<label for="passengerEmail">Email Address</label>
+<div id="passengerSignupNameField" class="passenger-signup-extra" style="display:none">
+  <label for="passengerFullName">Full Name</label>
+  <input type="text" id="passengerFullName" placeholder="Enter your full name"
+    autocomplete="name" style="width:100%;padding:16px;border:1px solid #b9e2c8;
+    border-radius:14px;font-size:16px;box-sizing:border-box">
+</div>
+
+<div id="passengerSignupMobileField" class="passenger-signup-extra" style="display:none">
+  <label for="passengerMobile" style="display:block;margin-top:18px">Mobile Number</label>
+  <input type="tel" id="passengerMobile" placeholder="Enter your mobile number"
+    autocomplete="tel" inputmode="tel" style="width:100%;padding:16px;border:1px solid #b9e2c8;
+    border-radius:14px;font-size:16px;box-sizing:border-box">
+</div>
+
+<label for="passengerEmail" style="display:block;margin-top:18px">Email Address</label>
 
 <input type="email" id="passengerEmail"
   placeholder="Enter your email"
@@ -4139,6 +4157,15 @@ currently excluded and must follow the approved pricing policy.
   border:0;background:transparent;color:#087b58;font-size:14px;
   font-weight:800;padding:10px;cursor:pointer">Show</button>
 </div>
+
+<div id="passengerSignupConfirmField" class="passenger-signup-extra" style="display:none">
+  <label for="passengerConfirmPassword" style="display:block;margin-top:18px">Confirm Password</label>
+  <input type="password" id="passengerConfirmPassword"
+    placeholder="Re-enter your password" autocomplete="new-password"
+    style="width:100%;padding:16px;border:1px solid #b9e2c8;
+    border-radius:14px;font-size:16px;box-sizing:border-box">
+</div>
+
 <button type="button" id="passengerForgotPassword"
   onclick="passengerForgotPassword()"
   style="display:block;margin:12px 0 0 auto;padding:4px 0;border:0;
@@ -6410,6 +6437,11 @@ password.autocomplete = "new-password";
 
 const forgot = document.getElementById("passengerForgotPassword");
 if (forgot) forgot.style.display = mode === "login" ? "block" : "none";
+
+["passengerSignupNameField","passengerSignupMobileField","passengerSignupConfirmField"].forEach(id => {
+  const field = document.getElementById(id);
+  if (field) field.style.display = mode === "signup" ? "block" : "none";
+});
 document.getElementById("passengerEmailMessage").textContent = "";
     }
 
@@ -6501,12 +6533,21 @@ async function passengerEmailLogin() {
 
 async function passengerEmailSignup() {
 
+  const fullName = document.getElementById("passengerFullName").value.trim();
+  const mobile = document.getElementById("passengerMobile").value.trim();
   const email = document.getElementById("passengerEmail").value.trim();
   const password = document.getElementById("passengerPassword").value;
+  const confirmPassword = document.getElementById("passengerConfirmPassword").value;
   const message = document.getElementById("passengerEmailMessage");
 
-  if (!email || !password) {
-    message.textContent = "Enter email and password.";
+  if (!fullName || !mobile || !email || !password || !confirmPassword) {
+    message.textContent = "Please complete all signup fields.";
+    return;
+  }
+
+  const mobileDigits = mobile.replace(/\\D/g, "");
+  if (mobileDigits.length < 10 || mobileDigits.length > 13) {
+    message.textContent = "Enter a valid mobile number.";
     return;
   }
 
@@ -6515,12 +6556,24 @@ async function passengerEmailSignup() {
     return;
   }
 
+  if (password !== confirmPassword) {
+    message.textContent = "Passwords do not match.";
+    document.getElementById("passengerConfirmPassword").focus();
+    return;
+  }
+
   try {
     const { data, error } = await supabaseClient.auth.signUp({
       email: email,
       password: password,
       options: {
-        data: { role: "passenger" }
+        data: {
+          role: "passenger",
+          full_name: fullName,
+          name: fullName,
+          phone: mobile,
+          mobile: mobile
+        }
       }
     });
 
