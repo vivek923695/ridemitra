@@ -546,10 +546,22 @@ async function driverLogin() {
 
     message.innerHTML = 'Login successful!<br><br><a href="driver-account.html" class="submit-btn" style="display:inline-block;text-decoration:none;">Open Driver Account</a>';
 
+    // Android/browser Back after login signs the driver out and returns Home.
+    history.pushState({ driverLoginActive: true }, "", location.href);
+
   } catch(error) {
     message.innerText = error.message;
   }
 }
+
+window.addEventListener("popstate", async () => {
+  try {
+    await supabaseClient.auth.signOut();
+  } catch (error) {
+    console.error("Driver logout on Back:", error);
+  }
+  location.replace("index.html");
+});
 
 async function driverSignup() {
 
