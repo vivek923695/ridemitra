@@ -1073,6 +1073,33 @@ header .logo {
  #adminSection #adminView-users .admin-users-actions{grid-template-columns:1fr}
 }
 
+
+/* DRIVER VERIFICATION MANAGEMENT */
+.admin-verification-panel{padding:clamp(15px,3vw,25px)!important}
+.admin-verification-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.admin-verification-heading h2{margin:0;color:var(--navy)}
+.admin-verification-heading p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.admin-verification-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.admin-verification-stat{background:#f4faf8;border:1px solid #dceee7;border-radius:14px;padding:15px;text-align:center;min-width:0}
+.admin-verification-stat strong{display:block;font-size:27px;color:#11996b;font-weight:900}
+.admin-verification-stat span{display:block;margin-top:5px;color:#627987;font-size:12px;font-weight:700}
+.admin-verification-toolbar{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.admin-verification-toolbar input,.admin-verification-toolbar select{min-height:44px;border:1px solid #d8e5e8;border-radius:10px;padding:10px 12px;background:#fff;color:#173042;font:inherit}
+.admin-verification-toolbar input{flex:1 1 240px;min-width:0}.admin-verification-toolbar select{flex:0 1 180px}
+.admin-verification-message{margin:12px 0;color:#617887;font-size:13px}
+.admin-verification-list{display:grid;gap:13px}
+.admin-verification-card{background:#fff;border:1px solid #e0e9ec;border-radius:15px;padding:17px;margin:13px 0;box-shadow:0 6px 20px rgba(18,51,75,.05)}
+.admin-verification-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.admin-verification-card h3{margin:0 0 10px;color:#12334b;font-size:17px}
+.admin-verification-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+.admin-verification-meta div{background:#f6f9fa;border-radius:9px;padding:10px;overflow-wrap:anywhere;font-size:13px}
+.admin-verification-meta small{display:block;color:#718096;margin-bottom:4px;font-weight:700}
+.admin-verification-badge{display:inline-flex;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;background:#fff4d9;color:#946200}
+.admin-verification-badge.verified{background:#e4f8ef;color:#08764f}.admin-verification-badge.rejected{background:#fff0ee;color:#a52d24}
+.admin-verification-docs,.admin-verification-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.admin-verification-actions{padding-top:12px;border-top:1px solid #edf1f2}
+.admin-verification-empty{padding:24px;text-align:center;color:#718096;background:#f8fafb;border:1px dashed #d5e1e5;border-radius:13px}
+@media(max-width:650px){.admin-verification-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-verification-meta{grid-template-columns:1fr}.admin-verification-heading .btn{width:100%;text-align:center}.admin-verification-toolbar select{flex:1 1 100%}}
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -1485,27 +1512,26 @@ Refresh Rides
 </div>
 <!-- DRIVER VERIFICATION MANAGEMENT -->
 <div id="adminView-verification" class="admin-view">
-
-    <div class="panel">
-
-        <h2>🪪 Driver Verification Management</h2>
-
-        <button class="btn primary"
-                onclick="loadAdminVerifications()">
-            ↻ Refresh Verification Requests
-        </button>
-
-        <div id="adminVerificationMessage"
-             style="margin:15px 0;">
-            Click Refresh to load requests.
-        </div>
-
-        <div id="adminVerificationList">
-            No verification requests loaded.
-        </div>
-
+  <div class="panel admin-verification-panel">
+    <div class="admin-verification-heading">
+      <div><h2>🪪 Driver Verification</h2><p>Review submitted driver documents and approve or reject applications.</p></div>
+      <button class="btn primary" id="adminVerificationRefresh" onclick="loadAdminVerifications()">↻ Refresh Requests</button>
     </div>
-
+    <div class="admin-verification-stats" id="adminVerificationStats">
+      <div class="admin-verification-stat"><strong id="verificationTotal">—</strong><span>Total Requests</span></div>
+      <div class="admin-verification-stat"><strong id="verificationPending">—</strong><span>Pending</span></div>
+      <div class="admin-verification-stat"><strong id="verificationVerified">—</strong><span>Approved</span></div>
+      <div class="admin-verification-stat"><strong id="verificationRejected">—</strong><span>Rejected</span></div>
+    </div>
+    <div class="admin-verification-toolbar">
+      <input id="adminVerificationSearch" type="search" placeholder="Search by verification ID or user ID" oninput="filterAdminVerifications()">
+      <select id="adminVerificationFilter" onchange="filterAdminVerifications()" aria-label="Filter verification status">
+        <option value="all">All statuses</option><option value="pending">Pending</option><option value="verified">Approved</option><option value="rejected">Rejected</option>
+      </select>
+    </div>
+    <div id="adminVerificationMessage" class="admin-verification-message" role="status" aria-live="polite">Click Refresh to load requests.</div>
+    <div id="adminVerificationList"><div class="admin-verification-empty">No verification requests loaded.</div></div>
+  </div>
 </div>
 <div id="adminView-settings"
 class="admin-view">
@@ -1578,111 +1604,111 @@ document.addEventListener("click",event=>{
  const menu=document.getElementById("rmSiteLinks"),button=document.querySelector(".rm-site-menu-toggle");
  if(menu&&button&&!menu.contains(event.target)&&!button.contains(event.target)){menu.classList.remove("open");button.setAttribute("aria-expanded","false");}
 });
-async function loadAdminVerifications() {
+let rideMitraVerificationRecords = [];
 
+function filterAdminVerifications() {
+    const query = (document.getElementById("adminVerificationSearch")?.value || "").trim().toLowerCase();
+    const status = document.getElementById("adminVerificationFilter")?.value || "all";
+    const filtered = rideMitraVerificationRecords.filter(record => {
+        const matchesText = [record.id, record.user_id].some(value => String(value ?? "").toLowerCase().includes(query));
+        const matchesStatus = status === "all" || String(record.status || "").toLowerCase() === status;
+        return matchesText && matchesStatus;
+    });
+    renderAdminVerifications(filtered);
+}
+
+function renderAdminVerifications(records) {
     const box = document.getElementById("adminVerificationList");
-    const message = document.getElementById("adminVerificationMessage");
-
-    if (!currentUser || !isRideMitraAdmin) {
-        message.textContent = "Admin access required.";
+    if (!box) return;
+    if (!records.length) {
+        box.innerHTML = '<div class="admin-verification-empty">No matching verification requests found.</div>';
         return;
     }
+    box.innerHTML = records.map(record => {
+        const id = Number(record.id);
+        const status = String(record.status || "pending").toLowerCase();
+        const safeStatus = ["pending","verified","rejected"].includes(status) ? status : "pending";
+        const submitted = record.created_at && !Number.isNaN(new Date(record.created_at).getTime())
+            ? new Date(record.created_at).toLocaleString("en-IN") : "—";
+        return `
+          <article class="admin-verification-card">
+            <div class="admin-verification-card-head">
+              <h3>Driver Application #${id}</h3>
+              <span class="admin-verification-badge ${safeStatus}">${escapeHTML(safeStatus === "verified" ? "Approved" : safeStatus)}</span>
+            </div>
+            <div class="admin-verification-meta">
+              <div><small>Driver User ID</small><strong>${escapeHTML(record.user_id || "—")}</strong></div>
+              <div><small>Submitted On</small><strong>${escapeHTML(submitted)}</strong></div>
+            </div>
+            <div class="admin-verification-docs">
+              <button type="button" class="btn outline" onclick="openAdminVerificationDoc(${id},'license')">📄 View Driving Licence</button>
+              <button type="button" class="btn outline" onclick="openAdminVerificationDoc(${id},'rc')">🚘 View Vehicle RC</button>
+            </div>
+            ${record.admin_note ? `<p><b>Admin Note:</b> ${escapeHTML(record.admin_note)}</p>` : ""}
+            ${safeStatus === "pending" ? `
+              <div class="admin-verification-actions">
+                <button type="button" class="btn primary" onclick="reviewAdminVerification(${id},'verified')">✓ Approve Driver</button>
+                <button type="button" class="btn outline" onclick="reviewAdminVerification(${id},'rejected')">✕ Reject Application</button>
+              </div>` : ""}
+          </article>`;
+    }).join("");
+}
 
-    box.innerHTML = "Loading verification requests...";
-    message.textContent = "";
-
+async function loadAdminVerifications() {
+    const box = document.getElementById("adminVerificationList");
+    const message = document.getElementById("adminVerificationMessage");
+    const refresh = document.getElementById("adminVerificationRefresh");
+    if (!currentUser || !isRideMitraAdmin) {
+        if (message) message.textContent = "Admin access required.";
+        return;
+    }
+    if (refresh) { refresh.disabled = true; refresh.textContent = "Loading…"; }
+    box.innerHTML = '<div class="admin-verification-empty">Loading verification requests…</div>';
+    if (message) message.textContent = "";
     try {
-        const { data, error } = await supabaseClient.functions.invoke(
-            "driver-verification-admin",
-            {
-                body: { action: "list" }
-            }
-        );
-
+        const { data, error } = await supabaseClient.functions.invoke("driver-verification-admin", { body: { action: "list" } });
         if (error) throw error;
         if (data?.error) throw new Error(data.error);
-
-        const records = data.verifications || [];
-
-        if (!records.length) {
-            box.innerHTML = "<p>No verification requests found.</p>";
-            message.textContent = "Total requests: 0";
-            return;
-        }
-
-        box.innerHTML = records.map(record => `
-            <div class="panel" style="margin:15px 0;padding:15px;">
-                <h3>Driver Verification #${Number(record.id)}</h3>
-
-                <p><b>User ID:</b> ${record.user_id}</p>
-                <p><b>Status:</b> ${record.status.toUpperCase()}</p>
-                <p><b>Submitted:</b> ${new Date(record.created_at).toLocaleString()}</p>
-
-                <button class="btn outline"
-                    onclick="openAdminVerificationDoc(${Number(record.id)},'license')">
-                    View Driving Licence
-                </button>
-
-                <button class="btn outline"
-                    onclick="openAdminVerificationDoc(${Number(record.id)},'rc')">
-                    View Vehicle RC
-                </button>
-
-                ${record.status === "pending" ? `
-                    <div style="margin-top:15px;">
-                        <button class="btn primary"
-                            onclick="reviewAdminVerification(${Number(record.id)},'verified')">
-                            Approve
-                        </button>
-
-                        <button class="btn outline"
-                            onclick="reviewAdminVerification(${Number(record.id)},'rejected')">
-                            Reject
-                        </button>
-                    </div>
-                ` : ""}
-
-                ${record.admin_note ? `<p><b>Admin Note:</b> ${record.admin_note}</p>` : ""}
-            </div>
-        `).join("");
-
-        message.textContent = "Total requests: " + records.length;
-
+        rideMitraVerificationRecords = Array.isArray(data?.verifications) ? data.verifications : [];
+        const counts = {
+            total: rideMitraVerificationRecords.length,
+            pending: rideMitraVerificationRecords.filter(x => String(x.status).toLowerCase() === "pending").length,
+            verified: rideMitraVerificationRecords.filter(x => String(x.status).toLowerCase() === "verified").length,
+            rejected: rideMitraVerificationRecords.filter(x => String(x.status).toLowerCase() === "rejected").length
+        };
+        document.getElementById("verificationTotal").textContent = counts.total;
+        document.getElementById("verificationPending").textContent = counts.pending;
+        document.getElementById("verificationVerified").textContent = counts.verified;
+        document.getElementById("verificationRejected").textContent = counts.rejected;
+        if (message) message.textContent = "Loaded " + counts.total + " application(s).";
+        filterAdminVerifications();
     } catch (error) {
-        console.error(error);
-        box.innerHTML = "Unable to load verification requests.";
-        message.textContent = error.message;
+        console.error("Driver verification load error:", error);
+        rideMitraVerificationRecords = [];
+        box.innerHTML = '<div class="admin-verification-empty">Unable to load verification requests. Please refresh and try again.</div>';
+        if (message) message.textContent = error.message || "Verification service error.";
+    } finally {
+        if (refresh) { refresh.disabled = false; refresh.textContent = "↻ Refresh Requests"; }
     }
 }
 
-
 // OPEN PRIVATE DOCUMENT
 async function openAdminVerificationDoc(id, type) {
-
+    const documentTab = window.open("about:blank", "_blank");
     try {
-        const { data, error } = await supabaseClient.functions.invoke(
-            "driver-verification-admin",
-            {
-                body: {
-                    action: "document_url",
-                    verification_id: Number(id),
-                    document_type: type
-                }
-            }
-        );
-
+        if (documentTab) documentTab.document.write("<p style='font-family:Arial;padding:20px'>Preparing secure document…</p>");
+        const { data, error } = await supabaseClient.functions.invoke("driver-verification-admin", {
+            body: { action: "document_url", verification_id: Number(id), document_type: type }
+        });
         if (error) throw error;
         if (data?.error) throw new Error(data.error);
-
-        if (!data.signed_url) {
-            throw new Error("Document link not available.");
-        }
-
-        window.open(data.signed_url, "_blank");
-
+        if (!data?.signed_url) throw new Error("Document link not available.");
+        if (documentTab) documentTab.location.href = data.signed_url;
+        else window.location.href = data.signed_url;
     } catch (error) {
-        console.error(error);
-        showToast("Document error: " + error.message);
+        if (documentTab) documentTab.close();
+        console.error("Verification document error:", error);
+        showToast("Document error: " + (error.message || "Unable to open document."));
     }
 }
 
