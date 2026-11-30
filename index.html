@@ -874,6 +874,152 @@ header .menu-toggle { color:#12334b !important; }
   .passenger-welcome .rm-passenger-home-header .rm-passenger-home-button{left:9px !important;}
 }
 
+
+/* PASSENGER HEADER FINAL SCALE: FILL THE HEADER PROPORTIONALLY */
+.passenger-welcome .rm-passenger-home-header{
+  min-height:100px !important;
+}
+.passenger-welcome .rm-passenger-home-header .container.nav{
+  position:relative !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:100px !important;
+  height:100px !important;
+  width:100% !important;
+  max-width:none !important;
+  padding:0 88px !important;
+  box-sizing:border-box !important;
+}
+.passenger-welcome .rm-passenger-home-header .menu-toggle,
+.passenger-welcome .rm-passenger-home-header .nav-menu{
+  display:none !important;
+}
+.passenger-welcome .rm-passenger-home-header .logo{
+  position:absolute !important;
+  left:50% !important;
+  top:50% !important;
+  transform:translate(-50%,-50%) !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:max-content !important;
+  max-width:calc(100% - 150px) !important;
+  min-width:0 !important;
+  gap:10px !important;
+  margin:0 !important;
+}
+.passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon,
+.passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon svg{
+  width:58px !important;
+  height:72px !important;
+  flex:0 0 58px !important;
+}
+.passenger-welcome .rm-passenger-home-header .logo-name{
+  font-size:27px !important;
+  line-height:1.05 !important;
+  font-weight:900 !important;
+  letter-spacing:-.7px !important;
+  white-space:nowrap !important;
+}
+.passenger-welcome .rm-passenger-home-header .logo-tag{
+  font-size:10px !important;
+  line-height:1.25 !important;
+  margin-top:4px !important;
+  white-space:nowrap !important;
+}
+.passenger-welcome .rm-passenger-home-header .rm-passenger-home-button{
+  position:absolute !important;
+  left:16px !important;
+  right:auto !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:58px !important;
+  min-width:58px !important;
+  height:58px !important;
+  min-height:58px !important;
+  flex:0 0 58px !important;
+  padding:10px !important;
+  border-radius:50% !important;
+  background:linear-gradient(135deg,#08a84d,#16b96c) !important;
+  border:2px solid #fff !important;
+  box-shadow:0 4px 0 #087b35,0 8px 16px rgba(8,123,53,.22) !important;
+}
+.passenger-welcome .rm-passenger-home-button svg{
+  display:block !important;
+  width:32px !important;
+  height:32px !important;
+}
+@media(max-width:700px){
+  .passenger-welcome .rm-passenger-home-header{
+    min-height:100px !important;
+    padding:0 !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .container.nav{
+    min-height:100px !important;
+    height:100px !important;
+    padding:0 82px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo{
+    max-width:calc(100% - 142px) !important;
+    gap:9px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon,
+  .passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon svg{
+    width:56px !important;
+    height:70px !important;
+    flex-basis:56px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo-name{
+    font-size:clamp(22px,5.8vw,28px) !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo-tag{
+    font-size:clamp(8px,2.2vw,10px) !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .rm-passenger-home-button{
+    left:14px !important;
+    width:58px !important;
+    min-width:58px !important;
+    height:58px !important;
+    min-height:58px !important;
+  }
+}
+@media(max-width:390px){
+  .passenger-welcome .rm-passenger-home-header .container.nav{
+    padding:0 70px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo{
+    max-width:calc(100% - 122px) !important;
+    gap:6px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon,
+  .passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon svg{
+    width:48px !important;
+    height:62px !important;
+    flex-basis:48px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo-name{
+    font-size:20px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .logo-tag{
+    font-size:7.5px !important;
+  }
+  .passenger-welcome .rm-passenger-home-header .rm-passenger-home-button{
+    left:10px !important;
+    width:52px !important;
+    min-width:52px !important;
+    height:52px !important;
+    min-height:52px !important;
+  }
+  .passenger-welcome .rm-passenger-home-button svg{
+    width:29px !important;
+    height:29px !important;
+  }
+}
+
 </style>      
 <style>
 :root{
