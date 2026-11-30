@@ -6545,7 +6545,7 @@ async function passengerEmailSignup() {
     return;
   }
 
-  const mobileDigits = mobile.replace(/\\D/g, "");
+  const mobileDigits = mobile.replace(/\D/g, "");
   if (mobileDigits.length < 10 || mobileDigits.length > 13) {
     message.textContent = "Enter a valid mobile number.";
     return;
