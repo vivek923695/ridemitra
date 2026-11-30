@@ -9617,21 +9617,26 @@ header .get-started-btn:active{
 </style>
 <style>
 
-/* HOMEPAGE GET STARTED ARROW — SAME SIZE AND FLAT GREEN STYLE AS MENU */
+/* HOMEPAGE GET STARTED ARROW — MITRA GREEN, HALF SIZE, CENTERED BLINK */
 body > header .container.nav > .get-started-btn{
   box-sizing:border-box!important;
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   flex:0 0 77px!important;width:77px!important;min-width:77px!important;max-width:77px!important;
   height:48px!important;min-height:48px!important;margin:0!important;padding:0!important;
   border:1.5px solid rgba(255,255,255,.95)!important;border-radius:999px!important;
-  background:#12334b!important;color:#fff!important;
+  background:#18a77f!important;color:#fff!important;
   box-shadow:none!important;text-shadow:none!important;outline:none!important;
-  font-size:108px!important;font-weight:900!important;line-height:.55!important;
+  font-size:54px!important;font-weight:900!important;line-height:1!important;
+  animation:rmArrowBlink 1s ease-in-out infinite!important;
   transition:background-color .15s ease!important;
+}
+@keyframes rmArrowBlink{
+  0%,100%{opacity:1}
+  50%{opacity:.35}
 }
 body > header .container.nav > .get-started-btn:hover,
 body > header .container.nav > .get-started-btn:focus-visible{
-  background:#0b2940!important;box-shadow:none!important;
+  background:#087b68!important;box-shadow:none!important;
 }
 body > header .container.nav > .get-started-btn:active{
   transform:none!important;background:#087b68!important;box-shadow:none!important;
@@ -9639,13 +9644,13 @@ body > header .container.nav > .get-started-btn:active{
 @media(max-width:700px){
   body > header .container.nav > .get-started-btn{
     flex:0 0 86px!important;width:86px!important;min-width:86px!important;max-width:86px!important;
-    height:54px!important;min-height:54px!important;font-size:116px!important;
+    height:54px!important;min-height:54px!important;font-size:58px!important;
   }
 }
 @media(max-width:390px){
   body > header .container.nav > .get-started-btn{
     flex:0 0 74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;
-    height:46px!important;min-height:46px!important;font-size:104px!important;
+    height:46px!important;min-height:46px!important;font-size:52px!important;
   }
 }
 
