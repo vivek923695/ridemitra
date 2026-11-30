@@ -4688,6 +4688,7 @@ async function renderRides(options = {}) {
             .from("rides")
             .select("*")
             .gt("seats_available", 0)
+            .gte("ride_date", new Date().toLocaleDateString("en-CA"))
             .order("ride_date", { ascending: true });
 
         // Show only logged-in user's rides
