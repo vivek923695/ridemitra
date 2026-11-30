@@ -4384,6 +4384,11 @@ function setMode(mode, button) {
 
     const searchForm = document.getElementById("searchForm");
     const postForm = document.getElementById("postForm");
+    const offerRideSection = document.getElementById("offerRideSection");
+
+    if (offerRideSection) {
+        offerRideSection.style.display = mode === "post" ? "block" : "none";
+    }
 
     if (searchForm) {
         searchForm.style.display =
@@ -5031,6 +5036,9 @@ async function postRide(event) {
         const from = document.getElementById("postFrom").value.trim();
     const to = document.getElementById("postTo").value.trim();
     const rideDate = document.getElementById("postDate").value;
+    const rideTime = document.getElementById("postTime").value;
+    const driverPhone = document.getElementById("postPhone").value.trim();
+    const driverEmail = document.getElementById("postEmail").value.trim();
     const seats = parseInt(document.getElementById("postSeats").value, 10);
     const price = parseFloat(document.getElementById("postPrice").value);
     const driver = document.getElementById("postDriver").value.trim();
@@ -5038,7 +5046,7 @@ async function postRide(event) {
     const photoFile = document.getElementById("postPhoto").files[0];
     let photoUrl = null;
 
-    if (!from || !to || !rideDate || !driver || seats < 1 || price < 0) {
+    if (!from || !to || !rideDate || !rideTime || !driver || !driverPhone || !driverEmail || seats < 1 || price < 0) {
         showToast("Please fill all required fields correctly.");
         return;
     }
@@ -5052,7 +5060,9 @@ async function postRide(event) {
                 owner_id: currentUser.id,
                 from_city: from,
                 to_city: to,
-                ride_date: rideDate,
+                ride_date: `${rideDate}T${rideTime}:00`,
+                driver_phone: driverPhone,
+                driver_email: driverEmail,
                 seats_available: seats,
                 price_per_seat: price,
                 driver_name: driver,
