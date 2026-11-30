@@ -6470,6 +6470,9 @@ if (forgot) forgot.style.display = mode === "login" ? "block" : "none";
 document.getElementById("passengerEmailMessage").textContent = "";
     }
 
+// Initialize the form in Login mode so email/mobile login is visible on first load.
+switchPassengerAuthMode("login");
+
 function togglePassengerPassword() {
   const input = document.getElementById("passengerPassword");
   const button = document.getElementById("passengerPasswordToggle");
