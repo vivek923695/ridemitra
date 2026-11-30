@@ -4687,6 +4687,7 @@ async function renderRides(options = {}) {
         let query = supabaseClient
             .from("rides")
             .select("*")
+            .gt("seats_available", 0)
             .order("ride_date", { ascending: true });
 
         // Show only logged-in user's rides
