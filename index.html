@@ -9714,6 +9714,28 @@ body > header .container.nav > .get-started-btn:active{
   }
 }
 
+
+/* WELCOME HEADER — CENTER HOME BUTTON VERTICALLY IN HEADER */
+#roleLoginChooser .rm-welcome-home-header .container.nav{
+  position:relative!important;
+}
+#roleLoginChooser .rm-welcome-home-header .rm-home-header-button{
+  position:absolute!important;
+  left:14px!important;right:auto!important;
+  top:50%!important;bottom:auto!important;
+  margin:0!important;
+  transform:translateY(-50%)!important;
+  align-self:center!important;
+}
+#roleLoginChooser .rm-welcome-home-header .rm-home-header-button:active{
+  transform:translateY(-50%)!important;
+}
+@media(max-width:390px){
+  #roleLoginChooser .rm-welcome-home-header .rm-home-header-button{
+    left:9px!important;
+  }
+}
+
 </style>
 </body>
 </html>
