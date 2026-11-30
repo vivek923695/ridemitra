@@ -2460,6 +2460,57 @@ header .logo-tag {
   header .logo-name { font-size:clamp(18px,5.2vw,22px) !important; }
 }
 
+
+/* FINAL BRAND SIZE TUNE — BIGGER BUT FULLY FITTED */
+header .logo {
+  flex:1 1 0 !important;
+  min-width:0 !important;
+  gap:8px !important;
+}
+header .ridemitra-logo-icon,
+header .ridemitra-logo-icon svg {
+  width:56px !important;
+  height:64px !important;
+  flex:0 0 56px !important;
+}
+header .logo-name {
+  font-size:34px !important;
+  line-height:1.05 !important;
+  letter-spacing:-1px !important;
+}
+header .logo-tag {
+  font-size:11px !important;
+  line-height:1.2 !important;
+}
+@media(max-width:700px) {
+  header .ridemitra-logo-icon,
+  header .ridemitra-logo-icon svg {
+    width:50px !important;
+    height:59px !important;
+    flex-basis:50px !important;
+  }
+  header .logo-name {
+    font-size:clamp(21px,5.8vw,25px) !important;
+    letter-spacing:-.7px !important;
+  }
+  header .logo-tag {
+    font-size:clamp(8px,2.25vw,9.5px) !important;
+    max-width:100% !important;
+    line-height:1.2 !important;
+  }
+}
+@media(max-width:380px) {
+  header .logo { gap:4px !important; }
+  header .ridemitra-logo-icon,
+  header .ridemitra-logo-icon svg {
+    width:43px !important;
+    height:52px !important;
+    flex-basis:43px !important;
+  }
+  header .logo-name { font-size:20px !important; }
+  header .logo-tag { font-size:7.5px !important; }
+}
+
 </style>
     
 </head>
