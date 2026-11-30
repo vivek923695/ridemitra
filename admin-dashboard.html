@@ -297,7 +297,47 @@ body{padding-top:84px !important;}
  .rm-site-brand-tag{font-size:8px!important;}
 }
 
-</style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleSharedRideMitraMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
+
+/* ADMIN OVERVIEW MENU — LEFT NAVIGATION */
+.rm-site-nav{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;padding:0 18px!important;}
+.rm-site-menu-toggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 58px!important;width:58px!important;height:48px!important;
+ border:2px solid #fff!important;border-radius:999px!important;
+ background:#12334b!important;color:#fff!important;font-size:30px!important;line-height:1!important;
+ cursor:pointer!important;box-shadow:none!important;z-index:1000002!important;
+}
+.rm-site-brand{position:static!important;left:auto!important;top:auto!important;transform:none!important;margin:0!important;flex:0 1 auto!important;}
+.rm-site-links{
+ display:none!important;position:absolute!important;top:calc(100% - 1px)!important;left:12px!important;right:12px!important;
+ z-index:1000001!important;padding:12px!important;border:1px solid #d8eee7!important;border-radius:0 0 18px 18px!important;
+ background:linear-gradient(110deg,#eaf6ff,#effff7)!important;box-shadow:0 12px 24px rgba(17,55,83,.16)!important;
+ flex-direction:column!important;gap:7px!important;
+}
+.rm-site-links.open{display:flex!important;}
+.rm-site-links a,.rm-site-links button{
+ display:block!important;width:100%!important;padding:12px 14px!important;border:1px solid #d7e9e5!important;
+ border-radius:12px!important;background:#fff!important;color:#12334b!important;text-align:left!important;
+ text-decoration:none!important;font-weight:800!important;font-size:14px!important;cursor:pointer!important;
+}
+.rm-site-home-btn{display:none!important;}
+@media(max-width:700px){
+ .rm-site-nav{min-height:80px!important;height:80px!important;padding:0 12px!important;gap:12px!important;}
+ .rm-site-menu-toggle{flex-basis:58px!important;width:58px!important;height:48px!important;}
+ .rm-site-brand{gap:5px!important;max-width:calc(100% - 75px)!important;}
+ .rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:50px!important;height:58px!important;flex-basis:50px!important;}
+ .rm-site-brand-name{font-size:clamp(21px,5.8vw,25px)!important;}
+}
+@media(max-width:390px){
+ .rm-site-nav{gap:8px!important;padding:0 10px!important;}
+ .rm-site-menu-toggle{flex-basis:54px!important;width:54px!important;height:46px!important;font-size:28px!important;}
+ .rm-site-brand{max-width:calc(100% - 64px)!important;gap:4px!important;}
+ .rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:44px!important;height:54px!important;flex-basis:44px!important;}
+ .rm-site-brand-name{font-size:20px!important;}
+ .rm-site-brand-tag{font-size:8px!important;}
+}
+
+</style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
       <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
@@ -313,7 +353,7 @@ body{padding-top:84px !important;}
       <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
       <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
     </svg>
-  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a><button type="button" id="refreshBtn">↻ Refresh</button><button type="button" id="logoutBtn">Logout</button></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header><main class="container"><div class="welcome">
+  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks" aria-label="Admin overview menu"><a href="#adminOverview" onclick="closeAdminOverviewMenu()">📊 Admin Overview</a><a href="#adminModules" onclick="closeAdminOverviewMenu()">🧭 All Admin Dashboards</a><a href="index.html?openAdmin=1&amp;adminTab=overview">📈 Overview &amp; Analytics</a><a href="index.html?openAdmin=1&amp;adminTab=rides">🚗 Ride Management</a><a href="index.html?openAdmin=1&amp;adminTab=bookings">📋 Booking Management</a><a href="index.html?openAdmin=1&amp;adminTab=users">👥 User Management</a><a href="index.html?openAdmin=1&amp;adminTab=verification">🪪 Driver Verification</a><a href="index.html?openAdmin=1&amp;adminTab=settings">⚙️ Admin Settings</a><a href="index.html?openAdmin=1&amp;adminTab=users#adminAuditLogs">🔐 Security &amp; Audit Logs</a><button type="button" id="refreshBtn">↻ Refresh Dashboard</button><button type="button" id="logoutBtn">Logout</button></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header><main class="container"><div class="welcome">
 
     <div>
         <h1>Admin Control Center</h1>
@@ -330,7 +370,7 @@ body{padding-top:84px !important;}
     Checking secure admin access…
 </div>
 
-<section class="grid" id="statsGrid">
+<section class="grid" id="adminOverview">
 
     <div class="card">
         Loading platform statistics…
@@ -338,7 +378,7 @@ body{padding-top:84px !important;}
 
 </section>
 
-<section class="section">
+<section class="section" id="adminModules">
   <div class="section-head">
     <h2>All Admin Dashboards</h2>
     <span class="muted">Open a secure management module</span>
@@ -600,6 +640,27 @@ document.getElementById("logoutBtn")
 // START
 
 initializeDashboard();
+
+
+function toggleAdminOverviewMenu(button){
+ const menu=document.getElementById("rmSiteLinks");
+ if(!menu)return;
+ const open=menu.classList.toggle("open");
+ button.setAttribute("aria-expanded",String(open));
+}
+function closeAdminOverviewMenu(){
+ const menu=document.getElementById("rmSiteLinks");
+ const button=document.querySelector(".rm-site-menu-toggle");
+ if(menu)menu.classList.remove("open");
+ if(button)button.setAttribute("aria-expanded","false");
+}
+document.addEventListener("click",function(event){
+ const menu=document.getElementById("rmSiteLinks");
+ const button=document.querySelector(".rm-site-menu-toggle");
+ if(menu&&button&&!menu.contains(event.target)&&!button.contains(event.target)){
+  menu.classList.remove("open");button.setAttribute("aria-expanded","false");
+ }
+});
 
 </script></body>
 </html>
