@@ -378,6 +378,29 @@ body{padding-top:84px !important;}
     </svg>
   </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a><button type="button" onclick="logout()">Logout ↗</button></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>
 
+
+<div id="offerRideModal" style="display:none;position:fixed;inset:0;background:#071b35b8;z-index:1000000;padding:18px;overflow-y:auto">
+  <div style="max-width:680px;margin:25px auto;background:#fff;border-radius:20px;padding:22px;position:relative">
+    <button type="button" onclick="closeOfferRideModal()" style="position:absolute;right:14px;top:12px;border:0;background:#edf2f5;border-radius:50%;width:38px;height:38px;font-size:22px">×</button>
+    <h2 style="margin:4px 42px 18px 0">🚗 Offer a Ride</h2>
+    <form id="driverOfferRideForm" onsubmit="publishDriverRide(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+      <label>Driver Name<input id="dPostDriver" required type="text" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Mobile Number<input id="dPostPhone" required type="tel" inputmode="tel" pattern="[0-9+() -]{8,18}" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Email Address<input id="dPostEmail" required type="email" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Pickup Location<input id="dPostFrom" required type="text" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Drop Location<input id="dPostTo" required type="text" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Journey Date<input id="dPostDate" required type="date" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Journey Time<input id="dPostTime" required type="time" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Available Seats<input id="dPostSeats" required type="number" min="1" max="20" value="1" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Fare per Seat (₹)<input id="dPostPrice" required type="number" min="0" step="1" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label style="grid-column:1/-1">Vehicle Details<input id="dPostVehicle" type="text" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label style="grid-column:1/-1">Vehicle Photo (optional)<input id="dPostPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button id="dPublishRideBtn" class="action green" type="submit" style="grid-column:1/-1">Publish Ride</button>
+    </form>
+    <p id="dPostMessage" role="status" style="margin-top:12px"></p>
+  </div>
+</div>
+
 <main class="wrap">
 
 <h1>Driver Account</h1>
@@ -752,7 +775,79 @@ async function rejectDriverBooking(bookingId) {
 }
 
 function offerRide() {
-  location.href = "index.html?openPost=1";
+  document.getElementById("dPostDriver").value =
+    document.getElementById("userName").textContent.trim();
+  document.getElementById("dPostEmail").value =
+    document.getElementById("userEmail").textContent.trim();
+  document.getElementById("offerRideModal").style.display = "block";
+  document.body.style.overflow = "hidden";
+}
+
+function closeOfferRideModal() {
+  document.getElementById("offerRideModal").style.display = "none";
+  document.body.style.overflow = "";
+}
+
+async function publishDriverRide(event) {
+  event.preventDefault();
+  const button = document.getElementById("dPublishRideBtn");
+  const message = document.getElementById("dPostMessage");
+  button.disabled = true;
+  button.textContent = "Publishing...";
+  message.textContent = "";
+  try {
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError || !sessionData.session) throw new Error("Please login again as Driver.");
+    const user = sessionData.session.user;
+    if (user.user_metadata?.role !== "driver") throw new Error("Only Driver accounts can publish rides.");
+
+    const { data: verification, error: verificationError } = await supabaseClient
+      .from("driver_verifications").select("status").eq("user_id", user.id).maybeSingle();
+    if (verificationError) throw verificationError;
+    if (!verification || verification.status !== "verified") throw new Error("Driver verification approval is required before publishing.");
+
+    const from = document.getElementById("dPostFrom").value.trim();
+    const to = document.getElementById("dPostTo").value.trim();
+    const date = document.getElementById("dPostDate").value;
+    const time = document.getElementById("dPostTime").value;
+    const seats = Number(document.getElementById("dPostSeats").value);
+    const price = Number(document.getElementById("dPostPrice").value);
+    const driver = document.getElementById("dPostDriver").value.trim();
+    const phone = document.getElementById("dPostPhone").value.trim();
+    const email = document.getElementById("dPostEmail").value.trim();
+    const vehicle = document.getElementById("dPostVehicle").value.trim();
+    const photo = document.getElementById("dPostPhoto").files[0];
+    if (!from || !to || !date || !time || !driver || !phone || !email || !Number.isInteger(seats) || seats < 1 || !Number.isFinite(price) || price < 0) throw new Error("Please complete all required fields.");
+
+    let photoUrl = null;
+    if (photo) {
+      if (!["image/jpeg","image/png","image/webp"].includes(photo.type) || photo.size > 5*1024*1024) throw new Error("Vehicle photo must be JPG, PNG or WEBP and up to 5 MB.");
+      const ext = photo.name.split(".").pop().toLowerCase();
+      const path = user.id + "/" + Date.now() + "." + ext;
+      const { data: uploaded, error: uploadError } = await supabaseClient.storage.from("ride-photos").upload(path, photo, {cacheControl:"3600",upsert:false});
+      if (uploadError) throw uploadError;
+      photoUrl = supabaseClient.storage.from("ride-photos").getPublicUrl(uploaded.path).data.publicUrl;
+    }
+
+    const { error } = await supabaseClient.from("rides").insert([{
+      owner_id:user.id, from_city:from, to_city:to, ride_date:date+"T"+time+":00",
+      driver_phone:phone, driver_email:email, seats_available:seats, price_per_seat:price,
+      driver_name:driver, vehicle_details:vehicle, vehicle_image_url:photoUrl
+    }]);
+    if (error) throw error;
+
+    document.getElementById("driverOfferRideForm").reset();
+    message.textContent = "Ride published successfully!";
+    await loadDriverRides(user.id);
+    await loadDriverAccount();
+    setTimeout(closeOfferRideModal, 900);
+  } catch (err) {
+    console.error("Publish ride:",err);
+    message.textContent = err.message || "Unable to publish ride.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Publish Ride";
+  }
 }
 
 async function logout() {
