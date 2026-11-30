@@ -105,16 +105,22 @@ input { border-color:#dce9e3;background:#fbfdfc; }
  .container { margin:25px auto; }
 }
 
+
+.rm-auth-header{width:100%;min-height:84px;padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-sizing:border-box;border:1px solid rgba(255,255,255,.95);border-radius:0 0 20px 20px;background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%);box-shadow:0 8px 24px rgba(17,55,83,.10);position:relative;z-index:20}
+.rm-auth-menu,.rm-auth-home{flex:0 0 66px;width:66px;height:52px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;border-radius:999px;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(8,48,91,.16)}
+.rm-auth-menu{background:linear-gradient(135deg,#073f91,#092e55);font-size:35px;line-height:1;padding:0 0 5px}.rm-auth-home{background:linear-gradient(110deg,#08a84d,#16b96c);font-size:25px}
+.rm-auth-brand{min-width:0;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#12334b}.rm-auth-brand img{width:54px;height:62px;object-fit:contain;flex:0 0 54px}.rm-auth-brand span{font-size:clamp(22px,5vw,31px);line-height:1;font-weight:900;letter-spacing:-.8px;white-space:nowrap}.rm-auth-brand b{color:#19a875}.rm-auth-brand small{display:block;margin-top:5px;color:#617783;font-size:clamp(8px,2vw,11px);font-weight:700;letter-spacing:0;white-space:nowrap}
+@media(max-width:390px){.rm-auth-header{min-height:78px;padding:8px 9px;gap:6px}.rm-auth-menu,.rm-auth-home{flex-basis:52px;width:52px;height:46px}.rm-auth-menu{font-size:31px}.rm-auth-home{font-size:22px}.rm-auth-brand{gap:5px}.rm-auth-brand img{width:42px;height:50px;flex-basis:42px}.rm-auth-brand span{font-size:20px}.rm-auth-brand small{font-size:7px}}
 </style>
 </head>
 
 <body>
 
-<header class="header">
-  <img src="assets/ridemitra-logo.svg" alt="RideMitra">
-  <div><h1>Admin Portal</h1><p>Secure RideMitra Administration</p></div>
-  <button class="back" type="button" onclick="location.href='index.html'">← Back to Home</button>
-</header>
+<div class="rm-auth-header">
+  <button class="rm-auth-menu" type="button" onclick="toggleRideMitraMenu?.()" aria-label="Open menu">☰</button>
+  <a class="rm-auth-brand" href="index.html"><img src="assets/ridemitra-logo.svg" alt="RideMitra logo"><span>Ride<b>Mitra</b><small>Travel Together, Save Together.</small></span></a>
+  <button class="rm-auth-home" type="button" onclick="location.href='index.html'" aria-label="Go to home">🏠</button>
+</div>
 
 <main class="container">
 <section class="card">
