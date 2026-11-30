@@ -4183,6 +4183,15 @@ currently excluded and must follow the approved pricing policy.
   style="color:#087b42;text-align:center;margin-top:15px">
 </p>
 
+<div id="passengerPhoneOtpBox" style="display:none;margin-top:16px">
+  <label for="passengerPhoneOtp" style="display:block;margin-bottom:8px;color:#12334b;font-weight:750">SMS Verification Code</label>
+  <input type="text" id="passengerPhoneOtp" inputmode="numeric" autocomplete="one-time-code"
+    maxlength="6" placeholder="Enter 6-digit code"
+    style="width:100%;padding:16px;border:1px solid #b9e2c8;border-radius:14px;font-size:16px;box-sizing:border-box">
+  <button type="button" onclick="verifyPassengerPhoneOtp()" class="passenger-continue"
+    style="width:100%;min-height:50px;margin-top:12px">Verify Mobile Number</button>
+</div>
+
   </div>
   <div class="verified-network" role="note">
     🛡 Verified Network
@@ -6396,6 +6405,7 @@ menu.classList.remove("active");
 }
 });
     let passengerAuthMode = "login";
+    let pendingPassengerPhone = "";
 
 function switchPassengerAuthMode(mode) {
 
@@ -6635,16 +6645,52 @@ async function passengerEmailSignup() {
 
       message.textContent = "Account created successfully!";
 
+    } else if (email) {
+      message.textContent = "Account created. Please verify your email, then login.";
     } else {
-      message.textContent = email
-        ? "Account created. Please verify your email, then login."
-        : "Account created. Please verify the SMS code sent to your mobile, then login.";
+      pendingPassengerPhone = phone;
+      document.getElementById("passengerPhoneOtpBox").style.display = "block";
+      message.textContent = "Enter the SMS verification code sent to your mobile number.";
+      document.getElementById("passengerPhoneOtp").focus();
     }
 
   } catch (error) {
     message.textContent = error.message || "Signup failed.";
   }
 }
+async function verifyPassengerPhoneOtp() {
+  const token = document.getElementById("passengerPhoneOtp").value.trim();
+  const message = document.getElementById("passengerEmailMessage");
+
+  if (!pendingPassengerPhone || !/^\\d{6}$/.test(token)) {
+    message.textContent = "Enter the 6-digit SMS verification code.";
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient.auth.verifyOtp({
+      phone: pendingPassengerPhone,
+      token: token,
+      type: "sms"
+    });
+    if (error) throw error;
+
+    currentUser = data.user;
+    currentRole = currentUser?.user_metadata?.role || "passenger";
+    if (currentRole !== "passenger") {
+      await supabaseClient.auth.signOut();
+      throw new Error("Please use a Passenger account.");
+    }
+
+    await checkAdminAccess();
+    updateLoginUI();
+    message.textContent = "Mobile verified! Opening Passenger Account...";
+    setTimeout(() => location.replace("account.html"), 250);
+  } catch (error) {
+    message.textContent = error.message || "Mobile verification failed.";
+  }
+}
+
     // THREE ROLE LOGIN PAGES
 
 function openRoleLoginPage() {
