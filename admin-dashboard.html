@@ -337,6 +337,432 @@ body{padding-top:84px !important;}
  .rm-site-brand-tag{font-size:8px!important;}
 }
 
+
+/* ADVANCED ADMIN DASHBOARD */
+
+.admin-shell {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.admin-sidebar {
+    background: #12334b;
+    color: white;
+    border-radius: 18px;
+    padding: 16px;
+    position: sticky;
+    top: 90px;
+}
+
+.admin-sidebar h3 {
+    margin: 4px 8px 16px;
+}
+
+.admin-tab {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: white;
+    border: 0;
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: 750;
+    cursor: pointer;
+    margin: 4px 0;
+}
+
+.admin-tab.active,
+.admin-tab:hover {
+    background: #ffffff25;
+}
+
+.admin-content {
+    min-width: 0;
+}
+
+.admin-view {
+    display: none;
+}
+
+.admin-view.active {
+    display: block;
+}
+
+.admin-stat-card {
+    background: white;
+    border: 1px solid #e4ece9;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(18,51,75,.08);
+}
+
+.admin-stat-card h2 {
+    color: #19a875;
+    font-size: 30px;
+}
+
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e4ece9;
+    text-align: left;
+}
+
+@media(max-width:800px) {
+    .admin-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        position: static;
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .admin-sidebar h3 {
+        display: none;
+    }
+
+    .admin-tab {
+        white-space: nowrap;
+        width: auto;
+    }
+}
+ /* STEP 5 - MOBILE ADMIN DASHBOARD */
+
+.admin-rides-table-wrap{
+  width:100%;
+  overflow-x:auto;
+}
+
+.admin-rides-table{
+  width:100%;
+  min-width:900px;
+  border-collapse:collapse;
+}
+
+.admin-ride-modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,.65);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+
+.admin-ride-modal{
+  background:white;
+  width:min(520px,100%);
+  max-height:88vh;
+  overflow:auto;
+  border-radius:20px;
+  padding:22px;
+}
+
+.admin-ride-detail-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.admin-ride-detail{
+  background:#f4f9f7;
+  border:1px solid #e4ece9;
+  border-radius:12px;
+  padding:12px;
+}
+
+.admin-ride-detail small{
+  display:block;
+  color:#6b7f8c;
+  margin-bottom:5px;
+}
+
+.admin-ride-detail strong{
+  overflow-wrap:anywhere;
+}
+
+@media(max-width:700px){
+
+  .admin-rides-table{
+    min-width:0;
+    border-spacing:0 12px;
+    border-collapse:separate;
+  }
+
+  .admin-rides-table thead{
+    display:none;
+  }
+
+  .admin-rides-table tbody{
+    display:block;
+  }
+
+  .admin-rides-table tr{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:white;
+    border:1px solid #e4ece9;
+    border-radius:15px;
+    padding:10px;
+    margin-bottom:12px;
+  }
+
+  .admin-rides-table td{
+    padding:10px 5px;
+    overflow-wrap:anywhere;
+    font-size:13px;
+  }
+
+  .admin-rides-table td::before{
+    content:attr(data-label);
+    display:block;
+    font-size:10px;
+    font-weight:bold;
+    color:#6b7f8c;
+    margin-bottom:5px;
+  }
+
+  .admin-rides-table td:nth-child(2),
+  .admin-rides-table td:nth-child(3),
+  .admin-rides-table td:nth-child(7),
+  .admin-rides-table td:nth-child(8){
+    grid-column:1/-1;
+  }
+
+  .admin-ride-detail-grid{
+    grid-template-columns:1fr;
+  }
+}       
+ 
+/* RIDEMITRA NAVY + GREEN HOMEPAGE POLISH */
+.premium-hero {
+  background: linear-gradient(135deg, #e8f7f1 0%, #f7faf9 58%, #e8f1f7 100%);
+  padding: 62px 0 54px;
+}
+.premium-hero .hero-content { max-width: 760px; margin: 0 auto; text-align: center; }
+.premium-hero .badge { background: #d7f2e7; color: #087b58; }
+.premium-hero h1 { color: #12334b; font-size: clamp(40px, 6vw, 68px); line-height: 1.08; }
+.premium-hero h1 span { color: #19a875; }
+.premium-hero .intro { max-width: 650px; margin: 0 auto; color: #617783; font-size: 18px; }
+.premium-hero .hero-actions { justify-content: center; }
+.premium-hero .book-cta { background: #12334b; color: #fff; }
+.premium-hero .earning-cta { background: #19a875; color: #fff; }
+.premium-hero .feature-card { border: 1px solid #e1eee8; color: #12334b; }
+.premium-hero .feature-icon { color: #19a875; }
+.logo-name b { color: #19a875; }
+.nav-menu { gap: 10px; }
+.nav-menu .btn { border-radius: 12px; }
+.nav-menu { background: transparent; }
+.personal-actions { display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin:0 0 16px; }
+.personal-actions .btn { min-width:120px; }
+@media(max-width:700px) {
+  header { border-radius: 0; }
+  .nav-menu { background:#12334b; }
+  .premium-hero { padding:42px 0 34px; }
+  .premium-hero .hero-content { text-align:left; }
+  .premium-hero .hero-actions { justify-content:flex-start; }
+  .premium-hero .intro { margin:0; font-size:16px; }
+  .premium-hero .feature-cards { gap:8px; }
+  .premium-hero .feature-card { padding:13px 6px; border-radius:15px; }
+  .premium-hero .feature-card h3 { font-size:12px; }
+  .personal-actions { justify-content:stretch; }
+  .personal-actions .btn { flex:1; }
+}
+
+
+/* FOUR-LINK HOME MENU + PASSENGER RETURN BUTTON */
+.nav-menu .nav-link {
+  border:0;
+  background:transparent;
+  color:#12334b;
+  padding:12px 14px;
+  font-weight:800;
+  letter-spacing:.04em;
+  cursor:pointer;
+  border-bottom:1px solid transparent;
+}
+.nav-menu .nav-link:hover,
+.nav-menu .nav-link:focus-visible {
+  color:#19a875;
+  border-bottom-color:#19a875;
+}
+.info-section { padding:48px 0; background:#f4faf7; }
+.info-card {
+  max-width:850px;
+  margin:0 auto;
+  padding:24px;
+  background:#fff;
+  border:1px solid #e1eee8;
+  border-radius:20px;
+  box-shadow:0 12px 35px rgba(18,51,75,.07);
+}
+.info-card h3 { color:#12334b; margin:16px 0 6px; }
+.info-card p { color:#617783; line-height:1.65; }
+.info-card details { padding:16px 0; border-bottom:1px solid #e4ece9; }
+.info-card details:last-child { border-bottom:0; }
+.info-card summary { color:#12334b; font-weight:800; cursor:pointer; }
+.back-ridemitra-btn {
+  display:block;
+  margin:0 auto 24px;
+  border:1px solid #dcebe4;
+  background:#fff;
+  color:#12334b;
+  border-radius:12px;
+  padding:12px 18px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 5px 16px rgba(18,51,75,.07);
+}
+@media(max-width:700px) {
+  .nav-menu .nav-link {
+    width:100%;
+    text-align:left;
+    color:#fff;
+    border-bottom:1px solid rgba(255,255,255,.16);
+    padding:14px 12px;
+  }
+  .nav-menu .nav-link:hover,
+  .nav-menu .nav-link:focus-visible { color:#8ce3bf; }
+  .nav-menu { background:#12334b; }
+}
+
+
+/* SHARED PREMIUM AUTH PAGE DESIGN */
+.passenger-welcome {
+  background:linear-gradient(135deg,#eaf7f2 0%,#f7faf9 52%,#e8f1f7 100%);
+  padding:0 22px 42px;
+}
+.auth-page-topbar {
+  max-width:1120px;
+  margin:0 auto;
+  min-height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  border-bottom:1px solid rgba(18,51,75,.10);
+}
+.auth-brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#12334b;
+  text-decoration:none;
+  font-size:26px;
+  font-weight:900;
+}
+.auth-brand img { width:58px;height:58px;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(18,51,75,.10); }
+.auth-brand b { color:#19a875; }
+.auth-brand small { display:block;font-size:10px;color:#71838b;font-weight:700;margin-top:2px; }
+.premium-back-btn {
+  border:1px solid rgba(25,168,117,.24);
+  border-radius:999px;
+  padding:13px 20px;
+  background:linear-gradient(135deg,#12334b,#1c5268);
+  color:#fff;
+  font-weight:800;
+  font-size:14px;
+  box-shadow:0 8px 20px rgba(18,51,75,.18);
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.premium-back-btn:hover { transform:translateY(-2px);box-shadow:0 12px 24px rgba(18,51,75,.23); }
+.auth-page-shell { max-width:510px;margin:38px auto 0; }
+.auth-page-kicker {
+  display:table;margin:0 auto 18px;padding:10px 18px;
+  border-radius:999px;background:#d7f2e7;color:#087b58;
+  font-size:12px;font-weight:900;letter-spacing:.04em;
+}
+.passenger-welcome h1 { text-align:center;color:#12334b;font-size:clamp(34px,6vw,46px);margin:0 0 10px; }
+.passenger-welcome h1 span { color:#19a875; }
+.passenger-welcome .subtitle { text-align:center;color:#617783;font-size:16px;margin:0 0 26px; }
+.passenger-login-card {
+  border:1px solid #e1eee8;border-radius:26px;padding:26px 22px;
+  box-shadow:0 18px 45px rgba(18,51,75,.10);
+}
+.passenger-login-card label { color:#12334b; }
+.passenger-login-card input { background:#fbfdfc;border:1px solid #dce9e3!important;border-radius:13px!important; }
+.passenger-continue {
+  background:linear-gradient(110deg,#19a875,#087b58);
+  border-radius:14px;box-shadow:0 9px 20px rgba(25,168,117,.22);
+}
+.verified-network { background:#d7f2e7;color:#087b58; }
+@media(max-width:600px) {
+  .passenger-welcome { padding:0 16px 30px; }
+  .auth-page-topbar { min-height:76px; }
+  .auth-brand { font-size:20px;gap:8px; }
+  .auth-brand img { width:46px;height:46px; }
+  .auth-brand small { font-size:8px; }
+  .premium-back-btn { padding:11px 13px;font-size:12px; }
+  .auth-page-shell { margin-top:30px; }
+  .auth-page-kicker { font-size:10px;padding:9px 12px; }
+}
+
+
+/* FINAL HEADER FIX — COMPACT, ALIGNED, RESPONSIVE */
+header {
+  width:100%;
+  padding:8px 0 !important;
+  border-radius:0 0 22px 22px !important;
+  min-height:0 !important;
+}
+header .container.nav {
+  min-height:76px !important;
+  height:auto !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:14px !important;
+  padding:0 18px !important;
+}
+header .logo {
+  display:flex !important;
+  align-items:center !important;
+  flex:0 1 auto !important;
+  min-width:0 !important;
+  gap:10px !important;
+  order:2 !important;
+.panel{background:#fff;border:1px solid #e4ece9;border-radius:18px;padding:20px;margin:0 0 18px;box-shadow:0 10px 28px rgba(6,27,53,.06)}
+.panel h2{color:#12334b;margin-top:0}
+.heading{text-align:center;margin:24px 0}
+.heading .badge{display:inline-block;padding:10px 22px;border-radius:30px;background:#d9f5eb;color:#07966c;font-weight:800}
+.heading h2{font-size:clamp(28px,5vw,44px);color:#061b35;margin:18px 0}
+.heading p{font-size:18px;color:#718096}
+.admin-content .rides{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.ride-card,.admin-stat-card{background:#fff;border:1px solid #e4ece9;border-radius:15px;padding:16px;box-shadow:0 8px 24px rgba(18,51,75,.06)}
+.empty{padding:18px;text-align:center;color:#718096;background:#f7faf9;border-radius:12px}
+.admin-toolbar,.admin-booking-tools,.panel-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:14px 0}
+.admin-booking-tools input,.admin-booking-tools select{min-width:130px;max-width:100%;padding:12px;border:1px solid #d9e5e0;border-radius:10px;font:inherit}
+.admin-rides-table-wrap,.admin-booking-table-wrap{width:100%;overflow-x:auto}
+.admin-rides-table,.admin-booking-table{width:100%;min-width:760px;border-collapse:collapse}
+.admin-rides-table th,.admin-rides-table td,.admin-booking-table th,.admin-booking-table td{padding:12px;border-bottom:1px solid #e4ece9;text-align:left}
+.admin-rides-table th,.admin-booking-table th{background:#f0f8f5;color:#12334b}
+.admin-status{display:inline-block;padding:7px 10px;background:#e8f7f1;border-radius:20px;font-size:12px;font-weight:800}
+.admin-refresh-note{color:#718096;font-size:13px}
+.admin-booking-action,.btn.primary{background:#0ba879;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+.btn.outline{background:#fff;color:#12334b;border:1px solid #b9d8cd;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:1000000;background:#12334b;color:white;padding:12px 18px;border-radius:12px;display:none;max-width:90%;box-shadow:0 8px 25px #0003}
+.toast.show{display:block}
+@media(max-width:800px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{position:static;display:flex;overflow-x:auto;gap:5px}.admin-sidebar h3{display:none}.admin-tab{white-space:nowrap;width:auto;flex:0 0 auto}.admin-content .rides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.admin-content .rides{grid-template-columns:1fr 1fr}.panel{padding:14px}.admin-sidebar{padding:10px}}
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -353,314 +779,3193 @@ body{padding-top:84px !important;}
       <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
       <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
     </svg>
-  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks" aria-label="Admin overview menu"><a href="#adminOverview" onclick="closeAdminOverviewMenu()">📊 Admin Overview</a><a href="#adminModules" onclick="closeAdminOverviewMenu()">🧭 All Admin Dashboards</a><a href="index.html?openAdmin=1&amp;adminTab=overview">📈 Overview &amp; Analytics</a><a href="index.html?openAdmin=1&amp;adminTab=rides">🚗 Ride Management</a><a href="index.html?openAdmin=1&amp;adminTab=bookings">📋 Booking Management</a><a href="index.html?openAdmin=1&amp;adminTab=users">👥 User Management</a><a href="index.html?openAdmin=1&amp;adminTab=verification">🪪 Driver Verification</a><a href="index.html?openAdmin=1&amp;adminTab=settings">⚙️ Admin Settings</a><a href="index.html?openAdmin=1&amp;adminTab=users#adminAuditLogs">🔐 Security &amp; Audit Logs</a><button type="button" id="refreshBtn">↻ Refresh Dashboard</button><button type="button" id="logoutBtn">Logout</button></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header><main class="container"><div class="welcome">
+  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks" aria-label="Admin overview menu"><a href="#adminOverview" onclick="closeAdminOverviewMenu()">📊 Admin Overview</a><a href="#adminModules" onclick="closeAdminOverviewMenu()">🧭 All Admin Dashboards</a><a href="#adminView-overview">📈 Overview &amp; Analytics</a><a href="#adminView-rides">🚗 Ride Management</a><a href="#adminView-bookings">📋 Booking Management</a><a href="#adminView-users">👥 User Management</a><a href="#adminView-verification">🪪 Driver Verification</a><a href="#adminView-settings">⚙️ Admin Settings</a><a href="#adminAuditLogs">🔐 Security &amp; Audit Logs</a><button type="button" id="refreshBtn">↻ Refresh Dashboard</button><button type="button" id="logoutBtn">Logout</button></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header><main>
+<section id="adminSection"
+style="display:block;padding:35px 0;background:#eef7f4">
 
-    <div>
-        <h1>Admin Control Center</h1>
-        <p class="muted" id="adminEmail">
-            Verifying administrator access…
-        </p>
-    </div>
+<div class="container">
 
-    <div class="muted" id="lastUpdated"></div>
+<div class="heading">
+<span class="badge">SECURE ADMIN AREA</span>
+<h2>🚀 RideMitra Control Center</h2>
+<p>Manage your RideMitra platform</p>
+</div>
+
+<div class="admin-shell">
+
+<aside class="admin-sidebar">
+
+<h3>CONTROL PANEL</h3>
+
+<button class="admin-tab active"
+onclick="showAdminTab('overview',this)">
+📊 Overview
+</button>
+
+<button class="admin-tab"
+onclick="showAdminTab('rides',this)">
+🚗 Ride Management
+</button>
+
+<button class="admin-tab"
+onclick="showAdminTab('bookings',this)">
+📋 Bookings
+</button>
+
+<button class="admin-tab"
+onclick="showAdminTab('users',this)">
+👥 Users
+</button>
+
+<button class="admin-tab"
+    onclick="showAdminTab('settings',this)">
+    ⚙️ Settings
+</button>
+
+<button class="admin-tab"
+    onclick="showAdminTab('verification',this)">
+    🪪 Driver Verification
+</button>
+
+</aside>
+
+<div class="admin-content">
+
+<div id="adminView-overview"
+class="admin-view active">
+
+<div class="panel">
+
+<div class="panel-title">
+
+<h2>Dashboard Overview</h2>
+
+<button class="btn primary"
+onclick="loadAdminStats()">
+↻ Refresh
+</button>
 
 </div>
 
-<div id="pageMessage" class="status">
-    Checking secure admin access…
+<div id="adminStats" class="rides">
+<div class="empty">Loading statistics...</div>
 </div>
 
-<section class="grid" id="adminOverview">
+</div>
+    <!-- STEP 6.4: ADVANCED KPI DASHBOARD -->
 
-    <div class="card">
-        Loading platform statistics…
-    </div>
+<div class="panel" style="margin-top:20px">
 
-</section>
+    <h2>📊 Platform Performance KPIs</h2>
 
-<section class="section" id="adminModules">
-  <div class="section-head">
-    <h2>All Admin Dashboards</h2>
-    <span class="muted">Open a secure management module</span>
-  </div>
-  <div class="quick-grid">
-    <a class="card quick-card" href="index.html?openAdmin=1&amp;adminTab=overview"><div class="stat-icon">📊</div><strong>Overview &amp; Analytics</strong><p>Platform KPIs, monthly bookings, revenue summary, recent activity and performance reports.</p></a>
-    <a class="card quick-card" href="index.html?openAdmin=1&amp;adminTab=rides"><div class="stat-icon">🚗</div><strong>Ride Management</strong><p>View, search, filter, inspect and manage published rides.</p></a>
-    <a class="card quick-card" href="index.html?openAdmin=1&amp;adminTab=bookings"><div class="stat-icon">📋</div><strong>Booking Management</strong><p>Review booking requests, filter by status or date, approve or reject and export booking records.</p></a>
-    <a class="card quick-card" href="index.html?openAdmin=1&amp;adminTab=users"><div class="stat-icon">👥</div><strong>User Management</strong><p>Manage passenger, driver and admin accounts, roles, account status and user activity.</p></a>
-    <a class="card quick-card" href="index.html?openAdmin=1&amp;adminTab=verification"><div class="stat-icon">🪪</div><strong>Driver Verification</strong><p>Review and manage driver verification requests.</p></a>
-    <a class="card quick-card" href="index.html?openAdmin=1&amp;adminTab=settings"><div class="stat-icon">⚙️</div><strong>Admin Settings</strong><p>View the authorized admin account and close the admin panel securely.</p></a>
-    <a class="card quick-card" href="index.html?openAdmin=1&amp;adminTab=users#adminAuditLogs"><div class="stat-icon">🔐</div><strong>Security &amp; Audit Logs</strong><p>Review administrator actions, role changes, account blocks and ride deletion history inside User Management.</p></a>
-  </div>
-</section>
-
-</main><footer>
-    RideMitra · Travel Together, Save Together.
-</footer><script>
-
-// =================================
-// SUPABASE CONNECTION
-// =================================
-
-const SUPABASE_URL =
-"https://kokxrkrwdsogdtookepb.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_KraLjOOY3GBGeNJwbo-vFQ_njFkMSTS";
-
-const supabaseClient =
-window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-const statsGrid =
-document.getElementById("statsGrid");
-
-const pageMessage =
-document.getElementById("pageMessage");
-
-let currentAdmin = null;
-
-
-// =================================
-// STATUS MESSAGE
-// =================================
-
-function showMessage(message,isError=false) {
-
-    pageMessage.textContent = message;
-
-    pageMessage.className =
-        "status" + (isError ? " error" : "");
-
-}
-
-
-// =================================
-// VERIFY ADMIN LOGIN
-// =================================
-
-async function verifyAdmin() {
-
-    const {
-        data:{user},
-        error
-    } = await supabaseClient.auth.getUser();
-
-    if(error || !user) {
-
-        showMessage(
-            "Please login with your administrator account from the main website.",
-            true
-        );
-
-        statsGrid.innerHTML = `
-            <div class="card">
-                Admin login required.
-                <a href="index.html">Go to RideMitra Login</a>
-            </div>
-        `;
-
-        return false;
-    }
-
-    const {data,error:adminError} =
-        await supabaseClient
-        .from("admin_users")
-        .select("user_id")
-        .eq("user_id",user.id)
-        .maybeSingle();
-
-    if(adminError || !data) {
-
-        showMessage(
-            "Access denied. This account is not registered as a RideMitra administrator.",
-            true
-        );
-
-        statsGrid.innerHTML = `
-            <div class="card">
-                Administrator permission is required.
-            </div>
-        `;
-
-        return false;
-    }
-
-    currentAdmin = user;
-
-    document.getElementById("adminEmail").textContent =
-        "Signed in as " + user.email;
-
-    showMessage(
-        "Secure administrator session verified."
-    );
-
-    return true;
-
-}
-
-
-// =================================
-// LOAD DASHBOARD STATISTICS
-// =================================
-
-async function loadStats() {
-
-    statsGrid.innerHTML = `
-        <div class="card">
-            Loading statistics…
+    <div id="adminAdvancedKPIs" class="rides">
+        <div class="empty">
+            Loading performance KPIs...
         </div>
-    `;
+    </div>
 
-    const {data,error} =
-        await supabaseClient.rpc("get_admin_stats");
+</div>
+    <!-- STEP 6: ADVANCED ADMIN DASHBOARD -->
 
-    if(error) {
+<div class="panel" style="margin-top:20px">
 
-        console.error(error);
+    <h2>📈 Monthly Booking Report</h2>
 
-        showMessage(
-            "Statistics could not be loaded: " + error.message,
-            true
-        );
+    <div id="adminMonthlyReport">
+        <div class="empty">Loading monthly report...</div>
+    </div>
 
-        statsGrid.innerHTML = `
-            <div class="card">
-                Could not load statistics.
-                Check get_admin_stats RPC permissions.
-            </div>
-        `;
+</div>
 
-        return;
-    }
+<div class="panel" style="margin-top:20px">
 
-    const items = [
+    <h2>💰 Revenue Summary</h2>
 
-        ["👥","Total Users",data.total_users],
+    <div id="adminRevenueSummary">
+        <div class="empty">Loading revenue...</div>
+    </div>
 
-        ["🚗","Drivers",data.total_drivers],
+</div>
 
-        ["🧍","Passengers",data.total_passengers],
+<div class="panel" style="margin-top:20px">
 
-        ["🛣️","Total Rides",data.total_rides],
+    <h2>🔔 Recent Activity</h2>
 
-        ["📋","Total Bookings",data.total_bookings],
+    <div id="adminRecentActivity">
+        <div class="empty">Loading recent activity...</div>
+    </div>
 
-        ["⏳","Pending Bookings",data.pending_bookings],
+</div>
+    <div class="panel" style="margin-top:20px">
 
-        ["✅","Accepted Bookings",data.accepted_bookings],
+    <h2>🏁 Completed Trips Report</h2>
 
-        ["🏁","Completed Trips",data.completed_bookings],
+    <div id="adminCompletedTrips">
+        <div class="empty">
+            Loading completed trips...
+        </div>
+    </div>
 
-        ["❌","Rejected Bookings",data.rejected_bookings]
+    </div>
+    <!-- STEP 6.3 DRIVER PERFORMANCE -->
 
-    ];
+<div class="panel" style="margin-top:20px">
 
-    statsGrid.innerHTML = items.map(item => `
+    <h2>🏆 Driver Performance</h2>
 
-        <article class="card">
+    <div id="adminDriverPerformance">
+        <div class="empty">
+            Loading driver performance...
+        </div>
+    </div>
 
-            <div class="stat-icon">
-                ${item[0]}
-            </div>
+</div>
+    <!-- STEP 6.5: ADMIN ANALYTICS -->
 
-            <div class="stat-value">
-                ${Number(item[2] || 0).toLocaleString("en-IN")}
-            </div>
+<div class="panel" style="margin-top:20px">
+    <h2>📊 Booking Status Analytics</h2>
+    <div id="adminBookingStatusChart">
+        <div class="empty">Loading booking status chart...</div>
+    </div>
+</div>
 
-            <div class="stat-label">
-                ${item[1]}
-            </div>
+<div class="panel" style="margin-top:20px">
+    <h2>📈 Monthly Revenue Trend</h2>
+    <div id="adminMonthlyRevenueChart">
+        <div class="empty">Loading revenue trend...</div>
+    </div>
+</div>
 
-        </article>
+<div class="panel" style="margin-top:20px">
+    <h2>🏆 Driver Booking Comparison</h2>
+    <div id="adminDriverComparisonChart">
+        <div class="empty">Loading driver comparison...</div>
+    </div>
+</div>
+</div>
 
-    `).join("");
+<div id="adminView-rides"
+class="admin-view">
 
-    document.getElementById("lastUpdated").textContent =
-        "Updated " + new Date().toLocaleString("en-IN");
+<div class="panel">
 
-    showMessage(
-        "Dashboard data refreshed successfully."
-    );
+<h2>🚗 Ride Management</h2>
 
+<button class="btn primary"
+onclick="loadAdminRides()">
+Refresh Rides
+</button>
+<!-- STEP 4: ADVANCED RIDE FILTERS -->
+
+<div class="admin-booking-tools">
+
+    <input
+        type="search"
+        id="adminRideSearch"
+        placeholder="Search Ride ID, Route or Driver"
+        oninput="filterAdminRides()"
+    >
+
+    <select
+        id="adminRideFilter"
+        onchange="filterAdminRides()"
+    >
+        <option value="all">All Rides</option>
+        <option value="available">Seats Available</option>
+        <option value="full">Full Rides</option>
+    </select>
+
+    <span
+        class="admin-status"
+        id="adminRideCount"
+    >Rides: —</span>
+
+</div>
+
+<div
+    id="adminDriverReport"
+    class="admin-booking-tools"
+>
+</div>
+<div id="adminRidesList">
+<div class="empty">Loading rides...</div>
+</div>
+
+</div>
+</div>
+
+    <div id="adminView-bookings" class="admin-view">
+<div class="container" style="margin-top:22px">
+  <div class="panel">
+    <div class="admin-toolbar">
+      <div>
+        <h3 style="margin:0 0 6px">Advanced Booking Management</h3>
+        <span class="admin-refresh-note">View all bookings and securely approve or reject pending requests.</span>
+      </div>
+      <button class="btn outline" id="adminBookingsRefresh" onclick="loadAdminBookings()">↻ Refresh Bookings</button>
+        <button class="btn primary"
+    onclick="exportAdminBookingsCSV()">
+    📥 Export Excel (CSV)
+        </button>
+    </div>
+
+    <div class="admin-booking-tools">
+      <input id="adminBookingSearch" type="search"
+        placeholder="Search booking, passenger or route"
+        oninput="filterAdminBookings()">
+
+      <select id="adminBookingStatusFilter" onchange="filterAdminBookings()">
+        <option value="all">All statuses</option>
+        <option value="pending">Pending</option>
+        <option value="accepted">Accepted</option>
+        <option value="rejected">Rejected</option>
+        <option value="cancelled">Cancelled</option>
+        <option value="completed">Completed</option>
+      </select>
+        <input
+    type="date"
+    id="adminBookingDateFrom"
+    aria-label="Travel date from"
+    onchange="filterAdminBookings()">
+
+<input
+    type="date"
+    id="adminBookingDateTo"
+    aria-label="Travel date to"
+    onchange="filterAdminBookings()">
+
+      <span class="admin-status" id="adminBookingCount">Bookings: —</span>
+    </div>
+
+    <div id="adminBookingsTable">
+      <div class="empty">Load booking records from Supabase.</div>
+    </div>
+
+    <p class="admin-refresh-note" id="adminBookingsMessage" aria-live="polite"></p>
+  </div>
+</div>
+    </div>
+<div id="adminView-users" class="admin-view">
+
+<div class="panel">
+
+    <div class="admin-toolbar">
+        <div>
+            <h2>👥 User Management</h2>
+            <span class="admin-refresh-note">
+                Manage RideMitra accounts
+            </span>
+        </div>
+
+        <button class="btn outline"
+            onclick="loadAdminUsers()">
+            ↻ Refresh Users
+        </button>
+    </div>
+
+    <div class="admin-booking-tools">
+
+        <input id="adminUserSearch"
+            type="search"
+            placeholder="Search Email, Phone or User ID"
+            oninput="filterAdminUsers()">
+
+        <select id="adminUserRoleFilter"
+            onchange="filterAdminUsers()">
+
+            <option value="all">All Users</option>
+            <option value="driver">Drivers</option>
+            <option value="passenger">Passengers</option>
+            <option value="unassigned">Unassigned</option>
+            <option value="admin">Admins</option>
+
+        </select>
+
+        <select id="adminUserStatusFilter"
+            onchange="filterAdminUsers()">
+
+            <option value="all">All Status</option>
+            <option value="active">Active</option>
+            <option value="blocked">Blocked</option>
+
+        </select>
+
+        <button class="btn primary"
+    type="button"
+    onclick="exportAdminUsersCSV()">
+    ⬇ Export Users CSV
+</button>
+
+<span id="adminUserCount"
+    class="admin-status">
+    Users: —
+</span>
+
+    </div>
+
+    <div id="adminUsersList">
+        <div class="empty">
+            Loading users...
+        </div>
+    </div>
+
+    <div id="adminUserDetails"
+        style="margin-top:18px">
+    </div>
+
+    <p id="adminUsersMessage"
+        class="admin-refresh-note"></p>
+    <!-- STEP 6.7: ADMIN SECURITY AUDIT LOG -->
+<div class="panel" style="margin-top:22px">
+    <div class="admin-toolbar">
+        <div>
+            <h2>🔐 Admin Security &amp; Audit Log</h2>
+            <span class="admin-refresh-note">
+                Track admin actions on user accounts
+            </span>
+        </div>
+        <button class="btn outline" onclick="loadAdminAuditLogs()">
+            ↻ Refresh Logs
+        </button>
+    </div>
+    <!-- ADVANCED SECURITY ACTION SUMMARY -->
+
+<div id="adminAuditSummary"
+     style="display:grid;
+     grid-template-columns:repeat(2,1fr);
+     gap:12px;
+     margin:18px 0;">
+
+    <div class="admin-stat-card">
+        <h2 id="auditRoleChanges">0</h2>
+        <strong>Role Changes</strong>
+    </div>
+
+    <div class="admin-stat-card">
+        <h2 id="auditBlocked">0</h2>
+        <strong>Users Blocked</strong>
+    </div>
+
+    <div class="admin-stat-card">
+        <h2 id="auditUnblocked">0</h2>
+        <strong>Users Unblocked</strong>
+    </div>
+
+    <div class="admin-stat-card">
+        <h2 id="auditRideDeleted">0</h2>
+        <strong>Rides Deleted</strong>
+    </div>
+
+</div>
+    <!-- STEP 6.8: AUDIT SEARCH AND FILTER -->
+<div class="admin-booking-tools">
+
+    <input
+        type="search"
+        id="adminAuditSearch"
+        placeholder="Search Admin Email or User Email"
+        oninput="filterAdminAuditLogs()">
+    <input
+    type="date"
+    id="adminAuditFromDate"
+    aria-label="Date From"
+    onchange="filterAdminAuditLogs()">
+
+<input
+    type="date"
+    id="adminAuditToDate"
+    aria-label="Date To"
+    onchange="filterAdminAuditLogs()">
+
+    <select
+        id="adminAuditFilter"
+        onchange="filterAdminAuditLogs()">
+
+        <option value="all">All Actions</option>
+        <option value="user_role_changed">Role Changed</option>
+        <option value="user_blocked">User Blocked</option>
+        <option value="user_unblocked">User Unblocked</option>
+        <option value="ride_deleted">Ride Deleted</option>
+
+    </select>
+
+    <button
+        class="btn primary"
+        onclick="exportAdminAuditLogs()">
+        Download CSV
+    </button>
+
+</div>
+
+    <div id="adminAuditLogs">
+        <div class="empty">Tap Refresh Logs to load audit history.</div>
+    </div>
+
+    <p id="adminAuditMessage" class="admin-refresh-note"></p>
+</div>
+
+</div>
+</div>
+<!-- DRIVER VERIFICATION MANAGEMENT -->
+<div id="adminView-verification" class="admin-view">
+
+    <div class="panel">
+
+        <h2>🪪 Driver Verification Management</h2>
+
+        <button class="btn primary"
+                onclick="loadAdminVerifications()">
+            ↻ Refresh Verification Requests
+        </button>
+
+        <div id="adminVerificationMessage"
+             style="margin:15px 0;">
+            Click Refresh to load requests.
+        </div>
+
+        <div id="adminVerificationList">
+            No verification requests loaded.
+        </div>
+
+    </div>
+
+</div>
+<div id="adminView-settings"
+class="admin-view">
+
+<div class="panel">
+
+<h2>⚙️ Admin Account</h2>
+
+<p id="adminEmail"></p>
+
+<button class="btn outline"
+onclick="closeAdminDashboard()">
+Close Admin Panel
+</button>
+
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+</main><div class="toast" id="toast"></div><footer>
+    RideMitra · Travel Together, Save Together.
+</footer>
+<script>
+const SUPABASE_URL="https://kokxrkrwdsogdtookepb.supabase.co";
+const SUPABASE_KEY="sb_publishable_KraLjOOY3GBGeNJwbo-vFQ_njFkMSTS";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+let currentRole=null;
+let isRideMitraAdmin=false;
+let rideMitraAdminRides=[];
+function showToast(message){
+ const toast=document.getElementById("toast");
+ if(!toast)return;
+ toast.textContent=message;toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),3500);
 }
-
-
-// =================================
-// INITIALIZE DASHBOARD
-// =================================
-
-async function initializeDashboard() {
-
-    const authorized = await verifyAdmin();
-
-    if(authorized) {
-
-        await loadStats();
-
-    }
-
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
 }
-
-
-// =================================
-// REFRESH BUTTON
-// =================================
-
-document.getElementById("refreshBtn")
-.addEventListener("click",async function() {
-
-    const authorized = await verifyAdmin();
-
-    if(authorized) {
-
-        await loadStats();
-
-    }
-
-});
-
-
-// =================================
-// LOGOUT
-// =================================
-
-document.getElementById("logoutBtn")
-.addEventListener("click",async function() {
-
-    await supabaseClient.auth.signOut();
-
-    window.location.href = "index.html";
-
-});
-
-
-// START
-
-initializeDashboard();
-
-
+function formatDate(value){
+ if(!value)return "Date not available";
+ const date=new Date(value);
+ if(isNaN(date.getTime()))return escapeHTML(value);
+ return date.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+}
 function toggleAdminOverviewMenu(button){
- const menu=document.getElementById("rmSiteLinks");
- if(!menu)return;
- const open=menu.classList.toggle("open");
- button.setAttribute("aria-expanded",String(open));
+ const menu=document.getElementById("rmSiteLinks");if(!menu)return;
+ const open=menu.classList.toggle("open");button.setAttribute("aria-expanded",String(open));
 }
 function closeAdminOverviewMenu(){
  const menu=document.getElementById("rmSiteLinks");
  const button=document.querySelector(".rm-site-menu-toggle");
- if(menu)menu.classList.remove("open");
- if(button)button.setAttribute("aria-expanded","false");
+ if(menu)menu.classList.remove("open");if(button)button.setAttribute("aria-expanded","false");
 }
-document.addEventListener("click",function(event){
- const menu=document.getElementById("rmSiteLinks");
- const button=document.querySelector(".rm-site-menu-toggle");
- if(menu&&button&&!menu.contains(event.target)&&!button.contains(event.target)){
-  menu.classList.remove("open");button.setAttribute("aria-expanded","false");
- }
+document.addEventListener("click",event=>{
+ const menu=document.getElementById("rmSiteLinks"),button=document.querySelector(".rm-site-menu-toggle");
+ if(menu&&button&&!menu.contains(event.target)&&!button.contains(event.target)){menu.classList.remove("open");button.setAttribute("aria-expanded","false");}
+});
+async function loadAdminVerifications() {
+
+    const box = document.getElementById("adminVerificationList");
+    const message = document.getElementById("adminVerificationMessage");
+
+    if (!currentUser || !isRideMitraAdmin) {
+        message.textContent = "Admin access required.";
+        return;
+    }
+
+    box.innerHTML = "Loading verification requests...";
+    message.textContent = "";
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "driver-verification-admin",
+            {
+                body: { action: "list" }
+            }
+        );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        const records = data.verifications || [];
+
+        if (!records.length) {
+            box.innerHTML = "<p>No verification requests found.</p>";
+            message.textContent = "Total requests: 0";
+            return;
+        }
+
+        box.innerHTML = records.map(record => `
+            <div class="panel" style="margin:15px 0;padding:15px;">
+                <h3>Driver Verification #${Number(record.id)}</h3>
+
+                <p><b>User ID:</b> ${record.user_id}</p>
+                <p><b>Status:</b> ${record.status.toUpperCase()}</p>
+                <p><b>Submitted:</b> ${new Date(record.created_at).toLocaleString()}</p>
+
+                <button class="btn outline"
+                    onclick="openAdminVerificationDoc(${Number(record.id)},'license')">
+                    View Driving Licence
+                </button>
+
+                <button class="btn outline"
+                    onclick="openAdminVerificationDoc(${Number(record.id)},'rc')">
+                    View Vehicle RC
+                </button>
+
+                ${record.status === "pending" ? `
+                    <div style="margin-top:15px;">
+                        <button class="btn primary"
+                            onclick="reviewAdminVerification(${Number(record.id)},'verified')">
+                            Approve
+                        </button>
+
+                        <button class="btn outline"
+                            onclick="reviewAdminVerification(${Number(record.id)},'rejected')">
+                            Reject
+                        </button>
+                    </div>
+                ` : ""}
+
+                ${record.admin_note ? `<p><b>Admin Note:</b> ${record.admin_note}</p>` : ""}
+            </div>
+        `).join("");
+
+        message.textContent = "Total requests: " + records.length;
+
+    } catch (error) {
+        console.error(error);
+        box.innerHTML = "Unable to load verification requests.";
+        message.textContent = error.message;
+    }
+}
+
+
+// OPEN PRIVATE DOCUMENT
+async function openAdminVerificationDoc(id, type) {
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "driver-verification-admin",
+            {
+                body: {
+                    action: "document_url",
+                    verification_id: Number(id),
+                    document_type: type
+                }
+            }
+        );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        if (!data.signed_url) {
+            throw new Error("Document link not available.");
+        }
+
+        window.open(data.signed_url, "_blank");
+
+    } catch (error) {
+        console.error(error);
+        showToast("Document error: " + error.message);
+    }
+}
+
+
+// APPROVE OR REJECT DRIVER
+async function reviewAdminVerification(id, status) {
+
+    let note = "";
+
+    if (status === "rejected") {
+        note = prompt("Enter rejection reason:");
+        if (note === null) return;
+
+        if (!note.trim()) {
+            showToast("Rejection reason is required.");
+            return;
+        }
+    } else {
+        if (!confirm("Approve this Driver verification?")) return;
+    }
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "driver-verification-admin",
+            {
+                body: {
+                    action: "review",
+                    verification_id: Number(id),
+                    status: status,
+                    admin_note: note
+                }
+            }
+        );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        showToast("Driver verification " + status.toUpperCase() + " successfully.");
+
+        await loadAdminVerifications();
+
+    } catch (error) {
+        console.error(error);
+        showToast("Review failed: " + error.message);
+    }
+    }
+  // =====================================
+// ADMIN DASHBOARD TAB NAVIGATION
+// =====================================
+
+function showAdminTab(tab, button) {
+
+    if (!currentUser || !isRideMitraAdmin) {
+        showToast("Admin access required.");
+        return;
+    }
+
+    document.querySelectorAll(
+        "#adminSection .admin-tab"
+    ).forEach(btn => btn.classList.remove("active"));
+
+    document.querySelectorAll(
+        "#adminSection .admin-view"
+    ).forEach(view => view.classList.remove("active"));
+
+    button.classList.add("active");
+
+    const section = document.getElementById(
+        "adminView-" + tab
+    );
+
+    if (section) {
+        section.classList.add("active");
+    }
+
+    if (tab === "rides") {
+        loadAdminRides();
+    }
+    if (tab === "bookings") {
+    loadAdminBookings();
+    }
+    if (tab === "users") {
+    loadAdminUsers();
+    }
+    if (tab === "verification") {
+    loadAdminVerifications();
+}
+}
+
+
+// =====================================
+// ADMIN RIDE MANAGEMENT
+// =====================================
+
+async function loadAdminRides() {
+
+    const box = document.getElementById(
+        "adminRidesList"
+    );
+
+    if (!currentUser || !isRideMitraAdmin) {
+        box.innerHTML = "Admin access required.";
+        return;
+    }
+
+    box.innerHTML = "Loading rides...";
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("rides")
+            .select("*")
+            .order("created_at", {
+                ascending: false
+            })
+            .limit(50);
+
+        if (error) throw error;
+        rideMitraAdminRides = data || [];
+
+        if (!data || data.length === 0) {
+            box.innerHTML =
+                '<div class="empty">No rides found.</div>';
+            return;
+        }
+
+        box.innerHTML = `
+        <div class="admin-table-wrap">
+        <table class="admin-table">
+
+        <thead>
+        <tr>
+            <th>Route</th>
+            <th>Driver</th>
+            <th>Date</th>
+            <th>Seats</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        ${data.map(ride => `
+
+        <tr>
+
+            <td>
+                ${escapeHTML(ride.from_city)}
+                →
+                ${escapeHTML(ride.to_city)}
+            </td>
+
+            <td>
+                ${escapeHTML(ride.driver_name)}
+            </td>
+
+            <td>
+                ${escapeHTML(formatDate(ride.ride_date))}
+            </td>
+
+            <td>
+                ${Number(ride.seats_available || 0)}
+            </td>
+
+            <td>
+                ₹${Number(ride.price_per_seat || 0)}
+            </td>
+<td>
+    <button class="btn outline"
+        type="button"
+        onclick="deleteAdminRide(${Number(ride.id)})"
+        Delete Ride
+    </button>
+</td>
+        </tr>
+
+        `).join("")}
+
+        </tbody>
+
+        </table>
+        </div>
+        `;
+
+    } catch(error) {
+
+        console.error(error);
+
+        box.innerHTML = `
+        <div class="empty">
+            Unable to load rides.
+            <br>
+            ${escapeHTML(error.message)}
+        </div>
+        `;
+
+    }
+
+}  
+// =====================================
+// ADMIN BOOKING MANAGEMENT
+// =====================================
+
+async function loadAdminBookings() {
+
+    const box = document.getElementById(
+        "adminBookingsTable"
+    );
+
+    if (!currentUser || !isRideMitraAdmin) {
+        box.innerHTML = "Admin access required.";
+        return;
+    }
+
+    box.innerHTML = "Loading bookings...";
+
+    try {
+
+        const {data, error} =
+            await supabaseClient.rpc(
+                "admin_list_bookings"
+            );
+
+        if (error) throw error;
+
+        const bookings = Array.isArray(data) ? data : [];
+
+        if (!bookings.length) {
+            box.innerHTML =
+                '<div class="empty">No bookings found.</div>';
+            return;
+        }
+
+        box.innerHTML = `
+        <div class="admin-booking-table-wrap">
+        <table class="admin-booking-table">
+
+        <thead>
+<tr>
+    <th>ID</th>
+    <th>Passenger</th>
+    <th>Phone</th>
+    <th>Route</th>
+    <th>Driver</th>
+    <th>Travel Date</th>
+    <th>Seats</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+        </thead>
+
+        <tbody>
+
+        ${bookings.map(b => {
+
+            const status = String(
+                b.status || "pending"
+            ).toLowerCase();
+
+            const action = status === "pending"
+            ? `
+                <button class="btn primary"
+                onclick="adminProcessBooking(${Number(b.id)},'accepted')">
+                Approve
+                </button>
+
+                <button class="btn outline"
+                onclick="adminProcessBooking(${Number(b.id)},'rejected')">
+                Reject
+                </button>
+            `
+            : status;
+
+            return `
+            <tr data-travel-date="${escapeHTML(String(b.ride_date || "").slice(0,10))}">
+    <td>#${Number(b.id)}</td>
+    <td>${escapeHTML(b.passenger_name || "")}</td>
+    <td>${escapeHTML(b.passenger_phone || "")}</td>
+    <td>
+        ${escapeHTML(b.from_city || "")}
+        →
+        ${escapeHTML(b.to_city || "")}
+    </td>
+    <td>${escapeHTML(b.driver_name || "")}</td>
+    <td>${escapeHTML(b.ride_date ? new Date(b.ride_date).toLocaleDateString("en-IN") : "—")}</td>
+    <td>${Number(b.seats_requested || 1)}</td>
+    <td>${escapeHTML(status)}</td>
+    <td>${action}</td>
+</tr>
+            `;
+
+        }).join("")}
+
+        </tbody>
+        </table>
+        </div>
+        `;
+        // Refresh booking search, status filter and count
+        filterAdminBookings();
+    } catch(error) {
+
+        console.error(error);
+
+        box.innerHTML =
+        "Booking Error: " + escapeHTML(error.message);
+
+    }
+}
+
+// =====================================
+// ADMIN BOOKING SEARCH AND FILTER
+// =====================================
+function filterAdminBookings() {
+
+    const search = (
+        document.getElementById("adminBookingSearch")?.value || ""
+    ).toLowerCase().trim();
+
+    const selectedStatus = (
+        document.getElementById("adminBookingStatusFilter")?.value || "all"
+    ).toLowerCase();
+
+    const dateFrom =
+        document.getElementById("adminBookingDateFrom")?.value || "";
+
+    const dateTo =
+        document.getElementById("adminBookingDateTo")?.value || "";
+
+    const countBox = document.getElementById("adminBookingCount");
+
+    const table = document.querySelector("#adminBookingsTable tbody");
+
+    if (!table) {
+        if (countBox) countBox.textContent = "Bookings: 0";
+        return;
+    }
+
+    const rows = Array.from(table.querySelectorAll("tr"));
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+
+        const rowText = row.innerText.toLowerCase();
+        const rowStatus = row.cells[7]?.innerText.toLowerCase().trim() || "";
+        const travelDate = row.dataset.travelDate || "";
+
+        const matchesSearch = rowText.includes(search);
+
+        const matchesStatus =
+            selectedStatus === "all" || rowStatus === selectedStatus;
+
+        const matchesFrom =
+            !dateFrom || (travelDate && travelDate >= dateFrom);
+
+        const matchesTo =
+            !dateTo || (travelDate && travelDate <= dateTo);
+
+        const show =
+            matchesSearch &&
+            matchesStatus &&
+            matchesFrom &&
+            matchesTo;
+
+        row.style.display = show ? "" : "none";
+
+        if (show) visibleCount++;
+
+    });
+
+    if (countBox) {
+        countBox.textContent =
+            "Bookings: " + visibleCount + " / " + rows.length;
+    }
+}
+    // =====================================
+// ADMIN BOOKINGS CSV EXPORT
+// =====================================
+
+function exportAdminBookingsCSV() {
+
+    const table = document.querySelector("#adminBookingsTable table");
+
+    if (!table) {
+        alert("Please refresh bookings first.");
+        return;
+    }
+
+    const headers = Array.from(
+        table.querySelectorAll("thead th")
+    ).slice(0, -1).map(th => th.innerText.trim());
+
+    const rows = Array.from(
+        table.querySelectorAll("tbody tr")
+    ).filter(row => row.style.display !== "none");
+
+    if (!rows.length) {
+        alert("No bookings available to export.");
+        return;
+    }
+
+    const csvData = [
+        headers,
+        ...rows.map(row =>
+            Array.from(row.cells)
+                .slice(0, -1)
+                .map(cell => {
+                    let value = cell.innerText.trim();
+
+                    if (/^[=+\-@]/.test(value)) {
+                        value = "'" + value;
+                    }
+
+                    return '"' + value.replace(/"/g, '""') + '"';
+                })
+        )
+    ];
+
+    const csvContent =
+        "\uFEFF" +
+        csvData.map(row => row.join(",")).join("\r\n");
+
+    const blob = new Blob(
+        [csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download =
+        "RideMitra_Bookings_" +
+        new Date().toISOString().slice(0, 10) +
+        ".csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    showToast(
+        rows.length + " bookings exported successfully."
+    );
+}
+// =====================================
+// APPROVE / REJECT BOOKING
+// =====================================
+
+async function adminProcessBooking(id, status) {
+
+    if (!currentUser || !isRideMitraAdmin) {
+        showToast("Admin access required.");
+        return;
+    }
+
+    if (!confirm(
+        "Are you sure you want to " + status + " booking?"
+    )) return;
+
+    try {
+
+        const {data, error} =
+            await supabaseClient.rpc(
+                "admin_process_booking",
+{
+    p_booking_id: id,
+    p_action: (
+        status === "accepted" || status === "accept"
+    ) ? "accept" : "reject"
+}
+            );
+
+        if (error) throw error;
+
+        showToast(data);
+
+        await loadAdminBookings();
+
+        await loadAdminStats();
+
+    } catch(error) {
+
+        console.error(error);
+        showToast(error.message);
+
+    }
+}
+// =====================================
+// 31. OPEN ADMIN DASHBOARD
+// =====================================
+
+async function openAdminDashboard() {
+
+    showToast("Opening Admin Dashboard...");
+    
+
+    try {
+
+        if (!currentUser) {
+            showToast("Please login first.");
+            openLogin();
+            return;
+        }
+
+        const authorized = await checkAdminAccess();
+
+        if (!authorized) {
+            showToast("Unauthorized Admin Access!");
+            return;
+        }
+
+        const adminSection =
+            document.getElementById("adminSection");
+
+        const adminEmail =
+            document.getElementById("adminEmail");
+
+        if (!adminSection) {
+            throw new Error("Admin section not found.");
+        }
+
+        adminSection.style.display = "block";
+
+        if (adminEmail) {
+            adminEmail.textContent = currentUser.email;
+        }
+
+        adminSection.scrollIntoView({
+            behavior: "smooth"
+        });
+
+        showToast("Admin Dashboard opened!");
+
+        await loadAdminStats();
+
+    } catch (error) {
+
+        console.error("Admin Dashboard Error:", error);
+
+        showToast(
+            "Admin Error: " + error.message
+        );
+
+    }
+}
+
+// =====================================
+// 32. LOAD ADMIN STATISTICS
+// =====================================
+
+async function loadAdminStats() {
+
+    if (!currentUser || !isRideMitraAdmin) {
+        showToast("Admin access required.");
+        return;
+    }
+
+    const box = document.getElementById("adminStats");
+
+    box.innerHTML = `
+        <div class="empty">Loading statistics...</div>
+    `;
+
+    try {
+
+        const {data,error} = await supabaseClient
+            .rpc("get_admin_stats");
+
+        if (error) throw error;
+
+        const stats = [
+            ["Total Users",data.total_users,"👥"],
+            ["Drivers",data.total_drivers,"🚗"],
+            ["Passengers",data.total_passengers,"🧍"],
+            ["Total Rides",data.total_rides,"🛣️"],
+            ["Total Bookings",data.total_bookings,"📋"],
+            ["Pending",data.pending_bookings,"⏳"],
+["Accepted",data.accepted_bookings,"✅"],
+["Completed Trips",data.completed_bookings,"🏁"],
+["Rejected",data.rejected_bookings,"❌"]
+        ];
+
+        box.innerHTML = stats.map(item => `
+
+            <div class="ride-card" style="text-align:center">
+
+                <div style="font-size:32px">${item[2]}</div>
+
+                <h2 style="color:var(--green)">
+                    ${Number(item[1] || 0)}
+                </h2>
+
+                <strong>${item[0]}</strong>
+
+            </div>
+
+        `).join("");
+
+        showToast("Admin statistics updated.");
+        await loadAdminDashboardReports();
+
+    } catch(error) {
+
+        console.error("Admin statistics error:",error);
+
+        box.innerHTML = `
+            <div class="empty">
+                <h3>Unable to load statistics</h3>
+                <p>${escapeHTML(error.message)}</p>
+            </div>
+        `;
+
+    }
+}
+    // =====================================
+// STEP 6.6: ADMIN USER MANAGEMENT
+// =====================================
+
+let rideMitraAdminUsers = [];
+
+
+// LOAD USERS
+async function loadAdminUsers() {
+
+    const box = document.getElementById(
+        "adminUsersList"
+    );
+
+    if (!currentUser || !isRideMitraAdmin) {
+        showToast("Admin access required.");
+        return;
+    }
+
+    box.innerHTML = "Loading users...";
+
+    try {
+
+        const {data,error} =
+            await supabaseClient.functions.invoke(
+                "admin-user-management",
+                {
+                    body: {
+                        action: "list_users"
+                    }
+                }
+            );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        rideMitraAdminUsers = data.users || [];
+
+        filterAdminUsers();
+
+        document.getElementById(
+            "adminUsersMessage"
+        ).textContent =
+            "Loaded " + rideMitraAdminUsers.length + " users.";
+
+    } catch(error) {
+
+        console.error(error);
+
+        box.innerHTML =
+            '<div class="empty">Unable to load users: ' +
+            escapeHTML(error.message) + '</div>';
+
+    }
+}
+
+
+// SEARCH AND FILTER
+function filterAdminUsers() {
+
+    const search = (
+        document.getElementById("adminUserSearch")?.value || ""
+    ).toLowerCase().trim();
+
+    const role = (
+        document.getElementById("adminUserRoleFilter")?.value || "all"
+    );
+
+    const status = (
+        document.getElementById("adminUserStatusFilter")?.value || "all"
+    );
+
+    const filtered = rideMitraAdminUsers.filter(user => {
+
+        const text = [
+            user.email,
+            user.phone,
+            user.id,
+            user.role
+        ].join(" ").toLowerCase();
+
+        const userRole = user.is_admin
+            ? "admin"
+            : (user.role || "unassigned").toLowerCase();
+
+        const blocked = user.banned_until &&
+            new Date(user.banned_until).getTime() > Date.now();
+
+        return text.includes(search) &&
+            (role === "all" || role === userRole) &&
+            (status === "all" ||
+                (status === "blocked" ? blocked : !blocked));
+
+    });
+
+    renderAdminUsers(filtered);
+
+}
+
+
+// DISPLAY USERS
+function renderAdminUsers(users) {
+
+    const box = document.getElementById(
+        "adminUsersList"
+    );
+
+    const count = document.getElementById(
+        "adminUserCount"
+    );
+
+    if (!box) return;
+
+    if (count) {
+        count.textContent =
+            "Users: " + users.length + " / " +
+            rideMitraAdminUsers.length;
+    }
+
+    if (!users.length) {
+        box.innerHTML =
+            '<div class="empty">No users found.</div>';
+        return;
+    }
+
+    box.innerHTML = `
+        <div class="admin-table-wrap">
+
+        <table class="admin-table">
+
+        <thead>
+        <tr>
+            <th>User</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        ${users.map(user => {
+
+            const blocked = user.banned_until &&
+                new Date(user.banned_until).getTime() > Date.now();
+
+            const role = user.is_admin
+                ? "Admin"
+                : (user.role || "Unassigned");
+
+            return `
+                <tr>
+
+                    <td>
+                        <strong>
+                            ${escapeHTML(user.email || "No Email")}
+                        </strong>
+                        <br>
+                        ${escapeHTML(user.phone || "")}
+                        <br>
+                        <small>
+                            Rides: ${Number(user.total_rides || 0)}
+                            | Bookings: ${Number(user.total_bookings || 0)}
+                        </small>
+                    </td>
+
+                    <td>${escapeHTML(role)}</td>
+
+                    <td>
+                        ${user.is_admin
+                            ? "Protected Admin"
+                            : blocked ? "Blocked" : "Active"}
+                    </td>
+
+                    <td>
+                        <button class="btn outline"
+                            onclick='viewAdminUser(${JSON.stringify(user.id)})'>
+                            View
+                        </button>
+
+                        ${user.is_admin ? "" : `
+    <select id="role-${user.id}" class="btn outline">
+        <option value="driver"
+            ${user.role === "driver" ? "selected" : ""}>
+            Driver
+        </option>
+        <option value="passenger"
+            ${user.role === "passenger" ? "selected" : ""}>
+            Passenger
+        </option>
+    </select>
+
+    <button class="btn primary"
+        onclick='updateAdminUserRole(
+            ${JSON.stringify(user.id)}
+        )'>
+        Save Role
+    </button>
+
+    <button class="btn outline"
+        onclick='toggleAdminUserBan(
+            ${JSON.stringify(user.id)},
+            ${blocked ? "false" : "true"}
+        )'>
+        ${blocked ? "Unblock" : "Block"}
+    </button>
+`}
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("")}
+
+        </tbody>
+        </table>
+        </div>
+    `;
+}
+
+// EXPORT USER LIST AS CSV
+function exportAdminUsersCSV() {
+
+    const users = Array.isArray(rideMitraAdminUsers)
+        ? rideMitraAdminUsers
+        : [];
+
+    if (!users.length) {
+        showToast("No users loaded. Refresh Users first.");
+        return;
+    }
+
+    const headers = [
+        "User ID",
+        "Email",
+        "Phone",
+        "Role",
+        "Status",
+        "Admin",
+        "Total Rides",
+        "Total Bookings",
+        "Created At",
+        "Last Sign In"
+    ];
+
+    const csvCell = value => {
+        const text = String(value ?? "");
+        return '"' + text.replace(/"/g, '""') + '"';
+    };
+
+    const rows = users.map(user => {
+
+        const blocked = user.banned_until &&
+            new Date(user.banned_until).getTime() > Date.now();
+
+        return [
+            user.id,
+            user.email,
+            user.phone,
+            user.is_admin ? "admin" : (user.role || "unassigned"),
+            user.is_admin ? "protected admin" :
+                (blocked ? "blocked" : "active"),
+            user.is_admin ? "Yes" : "No",
+            Number(user.total_rides || 0),
+            Number(user.total_bookings || 0),
+            user.created_at,
+            user.last_sign_in_at
+        ];
+    });
+
+    const csv = "\uFEFF" + [headers, ...rows]
+        .map(row => row.map(csvCell).join(","))
+        .join("\r\n");
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+
+    link.download = "ridemitra-users-" +
+        new Date().toISOString().slice(0, 10) + ".csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    showToast("User CSV exported successfully.");
+}
+// USER PROFILE
+function viewAdminUser(userId) {
+
+    const user = rideMitraAdminUsers.find(
+        item => item.id === userId
+    );
+
+    const box = document.getElementById(
+        "adminUserDetails"
+    );
+
+    if (!user || !box) return;
+
+    const blocked = user.banned_until &&
+        new Date(user.banned_until).getTime() > Date.now();
+
+    box.innerHTML = `
+
+        <div class="panel" style="background:#f4f9f7">
+
+            <h3>👤 User Profile</h3>
+
+            <p>Email: ${escapeHTML(user.email || "N/A")}</p>
+
+            <p>Phone: ${escapeHTML(user.phone || "N/A")}</p>
+
+            <p>User ID: ${escapeHTML(user.id)}</p>
+
+            <p>Role: ${escapeHTML(user.is_admin ? "Admin" : user.role || "Unassigned")}</p>
+
+            <p>Total Rides: ${Number(user.total_rides || 0)}</p>
+
+            <p>Total Bookings: ${Number(user.total_bookings || 0)}</p>
+
+            <p>Created: ${escapeHTML(formatDate(user.created_at))}</p>
+
+            <p>Last Login: ${escapeHTML(formatDate(user.last_sign_in_at))}</p>
+
+            <p>Status: ${user.is_admin ? "Protected Admin" : blocked ? "Blocked" : "Active"}</p>
+
+            <button class="btn primary"
+                onclick='loadAdminUserActivity(${JSON.stringify(user.id)})'>
+                View Booking History
+            </button>
+
+        </div>
+    `;
+
+}
+
+
+// USER BOOKING HISTORY
+async function loadAdminUserActivity(userId) {
+
+    const box = document.getElementById(
+        "adminUserDetails"
+    );
+
+    box.insertAdjacentHTML(
+        "beforeend",
+        '<div id="adminUserActivityLoading">Loading activity...</div>'
+    );
+
+    try {
+
+        const {data,error} =
+            await supabaseClient.functions.invoke(
+                "admin-user-management",
+                {
+                    body: {
+                        action: "user_activity",
+                        user_id: userId
+                    }
+                }
+            );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        document.getElementById(
+            "adminUserActivityLoading"
+        )?.remove();
+
+        const rows = data.bookings || [];
+
+        const content = rows.length ? rows.map(b => `
+            <div style="
+                padding:12px;
+                margin:10px 0;
+                background:#f4f9f7;
+                border-radius:10px;
+            ">
+                <strong>Booking #${Number(b.id)}</strong>
+                <p>${escapeHTML(b.from_city || "")}
+                    → ${escapeHTML(b.to_city || "")}</p>
+                <p>Passenger: ${escapeHTML(b.passenger_name || "Passenger")}</p>
+                <p>Status: ${escapeHTML(b.status || "pending")}</p>
+                <p>Date: ${escapeHTML(formatDate(b.created_at))}</p>
+            </div>
+        `).join("") :
+        '<div class="empty">No booking history found.</div>';
+
+        box.insertAdjacentHTML(
+            "beforeend",
+            '<h3>📋 Booking History (' + rows.length + ')</h3>' +
+            content
+        );
+
+    } catch(error) {
+
+        showToast(error.message);
+
+    }
+
+}
+
+// STEP 6.6: UPDATE USER ROLE
+async function updateAdminUserRole(userId) {
+
+    if (!currentUser || !isRideMitraAdmin) {
+        showToast("Admin access required.");
+        return;
+    }
+
+    const select = document.getElementById(
+        "role-" + userId
+    );
+
+    if (!select) return;
+
+    const role = select.value;
+
+    if (!["driver", "passenger"].includes(role)) {
+        showToast("Invalid role selected.");
+        return;
+    }
+
+    if (!confirm("Change this user's role to " + role + "?")) {
+        return;
+    }
+
+    try {
+        const { data, error } =
+            await supabaseClient.functions.invoke(
+                "admin-user-management",
+                {
+                    body: {
+                        action: "set_role",
+                        user_id: userId,
+                        role: role
+                    }
+                }
+            );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        showToast("User role updated successfully.");
+
+        await loadAdminUsers();
+
+    } catch (error) {
+        console.error(error);
+        showToast(error.message);
+    }
+}
+// BLOCK / UNBLOCK USER
+async function toggleAdminUserBan(userId, blocked) {
+
+    if (!currentUser || !isRideMitraAdmin) {
+        showToast("Admin access required.");
+        return;
+    }
+
+    const action = blocked ? "block" : "unblock";
+
+    if (!confirm("Are you sure you want to " + action + " this user?")) {
+        return;
+    }
+
+    try {
+
+        const {data,error} =
+            await supabaseClient.functions.invoke(
+                "admin-user-management",
+                {
+                    body: {
+                        action: "set_ban",
+                        user_id: userId,
+                        blocked: blocked
+                    }
+                }
+            );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        showToast(
+            blocked
+                ? "User blocked successfully."
+                : "User unblocked successfully."
+        );
+
+        await loadAdminUsers();
+
+    } catch(error) {
+
+        console.error(error);
+        showToast(error.message);
+
+    }
+
+}
+    // STEP 6.7: ADMIN AUDIT LOG
+// =====================================
+// STEP 6.7: ADMIN SECURITY AUDIT LOG
+// =====================================
+
+async function loadAdminAuditLogs() {
+
+    const box = document.getElementById("adminAuditLogs");
+    const message = document.getElementById("adminAuditMessage");
+
+    if (!box || !message) {
+        console.error("Audit log HTML elements missing.");
+        return;
+    }
+
+    if (!currentUser || !isRideMitraAdmin) {
+        showToast("Admin access required.");
+        return;
+    }
+
+    box.innerHTML =
+        '<div class="empty">Loading audit logs...</div>';
+
+    message.textContent = "";
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.functions.invoke(
+                "admin-user-management",
+                {
+                    body: {
+                        action: "list_audit_logs",
+                        limit: 100
+                    }
+                }
+            );
+
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+
+        const logs = Array.isArray(data.logs)
+            ? data.logs
+            : [];
+        rideMitraAuditLogs = logs;
+        updateAdminAuditSummary(logs);
+
+        if (logs.length === 0) {
+
+            box.innerHTML =
+                '<div class="empty">No admin activity recorded yet.</div>';
+
+            message.textContent = "Audit records: 0";
+            return;
+        }
+
+        const labels = {
+    user_role_changed: "Role Changed",
+    user_blocked: "User Blocked",
+    user_unblocked: "User Unblocked",
+    ride_deleted: "Ride Deleted"
+};
+
+        box.innerHTML = logs.map(log => {
+
+            const oldValue = log.old_value || {};
+            const newValue = log.new_value || {};
+
+            let changeText = "Admin activity recorded.";
+
+            if (log.action === "user_role_changed") {
+
+                changeText =
+                    "Role: " +
+                    (oldValue.role || "unassigned") +
+                    " → " +
+                    (newValue.role || "unknown");
+
+            } else if (log.action === "user_blocked") {
+
+                changeText = "Account blocked";
+
+            } else if (log.action === "user_unblocked") {
+
+    changeText = "Account unblocked";
+
+} else if (log.action === "ride_deleted") {
+
+    const ride = oldValue;
+
+    changeText =
+        "Ride #" + Number(ride.ride_id || 0) + ": " +
+        (ride.from_city || "—") + " → " +
+        (ride.to_city || "—") +
+        " | Driver: " + (ride.driver_name || "—");
+
+            }
+
+            return `
+                <div class="ride-card"
+                     style="margin:12px 0;padding:16px">
+
+                    <h3>
+                        ${escapeHTML(
+                            labels[log.action] || log.action
+                        )}
+                    </h3>
+
+                    <p>
+                        <b>Admin:</b>
+                        ${escapeHTML(log.admin_email || "Admin")}
+                    </p>
+
+                    <p>
+                        <b>Target:</b>
+                        ${escapeHTML(
+                            log.target_email ||
+                            log.target_user_id ||
+                            "Unknown"
+                        )}
+                    </p>
+
+                    <p>${escapeHTML(changeText)}</p>
+
+                    <small>
+                        ${escapeHTML(formatDate(log.created_at))}
+                    </small>
+
+                </div>
+            `;
+
+        }).join("");
+
+        message.textContent =
+            "Showing " + logs.length +
+            " latest audit records.";
+filterAdminAuditLogs();
+    }catch (error) {
+
+        console.error("Audit log error:", error);
+
+        box.innerHTML =
+            '<div class="empty">Unable to load audit logs: ' +
+            escapeHTML(error.message) +
+            '</div>';
+
+        message.textContent = "Audit log loading failed.";
+
+    }
+    
+}
+  // =====================================
+// STEP 6.8: AUDIT SEARCH, FILTER & CSV
+// =====================================
+
+let rideMitraAuditLogs = [];
+function updateAdminAuditSummary(logs) {
+
+    const counts = {
+        user_role_changed: 0,
+        user_blocked: 0,
+        user_unblocked: 0,
+        ride_deleted: 0
+    };
+
+    logs.forEach(log => {
+        if (counts[log.action] !== undefined) {
+            counts[log.action]++;
+        }
+    });
+
+    document.getElementById("auditRoleChanges").textContent =
+        counts.user_role_changed;
+
+    document.getElementById("auditBlocked").textContent =
+        counts.user_blocked;
+
+    document.getElementById("auditUnblocked").textContent =
+        counts.user_unblocked;
+
+    document.getElementById("auditRideDeleted").textContent =
+        counts.ride_deleted;
+}
+function filterAdminAuditLogs() {
+
+    const search =
+        (document.getElementById("adminAuditSearch")?.value || "")
+        .toLowerCase().trim();
+
+    const action =
+        document.getElementById("adminAuditFilter")?.value || "all";
+
+    const fromDate =
+        document.getElementById("adminAuditFromDate")?.value || "";
+
+    const toDate =
+        document.getElementById("adminAuditToDate")?.value || "";
+
+    const filtered = rideMitraAuditLogs.filter(log => {
+
+        const admin =
+            (log.admin_email || "").toLowerCase();
+
+        const target =
+            (log.target_email || "").toLowerCase();
+
+        const matchesSearch =
+            admin.includes(search) ||
+            target.includes(search);
+
+        const matchesAction =
+            action === "all" ||
+            log.action === action;
+
+        let logDate = "";
+
+        if (log.created_at) {
+            const parts = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Asia/Kolkata",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit"
+            }).formatToParts(new Date(log.created_at));
+
+            const get = type =>
+                parts.find(p => p.type === type)?.value || "";
+
+            logDate =
+                get("year") + "-" +
+                get("month") + "-" +
+                get("day");
+        }
+
+        const matchesFrom =
+            !fromDate || logDate >= fromDate;
+
+        const matchesTo =
+            !toDate || logDate <= toDate;
+
+        return matchesSearch &&
+               matchesAction &&
+               matchesFrom &&
+               matchesTo;
+    });
+
+    renderAdminAuditLogs(filtered);
+}
+function renderAdminAuditLogs(logs) {
+    const box = document.getElementById("adminAuditLogs");
+    const message = document.getElementById("adminAuditMessage");
+
+    if (!box || !message) return;
+
+    if (!logs.length) {
+        box.innerHTML =
+            '<div class="empty">No matching audit records found.</div>';
+        message.textContent = "Showing 0 records.";
+        return;
+    }
+
+    const labels = {
+    user_role_changed: "Role Changed",
+    user_blocked: "User Blocked",
+    user_unblocked: "User Unblocked",
+    ride_deleted: "Ride Deleted"
+};
+
+    box.innerHTML = logs.map(log => {
+
+        const oldValue = log.old_value || {};
+        const newValue = log.new_value || {};
+
+        let changeText = "Admin activity recorded.";
+
+        if (log.action === "user_role_changed") {
+            changeText =
+                "Role: " + (oldValue.role || "unassigned") +
+                " → " + (newValue.role || "unknown");
+        } else if (log.action === "user_blocked") {
+            changeText = "Account blocked";
+        } else if (log.action === "user_unblocked") {
+    changeText = "Account unblocked";
+} else if (log.action === "ride_deleted") {
+    const ride = oldValue;
+    changeText =
+        "Ride #" + Number(ride.ride_id || 0) + ": " +
+        (ride.from_city || "—") + " → " +
+        (ride.to_city || "—") +
+        " | Driver: " + (ride.driver_name || "—");
+        }
+
+        return `
+            <div class="ride-card" style="margin:12px 0;padding:16px">
+                <h3>${escapeHTML(labels[log.action] || log.action)}</h3>
+                <p><b>Admin:</b> ${escapeHTML(log.admin_email || "Admin")}</p>
+                <p><b>Target:</b> ${escapeHTML(log.target_email || log.target_user_id || "Unknown")}</p>
+                <p>${escapeHTML(changeText)}</p>
+                <small>${escapeHTML(formatDate(log.created_at))}</small>
+            </div>
+        `;
+    }).join("");
+
+    message.textContent = "Showing " + logs.length + " audit records.";
+}
+
+
+  function exportAdminAuditLogs() {
+
+const logs = Array.isArray(rideMitraAuditLogs)
+    ? rideMitraAuditLogs
+    : [];
+
+if (logs.length === 0) {
+    showToast("No audit records loaded. Refresh Logs first.");
+    return;
+}
+
+const headers = [
+    "Action",
+    "Admin Email",
+    "Target Email",
+    "Date & Time (IST)"
+];
+
+const escapeCSV = value =>
+    '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+const rows = logs.map(log => {
+
+    const date = log.created_at
+        ? new Date(log.created_at).toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        })
+        : "";
+
+    return [
+        log.action || "",
+        log.admin_email || "",
+        log.target_email || log.target_user_id || "",
+        date
+    ];
 });
 
+const csvContent = "\uFEFF" +
+    [headers, ...rows]
+        .map(row => row.map(escapeCSV).join(","))
+        .join("\r\n");
+
+const blob = new Blob(
+    [csvContent],
+    { type: "text/csv;charset=utf-8;" }
+);
+
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+
+link.href = url;
+link.download = "RideMitra_Audit_Logs_IST.csv";
+
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+
+setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+showToast("IST Audit CSV downloaded.");
+
+}
+// =====================================
+// STEP 6: ADVANCED DASHBOARD REPORTS
+// =====================================
+
+async function loadAdminDashboardReports() {
+
+    if (!currentUser || !isRideMitraAdmin) return;
+
+    const monthlyBox =
+        document.getElementById("adminMonthlyReport");
+
+    const revenueBox =
+        document.getElementById("adminRevenueSummary");
+
+    const activityBox =
+        document.getElementById("adminRecentActivity");
+const completedTripsBox =
+    document.getElementById("adminCompletedTrips");
+    try {
+
+        const { data, error } =
+            await supabaseClient.functions.invoke(
+                "admin-user-management",
+                {
+                    body: {
+                        action: "dashboard_reports"
+                    }
+                }
+            );
+
+        if (error) throw error;
+
+        if (data?.error) {
+            throw new Error(data.error);
+        }
+
+        // MONTHLY BOOKING REPORT
+
+        if (monthlyBox) {
+
+            monthlyBox.innerHTML =
+                (data.monthly || []).map(item => `
+
+                    <div style="
+                        padding:12px;
+                        margin-bottom:10px;
+                        background:#f4f9f7;
+                        border-radius:12px;
+                    ">
+
+                        <strong>${escapeHTML(item.month)}</strong>
+
+                        <p>
+                            Bookings: ${Number(item.bookings)}
+                        </p>
+
+                                                <p>
+                            Accepted: ${Number(item.accepted)}
+                        </p>
+
+                        <p>
+                            Completed Trips: ${Number(item.completed || 0)} 🏁
+                        </p>
+
+                        <p>
+                            Pending: ${Number(item.pending)}
+                        </p>
+
+                        <p>
+                            Rejected: ${Number(item.rejected)}
+                        </p>
+
+                        <p>
+                            Cancelled: ${Number(item.cancelled || 0)}
+                        </p>
+                        
+
+                    </div>
+
+                `).join("") || "No monthly data available.";
+
+        }
+
+        // REVENUE SUMMARY
+
+        if (revenueBox) {
+
+            const revenue = data.revenue || {};
+
+            revenueBox.innerHTML = `
+
+                <h2 style="color:var(--green)">
+                    ₹${Number(
+                        revenue.estimated_accepted_value || 0
+                    ).toLocaleString("en-IN")}
+                </h2>
+
+                <p>
+                    Accepted Bookings:
+                    <strong>
+                        ${Number(revenue.accepted_bookings || 0)}
+                    </strong>
+                </p>
+
+                <small style="color:var(--muted)">
+                    ${escapeHTML(revenue.note || "")}
+                </small>
+
+            `;
+
+        }
+        // STEP 6.4 ADVANCED KPI
+renderAdminAdvancedKPIs(data.kpis || {});
+        renderAdminAnalyticsCharts(data);
+        // STEP 6.3 DRIVER PERFORMANCE
+renderAdminDriverPerformance(data.driver_performance || []);
+
+        // RECENT ACTIVITY
+
+        if (activityBox) {
+
+            const activities =
+                data.recent_activity || [];
+
+            activityBox.innerHTML =
+                activities.map(item => `
+
+                    <div style="
+                        padding:12px;
+                        margin-bottom:10px;
+                        border-bottom:1px solid var(--border);
+                    ">
+
+                        <strong>
+                            ${escapeHTML(item.passenger_name)}
+                        </strong>
+
+                        <p>
+                            ${escapeHTML(item.route)}
+                        </p>
+
+                        <p>
+                            Status:
+                            <strong>
+                                ${escapeHTML(item.status)}
+                            </strong>
+                        </p>
+
+                        <small>
+                            ${escapeHTML(
+                                item.created_at
+                                    ? new Date(item.created_at)
+                                        .toLocaleString("en-IN")
+                                    : "—"
+                            )}
+                        </small>
+
+                    </div>
+
+                `).join("") || "No recent activity.";
+
+        }
+// COMPLETED TRIPS DETAILED REPORT
+
+if (completedTripsBox) {
+
+    const trips = data.completed_trips || [];
+
+    completedTripsBox.innerHTML = trips.length
+        ? trips.map(item => `
+
+        <div style="
+            padding:15px;
+            margin-bottom:12px;
+            background:#f4f9f7;
+            border-radius:12px;
+            border:1px solid var(--border);
+        ">
+
+            <h3>Booking #${Number(item.booking_id)}</h3>
+
+            <p><b>Driver:</b>
+                ${escapeHTML(item.driver_name)}</p>
+
+            <p><b>Passenger:</b>
+                ${escapeHTML(item.passenger_name)}</p>
+
+            <p><b>Route:</b>
+                ${escapeHTML(item.route)}</p>
+
+            <p><b>Travel Date:</b>
+    ${item.travel_date
+        ? new Date(item.travel_date).toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        })
+        : "—"}
+</p>
+
+            <p style="color:#15966d">
+                <b>Status: COMPLETED ✓</b>
+            </p>
+
+        </div>
+
+        `).join("")
+        : "No completed trips found.";
+
+}
+    } catch(error) {
+
+        console.error(
+            "Dashboard reports error:",
+            error
+        );
+
+        if (monthlyBox) {
+            monthlyBox.innerHTML =
+                "Unable to load monthly report.";
+        }
+
+        if (revenueBox) {
+            revenueBox.innerHTML =
+                "Unable to load revenue summary.";
+        }
+
+        if (activityBox) {
+            activityBox.innerHTML =
+                "Unable to load recent activity.";
+        }
+
+    }
+}
+    // =====================================
+// STEP 6.3 DRIVER PERFORMANCE
+// =====================================
+
+function renderAdminDriverPerformance(drivers) {
+
+    const box = document.getElementById(
+        "adminDriverPerformance"
+    );
+
+    if (!box) return;
+
+    if (!drivers || drivers.length === 0) {
+        box.innerHTML =
+            '<div class="empty">No driver data available.</div>';
+        return;
+    }
+
+    const ranked = [...drivers].sort((a, b) =>
+        Number(b.bookings || 0) - Number(a.bookings || 0) ||
+        Number(b.rides || 0) - Number(a.rides || 0)
+    );
+
+    box.innerHTML = ranked.map((driver, index) => {
+
+        const name = escapeHTML(
+            driver.driver_name || "Unknown Driver"
+        );
+
+        const rides = Number(driver.rides || 0);
+        const bookings = Number(driver.bookings || 0);
+        const accepted = Number(driver.accepted || 0);
+        const pending = Number(driver.pending || 0);
+        const rejected = Number(driver.rejected || 0);
+
+        const value = Number(
+            driver.estimated_value || 0
+        );
+
+        const medal =
+            index === 0 ? "🥇" :
+            index === 1 ? "🥈" :
+            index === 2 ? "🥉" : "🚗";
+
+        return `
+            <div style="
+                background:#f4f9f7;
+                border:1px solid var(--border);
+                border-radius:15px;
+                padding:16px;
+                margin-bottom:14px;
+            ">
+
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    flex-wrap:wrap;
+                    gap:10px;
+                ">
+
+                    <h3 style="margin:0">
+                        ${medal} ${name}
+                    </h3>
+
+                    <strong>
+                        Rank #${index + 1}
+                    </strong>
+
+                </div>
+
+                <div style="
+                    display:grid;
+                    grid-template-columns:1fr 1fr;
+                    gap:14px;
+                    margin-top:16px;
+                ">
+
+                    <div>
+                        <small>Total Rides</small>
+                        <h3>${rides}</h3>
+                    </div>
+
+                    <div>
+                        <small>Total Bookings</small>
+                        <h3>${bookings}</h3>
+                    </div>
+
+                    <div>
+                        <small>Accepted</small>
+                        <h3>${accepted}</h3>
+                    </div>
+
+                    <div>
+                        <small>Pending</small>
+                        <h3>${pending}</h3>
+                    </div>
+
+                    <div>
+                        <small>Rejected</small>
+                        <h3>${rejected}</h3>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <strong style="color:var(--green)">
+                    Estimated Value: ₹${value.toLocaleString("en-IN")}
+                </strong>
+
+            </div>
+        `;
+
+    }).join("");
+}
+    // =====================================
+// STEP 6.4: ADVANCED KPI DASHBOARD
+// =====================================
+// =====================================
+// STEP 6.5: ADMIN ANALYTICS CHARTS
+// =====================================
+
+function renderAdminAnalyticsCharts(data) {
+
+    const statusBox =
+        document.getElementById("adminBookingStatusChart");
+
+    const revenueBox =
+        document.getElementById("adminMonthlyRevenueChart");
+
+    const driverBox =
+        document.getElementById("adminDriverComparisonChart");
+
+    // BOOKING STATUS CHART
+
+    const status = data.status_breakdown || {};
+
+    const statusItems = [
+        {label:"Accepted", value:Number(status.accepted || 0), color:"#19a875"},
+        {label:"Pending", value:Number(status.pending || 0), color:"#e6a23c"},
+        {label:"Rejected", value:Number(status.rejected || 0), color:"#d9534f"},
+        {label:"Cancelled", value:Number(status.cancelled || 0), color:"#718096"}
+    ];
+
+    const statusMax = Math.max(
+        1,
+        ...statusItems.map(x => x.value)
+    );
+
+    if (statusBox) {
+
+        statusBox.innerHTML = statusItems.map(item => `
+
+            <div style="margin:14px 0">
+
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                ">
+                    <strong>${item.label}</strong>
+                    <strong>${item.value}</strong>
+                </div>
+
+                <div style="
+                    height:13px;
+                    background:#edf2f7;
+                    border-radius:20px;
+                    overflow:hidden;
+                    margin-top:7px;
+                ">
+                    <div style="
+                        height:100%;
+                        width:${item.value / statusMax * 100}%;
+                        background:${item.color};
+                    "></div>
+                </div>
+
+            </div>
+
+        `).join("");
+
+    }
+
+    // MONTHLY REVENUE TREND
+
+    const months = data.monthly || [];
+
+    const revenueMax = Math.max(
+        1,
+        ...months.map(x => Number(x.estimatedValue || 0))
+    );
+
+    if (revenueBox) {
+
+        revenueBox.innerHTML = months.map(item => {
+
+            const value = Number(
+                item.estimatedValue || 0
+            );
+
+            return `
+
+                <div style="margin:14px 0">
+
+                    <div style="
+                        display:flex;
+                        justify-content:space-between;
+                    ">
+                        <strong>${escapeHTML(item.month || "")}</strong>
+                        <strong>₹${value.toLocaleString("en-IN")}</strong>
+                    </div>
+
+                    <div style="
+                        height:14px;
+                        background:#edf2f7;
+                        border-radius:20px;
+                        overflow:hidden;
+                        margin-top:7px;
+                    ">
+                        <div style="
+                            height:100%;
+                            width:${value / revenueMax * 100}%;
+                            background:#19a875;
+                        "></div>
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("") || "No monthly revenue data.";
+
+    }
+
+    // DRIVER BOOKING COMPARISON
+
+    const drivers = [
+        ...(data.driver_performance || [])
+    ]
+    .sort((a,b) =>
+        Number(b.bookings || 0) -
+        Number(a.bookings || 0)
+    )
+    .slice(0,8);
+
+    const driverMax = Math.max(
+        1,
+        ...drivers.map(x => Number(x.bookings || 0))
+    );
+
+    if (driverBox) {
+
+        driverBox.innerHTML = drivers.map((item,index) => {
+
+            const value = Number(item.bookings || 0);
+
+            return `
+
+                <div style="margin:14px 0">
+
+                    <div style="
+                        display:flex;
+                        justify-content:space-between;
+                    ">
+                        <strong>
+                            ${index + 1}. ${escapeHTML(item.driver_name || "Driver")}
+                        </strong>
+
+                        <strong>${value} bookings</strong>
+                    </div>
+
+                    <div style="
+                        height:14px;
+                        background:#edf2f7;
+                        border-radius:20px;
+                        overflow:hidden;
+                        margin-top:7px;
+                    ">
+                        <div style="
+                            height:100%;
+                            width:${value / driverMax * 100}%;
+                            background:#2878b5;
+                        "></div>
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("") || "No driver data available.";
+
+    }
+
+    }
+function renderAdminAdvancedKPIs(kpis) {
+
+    const box = document.getElementById(
+        "adminAdvancedKPIs"
+    );
+
+    if (!box) return;
+
+    const items = [
+
+        {
+            title: "Active Drivers",
+            value: Number(kpis.active_drivers || 0),
+            icon: "🚗"
+        },
+
+        {
+            title: "Acceptance Rate",
+            value: Number(kpis.acceptance_rate || 0) + "%",
+            icon: "✅"
+        },
+
+        {
+            title: "Average Bookings / Ride",
+            value: Number(
+                kpis.average_bookings_per_ride || 0
+            ),
+            icon: "📋"
+        },
+
+        {
+            title: "Estimated Revenue",
+            value: "₹" + Number(
+                kpis.estimated_accepted_value || 0
+            ).toLocaleString("en-IN"),
+            icon: "💰"
+        }
+
+    ];
+
+    box.innerHTML = items.map(item => `
+
+        <div class="ride-card"
+             style="text-align:center;padding:18px">
+
+            <div style="font-size:32px">
+                ${item.icon}
+            </div>
+
+            <h2 style="color:var(--green)">
+                ${item.value}
+            </h2>
+
+            <strong>
+                ${item.title}
+            </strong>
+
+        </div>
+
+    `).join("");
+
+}
+
+// =====================================
+// STEP 4: ADVANCED RIDE MANAGEMENT
+// =====================================
+
+let rideMitraAdminRides = [];
+
+async function loadAdminRides() {
+
+    const box = document.getElementById("adminRidesList");
+
+    if (!currentUser || !isRideMitraAdmin) {
+        box.innerHTML = "Admin access required.";
+        return;
+    }
+
+    box.innerHTML =
+        '<div class="empty">Loading rides...</div>';
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.functions.invoke(
+                "admin-user-management",
+                {
+                    body: {
+                        action: "list_rides"
+                    }
+                }
+            );
+
+        if (error) throw error;
+
+        if (data?.error) {
+            throw new Error(data.error);
+        }
+
+        rideMitraAdminRides =
+            Array.isArray(data.rides) ? data.rides : [];
+
+        filterAdminRides();
+
+        renderAdminDriverReport();
+
+    } catch (error) {
+
+        console.error("Admin rides error:", error);
+
+        box.innerHTML = `
+            <div class="empty">
+                Unable to load rides:
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+    }
+}
+
+
+// =====================================
+// SEARCH AND FILTER RIDES
+// =====================================
+
+function filterAdminRides() {
+
+    const search =
+        document.getElementById("adminRideSearch")
+        ?.value.toLowerCase().trim() || "";
+
+    const filter =
+        document.getElementById("adminRideFilter")
+        ?.value || "all";
+
+    const filtered = rideMitraAdminRides.filter(ride => {
+
+        const text = [
+            ride.id,
+            ride.from_city,
+            ride.to_city,
+            ride.driver_name
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = text.includes(search);
+
+        const seats = Number(ride.seats_available || 0);
+
+        const matchesFilter =
+            filter === "all" ||
+            (filter === "available" && seats > 0) ||
+            (filter === "full" && seats <= 0);
+
+        return matchesSearch && matchesFilter;
+
+    });
+
+    renderAdminRides(filtered);
+
+}
+
+
+// =====================================
+// RENDER ALL RIDES
+// =====================================
+
+function renderAdminRides(rides) {
+
+    const box = document.getElementById("adminRidesList");
+    const count = document.getElementById("adminRideCount");
+
+    if (!box) return;
+
+    if (count) {
+        count.textContent =
+            "Showing " + rides.length +
+            " / " + rideMitraAdminRides.length + " Rides";
+    }
+
+    if (!rides.length) {
+        box.innerHTML =
+            '<div class="empty">No rides found.</div>';
+        return;
+    }
+
+    box.innerHTML = `
+        <div class="admin-rides-table-wrap">
+        <table class="admin-rides-table">
+
+        <thead>
+        <tr>
+            <th>Ride ID</th>
+            <th>Route</th>
+            <th>Driver</th>
+            <th>Date</th>
+            <th>Seats</th>
+            <th>Price</th>
+            <th>Bookings</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        ${rides.map(ride => {
+
+            const stats = ride.bookings || {};
+
+            const date = ride.ride_date
+                ? new Date(ride.ride_date).toLocaleDateString("en-IN")
+                : "—";
+
+            return `
+            <tr>
+
+                <td data-label="Ride ID">
+                    #${Number(ride.id)}
+                </td>
+
+                <td data-label="Route">
+                    ${escapeHTML(ride.from_city || "—")}
+                    →
+                    ${escapeHTML(ride.to_city || "—")}
+                </td>
+
+                <td data-label="Driver">
+                    ${escapeHTML(ride.driver_name || "—")}
+                </td>
+
+                <td data-label="Date">
+                    ${escapeHTML(date)}
+                </td>
+
+                <td data-label="Seats">
+                    ${Number(ride.seats_available || 0)}
+                </td>
+
+                <td data-label="Price">
+                    ₹${Number(ride.price_per_seat || 0)}
+                </td>
+
+                <td data-label="Bookings">
+                    Total: ${Number(stats.total || 0)}
+                    <br>
+                    Pending: ${Number(stats.pending || 0)}
+                    <br>
+                    Accepted: ${Number(stats.accepted || 0)}
+                </td>
+
+                <td data-label="Action">
+                    <button
+                        class="admin-booking-action"
+                        onclick="viewAdminRide(${Number(ride.id)})">
+                        View
+                    </button>
+
+                    <button
+                        class="admin-booking-action"
+                        onclick="deleteAdminRide(${Number(ride.id)})">
+                        Delete
+                    </button>
+                </td>
+
+            </tr>
+            `;
+
+        }).join("")}
+
+        </tbody>
+        </table>
+        </div>
+    `;
+}
+
+
+// =====================================
+// DRIVER WISE REPORT
+// =====================================
+
+function renderAdminDriverReport() {
+
+    const box =
+        document.getElementById("adminDriverReport");
+
+    if (!box) return;
+
+    const reports = {};
+
+    rideMitraAdminRides.forEach(ride => {
+
+        const driver = ride.driver_name || "Unknown";
+
+        if (!reports[driver]) {
+            reports[driver] = {
+                rides: 0,
+                bookings: 0
+            };
+        }
+
+        reports[driver].rides++;
+
+        reports[driver].bookings +=
+            Number(ride.bookings?.total || 0);
+
+    });
+
+    box.innerHTML = `
+        <div class="panel" style="width:100%">
+            <h3>Driver-wise Ride Report</h3>
+
+            ${Object.entries(reports).map(([name, data]) => `
+                <p>
+                    <b>${escapeHTML(name)}</b>
+                    — Rides: ${data.rides}
+                    | Bookings: ${data.bookings}
+                </p>
+            `).join("") || "No driver records found."}
+
+        </div>
+    `;
+}
+
+
+// =====================================
+// VIEW RIDE DETAILS
+// =====================================
+
+function viewAdminRide(rideId) {
+
+    const ride = rideMitraAdminRides.find(
+        item => Number(item.id) === Number(rideId)
+    );
+
+    if (!ride) {
+        showToast("Ride not found.");
+        return;
+    }
+
+    const stats = ride.bookings || {};
+
+    const date = ride.ride_date
+        ? new Date(ride.ride_date).toLocaleDateString("en-IN")
+        : "—";
+
+    const modal = document.createElement("div");
+
+    modal.className = "admin-ride-modal-backdrop";
+    modal.id = "adminRideDetailsModal";
+
+    modal.innerHTML = `
+        <div class="admin-ride-modal">
+
+            <h2>🚗 Ride Details #${Number(ride.id)}</h2>
+
+            <hr>
+
+            <div class="admin-ride-detail-grid">
+
+                <div class="admin-ride-detail">
+                    <small>Route</small>
+                    <strong>
+                        ${escapeHTML(ride.from_city || "—")}
+                        → ${escapeHTML(ride.to_city || "—")}
+                    </strong>
+                </div>
+
+                <div class="admin-ride-detail">
+                    <small>Driver</small>
+                    <strong>${escapeHTML(ride.driver_name || "—")}</strong>
+                </div>
+
+                <div class="admin-ride-detail">
+                    <small>Date</small>
+                    <strong>${escapeHTML(date)}</strong>
+                </div>
+
+                <div class="admin-ride-detail">
+                    <small>Vehicle</small>
+                    <strong>${escapeHTML(ride.vehicle_details || "—")}</strong>
+                </div>
+
+                <div class="admin-ride-detail">
+                    <small>Available Seats</small>
+                    <strong>${Number(ride.seats_available || 0)}</strong>
+                </div>
+
+                <div class="admin-ride-detail">
+                    <small>Price Per Seat</small>
+                    <strong>₹${Number(ride.price_per_seat || 0)}</strong>
+                </div>
+
+                <div class="admin-ride-detail">
+                    <small>Total Bookings</small>
+                    <strong>${Number(stats.total || 0)}</strong>
+                </div>
+
+                <div class="admin-ride-detail">
+                    <small>Pending Bookings</small>
+                    <strong>${Number(stats.pending || 0)}</strong>
+                </div>
+
+                <div class="admin-ride-detail">
+                    <small>Accepted Bookings</small>
+                    <strong>${Number(stats.accepted || 0)}</strong>
+                </div>
+
+            </div>
+
+            <br>
+
+            <button class="btn primary"
+                onclick="closeAdminRideModal()">
+                Close
+            </button>
+
+        </div>
+    `;
+
+    modal.onclick = function(event) {
+        if (event.target === modal) {
+            closeAdminRideModal();
+        }
+    };
+
+    document.body.appendChild(modal);
+}
+
+
+function closeAdminRideModal() {
+
+    const modal =
+        document.getElementById("adminRideDetailsModal");
+
+    if (modal) {
+        modal.remove();
+    }
+
+}
+
+
+// =====================================
+// ADMIN DELETE RIDE
+// =====================================
+
+async function deleteAdminRide(rideId) {
+
+    if (!currentUser || !isRideMitraAdmin) {
+        showToast("Admin access required.");
+        return;
+    }
+
+    const ride = rideMitraAdminRides.find(
+        item => Number(item.id) === Number(rideId)
+    );
+
+    if (!ride) return;
+
+    if (!confirm(
+        "Are you sure you want to delete Ride #" +
+        rideId + "?"
+    )) return;
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.functions.invoke(
+                "admin-user-management",
+                {
+                    body: {
+                        action: "delete_ride",
+                        ride_id: rideId
+                    }
+                }
+            );
+
+        if (error) throw error;
+
+        if (data?.error) {
+            throw new Error(data.error);
+        }
+
+        showToast("Ride deleted successfully.");
+
+        await loadAdminRides();
+
+        await loadAdminStats();
+} catch (error) {
+
+        console.error("Delete ride error:", error);
+
+        showToast(error.message || "Ride deletion failed.");
+
+        alert(error.message || "Ride deletion failed.");
+
+    }
+}
+// =====================================
+// 33. CLOSE ADMIN DASHBOARD
+// =====================================
+
+function closeAdminDashboard() {
+    window.location.href = "index.html";
+}
+async function initializeRideMitraAdmin(){
+ const message=document.getElementById("adminEmail");
+ const status=document.getElementById("adminStatusMessage");
+ try{
+  const {data:{user},error}=await supabaseClient.auth.getUser();
+  if(error)throw error;
+  if(!user){
+   if(message)message.textContent="Admin login required";
+   if(status){status.style.display="block";status.textContent="Please sign in with your RideMitra administrator account.";status.classList.add("error");}
+   setTimeout(()=>{window.location.href="index.html";},2200);return;
+  }
+  const {data,error:adminError}=await supabaseClient.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+  if(adminError)throw adminError;
+  if(!data){
+   if(message)message.textContent="Access denied";
+   if(status){status.style.display="block";status.textContent="This account is not authorized as an administrator.";status.classList.add("error");}
+   setTimeout(()=>{window.location.href="index.html";},2500);return;
+  }
+  currentUser=user;currentRole=user.user_metadata?.role||"admin";isRideMitraAdmin=true;
+  if(message)message.textContent="Signed in as "+(user.email||"Administrator");
+  if(status){status.style.display="block";status.textContent="Secure administrator session verified.";status.classList.remove("error");}
+  await loadAdminStats();
+  const first=document.querySelector("#adminSection .admin-tab.active");
+  if(first)first.classList.add("active");
+ }catch(error){
+  console.error("Admin initialization:",error);
+  if(status){status.style.display="block";status.textContent="Unable to verify admin access: "+error.message;status.classList.add("error");}
+ }
+}
+document.addEventListener("DOMContentLoaded",()=>{
+ const status=document.createElement("div");
+ status.id="adminStatusMessage";status.className="status";status.style.margin="16px auto";status.style.maxWidth="1200px";
+ const header=document.querySelector(".rm-site-header");
+ if(header)header.insertAdjacentElement("afterend",status);
+ initializeRideMitraAdmin();
+ const refresh=document.getElementById("refreshBtn");
+ if(refresh)refresh.addEventListener("click",()=>loadAdminStats());
+ const logout=document.getElementById("logoutBtn");
+ if(logout)logout.addEventListener("click",async()=>{await supabaseClient.auth.signOut();window.location.href="index.html";});
+});
 </script></body>
 </html>
