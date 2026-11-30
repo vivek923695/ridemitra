@@ -6369,6 +6369,7 @@ async function adminEmailLogin() {
 
     updateLoginUI();
 
+    sessionStorage.setItem("ridemitra_admin_login_confirmed","1");
     message.textContent = "Admin login successful. Redirecting...";
 
 window.location.href =
