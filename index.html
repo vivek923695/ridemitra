@@ -2410,6 +2410,56 @@ header .nav-menu {
  #roleLoginChooser .role-header-brand-text small { font-size:7px; }
 }
 
+
+/* FIX HOMEPAGE HEADER: KEEP TAGLINE VISIBLE + STICKY WHILE SCROLLING */
+header {
+  position:sticky !important;
+  top:0 !important;
+  z-index:9990 !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+header .container.nav {
+  overflow:visible !important;
+}
+header .logo {
+  min-width:0 !important;
+  overflow:visible !important;
+}
+header .logo > span,
+header .logo > div {
+  min-width:0 !important;
+  overflow:visible !important;
+}
+header .logo-name {
+  display:block !important;
+  white-space:nowrap !important;
+  overflow:visible !important;
+}
+header .logo-tag {
+  display:block !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  max-width:100% !important;
+  line-height:1.25 !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+}
+@media(max-width:420px) {
+  header .container.nav { gap:5px !important; }
+  header .logo { gap:5px !important; }
+  header .logo-tag {
+    font-size:clamp(7px,2.15vw,9px) !important;
+    letter-spacing:-.15px !important;
+    white-space:normal !important;
+    max-width:155px !important;
+  }
+  header .logo-name { font-size:clamp(18px,5.2vw,22px) !important; }
+}
+
 </style>
     
 </head>
