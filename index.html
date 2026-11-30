@@ -9617,9 +9617,9 @@ header .get-started-btn:active{
 </style>
 <style>
 
-/* HOMEPAGE GET STARTED ARROW — RIDE NAVY, CENTERED FORWARD PULSE */
+/* HOMEPAGE GET STARTED ARROW — TRUE VISUAL CENTER + FORWARD PULSE */
 body > header .container.nav > .get-started-btn{
-  box-sizing:border-box!important;
+  box-sizing:border-box!important;position:relative!important;
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   flex:0 0 77px!important;width:77px!important;min-width:77px!important;max-width:77px!important;
   height:48px!important;min-height:48px!important;margin:0!important;padding:0!important;
@@ -9629,13 +9629,16 @@ body > header .container.nav > .get-started-btn{
   font-size:54px!important;font-weight:900!important;line-height:1!important;
 }
 body > header .container.nav > .get-started-btn .rm-forward-arrow{
-  display:inline-block!important;color:#12334b!important;
-  line-height:1!important;transform:translateX(0);
+  position:absolute!important;left:50%!important;top:50%!important;
+  display:block!important;margin:0!important;padding:0!important;
+  color:#12334b!important;font-size:54px!important;font-weight:900!important;
+  line-height:1!important;white-space:nowrap!important;
+  transform:translate(-50%,-50%)!important;
   animation:rmArrowForwardBlink 1s ease-in-out infinite!important;
 }
 @keyframes rmArrowForwardBlink{
-  0%,100%{opacity:.45;transform:translateX(0)}
-  50%{opacity:1;transform:translateX(7px)}
+  0%,100%{opacity:.45;transform:translate(-50%,-50%)!important}
+  50%{opacity:1;transform:translate(calc(-50% + 7px),-50%)!important}
 }
 body > header .container.nav > .get-started-btn:hover,
 body > header .container.nav > .get-started-btn:focus-visible{
@@ -9647,14 +9650,16 @@ body > header .container.nav > .get-started-btn:active{
 @media(max-width:700px){
   body > header .container.nav > .get-started-btn{
     flex:0 0 86px!important;width:86px!important;min-width:86px!important;max-width:86px!important;
-    height:54px!important;min-height:54px!important;font-size:58px!important;
+    height:54px!important;min-height:54px!important;
   }
+  body > header .container.nav > .get-started-btn .rm-forward-arrow{font-size:58px!important}
 }
 @media(max-width:390px){
   body > header .container.nav > .get-started-btn{
     flex:0 0 74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;
-    height:46px!important;min-height:46px!important;font-size:52px!important;
+    height:46px!important;min-height:46px!important;
   }
+  body > header .container.nav > .get-started-btn .rm-forward-arrow{font-size:52px!important}
 }
 
 </style>
