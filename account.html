@@ -113,15 +113,16 @@ h1 {
   margin-top:20px;
 }
 
-.quick a {
+.quick a,.quick button {
   background:#f4f6fa;
-  border-radius:15px;
+  border:0;border-radius:15px;
   padding:14px 4px;
   text-align:center;
   text-decoration:none;
   color:#10245e;
   font-size:13px;
   font-weight:700;
+  font-family:inherit;cursor:pointer;
 }
 
 .quick b {
@@ -151,6 +152,9 @@ h1 {
 }
 
 .tile .ico {font-size:24px}
+.account-tile{width:100%;font-family:inherit;cursor:pointer;border:0}
+.account-tile:active,.quick button:active{transform:scale(.98)}
+
 
 .tile strong {
   display:block;
@@ -385,10 +389,10 @@ body{padding-top:84px !important;}
   </p>
 
   <div class="quick">
-    <a href="#wallet"><b>▣</b>Wallet</a>
-    <a href="#kyc"><b>♢</b>KYC</a>
-    <a href="index.html#dashboardSection"><b>🚘</b>My Rides</a>
-    <a href="#earnings"><b>₹</b>Earnings</a>
+    <button type="button" onclick="openAccountPopup('wallet')"><b>▣</b>Wallet</button>
+    <button type="button" onclick="openAccountPopup('kyc')"><b>♢</b>KYC</button>
+    <button type="button" onclick="openAccountPopup('rides')"><b>🚘</b>My Rides</button>
+    <button type="button" onclick="openAccountPopup('earnings')"><b>₹</b>Earnings</button>
   </div>
 
 </section>
@@ -433,64 +437,30 @@ body{padding-top:84px !important;}
 
 <section class="grid">
 
-  <a class="tile" id="wallet"
-     href="index.html#dashboardSection"
-     style="text-decoration:none;color:inherit">
-    <div class="ico">💳</div>
-    <strong>My Wallet</strong>
-    <small>View wallet details</small>
-  </a>
-
-  <a class="tile" id="kyc"
-     href="index.html#dashboardSection"
-     style="text-decoration:none;color:inherit">
-    <div class="ico">🛡️</div>
-    <strong>KYC Verification</strong>
-    <small>Account verification</small>
-  </a>
-
-  <a class="tile"
-     href="index.html#dashboardSection"
-     style="text-decoration:none;color:inherit">
-    <div class="ico">🚗</div>
-    <strong>My Rides</strong>
-    <small>Ride history</small>
-  </a>
-
-  <a class="tile" id="earnings"
-     href="index.html#dashboardSection"
-     style="text-decoration:none;color:inherit">
-    <div class="ico">₹</div>
-    <strong>Earnings</strong>
-    <small>Payment summary</small>
-  </a>
-
-  <a class="tile" href="#offers"
-     style="text-decoration:none;color:inherit">
-    <div class="ico">🎁</div>
-    <strong>Offers & Promos</strong>
-    <small>Available offers</small>
-  </a>
-
-  <a class="tile" href="#refer"
-     style="text-decoration:none;color:inherit">
-    <div class="ico">🤝</div>
-    <strong>Refer & Earn</strong>
-    <small>Invite your friends</small>
-  </a>
+  <button class="tile account-tile" type="button" onclick="openAccountPopup('wallet')">
+    <div class="ico">💳</div><strong>My Wallet</strong><small>View wallet details</small>
+  </button>
+  <button class="tile account-tile" type="button" onclick="openAccountPopup('kyc')">
+    <div class="ico">🛡️</div><strong>KYC Verification</strong><small>Account verification</small>
+  </button>
+  <button class="tile account-tile" type="button" onclick="openAccountPopup('rides')">
+    <div class="ico">🚗</div><strong>My Rides</strong><small>Ride history</small>
+  </button>
+  <button class="tile account-tile" type="button" onclick="openAccountPopup('earnings')">
+    <div class="ico">₹</div><strong>Earnings</strong><small>Payment summary</small>
+  </button>
+  <button class="tile account-tile" type="button" onclick="openAccountPopup('offers')">
+    <div class="ico">🎁</div><strong>Offers & Promos</strong><small>Available offers</small>
+  </button>
+  <button class="tile account-tile" type="button" onclick="openAccountPopup('refer')">
+    <div class="ico">🤝</div><strong>Refer & Earn</strong><small>Invite your friends</small>
+  </button>
 
 </section>
 
 <div class="actions">
-  <button class="action"
-    onclick="location.href='index.html'">
-    Find a Ride
-  </button>
-
-  <button class="action green"
-    onclick="logout()">
-    Logout
-  </button>
+  <button class="action" type="button" onclick="openAccountPopup('findRide')">Find a Ride</button>
+  <button class="action green" type="button" onclick="openAccountPopup('logout')">Logout</button>
 </div>
 
 </main>
@@ -502,6 +472,16 @@ body{padding-top:84px !important;}
       <button type="button" class="booking-modal-close" onclick="closeMyBookingsModal()" aria-label="Close">×</button>
     </div>
     <div id="accountBookingsContent"><p>Loading your bookings...</p></div>
+  </div>
+</div>
+
+<div class="booking-modal" id="accountActionModal" role="dialog" aria-modal="true" aria-labelledby="accountActionTitle" onclick="if(event.target===this)closeAccountPopup()">
+  <div class="booking-modal-card">
+    <div class="booking-modal-head">
+      <h2 id="accountActionTitle">Account</h2>
+      <button type="button" class="booking-modal-close" onclick="closeAccountPopup()" aria-label="Close">×</button>
+    </div>
+    <div id="accountActionContent"></div>
   </div>
 </div>
 
@@ -634,6 +614,80 @@ async function openMyBookingsModal(event) {
   }
 }
 
+function closeAccountPopup() {
+  const modal = document.getElementById("accountActionModal");
+  if (modal) modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+async function openAccountPopup(type) {
+  const modal = document.getElementById("accountActionModal");
+  const title = document.getElementById("accountActionTitle");
+  const box = document.getElementById("accountActionContent");
+  const user = (await supabaseClient.auth.getUser()).data.user;
+  const config = {
+    wallet: ["My Wallet", "Your RideMitra wallet balance and transaction history will appear here when wallet services are connected."],
+    kyc: ["KYC Verification", "Your account verification status and document submission options will appear here. KYC submission is not yet connected on this page."],
+    earnings: ["Earnings", "Your completed-trip earnings and payout summary will appear here when driver earnings are connected."],
+    offers: ["Offers & Promos", "There are no active offers to display right now. Check back for RideMitra promotions."],
+    refer: ["Refer & Earn", "Invite friends and earn rewards when the RideMitra referral programme becomes available."],
+    findRide: ["Find a Ride", "Continue to RideMitra search to find and book a ride."],
+    logout: ["Logout", "Are you sure you want to log out of your RideMitra account?"]
+  };
+
+  if (type === "rides") {
+    title.textContent = "My Rides";
+    box.innerHTML = "<p>Loading your rides...</p>";
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    try {
+      if (!user) throw new Error("Please log in again.");
+      const {data,error} = await supabaseClient.from("rides")
+        .select("id,from_city,to_city,ride_date,seats_available,price_per_seat")
+        .eq("owner_id",user.id).order("ride_date",{ascending:false});
+      if (error) throw error;
+      if (!data || !data.length) {
+        box.innerHTML = "<p style='text-align:center;padding:20px;color:#607783'>You have not posted any rides yet.</p>";
+      } else {
+        box.innerHTML = data.map(ride => `
+          <article class="account-booking-card">
+            <h3>${accountEscapeHTML(ride.from_city)} → ${accountEscapeHTML(ride.to_city)}</h3>
+            <p><b>Ride ID:</b> #${Number(ride.id)}</p>
+            <p><b>Date:</b> ${accountFormatDate(ride.ride_date)}</p>
+            <p><b>Available seats:</b> ${Number(ride.seats_available || 0)}</p>
+            <p><b>Price per seat:</b> ₹${Number(ride.price_per_seat || 0)}</p>
+          </article>`).join("");
+      }
+    } catch (error) {
+      box.innerHTML = "<p>Unable to load rides: " + accountEscapeHTML(error.message) + "</p>";
+    }
+    return;
+  }
+
+  const item = config[type];
+  if (!item) return;
+  title.textContent = item[0];
+  if (type === "logout") {
+    box.innerHTML = `<p>${item[1]}</p>
+      <div class="actions" style="margin-top:18px">
+        <button type="button" class="action" onclick="closeAccountPopup()">Cancel</button>
+        <button type="button" class="action green" onclick="confirmAccountLogout()">Yes, Logout</button>
+      </div>`;
+  } else if (type === "findRide") {
+    box.innerHTML = `<p>${item[1]}</p>
+      <button type="button" class="action green" style="width:100%;margin-top:16px" onclick="closeAccountPopup();location.href='index.html#rides'">Continue to Find a Ride</button>`;
+  } else {
+    box.innerHTML = `<p style="line-height:1.6;color:#536875">${item[1]}</p>`;
+  }
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+async function confirmAccountLogout() {
+  await supabaseClient.auth.signOut();
+  location.replace("index.html");
+}
+
 function closeMyBookingsModal() {
   const modal = document.getElementById("myBookingsModal");
   if (modal) modal.classList.remove("open");
@@ -641,7 +695,10 @@ function closeMyBookingsModal() {
 }
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeMyBookingsModal();
+  if (event.key === "Escape") {
+    closeMyBookingsModal();
+    closeAccountPopup();
+  }
 });
 
 async function logout() {
