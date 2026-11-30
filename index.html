@@ -734,6 +734,30 @@ header .nav-menu .nav-link {
   header .menu-toggle { flex-basis:34px !important;width:34px !important;font-size:30px !important; }
 }
 
+
+/* BRAND RESTORE: ORIGINAL RIDEMITRA NAME, LOGO AND NAVY-GREEN PALETTE */
+header .reference-brand { display:flex !important; }
+header .logo-name { color:#12334b !important; }
+header .logo-name b { color:#18a77f !important; }
+header .logo-tag { color:#647b8b !important; }
+header .ridemitra-logo-icon,
+header .ridemitra-logo-icon svg {
+  display:block !important;
+  width:58px !important;height:68px !important;flex:0 0 58px !important;
+}
+header .get-started-btn {
+  background:linear-gradient(100deg,#123b91,#18a77f) !important;
+  color:#fff !important;
+  box-shadow:0 8px 18px rgba(18,51,75,.18) !important;
+}
+header .menu-toggle { color:#12334b !important; }
+@media(max-width:700px) {
+ header .ridemitra-logo-icon,
+ header .ridemitra-logo-icon svg {
+   width:44px !important;height:54px !important;flex-basis:44px !important;
+ }
+}
+
 </style>      
 <style>
 :root{
@@ -2028,9 +2052,28 @@ font-weight: 800;
 <header>
 <div class="container nav">
 
-    <a class="logo reference-brand" href="index.html" aria-label="RideMitra Home">
-  <img class="reference-logo-img" src="assets/ridemitra-logo.svg" alt="RideMitra logo">
-  <span class="reference-wordmark">RIDE<span>MITR</span></span>
+    <a class="logo" href="#">
+  <span class="ridemitra-logo-icon">
+    <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
+      <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
+      <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
+      <path d="M32 2 C15 2 4 15 4 30 C4 47 22 62 32 72 C42 62 60 47 60 30 C60 15 49 2 32 2Z" fill="#18a77f"/>
+      <circle cx="32" cy="29" r="18" fill="white"/>
+      <path d="M19 29 L23 21 Q24 19 27 19 H38 Q41 19 43 22 L47 29 Z" fill="#082b48"/>
+      <path d="M25 22 H31 V28 H22 Z" fill="#8bd7e9"/>
+      <path d="M34 22 H39 Q41 22 42 25 L44 28 H34 Z" fill="#8bd7e9"/>
+      <path d="M14 29 Q14 27 17 27 H47 Q50 27 50 30 L51 36 Q51 39 48 39 H16 Q13 39 13 36 Z" fill="#082b48"/>
+      <rect x="14" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
+      <rect x="46" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
+      <path d="M18 37 H46" stroke="#8bd7e9" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
+      <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
+    </svg>
+  </span>
+  <span>
+    <span class="logo-name">Ride<b>Mitra</b></span>
+    <div class="logo-tag">Travel Together, Save Together.</div>
+  </span>
 </a>
 
     <button class="menu-toggle" type="button"
