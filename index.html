@@ -2043,6 +2043,104 @@ font-weight: 800;
   font-weight: 800;
   text-align: left;
 } 
+
+/* FINAL SMALLER HEADER — KEEP THE CURRENT BRAND, LOGO AND COLOURS */
+header {
+  padding:0 !important;
+  min-height:0 !important;
+}
+header .container.nav {
+  min-height:94px !important;
+  height:94px !important;
+  padding:0 22px !important;
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+}
+header .logo {
+  width:auto !important;
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  gap:9px !important;
+}
+header .ridemitra-logo-icon,
+header .ridemitra-logo-icon svg {
+  width:50px !important;
+  height:58px !important;
+  flex:0 0 50px !important;
+}
+header .logo-name {
+  font-size:25px !important;
+  line-height:1.05 !important;
+  white-space:nowrap !important;
+}
+header .logo-tag {
+  font-size:10px !important;
+  line-height:1.15 !important;
+  white-space:nowrap !important;
+}
+header .get-started-btn {
+  min-height:44px !important;
+  padding:10px 16px !important;
+  margin:0 !important;
+  font-size:14px !important;
+  line-height:1 !important;
+  flex:0 0 auto !important;
+}
+header .menu-toggle {
+  width:38px !important;
+  height:42px !important;
+  flex:0 0 38px !important;
+  padding:0 !important;
+  margin:0 !important;
+  font-size:29px !important;
+  line-height:1 !important;
+}
+@media(max-width:700px) {
+  header { padding:0 !important; }
+  header .container.nav {
+    min-height:94px !important;
+    height:94px !important;
+    padding:0 12px !important;
+    gap:7px !important;
+  }
+  header .logo { gap:6px !important; }
+  header .ridemitra-logo-icon,
+  header .ridemitra-logo-icon svg {
+    width:42px !important;
+    height:52px !important;
+    flex-basis:42px !important;
+  }
+  header .logo-name { font-size:21px !important; }
+  header .logo-tag { font-size:8px !important; }
+  header .get-started-btn {
+    min-height:40px !important;
+    padding:9px 11px !important;
+    font-size:12px !important;
+  }
+  header .menu-toggle {
+    width:34px !important;
+    height:40px !important;
+    flex-basis:34px !important;
+    font-size:27px !important;
+  }
+}
+@media(max-width:360px) {
+  header .container.nav { padding:0 7px !important;gap:4px !important; }
+  header .ridemitra-logo-icon,
+  header .ridemitra-logo-icon svg { width:36px !important;height:46px !important;flex-basis:36px !important; }
+  header .logo-name { font-size:18px !important; }
+  header .logo-tag { font-size:7px !important; }
+  header .get-started-btn { padding:8px 8px !important;font-size:10px !important; }
+}
+
 </style>
     
 </head>
