@@ -497,6 +497,88 @@ header .nav-menu {
   header .get-started-btn { padding:8px 9px !important;font-size:11px !important; }
 }
 
+
+/* HOTFIX: KEEP MOBILE HEADER IN ONE HORIZONTAL ROW */
+@media (max-width:700px) {
+  header {
+    width:100% !important;
+    box-sizing:border-box !important;
+    padding:8px 0 !important;
+    border-radius:0 0 18px 18px !important;
+  }
+  header .container.nav {
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:72px !important;
+    height:auto !important;
+    padding:0 10px !important;
+    gap:7px !important;
+    box-sizing:border-box !important;
+  }
+  header .menu-toggle {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    order:0 !important;
+    flex:0 0 34px !important;
+    width:34px !important;
+    height:42px !important;
+    margin:0 !important;
+    padding:0 !important;
+    font-size:26px !important;
+  }
+  header .logo {
+    order:1 !important;
+    display:flex !important;
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    width:auto !important;
+    margin:0 !important;
+    gap:6px !important;
+    justify-content:flex-start !important;
+  }
+  header .ridemitra-logo-icon,
+  header .ridemitra-logo-icon svg {
+    width:38px !important;
+    height:48px !important;
+    flex:0 0 38px !important;
+  }
+  header .logo-name {
+    font-size:clamp(16px,4.6vw,21px) !important;
+    line-height:1 !important;
+  }
+  header .logo-tag {
+    font-size:clamp(7px,2.2vw,9px) !important;
+    white-space:normal !important;
+    line-height:1.1 !important;
+  }
+  header .get-started-btn {
+    order:2 !important;
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    width:auto !important;
+    min-width:0 !important;
+    min-height:38px !important;
+    margin:0 !important;
+    padding:8px 9px !important;
+    font-size:clamp(10px,2.8vw,12px) !important;
+    white-space:nowrap !important;
+  }
+  header .nav-menu {
+    position:absolute !important;
+    top:calc(100% + 8px) !important;
+    left:10px !important;
+    right:10px !important;
+    width:auto !important;
+    z-index:99999 !important;
+  }
+}
+
 </style>      
 <style>
 :root{
