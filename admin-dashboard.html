@@ -1100,6 +1100,29 @@ header .logo {
 .admin-verification-actions{padding-top:12px;border-top:1px solid #edf1f2}
 .admin-verification-empty{padding:24px;text-align:center;color:#718096;background:#f8fafb;border:1px dashed #d5e1e5;border-radius:13px}
 @media(max-width:650px){.admin-verification-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-verification-meta{grid-template-columns:1fr}.admin-verification-heading .btn{width:100%;text-align:center}.admin-verification-toolbar select{flex:1 1 100%}}
+
+/* PAYMENT MANAGEMENT */
+.admin-payments-panel{padding:clamp(15px,3vw,25px)!important}
+.admin-payments-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:15px}
+.admin-payments-heading h2{margin:0;color:var(--navy)}
+.admin-payments-heading p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.admin-payments-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-payments-notice{padding:13px 15px;margin:14px 0;border-radius:12px;background:#eaf5ff;color:#15527a;font-size:13px;overflow-wrap:anywhere}
+.admin-payments-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}
+.admin-payment-stat{padding:16px;background:#f5faf8;border:1px solid #deeee7;border-radius:14px;min-width:0}
+.admin-payment-stat strong{display:block;font-size:clamp(20px,3vw,27px);color:#0b9c6c;overflow-wrap:anywhere}
+.admin-payment-stat span{display:block;margin-top:5px;color:#718096;font-size:12px;font-weight:700}
+.admin-payments-filters{display:grid;grid-template-columns:minmax(0,1fr) 190px 190px;gap:10px;margin:18px 0}
+.admin-payments-filters input,.admin-payments-filters select{width:100%;min-width:0;min-height:44px;border:1px solid #d9e5e0;border-radius:10px;padding:10px 12px;background:#fff;color:#173042;font:inherit}
+.admin-payments-table-wrap{width:100%;overflow-x:auto;border:1px solid #e4ece9;border-radius:13px}
+.admin-payments-table{width:100%;min-width:850px;border-collapse:collapse}
+.admin-payments-table th,.admin-payments-table td{padding:12px 10px;border-bottom:1px solid #e8efec;text-align:left;font-size:13px}
+.admin-payments-table th{background:#eff8f4;color:#12334b;white-space:nowrap}
+.admin-payment-badge{display:inline-flex;padding:5px 9px;border-radius:30px;background:#edf0f3;color:#596579;font-size:11px;font-weight:800;text-transform:capitalize}
+.admin-payment-badge.success{background:#e2f8ed;color:#087849}.admin-payment-badge.pending{background:#fff4d9;color:#986400}.admin-payment-badge.failed{background:#ffe8e8;color:#b42318}.admin-payment-badge.refunded{background:#e8efff;color:#244da0}
+.admin-payment-empty{padding:24px;text-align:center;color:#718096;background:#f8fcfa}
+.admin-payments-footnote{margin-top:15px;padding:12px;border-left:4px solid #0b9c6c;background:#f5faf8;color:#617887;font-size:12px;line-height:1.5}
+@media(max-width:700px){.admin-payments-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-payments-filters{grid-template-columns:1fr}.admin-payments-actions{width:100%}.admin-payments-actions button{flex:1}}
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -1122,6 +1145,7 @@ header .logo {
 <a href="#adminView-bookings" onclick="openAdminMenuTab('bookings');return false;">📋 Booking Management</a>
 <a href="#adminView-users" onclick="openAdminMenuTab('users');return false;">👥 User Management</a>
 <a href="#adminView-verification" onclick="openAdminMenuTab('verification');return false;">🪪 Driver Verification</a>
+<a href="#adminView-payments" onclick="openAdminMenuTab('payments');return false;">💳 Payment Management</a>
 <a href="#adminView-settings" onclick="openAdminMenuTab('settings');return false;">⚙️ Admin Settings</a>
 <a href="#adminAuditLogs" onclick="openAdminMenuTab('users','audit');return false;">🔐 Security &amp; Audit Logs</a>
 <button type="button" id="refreshBtn">↻ Refresh Dashboard</button>
@@ -1533,6 +1557,30 @@ Refresh Rides
     <div id="adminVerificationList"><div class="admin-verification-empty">No verification requests loaded.</div></div>
   </div>
 </div>
+<div id="adminView-payments" class="admin-view">
+  <div class="panel admin-payments-panel">
+    <div class="admin-payments-heading">
+      <div><h2>💳 Payment Management</h2><p>Monitor passenger collections, refunds, driver payouts and RideMitra commission.</p></div>
+      <div class="admin-payments-actions"><button class="btn primary" id="adminPaymentsRefresh" type="button" onclick="loadAdminPayments()">↻ Refresh</button><button class="btn outline" type="button" onclick="exportAdminPaymentsCSV()">⬇ Export CSV</button></div>
+    </div>
+    <div class="admin-payments-notice" id="adminPaymentsNotice" role="status" aria-live="polite">Payment records will appear here after the secure admin payment data source is configured.</div>
+    <div class="admin-payments-stats">
+      <div class="admin-payment-stat"><strong id="paymentStatTotal">—</strong><span>Total Transactions</span></div>
+      <div class="admin-payment-stat"><strong id="paymentStatSuccess">—</strong><span>Successful Amount</span></div>
+      <div class="admin-payment-stat"><strong id="paymentStatPending">—</strong><span>Pending</span></div>
+      <div class="admin-payment-stat"><strong id="paymentStatFailed">—</strong><span>Failed</span></div>
+      <div class="admin-payment-stat"><strong id="paymentStatRefunds">—</strong><span>Refunded Amount</span></div>
+      <div class="admin-payment-stat"><strong id="paymentStatCommission">—</strong><span>Commission</span></div>
+    </div>
+    <div class="admin-payments-filters">
+      <input id="adminPaymentSearch" type="search" placeholder="Search transaction, booking or user" oninput="filterAdminPayments()">
+      <select id="adminPaymentStatus" onchange="filterAdminPayments()"><option value="all">All statuses</option><option value="success">Successful</option><option value="pending">Pending</option><option value="failed">Failed</option><option value="refunded">Refunded</option></select>
+      <select id="adminPaymentType" onchange="filterAdminPayments()"><option value="all">All payment types</option><option value="passenger">Passenger payment</option><option value="refund">Refund</option><option value="payout">Driver payout</option></select>
+    </div>
+    <div class="admin-payments-table-wrap" id="adminPaymentsTable"><div class="admin-payment-empty">No payment data loaded.</div></div>
+    <div class="admin-payments-footnote">Security: this panel is read-only. Refunds and driver payouts must be executed through a verified payment gateway and server-side admin authorization. No payment or refund is initiated from this screen.</div>
+  </div>
+</div>
 <div id="adminView-settings"
 class="admin-view">
 
@@ -1759,6 +1807,98 @@ async function reviewAdminVerification(id, status) {
 // ADMIN DASHBOARD TAB NAVIGATION
 // =====================================
 
+
+// =====================================
+// PAYMENT MANAGEMENT (READ ONLY)
+// Requires a secure Supabase RPC named admin_list_payments.
+// Expected rows: id, booking_id, user_id, amount, currency, status,
+// payment_type, payment_method, created_at, gateway_payment_id, commission_amount.
+let rideMitraAdminPayments = [];
+
+function adminPaymentValue(value, currency) {
+    const amount = Number(value || 0);
+    return (currency || "INR").toUpperCase() === "INR"
+        ? "₹" + amount.toLocaleString("en-IN", { maximumFractionDigits: 2 })
+        : amount.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " " + String(currency || "INR").toUpperCase();
+}
+function filterAdminPayments() {
+    const q = (document.getElementById("adminPaymentSearch")?.value || "").trim().toLowerCase();
+    const status = document.getElementById("adminPaymentStatus")?.value || "all";
+    const type = document.getElementById("adminPaymentType")?.value || "all";
+    const rows = rideMitraAdminPayments.filter(p => {
+        const pStatus = String(p.status || "pending").toLowerCase();
+        const pType = String(p.payment_type || "passenger").toLowerCase();
+        const haystack = [p.id,p.booking_id,p.user_id,p.gateway_payment_id,p.payment_method].join(" ").toLowerCase();
+        return haystack.includes(q) && (status === "all" || pStatus === status) && (type === "all" || pType === type);
+    });
+    renderAdminPayments(rows);
+}
+function renderAdminPayments(rows) {
+    const box = document.getElementById("adminPaymentsTable");
+    if (!box) return;
+    if (!rows.length) {
+        box.innerHTML = '<div class="admin-payment-empty">No transactions match the selected filters.</div>';
+        return;
+    }
+    const esc = value => escapeHTML(value == null || value === "" ? "—" : String(value));
+    box.innerHTML = `<table class="admin-payments-table"><thead><tr><th>Transaction</th><th>Booking</th><th>User ID</th><th>Type</th><th>Amount</th><th>Status</th><th>Method</th><th>Date</th></tr></thead><tbody>` +
+      rows.map(p => {
+        const status = String(p.status || "pending").toLowerCase();
+        const statusClass = ["success","pending","failed","refunded"].includes(status) ? status : "";
+        const date = p.created_at && !Number.isNaN(new Date(p.created_at).getTime()) ? new Date(p.created_at).toLocaleString("en-IN") : "—";
+        return `<tr><td>${esc(p.gateway_payment_id || p.id)}</td><td>${esc(p.booking_id)}</td><td>${esc(p.user_id)}</td><td>${esc(p.payment_type || "passenger")}</td><td>${adminPaymentValue(p.amount,p.currency)}</td><td><span class="admin-payment-badge ${statusClass}">${esc(status)}</span></td><td>${esc(p.payment_method)}</td><td>${esc(date)}</td></tr>`;
+      }).join("") + "</tbody></table>";
+}
+async function loadAdminPayments() {
+    const box = document.getElementById("adminPaymentsTable");
+    const notice = document.getElementById("adminPaymentsNotice");
+    const refresh = document.getElementById("adminPaymentsRefresh");
+    if (!currentUser || !isRideMitraAdmin) {
+        if (notice) notice.textContent = "Admin access required.";
+        return;
+    }
+    if (refresh) { refresh.disabled = true; refresh.textContent = "Loading…"; }
+    if (box) box.innerHTML = '<div class="admin-payment-empty">Loading payment records…</div>';
+    try {
+        const { data, error } = await supabaseClient.rpc("admin_list_payments");
+        if (error) throw error;
+        rideMitraAdminPayments = Array.isArray(data) ? data : [];
+        const rows = rideMitraAdminPayments;
+        const successful = rows.filter(p => String(p.status).toLowerCase() === "success");
+        const pending = rows.filter(p => String(p.status).toLowerCase() === "pending");
+        const failed = rows.filter(p => String(p.status).toLowerCase() === "failed");
+        const refunded = rows.filter(p => String(p.status).toLowerCase() === "refunded");
+        const sum = (list, key) => list.reduce((n,p) => n + Number(p[key] || 0), 0);
+        document.getElementById("paymentStatTotal").textContent = rows.length;
+        document.getElementById("paymentStatSuccess").textContent = adminPaymentValue(sum(successful,"amount"));
+        document.getElementById("paymentStatPending").textContent = pending.length;
+        document.getElementById("paymentStatFailed").textContent = failed.length;
+        document.getElementById("paymentStatRefunds").textContent = adminPaymentValue(sum(refunded,"amount"));
+        document.getElementById("paymentStatCommission").textContent = adminPaymentValue(sum(successful,"commission_amount"));
+        if (notice) notice.textContent = "Loaded " + rows.length + " payment record(s). Values are calculated from the returned payment records.";
+        filterAdminPayments();
+    } catch (error) {
+        console.error("Admin payments error:", error);
+        rideMitraAdminPayments = [];
+        if (box) box.innerHTML = '<div class="admin-payment-empty">Payment records are not connected yet. Configure the secure admin_list_payments RPC and its admin-only access policy before using live payment data.</div>';
+        if (notice) notice.textContent = "Payment data source unavailable: " + (error.message || "Unknown error");
+    } finally {
+        if (refresh) { refresh.disabled = false; refresh.textContent = "↻ Refresh"; }
+    }
+}
+function exportAdminPaymentsCSV() {
+    if (!Array.isArray(rideMitraAdminPayments) || !rideMitraAdminPayments.length) {
+        showToast("No payment records available to export.");
+        return;
+    }
+    const columns = ["id","booking_id","user_id","payment_type","amount","currency","status","payment_method","gateway_payment_id","commission_amount","created_at"];
+    const quote = value => '"' + String(value ?? "").replace(/"/g,'""') + '"';
+    const csv = [columns.join(","), ...rideMitraAdminPayments.map(p => columns.map(k => quote(p[k])).join(","))].join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));
+    const a = document.createElement("a"); a.href=url; a.download="ridemitra-payment-report.csv"; a.click();
+    URL.revokeObjectURL(url);
+}
+
 function showAdminTab(tab, button) {
 
     if (!currentUser || !isRideMitraAdmin) {
@@ -1796,6 +1936,9 @@ function showAdminTab(tab, button) {
     if (tab === "verification") {
     loadAdminVerifications();
 }
+    if (tab === "payments") {
+        loadAdminPayments();
+    }
 }
 
 
