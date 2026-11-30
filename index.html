@@ -3504,6 +3504,22 @@ body{padding-top:84px !important;}
 }
 </style>
     
+
+<style>
+/* RIDEMITRA TRUST & SAFETY SECTION */
+.rm-trust-section{padding:54px 0;background:linear-gradient(145deg,#f3fbf7 0%,#e7f4f1 100%)}
+.rm-trust-section .rm-trust-heading{text-align:center;max-width:720px;margin:0 auto 26px}
+.rm-trust-section .rm-trust-heading h2{margin:0 0 10px;color:#12334b;font-size:clamp(26px,4vw,38px)}
+.rm-trust-section .rm-trust-heading p{margin:0;color:#617783;line-height:1.65}
+.rm-trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rm-trust-card{padding:22px 18px;background:#fff;border:1px solid #dcece5;border-radius:18px;box-shadow:0 8px 24px rgba(18,51,75,.06)}
+.rm-trust-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:13px;border-radius:14px;background:#e3f7ed;font-size:25px}
+.rm-trust-card h3{margin:0 0 8px;color:#12334b;font-size:18px}
+.rm-trust-card p{margin:0;color:#607581;font-size:14px;line-height:1.6}
+.rm-trust-note{max-width:900px;margin:18px auto 0;padding:14px 16px;border-left:4px solid #18a77f;border-radius:10px;background:#fff;color:#536b78;font-size:13px;line-height:1.6}
+@media(max-width:700px){.rm-trust-section{padding:38px 0}.rm-trust-grid{grid-template-columns:1fr;gap:11px}.rm-trust-card{display:grid;grid-template-columns:48px 1fr;column-gap:13px;padding:16px}.rm-trust-icon{grid-row:1/3;margin:0}.rm-trust-card h3{align-self:end;font-size:16px}.rm-trust-card p{font-size:13px}}
+</style>
+
 </head>
 
 <body>
@@ -3632,6 +3648,36 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 </div>
 </div>
 </section>
+
+<!-- RIDEMITRA TRUST & SAFETY -->
+<section class="rm-trust-section" id="trustSafety">
+  <div class="container">
+    <div class="rm-trust-heading">
+      <span class="badge">🛡️ TRAVEL WITH CARE</span>
+      <h2>Your Safety Matters</h2>
+      <p>A few simple checks can make every shared journey more comfortable and secure.</p>
+    </div>
+    <div class="rm-trust-grid">
+      <article class="rm-trust-card">
+        <div class="rm-trust-icon" aria-hidden="true">🪪</div>
+        <h3>Check Driver Details</h3>
+        <p>Before confirming, review the available driver profile and vehicle information. Make sure the details match when you meet.</p>
+      </article>
+      <article class="rm-trust-card">
+        <div class="rm-trust-icon" aria-hidden="true">📍</div>
+        <h3>Confirm Your Trip</h3>
+        <p>Agree on the pickup point, destination, travel time, available seats and fare before starting the journey.</p>
+      </article>
+      <article class="rm-trust-card">
+        <div class="rm-trust-icon" aria-hidden="true">🤝</div>
+        <h3>Travel Responsibly</h3>
+        <p>Share your travel plan with someone you trust, keep your phone accessible and do not continue if something feels unsafe.</p>
+      </article>
+    </div>
+    <div class="rm-trust-note"><strong>Safety reminder:</strong> RideMitra helps people discover shared rides. Always use your judgement, follow local traffic laws and never share OTPs, passwords or sensitive payment details with anyone.</div>
+  </div>
+</section>
+
     <!-- RIDEMITRA ADVANCED TRIP CALCULATOR -->
 
 <section id="earningsCalculator" class="trip-calculator">
