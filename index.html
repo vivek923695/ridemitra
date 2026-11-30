@@ -2701,6 +2701,58 @@ body{padding-top:84px !important;}
  #roleLoginChooser .rm-login-arrow{width:39px;height:39px;font-size:26px;}
 }
 
+
+/* HEADER ALIGNMENT POLISH: MENU LEFT, BRAND CENTER, HOME RIGHT */
+#roleLoginChooser .rm-welcome-home-header .container.nav{
+  display:grid !important;
+  grid-template-columns:64px minmax(0,1fr) 64px;
+  align-items:center;
+  justify-content:stretch;
+  column-gap:16px;
+}
+#roleLoginChooser .rm-welcome-home-header .menu-toggle{
+  grid-column:1;grid-row:1;justify-self:start;margin:0;
+}
+#roleLoginChooser .rm-welcome-home-header .logo{
+  grid-column:2;grid-row:1;justify-self:center;min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+#roleLoginChooser .rm-welcome-home-header .rm-home-icon-btn{
+  grid-column:3;grid-row:1;justify-self:end;margin:0;
+  display:flex;align-items:center;justify-content:center;
+}
+#roleLoginChooser .rm-home-icon-btn svg{width:30px;height:30px;display:block;}
+#roleLoginChooser .rm-welcome-home-header .nav-menu{grid-column:1 / -1;}
+#roleLoginChooser .rm-welcome-home-header .logo-name{
+  font-size:clamp(25px,3.4vw,34px);letter-spacing:-.8px;
+}
+#roleLoginChooser .rm-welcome-home-header .logo-tag{
+  font-size:clamp(9px,1.35vw,12px);letter-spacing:.1px;
+}
+@media(max-width:520px){
+  #roleLoginChooser .rm-welcome-home-header .container.nav{
+    grid-template-columns:48px minmax(0,1fr) 50px;
+    column-gap:7px;
+  }
+  #roleLoginChooser .rm-welcome-home-header .logo{
+    gap:5px;justify-self:center;
+  }
+  #roleLoginChooser .rm-welcome-home-header .logo-name{font-size:21px;letter-spacing:-.5px;}
+  #roleLoginChooser .rm-welcome-home-header .logo-tag{font-size:7px;letter-spacing:0;}
+  #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon,
+  #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon svg{
+    width:43px;height:54px;flex-basis:43px;
+  }
+  #roleLoginChooser .rm-home-icon-btn svg{width:25px;height:25px;}
+}
+@media(max-width:370px){
+  #roleLoginChooser .rm-welcome-home-header .container.nav{column-gap:4px;padding-left:7px;padding-right:7px;}
+  #roleLoginChooser .rm-welcome-home-header .logo-name{font-size:18px;}
+  #roleLoginChooser .rm-welcome-home-header .logo-tag{font-size:6px;}
+  #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon,
+  #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon svg{width:37px;height:48px;flex-basis:37px;}
+}
+
 </style>
     
 </head>
@@ -3235,7 +3287,7 @@ currently excluded and must follow the approved pricing policy.
         <button class="nav-link" type="button" onclick="goToSection('supportCenter')">SUPPORT CENTER</button>
         <button class="nav-link" type="button" onclick="goToSection('faqHub')">FAQ HUB</button>
       </nav>
-      <button class="rm-home-icon-btn" type="button" aria-label="Go to home" onclick="goHome()">⌂</button>
+      <button class="rm-home-icon-btn" type="button" aria-label="Go to home" onclick="goHome()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </header>
 
