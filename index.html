@@ -5917,7 +5917,7 @@ async function loadPassengerBookings() {
 
         const { data: bookings, error } = await supabaseClient
             .from("booking_requests")
-            .select("id, ride_id, passenger_name, passenger_phone, seats_requested, status, created_at, driver_completed_at, passenger_confirmed_at, completed_at")
+            .select("id, ride_id, passenger_name, passenger_phone, seats_requested, status, created_at, driver_completed_at, passenger_confirmed_at, completed_at, fare_per_seat, toll_share_per_seat, gst_amount, total_fare, platform_commission")
             .eq("passenger_id", currentUser.id)
             .order("created_at", { ascending: false });
 
@@ -5957,11 +5957,13 @@ const paymentLabel = paymentCaptured ? "PAID" :
     paymentStatus === "failed" ? "PAYMENT FAILED" :
     paymentStatus === "authorized" ? "PAYMENT AUTHORIZED" :
     paymentStatus === "created" ? "PAYMENT PENDING" : "NOT PAID";
+const bookingFarePerSeat=Number(booking.fare_per_seat??ride?.price_per_seat??0);
+const bookingFareTotal=Number(booking.total_fare??(bookingFarePerSeat*Number(booking.seats_requested||1)));
 
 const actions = `
     ${status === "accepted" ? (paymentCaptured
         ? '<p class="rm-payment-status rm-payment-paid">✓ Payment completed</p>'
-        : `<button class="btn primary full rm-pay-now" type="button" onclick="startRideMitraPayment(${Number(booking.id)}, this)">💳 Pay Now — ₹${Number(ride?.price_per_seat || 0) * Number(booking.seats_requested || 1)}</button>`) : ""}
+        : `<button class="btn primary full rm-pay-now" type="button" onclick="startRideMitraPayment(${Number(booking.id)}, this)">💳 Pay Now — ₹${bookingFareTotal.toFixed(2)}</button>`) : ""}
     ${payment && status === "accepted" ? `<p class="rm-payment-status">Payment: ${escapeHTML(paymentLabel)}${payment.razorpay_payment_id ? " · ID: " + escapeHTML(payment.razorpay_payment_id) : ""}</p>` : ""}
 
     ${status === "pending" ? `
@@ -6026,11 +6028,14 @@ const actions = `
                         ${Number(booking.seats_requested || 1)}
                     </p>
 
-                    <p><b>Price:</b>
-                        ${ride?.price_per_seat != null
-                            ? "₹" + Number(ride.price_per_seat)
-                            : "Not available"}
+                    <p><b>Fare per seat:</b>
+                        ${bookingFarePerSeat>0 ? "₹" + bookingFarePerSeat.toFixed(2) : "Not available"}
                     </p>
+                    <p><b>Total booking fare:</b>
+                        <strong style="color:#087b4e">₹${bookingFareTotal.toFixed(2)}</strong>
+                    </p>
+                    ${Number(booking.toll_share_per_seat||0)>0 ? `<p><b>Included toll share / seat:</b> ₹${Number(booking.toll_share_per_seat).toFixed(2)}</p>` : ""}
+                    ${Number(booking.gst_amount||0)>0 ? `<p><b>GST included:</b> ₹${Number(booking.gst_amount).toFixed(2)}</p>` : ""}
 
                     <p><b>Status:</b>
                         <strong>${escapeHTML(status.toUpperCase())}</strong>
