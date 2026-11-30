@@ -5317,7 +5317,7 @@ async function openBooking(rideId) {
 
         const { data: ride, error } = await supabaseClient
             .from("rides")
-            .select("id, owner_id, from_city, to_city, ride_date, seats_available, price_per_seat")
+            .select("id, owner_id, from_city, to_city, ride_date, seats_available, price_per_seat, trip_toll_share_per_seat, trip_gst_per_seat, trip_commission_per_seat")
             .eq("id", rideId)
             .single();
 
@@ -5380,10 +5380,15 @@ function updateBookingFarePreview(){
         return;
     }
     const total=fare*requested;
+    const tollShare=Number(selectedRide.trip_toll_share_per_seat||0);
+    const gstPerSeat=Number(selectedRide.trip_gst_per_seat||0);
+    const commissionPerSeat=Number(selectedRide.trip_commission_per_seat||0);
     summary.innerHTML=`
       <div style="font-weight:850;color:#126b4c;margin-bottom:9px">FARE SUMMARY</div>
       <div style="display:flex;justify-content:space-between;gap:12px;margin:7px 0"><span>Fare per seat</span><b>₹${fare.toFixed(2)}</b></div>
       <div style="display:flex;justify-content:space-between;gap:12px;margin:7px 0"><span>Seats requested</span><b>${requested}</b></div>
+      ${tollShare>0?`<div style="display:flex;justify-content:space-between;gap:12px;margin:7px 0"><span>Included toll share / seat</span><b>₹${tollShare.toFixed(2)}</b></div>`:""}
+      ${gstPerSeat>0?`<div style="display:flex;justify-content:space-between;gap:12px;margin:7px 0"><span>Included GST / seat</span><b>₹${gstPerSeat.toFixed(2)}</b></div>`:""}
       <div style="display:flex;justify-content:space-between;gap:12px;margin:7px 0;padding-top:9px;border-top:1px solid #d5e9dd;font-size:17px;color:#087b4e"><span>Total booking fare</span><b>₹${total.toFixed(2)}</b></div>
       <small style="display:block;color:#617383;margin-top:7px">Fare is based on the driver's published per-seat price. No extra platform fee is added here.</small>`;
 }
@@ -5461,6 +5466,9 @@ async function confirmBooking() {
                 passenger_phone: phone,
                 seats_requested: seatsRequested,
                 fare_per_seat: farePerSeat,
+                toll_share_per_seat: Number(selectedRide.trip_toll_share_per_seat||0),
+                gst_amount: Number((Number(selectedRide.trip_gst_per_seat||0)*seatsRequested).toFixed(2)),
+                platform_commission: Number((Number(selectedRide.trip_commission_per_seat||0)*seatsRequested).toFixed(2)),
                 total_fare: totalFare,
                 status: "pending"
             }]);
