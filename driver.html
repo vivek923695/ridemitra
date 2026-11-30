@@ -544,10 +544,11 @@ async function driverLogin() {
       throw new Error("Please use a Driver account.");
     }
 
-    message.innerHTML = 'Login successful!<br><br><a href="driver-account.html" class="submit-btn" style="display:inline-block;text-decoration:none;">Open Driver Account</a>';
-
-    // Android/browser Back after login signs the driver out and returns Home.
-    history.pushState({ driverLoginActive: true }, "", location.href);
+    message.textContent = "Login successful! Opening Driver Account...";
+    // Send the authenticated driver straight to their own account.
+    setTimeout(() => {
+      location.replace("driver-account.html");
+    }, 500);
 
   } catch(error) {
     message.innerText = error.message;
