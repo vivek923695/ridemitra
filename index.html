@@ -4131,10 +4131,10 @@ currently excluded and must follow the approved pricing policy.
     border-radius:14px;font-size:16px;box-sizing:border-box">
 </div>
 
-<label for="passengerEmail" style="display:block;margin-top:18px">Email Address</label>
+<label for="passengerEmail" id="passengerEmailLabel" style="display:block;margin-top:18px">Email Address (Optional)</label>
 
-<input type="email" id="passengerEmail"
-  placeholder="Enter your email"
+<input type="text" id="passengerEmail"
+  placeholder="Enter email (optional)"
   autocomplete="email"
   style="width:100%;padding:16px;border:1px solid #b9e2c8;
   border-radius:14px;font-size:16px;box-sizing:border-box">
@@ -6407,8 +6407,17 @@ const submit = document.getElementById("passengerAuthSubmit");
 const subtitle = document.getElementById("passengerAuthSubtitle");
 const password = document.getElementById("passengerPassword");
 
+const emailLabel = document.getElementById("passengerEmailLabel");
+const emailInput = document.getElementById("passengerEmail");
+
 if (mode === "login") {
 
+if (emailLabel) emailLabel.textContent = "Email or Mobile Number";
+if (emailInput) {
+  emailInput.placeholder = "Enter email or mobile number";
+  emailInput.type = "text";
+  emailInput.autocomplete = "username";
+}
 loginTab.style.background = "#087b42";
 loginTab.style.color = "#fff";
 
@@ -6422,6 +6431,12 @@ password.autocomplete = "current-password";
 
 } else {
 
+if (emailLabel) emailLabel.textContent = "Email Address (Optional)";
+if (emailInput) {
+  emailInput.placeholder = "Enter email (optional)";
+  emailInput.type = "email";
+  emailInput.autocomplete = "email";
+}
 signupTab.style.background = "#087b42";
 signupTab.style.color = "#fff";
 
@@ -6491,15 +6506,29 @@ async function passengerEmailLogin() {
   const message = document.getElementById("passengerEmailMessage");
 
   if (!email || !password) {
-    message.textContent = "Enter email and password.";
+    message.textContent = "Enter your email or mobile number and password.";
     return;
   }
 
   try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
+    const isEmail = email.includes("@");
+    let credentials;
+
+    if (isEmail) {
+      credentials = { email: email, password: password };
+    } else {
+      const phoneDigits = email.replace(/\D/g, "");
+      const phone = email.trim().startsWith("+")
+        ? "+" + phoneDigits
+        : (phoneDigits.length === 10 ? "+91" + phoneDigits : "+" + phoneDigits);
+
+      if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+        throw new Error("Enter a valid email or mobile number.");
+      }
+      credentials = { phone: phone, password: password };
+    }
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword(credentials);
 
     if (error) throw error;
 
@@ -6540,8 +6569,14 @@ async function passengerEmailSignup() {
   const confirmPassword = document.getElementById("passengerConfirmPassword").value;
   const message = document.getElementById("passengerEmailMessage");
 
-  if (!fullName || !mobile || !email || !password || !confirmPassword) {
-    message.textContent = "Please complete all signup fields.";
+  if (!fullName || !mobile || !password || !confirmPassword) {
+    message.textContent = "Please complete all required signup fields.";
+    return;
+  }
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    message.textContent = "Enter a valid email address or leave it blank.";
+    document.getElementById("passengerEmail").focus();
     return;
   }
 
@@ -6563,19 +6598,26 @@ async function passengerEmailSignup() {
   }
 
   try {
-    const { data, error } = await supabaseClient.auth.signUp({
-      email: email,
-      password: password,
-      options: {
-        data: {
-          role: "passenger",
-          full_name: fullName,
-          name: fullName,
-          phone: mobile,
-          mobile: mobile
-        }
+    const phone = mobile.trim().startsWith("+")
+      ? "+" + mobileDigits
+      : (mobileDigits.length === 10 ? "+91" + mobileDigits : "+" + mobileDigits);
+
+    const signupOptions = {
+      data: {
+        role: "passenger",
+        full_name: fullName,
+        name: fullName,
+        phone: phone,
+        mobile: mobile
       }
-    });
+    };
+
+    // Supabase requires either email or phone as the authentication identity.
+    const signupPayload = email
+      ? { email: email, password: password, options: signupOptions }
+      : { phone: phone, password: password, options: signupOptions };
+
+    const { data, error } = await supabaseClient.auth.signUp(signupPayload);
 
     if (error) throw error;
 
@@ -6594,8 +6636,9 @@ async function passengerEmailSignup() {
       message.textContent = "Account created successfully!";
 
     } else {
-      message.textContent =
-        "Account created. Please verify your email, then login.";
+      message.textContent = email
+        ? "Account created. Please verify your email, then login."
+        : "Account created. Please verify the SMS code sent to your mobile, then login.";
     }
 
   } catch (error) {
