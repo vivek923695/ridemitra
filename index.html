@@ -9851,6 +9851,67 @@ body > header .container.nav > .get-started-btn:active{
   }
 }
 
+
+/* EXACT HOMEPAGE HEADER DIMENSIONS — APPLY TO ALL OTHER PAGES */
+#roleLoginChooser > .rm-welcome-home-header,
+.passenger-welcome > .rm-passenger-home-header,
+.rm-site-header,
+.rm-auth-header{
+  width:100%!important;max-width:100%!important;
+  height:92px!important;min-height:92px!important;
+  padding:8px 0!important;margin:0!important;
+  box-sizing:border-box!important;overflow:visible!important;
+}
+#roleLoginChooser > .rm-welcome-home-header > .container.nav,
+.passenger-welcome > .rm-passenger-home-header > .container.nav{
+  width:100%!important;max-width:none!important;
+  height:76px!important;min-height:76px!important;
+  padding:0 18px!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;
+}
+.rm-site-header .rm-site-nav{
+  width:100%!important;max-width:none!important;
+  height:76px!important;min-height:76px!important;
+  padding:0 18px!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;
+}
+.rm-auth-header{
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;
+}
+@media(max-width:700px){
+  #roleLoginChooser > .rm-welcome-home-header,
+  .passenger-welcome > .rm-passenger-home-header,
+  .rm-site-header,
+  .rm-auth-header{
+    height:88px!important;min-height:88px!important;
+    padding:8px 0!important;
+  }
+  #roleLoginChooser > .rm-welcome-home-header > .container.nav,
+  .passenger-welcome > .rm-passenger-home-header > .container.nav,
+  .rm-site-header .rm-site-nav{
+    height:72px!important;min-height:72px!important;
+    padding:0 10px!important;gap:7px!important;
+  }
+  .rm-auth-header{padding:8px 10px!important;gap:7px!important;}
+  #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon,
+  #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon svg,
+  .passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon,
+  .passenger-welcome .rm-passenger-home-header .ridemitra-logo-icon svg,
+  .rm-site-header .ridemitra-logo-icon,
+  .rm-site-header .ridemitra-logo-icon svg{
+    width:44px!important;height:54px!important;flex-basis:44px!important;
+  }
+  #roleLoginChooser .rm-welcome-home-header .logo-name,
+  .passenger-welcome .rm-passenger-home-header .logo-name,
+  .rm-site-header .rm-site-brand-name,
+  .rm-auth-header .rm-auth-brand-name{font-size:20px!important;}
+  #roleLoginChooser .rm-welcome-home-header .logo-tag,
+  .passenger-welcome .rm-passenger-home-header .logo-tag,
+  .rm-site-header .rm-site-brand-tag,
+  .rm-auth-header .rm-auth-brand-tag{font-size:9px!important;}
+}
+
 </style>
 </body>
 </html>
