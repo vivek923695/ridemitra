@@ -117,13 +117,16 @@ input { border-color:#dce9e3;background:#fbfdfc; }
 .rm-site-nav{max-width:1240px;min-height:84px;height:84px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box}
 .rm-site-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;text-decoration:none;color:#082b48}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:51px!important;height:58px!important;flex:0 0 51px}
 .rm-site-brand-copy{min-width:0;display:block}.rm-site-brand-name{display:block;font-size:34px;line-height:1.05;letter-spacing:-1px;font-weight:900;white-space:nowrap;color:#082b48}.rm-site-brand-name b{color:#19a875}.rm-site-brand-tag{display:block;font-size:11px;line-height:1.2;color:#617783;white-space:nowrap;font-weight:700}
-.rm-site-menu-toggle{flex:0 0 58px;width:58px;height:48px;border:2px solid #fff;border-radius:999px;background:linear-gradient(135deg,#073f91,#092e55);color:#fff;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(8,48,91,.16)}
+.rm-site-menu-toggle{flex:0 0 58px;width:58px;height:48px;border:2px solid #fff;border-radius:999px;background:linear-gradient(135deg,#073f91,#092e55);color:#fff;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(8,48,91,.16);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.rm-site-home-btn svg{width:27px;height:27px;display:block}
 .rm-site-links{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;padding:14px 18px 18px;background:linear-gradient(105deg,#eaf6ff,#effff7);box-shadow:0 12px 22px rgba(17,55,83,.12);flex-direction:column;gap:8px}.rm-site-links.open{display:flex}.rm-site-links a,.rm-site-links button{display:block;width:100%;padding:12px 15px;border:1px solid #d7e9e5;border-radius:12px;background:#fff;color:#12334b;text-align:left;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer}
 .rm-site-get-started{flex:0 0 auto;min-height:48px;padding:10px 20px;border:2px solid #fff;border-radius:999px;background:linear-gradient(110deg,#08a84d,#16b96c);color:#fff;font-weight:900;font-size:15px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px rgba(8,48,91,.16)}
 @media(max-width:700px){.rm-site-nav{min-height:80px;height:80px;padding:0 10px;gap:7px}.rm-site-brand{gap:5px}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:50px!important;height:58px!important;flex-basis:50px}.rm-site-brand-name{font-size:clamp(21px,5.8vw,25px);letter-spacing:-.7px}.rm-site-brand-tag{font-size:clamp(8px,2.25vw,9.5px)}.rm-site-menu-toggle{flex-basis:56px;width:56px;height:48px;font-size:32px}.rm-site-get-started{padding:8px 12px;font-size:12px;min-height:48px}}
 @media(max-width:380px){.rm-site-nav{min-height:76px;height:76px;padding:0 7px;gap:5px}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:40px!important;height:49px!important;flex-basis:40px}.rm-site-brand-name{font-size:19px}.rm-site-brand-tag{font-size:7px}.rm-site-menu-toggle{flex-basis:52px;width:52px;font-size:29px}.rm-site-get-started{padding:8px 9px;font-size:10px}}
 
 /* ADMIN LOGIN HEADER ALIGNMENT — MATCH RIDEMITRA HOMEPAGE BRANDING */
+.rm-site-home-btn{grid-column:1 !important;grid-row:1 !important;justify-self:start !important;}
+.rm-site-home-btn svg{width:28px!important;height:28px!important;}
+
 .rm-site-nav{
   display:grid !important;
   grid-template-columns:58px minmax(0,1fr) auto !important;
@@ -231,7 +234,7 @@ body{padding-top:84px !important;}
       <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
       <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
     </svg>
-  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><button class="rm-site-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleSharedRideMitraMenu(this)">☰</button><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a></nav><a class="rm-site-back-btn" href="index.html" aria-label="Back to RideMitra home">← Back</a></div></header>
+  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><a class="rm-site-menu-toggle rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a></nav><a class="rm-site-back-btn" href="index.html?welcome=1" aria-label="Back to RideMitra welcome page">← Back</a></div></header>
 
 <main class="container">
 <section class="card">
