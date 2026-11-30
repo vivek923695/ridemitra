@@ -2283,6 +2283,97 @@ header .nav-menu {
   header .menu-toggle { flex-basis:30px !important;width:30px !important;font-size:26px !important; }
 }
 
+
+/* FINAL APPROVED HEADER STYLE — SOFT BLUE/GREEN + MATCHING PILL MENU */
+header {
+  background:linear-gradient(105deg,#d9f1ff 0%,#e5fff4 52%,#c9f5d8 100%) !important;
+  border:1px solid rgba(255,255,255,.9) !important;
+  border-radius:22px !important;
+  box-shadow:0 8px 24px rgba(17,55,83,.10) !important;
+  padding:5px 0 !important;
+}
+header .container.nav {
+  min-height:88px !important;
+  height:88px !important;
+  padding:0 12px !important;
+  gap:10px !important;
+}
+header .menu-toggle {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 68px !important;
+  width:68px !important;
+  height:54px !important;
+  border:2px solid #fff !important;
+  border-radius:999px !important;
+  background:linear-gradient(135deg,#073f91,#092e55) !important;
+  color:#fff !important;
+  box-shadow:0 4px 12px rgba(8,48,91,.18) !important;
+  font-size:38px !important;
+  font-weight:700 !important;
+  line-height:1 !important;
+  letter-spacing:-3px !important;
+  padding:0 0 5px !important;
+  order:0 !important;
+}
+header .logo {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  gap:7px !important;
+  order:1 !important;
+}
+header .ridemitra-logo-icon,
+header .ridemitra-logo-icon svg {
+  width:49px !important;
+  height:58px !important;
+  flex:0 0 49px !important;
+}
+header .logo-name {
+  font-size:clamp(21px,6vw,27px) !important;
+  line-height:1 !important;
+  white-space:nowrap !important;
+}
+header .logo-tag {
+  font-size:clamp(8px,2.4vw,10px) !important;
+  line-height:1.15 !important;
+  white-space:nowrap !important;
+}
+header .get-started-btn {
+  flex:0 0 auto !important;
+  min-height:54px !important;
+  padding:10px 15px !important;
+  border:2px solid #fff !important;
+  border-radius:999px !important;
+  background:linear-gradient(110deg,#08a84d,#16b96c) !important;
+  color:#fff !important;
+  box-shadow:0 4px 12px rgba(10,150,88,.18) !important;
+  font-size:clamp(11px,3vw,14px) !important;
+  font-weight:800 !important;
+  white-space:nowrap !important;
+  order:2 !important;
+}
+header .nav-menu {
+  top:calc(100% + 8px) !important;
+  z-index:100000 !important;
+}
+@media(min-width:701px) {
+  header .container.nav { min-height:92px !important;height:92px !important;padding:0 22px !important; }
+  header .menu-toggle { display:flex !important; }
+  header .logo-name { font-size:32px !important; }
+  header .logo-tag { font-size:12px !important; }
+  header .get-started-btn { font-size:15px !important;padding:12px 22px !important; }
+}
+@media(max-width:380px) {
+  header .container.nav { padding:0 7px !important;gap:5px !important; }
+  header .menu-toggle { flex-basis:56px !important;width:56px !important;height:48px !important;font-size:34px !important; }
+  header .ridemitra-logo-icon,
+  header .ridemitra-logo-icon svg { width:40px !important;height:49px !important;flex-basis:40px !important; }
+  header .logo-name { font-size:19px !important; }
+  header .logo-tag { font-size:7px !important; }
+  header .get-started-btn { min-height:48px !important;padding:8px 9px !important;font-size:10px !important; }
+}
+
 </style>
     
 </head>
