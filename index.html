@@ -3589,7 +3589,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
       </p>
 
       <div class="hero-actions">
-        <button class="btn book-cta" onclick="document.getElementById('rides').scrollIntoView({behavior:'smooth'})">
+        <button class="btn book-cta" onclick="goToSection('availableRides')">
           🔍 Find a Ride
         </button>
         <button class="btn earning-cta" onclick="openPost()">
@@ -3623,6 +3623,25 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 <main>
 
 
+<!-- AVAILABLE RIDES SEARCH -->
+<section id="availableRides" style="padding:42px 0;background:#f4faf7;scroll-margin-top:20px">
+  <div class="container">
+    <div class="heading">
+      <span class="badge">🔎 FIND YOUR JOURNEY</span>
+      <h2>Available Rides</h2>
+      <p>Search rides shared by drivers. Sign in as a passenger when you are ready to book.</p>
+    </div>
+    <form id="searchForm" onsubmit="searchRides(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0">
+      <input id="searchFrom" type="text" placeholder="From city" aria-label="From city" style="min-width:0;padding:14px;border:1px solid #d5e5dd;border-radius:12px;font:inherit">
+      <input id="searchTo" type="text" placeholder="To city" aria-label="To city" style="min-width:0;padding:14px;border:1px solid #d5e5dd;border-radius:12px;font:inherit">
+      <input id="searchDate" type="date" aria-label="Journey date" style="min-width:0;padding:14px;border:1px solid #d5e5dd;border-radius:12px;font:inherit">
+      <button class="btn primary" type="submit">Search Rides</button>
+    </form>
+    <div id="rides" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+      <div class="empty">Loading available rides...</div>
+    </div>
+  </div>
+</section>
 <section style="background:#eef7f4">
 <div class="container">
 <div class="heading">
@@ -4748,19 +4767,14 @@ ${ride.vehicle_image_url ? `
                 <p><b>Price per seat:</b>
                     ₹${Number(ride.price_per_seat)}
                 </p>
-                ${currentUser &&
-  currentRole === "passenger" &&
-  Number(ride.seats_available) > 0 &&
-  ride.owner_id !== currentUser.id
-    ? `
-        <button class="btn primary full"
-            onclick="openBooking(${Number(ride.id)})">
-            Book Now
-        </button>
-      `
-    : ""
-                }
-                ${currentUser &&
+                ${Number(ride.seats_available) > 0 && (!currentUser || currentRole === "passenger") && (!currentUser || ride.owner_id !== currentUser.id)
+                  ? `
+                    <button class="btn primary full" onclick="startRideBooking(${Number(ride.id)})">
+                      ${currentUser ? "Book Now" : "Login to Book"}
+                    </button>
+                  `
+                  : (currentUser && currentRole === "driver" ? '<p class="empty">Passenger login required to book.</p>' : '<p class="empty">No seats available.</p>')
+                }                ${currentUser &&
                   currentRole === "driver" &&
                   ride.owner_id === currentUser.id
                     ? `
@@ -5142,6 +5156,18 @@ async function loadDriverVerificationStatus() {
 // RIDEMITRA BOOKING SYSTEM
 // =====================================
 
+function startRideBooking(rideId) {
+    if (!currentUser) {
+        showToast("Please login as a Passenger to book this ride.");
+        openLogin();
+        return;
+    }
+    if (currentRole !== "passenger") {
+        showToast("Please login with a Passenger account to book.");
+        return;
+    }
+    openBooking(rideId);
+}
 async function openBooking(rideId) {
 
     if (!currentUser) {
