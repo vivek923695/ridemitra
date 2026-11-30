@@ -4366,6 +4366,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const params = new URLSearchParams(window.location.search);
 
+    if (params.get("welcome") === "1") {
+        openRoleLoginPage();
+        window.history.replaceState({}, document.title, "index.html");
+    }
+
     if (params.get("openAdmin") === "1") {
         await openAdminDashboard();
         const requestedAdminTab = params.get("adminTab");
