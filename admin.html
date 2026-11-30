@@ -69,6 +69,42 @@ button{
   text-align:center;color:#7b8794;
   font-size:12px;margin-top:22px;line-height:1.5;
 }
+
+/* PREMIUM RIDEMITRA AUTH PAGE */
+body { background:linear-gradient(135deg,#eaf7f2 0%,#f7faf9 52%,#e8f1f7 100%);color:#12334b; }
+.header {
+  max-width:1120px;margin:0 auto;padding:16px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:transparent;color:#12334b;text-align:left;border-radius:0;
+  border-bottom:1px solid rgba(18,51,75,.10);
+}
+.header img { width:64px;max-width:24%;background:#fff;border-radius:16px;padding:5px;box-shadow:0 5px 18px rgba(18,51,75,.10); }
+.header h1 { margin:0 0 4px;font-size:24px;color:#12334b; }
+.header p { margin:0;color:#71838b;font-weight:600; }
+.container { margin:38px auto 28px; }
+.card { border:1px solid #e1eee8;border-radius:26px;padding:30px 24px;box-shadow:0 18px 45px rgba(18,51,75,.10); }
+.badge { background:#d7f2e7;color:#087b58; }
+h2 { color:#12334b; }
+label { color:#12334b; }
+input { border-color:#dce9e3;background:#fbfdfc; }
+.login { background:linear-gradient(110deg,#19a875,#087b58);border-radius:14px;box-shadow:0 9px 20px rgba(25,168,117,.22); }
+.back {
+  margin:22px auto 0;display:block;width:auto;padding:13px 22px;
+  border:1px solid rgba(25,168,117,.24);border-radius:999px;
+  background:linear-gradient(135deg,#12334b,#1c5268);color:#fff;
+  box-shadow:0 8px 20px rgba(18,51,75,.18);cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.back:hover { transform:translateY(-2px);box-shadow:0 12px 24px rgba(18,51,75,.23); }
+.note { color:#71838b; }
+@media(max-width:520px) {
+ .header { padding:14px 16px; }
+ .header img { width:50px; }
+ .header h1 { font-size:20px; }
+ .header p { font-size:12px; }
+ .container { margin:25px auto; }
+}
+
 </style>
 </head>
 
@@ -76,8 +112,8 @@ button{
 
 <header class="header">
   <img src="assets/ridemitra-logo.svg" alt="RideMitra">
-  <h1>Admin Portal</h1>
-  <p>Secure RideMitra Administration</p>
+  <div><h1>Admin Portal</h1><p>Secure RideMitra Administration</p></div>
+  <button class="back" type="button" onclick="location.href='index.html'">← Back to Home</button>
 </header>
 
 <main class="container">
@@ -117,10 +153,7 @@ button{
 
   <p id="message" role="status"></p>
 
-  <button class="back" type="button"
-    onclick="location.href='index.html'">
-    ← Back to RideMitra
-  </button>
+  
 
   <p class="note">
     🔒 Admin access is restricted to accounts authorized
