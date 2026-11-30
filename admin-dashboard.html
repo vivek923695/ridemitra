@@ -999,6 +999,80 @@ header .logo {
  #adminSection #adminView-bookings .admin-bookings-actions{grid-template-columns:1fr}
 }
 
+
+/* USER MANAGEMENT — RESPONSIVE ADMIN EXPERIENCE */
+#adminSection #adminView-users,#adminSection #adminView-users .admin-users-panel{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#adminSection #adminView-users .admin-users-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+#adminSection #adminView-users .admin-users-heading h2{margin:0 0 6px;color:#12334b;font-size:clamp(22px,4vw,29px)}
+#adminSection #adminView-users .admin-users-actions{display:flex;gap:9px;flex-wrap:wrap}
+#adminSection #adminView-users .admin-users-actions button{min-height:44px}
+#adminSection #adminView-users .admin-user-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+#adminSection #adminView-users .admin-user-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:14px 7px;border:1px solid #e3ece8;border-radius:15px;background:#f9fcfb;text-align:center}
+#adminSection #adminView-users .admin-user-stat>span{font-size:22px}
+#adminSection #adminView-users .admin-user-stat strong{font-size:23px;color:#08a77a}
+#adminSection #adminView-users .admin-user-stat small{font-size:11px;color:#607080}
+#adminSection #adminView-users .admin-user-filters{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(120px,.8fr) minmax(120px,.8fr) auto;gap:10px;align-items:center;margin:18px 0;width:100%;min-width:0}
+#adminSection #adminView-users .admin-user-filters input,#adminSection #adminView-users .admin-user-filters select{width:100%;min-width:0;max-width:none;min-height:46px;padding:10px 13px;border:1px solid #d9e5e0;border-radius:12px;background:#fff;font:inherit;box-sizing:border-box}
+#adminSection #adminView-users .admin-user-count{white-space:nowrap;text-align:center}
+#adminSection #adminView-users .admin-users-table-wrap{width:100%;overflow-x:auto;border:1px solid #e4ece9;border-radius:14px}
+#adminSection #adminView-users .admin-users-table{width:100%;min-width:780px;border-collapse:collapse}
+#adminSection #adminView-users .admin-users-table th,#adminSection #adminView-users .admin-users-table td{padding:12px 10px;border-bottom:1px solid #e8efec;text-align:left;vertical-align:middle;font-size:13px}
+#adminSection #adminView-users .admin-users-table th{background:#eff8f4;color:#12334b;font-weight:800;white-space:nowrap}
+#adminSection #adminView-users .admin-user-subline{display:block;margin-top:4px;color:#718096;font-size:10px;overflow-wrap:anywhere}
+#adminSection #adminView-users .admin-user-role-badge{display:inline-block;padding:6px 9px;border-radius:20px;background:#e8f2ff;color:#244da0;font-size:11px;font-weight:800}
+#adminSection #adminView-users .admin-user-status{display:inline-flex;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}
+#adminSection #adminView-users .admin-user-status.is-active{background:#e2f8ed;color:#087849}
+#adminSection #adminView-users .admin-user-status.is-blocked{background:#ffe8e8;color:#b42318}
+#adminSection #adminView-users .admin-user-row-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:220px}
+#adminSection #adminView-users .admin-user-action{min-height:35px;padding:7px 9px;border:0;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}
+#adminSection #adminView-users .admin-user-view{background:#e8f2ff;color:#244da0}
+#adminSection #adminView-users .admin-user-save{background:#0ba879;color:#fff}
+#adminSection #adminView-users .admin-user-block{background:#fff0ef;color:#b42318;border:1px solid #f2c7c3}
+#adminSection #adminView-users .admin-user-unblock{background:#e2f8ed;color:#087849}
+#adminSection #adminView-users .admin-user-role-select{max-width:110px;min-height:35px;padding:5px;border:1px solid #d9e5e0;border-radius:8px;background:#fff;font-size:11px}
+#adminSection #adminView-users .admin-user-protected{font-size:11px;color:#64748b}
+#adminSection #adminView-users .admin-users-cards{display:none}
+#adminSection #adminView-users .admin-users-loading,#adminSection #adminView-users .admin-users-error,#adminSection #adminView-users .admin-users-empty{padding:22px;text-align:center;border:1px dashed #d8e8e1;border-radius:14px;background:#f8fcfa;color:#536579}
+#adminSection #adminView-users .admin-user-card{min-width:0;padding:15px;border:1px solid #e3ece8;border-radius:16px;background:#fff;box-shadow:0 5px 16px rgba(18,51,75,.05)}
+#adminSection #adminView-users .admin-user-card-top{display:flex;align-items:center;gap:9px;min-width:0}
+#adminSection #adminView-users .admin-user-avatar{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#e6f7f0;font-size:20px}
+#adminSection #adminView-users .admin-user-card-identity{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+#adminSection #adminView-users .admin-user-card-identity strong{font-size:12px;color:#12334b;overflow-wrap:anywhere}
+#adminSection #adminView-users .admin-user-card-identity small{font-size:10px;color:#718096;overflow-wrap:anywhere}
+#adminSection #adminView-users .admin-user-card-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0;padding:11px 0;border-block:1px solid #edf2ef}
+#adminSection #adminView-users .admin-user-card-meta>div{display:flex;flex-direction:column;gap:4px}
+#adminSection #adminView-users .admin-user-card-meta small{font-size:10px;color:#718096}
+#adminSection #adminView-users .admin-user-card-meta strong{font-size:13px;color:#12334b}
+#adminSection #adminView-users .admin-user-actions-details>summary{padding:9px 0;color:#087b58;font-size:13px;font-weight:800;cursor:pointer}
+#adminSection #adminView-users .admin-user-card-actions .admin-user-row-actions{display:grid;grid-template-columns:1fr 1fr;min-width:0}
+#adminSection #adminView-users .admin-user-card-actions .admin-user-role-select{width:100%;max-width:none}
+#adminSection #adminView-users .admin-user-card-actions .admin-user-action{width:100%;min-height:40px}
+#adminSection #adminView-users .admin-user-id{display:block;margin-top:10px;color:#8995a1;font-size:9px;overflow-wrap:anywhere}
+@media(max-width:900px){
+ #adminSection #adminView-users .admin-user-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #adminSection #adminView-users .admin-user-filters{grid-template-columns:1fr 1fr}
+ #adminSection #adminView-users .admin-user-filters input[type=search],#adminSection #adminView-users .admin-user-count{grid-column:1/-1}
+}
+@media(max-width:650px){
+ #adminSection #adminView-users .admin-users-heading{align-items:stretch}
+ #adminSection #adminView-users .admin-users-actions{display:grid;grid-template-columns:1fr 1fr}
+ #adminSection #adminView-users .admin-users-actions button{width:100%;padding:10px 7px}
+ #adminSection #adminView-users .admin-user-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #adminSection #adminView-users .admin-user-stat{padding:11px 4px}
+ #adminSection #adminView-users .admin-user-stat strong{font-size:20px}
+ #adminSection #adminView-users .admin-user-stat small{font-size:10px}
+ #adminSection #adminView-users .admin-user-filters{grid-template-columns:1fr 1fr}
+ #adminSection #adminView-users .admin-users-table-wrap{display:none}
+ #adminSection #adminView-users .admin-users-cards{display:grid;grid-template-columns:1fr;gap:11px}
+ #adminSection #adminView-users #adminUserDetails .panel{padding:15px;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ #adminSection #adminView-users .admin-user-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminSection #adminView-users .admin-user-filters{grid-template-columns:1fr}
+ #adminSection #adminView-users .admin-user-filters input[type=search],#adminSection #adminView-users .admin-user-count{grid-column:1}
+ #adminSection #adminView-users .admin-users-actions{grid-template-columns:1fr}
+}
+
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -1280,61 +1354,31 @@ Refresh Rides
 </div>
 <div id="adminView-users" class="admin-view">
 
-<div class="panel">
-
-    <div class="admin-toolbar">
-        <div>
-            <h2>👥 User Management</h2>
-            <span class="admin-refresh-note">
-                Manage RideMitra accounts
-            </span>
-        </div>
-
-        <button class="btn outline"
-            onclick="loadAdminUsers()">
-            ↻ Refresh Users
-        </button>
+<div class="panel admin-users-panel">
+  <div class="admin-users-heading">
+    <div><h2>👥 User Management</h2><span class="admin-refresh-note">Manage RideMitra accounts, roles and access.</span></div>
+    <div class="admin-users-actions">
+      <button class="btn outline" id="adminUsersRefresh" type="button" onclick="loadAdminUsers()">↻ Refresh</button>
+      <button class="btn primary" type="button" onclick="exportAdminUsersCSV()">⬇ Export CSV</button>
     </div>
-
-    <div class="admin-booking-tools">
-
-        <input id="adminUserSearch"
-            type="search"
-            placeholder="Search Email, Phone or User ID"
-            oninput="filterAdminUsers()">
-
-        <select id="adminUserRoleFilter"
-            onchange="filterAdminUsers()">
-
-            <option value="all">All Users</option>
-            <option value="driver">Drivers</option>
-            <option value="passenger">Passengers</option>
-            <option value="unassigned">Unassigned</option>
-            <option value="admin">Admins</option>
-
-        </select>
-
-        <select id="adminUserStatusFilter"
-            onchange="filterAdminUsers()">
-
-            <option value="all">All Status</option>
-            <option value="active">Active</option>
-            <option value="blocked">Blocked</option>
-
-        </select>
-
-        <button class="btn primary"
-    type="button"
-    onclick="exportAdminUsersCSV()">
-    ⬇ Export Users CSV
-</button>
-
-<span id="adminUserCount"
-    class="admin-status">
-    Users: —
-</span>
-
-    </div>
+  </div>
+  <div class="admin-user-stats">
+    <div class="admin-user-stat"><span>👥</span><strong id="adminStatTotalUsers">—</strong><small>Total Users</small></div>
+    <div class="admin-user-stat"><span>🚗</span><strong id="adminStatDrivers">—</strong><small>Drivers</small></div>
+    <div class="admin-user-stat"><span>🧍</span><strong id="adminStatPassengers">—</strong><small>Passengers</small></div>
+    <div class="admin-user-stat"><span>🟢</span><strong id="adminStatActive">—</strong><small>Active</small></div>
+    <div class="admin-user-stat"><span>🔒</span><strong id="adminStatBlocked">—</strong><small>Blocked</small></div>
+  </div>
+  <div class="admin-user-filters">
+    <input id="adminUserSearch" type="search" placeholder="Search email, phone or user ID" oninput="filterAdminUsers()" aria-label="Search users">
+    <select id="adminUserRoleFilter" onchange="filterAdminUsers()" aria-label="Filter role">
+      <option value="all">All roles</option><option value="driver">Drivers</option><option value="passenger">Passengers</option><option value="unassigned">Unassigned</option><option value="admin">Admins</option>
+    </select>
+    <select id="adminUserStatusFilter" onchange="filterAdminUsers()" aria-label="Filter status">
+      <option value="all">All statuses</option><option value="active">Active</option><option value="blocked">Blocked</option>
+    </select>
+    <span id="adminUserCount" class="admin-status admin-user-count">Users: —</span>
+  </div>
 
     <div id="adminUsersList">
         <div class="empty">
@@ -2156,55 +2200,27 @@ let rideMitraAdminUsers = [];
 
 // LOAD USERS
 async function loadAdminUsers() {
-
-    const box = document.getElementById(
-        "adminUsersList"
-    );
-
-    if (!currentUser || !isRideMitraAdmin) {
-        showToast("Admin access required.");
-        return;
-    }
-
-    box.innerHTML = "Loading users...";
-
-    try {
-
-        const {data,error} =
-            await supabaseClient.functions.invoke(
-                "admin-user-management",
-                {
-                    body: {
-                        action: "list_users"
-                    }
-                }
-            );
-
-        if (error) throw error;
-        if (data?.error) throw new Error(data.error);
-
-        rideMitraAdminUsers = data.users || [];
-
-        filterAdminUsers();
-
-        document.getElementById(
-            "adminUsersMessage"
-        ).textContent =
-            "Loaded " + rideMitraAdminUsers.length + " users.";
-
-    } catch(error) {
-
-        console.error(error);
-
-        box.innerHTML =
-            '<div class="empty">Unable to load users: ' +
-            escapeHTML(error.message) + '</div>';
-
-    }
+ const box=document.getElementById("adminUsersList"),refresh=document.getElementById("adminUsersRefresh"),message=document.getElementById("adminUsersMessage");
+ if(!box)return;
+ if(!currentUser||!isRideMitraAdmin){box.innerHTML='<div class="empty">Admin access required.</div>';showToast("Admin access required.");return;}
+ if(refresh){refresh.disabled=true;refresh.textContent="Loading…";}
+ if(message)message.textContent="";
+ box.innerHTML='<div class="admin-users-loading">Loading user accounts…</div>';
+ try{
+  const {data,error}=await supabaseClient.functions.invoke("admin-user-management",{body:{action:"list_users"}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  rideMitraAdminUsers=Array.isArray(data.users)?data.users:[];
+  filterAdminUsers();
+  if(message)message.textContent="Loaded "+rideMitraAdminUsers.length+" user accounts.";
+ }catch(error){
+  console.error(error);box.innerHTML='<div class="empty admin-users-error">Unable to load users: '+escapeHTML(error.message)+'</div>';
+  if(message)message.textContent="Please refresh and try again.";
+ }finally{if(refresh){refresh.disabled=false;refresh.textContent="↻ Refresh";}}
 }
 
 
 // SEARCH AND FILTER
+
 function filterAdminUsers() {
 
     const search = (
@@ -2249,122 +2265,39 @@ function filterAdminUsers() {
 
 // DISPLAY USERS
 function renderAdminUsers(users) {
-
-    const box = document.getElementById(
-        "adminUsersList"
-    );
-
-    const count = document.getElementById(
-        "adminUserCount"
-    );
-
-    if (!box) return;
-
-    if (count) {
-        count.textContent =
-            "Users: " + users.length + " / " +
-            rideMitraAdminUsers.length;
-    }
-
-    if (!users.length) {
-        box.innerHTML =
-            '<div class="empty">No users found.</div>';
-        return;
-    }
-
-    box.innerHTML = `
-        <div class="admin-table-wrap">
-
-        <table class="admin-table">
-
-        <thead>
-        <tr>
-            <th>User</th>
-            <th>Role</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-
-        <tbody>
-
-        ${users.map(user => {
-
-            const blocked = user.banned_until &&
-                new Date(user.banned_until).getTime() > Date.now();
-
-            const role = user.is_admin
-                ? "Admin"
-                : (user.role || "Unassigned");
-
-            return `
-                <tr>
-
-                    <td>
-                        <strong>
-                            ${escapeHTML(user.email || "No Email")}
-                        </strong>
-                        <br>
-                        ${escapeHTML(user.phone || "")}
-                        <br>
-                        <small>
-                            Rides: ${Number(user.total_rides || 0)}
-                            | Bookings: ${Number(user.total_bookings || 0)}
-                        </small>
-                    </td>
-
-                    <td>${escapeHTML(role)}</td>
-
-                    <td>
-                        ${user.is_admin
-                            ? "Protected Admin"
-                            : blocked ? "Blocked" : "Active"}
-                    </td>
-
-                    <td>
-                        <button class="btn outline"
-                            onclick='viewAdminUser(${JSON.stringify(user.id)})'>
-                            View
-                        </button>
-
-                        ${user.is_admin ? "" : `
-    <select id="role-${user.id}" class="btn outline">
-        <option value="driver"
-            ${user.role === "driver" ? "selected" : ""}>
-            Driver
-        </option>
-        <option value="passenger"
-            ${user.role === "passenger" ? "selected" : ""}>
-            Passenger
-        </option>
-    </select>
-
-    <button class="btn primary"
-        onclick='updateAdminUserRole(
-            ${JSON.stringify(user.id)}
-        )'>
-        Save Role
-    </button>
-
-    <button class="btn outline"
-        onclick='toggleAdminUserBan(
-            ${JSON.stringify(user.id)},
-            ${blocked ? "false" : "true"}
-        )'>
-        ${blocked ? "Unblock" : "Block"}
-    </button>
-`}
-                    </td>
-
-                </tr>
-            `;
-
-        }).join("")}
-
-        </tbody>
-        </table>
-        </div>
-    `;
+ const box=document.getElementById("adminUsersList");
+ const count=document.getElementById("adminUserCount");
+ if(!box)return;
+ const all=Array.isArray(rideMitraAdminUsers)?rideMitraAdminUsers:[];
+ const blocked=u=>!!(u.banned_until&&new Date(u.banned_until).getTime()>Date.now());
+ const role=u=>u.is_admin?"admin":String(u.role||"unassigned").toLowerCase();
+ const stat=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+ stat("adminStatTotalUsers",all.length);
+ stat("adminStatDrivers",all.filter(u=>role(u)==="driver").length);
+ stat("adminStatPassengers",all.filter(u=>role(u)==="passenger").length);
+ stat("adminStatActive",all.filter(u=>!blocked(u)).length);
+ stat("adminStatBlocked",all.filter(blocked).length);
+ if(count)count.textContent="Showing "+users.length+" of "+all.length;
+ if(!users.length){box.innerHTML='<div class="empty admin-users-empty">No users match these filters.</div>';return;}
+ const actions=u=>{
+  const id=JSON.stringify(u.id),isBlocked=blocked(u);
+  if(u.is_admin)return '<button class="admin-user-action admin-user-view" type="button" onclick=\'viewAdminUser('+id+')\'>View Profile</button><span class="admin-user-protected">Protected Admin</span>';
+  return `<div class="admin-user-row-actions">
+   <button class="admin-user-action admin-user-view" type="button" onclick='viewAdminUser(${id})'>View</button>
+   <select id="role-${escapeHTML(u.id)}" class="admin-user-role-select" aria-label="Change user role"><option value="driver" ${u.role==="driver"?"selected":""}>Driver</option><option value="passenger" ${u.role==="passenger"?"selected":""}>Passenger</option></select>
+   <button class="admin-user-action admin-user-save" type="button" onclick='updateAdminUserRole(${id})'>Save Role</button>
+   <button class="admin-user-action ${isBlocked?"admin-user-unblock":"admin-user-block"}" type="button" onclick='toggleAdminUserBan(${id},${isBlocked?"false":"true"})'>${isBlocked?"Unblock":"Block"}</button>
+  </div>`;
+ };
+ const rows=users.map(u=>{
+  const isBlocked=blocked(u),r=role(u),label=r==="unassigned"?"Unassigned":r[0].toUpperCase()+r.slice(1);
+  return `<tr><td data-label="User"><strong>${escapeHTML(u.email||"No Email")}</strong><small class="admin-user-subline">${escapeHTML(u.phone||"No phone number")}</small><small class="admin-user-subline">ID: ${escapeHTML(u.id)}</small></td><td data-label="Role"><span class="admin-user-role-badge">${escapeHTML(label)}</span></td><td data-label="Status"><span class="admin-user-status ${isBlocked?"is-blocked":"is-active"}">${u.is_admin?"Protected Admin":isBlocked?"Blocked":"Active"}</span></td><td data-label="Activity">🚗 ${Number(u.total_rides||0)} rides · 📋 ${Number(u.total_bookings||0)} bookings</td><td data-label="Actions">${actions(u)}</td></tr>`;
+ }).join("");
+ const cards=users.map(u=>{
+  const isBlocked=blocked(u),r=role(u),label=r==="unassigned"?"Unassigned":r[0].toUpperCase()+r.slice(1);
+  return `<article class="admin-user-card"><div class="admin-user-card-top"><div class="admin-user-avatar">👤</div><div class="admin-user-card-identity"><strong>${escapeHTML(u.email||"No Email")}</strong><small>${escapeHTML(u.phone||"No phone number")}</small></div><span class="admin-user-status ${isBlocked?"is-blocked":"is-active"}">${u.is_admin?"Protected Admin":isBlocked?"Blocked":"Active"}</span></div><div class="admin-user-card-meta"><div><small>Role</small><strong>${escapeHTML(label)}</strong></div><div><small>Rides</small><strong>${Number(u.total_rides||0)}</strong></div><div><small>Bookings</small><strong>${Number(u.total_bookings||0)}</strong></div></div><details class="admin-user-actions-details"><summary>Manage account</summary><div class="admin-user-card-actions">${actions(u)}</div></details><small class="admin-user-id">User ID: ${escapeHTML(u.id)}</small></article>`;
+ }).join("");
+ box.innerHTML=`<div class="admin-users-table-wrap"><table class="admin-users-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Activity</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div><div class="admin-users-cards">${cards}</div>`;
 }
 
 // EXPORT USER LIST AS CSV
