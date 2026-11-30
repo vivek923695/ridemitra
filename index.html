@@ -1020,6 +1020,56 @@ header .menu-toggle { color:#12334b !important; }
   }
 }
 
+
+/* HOME BUTTON — POLISHED TO MATCH RIDEMITRA MINT/NAVY HEADER */
+#roleLoginChooser .rm-welcome-home-header .rm-home-header-button{
+  box-sizing:border-box!important;
+  width:64px!important;
+  min-width:64px!important;
+  max-width:64px!important;
+  height:64px!important;
+  min-height:64px!important;
+  max-height:64px!important;
+  padding:0!important;
+  border:2px solid rgba(255,255,255,.98)!important;
+  border-radius:21px!important;
+  background:linear-gradient(145deg,#20c987 0%,#0aa76a 52%,#078653 100%)!important;
+  color:#fff!important;
+  box-shadow:
+    0 4px 0 #086b50,
+    0 7px 15px rgba(8,76,72,.20),
+    inset 0 2px 2px rgba(255,255,255,.42)!important;
+  outline:1px solid rgba(8,43,72,.08)!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#roleLoginChooser .rm-welcome-home-header .rm-home-header-button:active{
+  transform:translateY(calc(-50% + 2px))!important;
+  box-shadow:0 2px 0 #086b50,0 4px 9px rgba(8,76,72,.18),inset 0 2px 2px rgba(255,255,255,.35)!important;
+}
+#roleLoginChooser .rm-home-header-button svg{
+  width:31px!important;
+  height:31px!important;
+  stroke-width:2.3!important;
+  filter:drop-shadow(0 1px 1px rgba(0,48,42,.18));
+}
+@media(max-width:700px){
+ #roleLoginChooser .rm-welcome-home-header .rm-home-header-button{
+  left:13px!important;
+  width:64px!important;min-width:64px!important;max-width:64px!important;
+  height:64px!important;min-height:64px!important;max-height:64px!important;
+  border-radius:20px!important;
+ }
+}
+@media(max-width:390px){
+ #roleLoginChooser .rm-welcome-home-header .rm-home-header-button{
+  left:10px!important;
+  width:58px!important;min-width:58px!important;max-width:58px!important;
+  height:58px!important;min-height:58px!important;max-height:58px!important;
+  border-radius:18px!important;
+ }
+ #roleLoginChooser .rm-home-header-button svg{width:28px!important;height:28px!important;}
+}
+
 </style>      
 <style>
 :root{
