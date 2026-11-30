@@ -126,16 +126,50 @@ input {
   font-size: 13px;
   margin-top: 30px;
 }
+
+/* PREMIUM RIDEMITRA AUTH PAGE */
+body { background:linear-gradient(135deg,#eaf7f2 0%,#f7faf9 52%,#e8f1f7 100%);color:#12334b; }
+.header {
+  max-width:1120px;margin:0 auto;padding:16px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:transparent;color:#12334b;text-align:left;border-bottom:1px solid rgba(18,51,75,.10);
+}
+.header img { width:64px;max-width:24%;background:#fff;border-radius:16px;padding:5px;box-shadow:0 5px 18px rgba(18,51,75,.10); }
+.header h2 { margin:0 0 4px;font-size:24px;color:#12334b!important;text-align:left; }
+.header p { margin:0;color:#71838b;font-weight:600; }
+.container { margin:38px auto 28px; }
+.login-card { border:1px solid #e1eee8;border-radius:26px;padding:30px 24px;box-shadow:0 18px 45px rgba(18,51,75,.10); }
+h2 { color:#12334b; }
+.tabs button { border-color:#dce9e3;background:#f5faf7;color:#12334b;cursor:pointer; }
+.tabs button.active { background:#12334b;color:#fff;border-color:#12334b; }
+label { color:#12334b; }
+input { border-color:#dce9e3;background:#fbfdfc; }
+.submit-btn { background:linear-gradient(110deg,#19a875,#087b58);border-radius:14px;box-shadow:0 9px 20px rgba(25,168,117,.22);cursor:pointer; }
+.back {
+  display:block;margin:22px auto 0;padding:13px 22px;border:1px solid rgba(25,168,117,.24);
+  border-radius:999px;background:linear-gradient(135deg,#12334b,#1c5268);
+  color:#fff;font-size:14px;font-weight:800;cursor:pointer;
+  box-shadow:0 8px 20px rgba(18,51,75,.18);transition:transform .2s,box-shadow .2s;
+}
+.back:hover { transform:translateY(-2px);box-shadow:0 12px 24px rgba(18,51,75,.23); }
+.footer { margin:25px auto;color:#71838b; }
+@media(max-width:520px) {
+ .header { padding:14px 16px; }
+ .header img { width:50px; }
+ .header h2 { font-size:20px; }
+ .header p { font-size:12px; }
+ .container { margin:25px auto; }
+}
+
 </style>
 </head>
 
 <body>
 
 <header class="header">
-  <img src="assets/ridemitra-logo.svg"
-       alt="RideMitra Logo">
-  <h2 style="color:white">Driver Portal</h2>
-  <p>Drive Together, Earn Together.</p>
+  <img src="assets/ridemitra-logo.svg" alt="RideMitra Logo">
+  <div><h2>Driver Portal</h2><p>Drive Together, Earn Together.</p></div>
+  <button class="back" type="button" onclick="location.href='index.html'">← Back to Home</button>
 </header>
 
 <div class="container">
@@ -184,10 +218,7 @@ input {
 
 </div>
 
-<button class="back"
-  onclick="location.href='index.html'">
-  ← Back to RideMitra
-</button>
+
 
 <div class="footer">
   🛡 Verified Driver Network
