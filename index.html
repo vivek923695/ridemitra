@@ -8902,7 +8902,20 @@ async function passengerEmailSignup() {
     // THREE ROLE LOGIN PAGES
 
 function openRoleLoginPage() {
-  showLoginPage("roleLoginChooser");
+  const welcomePage = document.getElementById("roleLoginChooser");
+  if (!welcomePage) {
+    console.error("RideMitra role welcome page not found.");
+    return;
+  }
+
+  // Close any other login overlay before opening the role chooser.
+  document.querySelectorAll(
+    ".passenger-welcome, .role-login-page, .driver-login-page"
+  ).forEach(page => page.classList.remove("active"));
+
+  welcomePage.classList.add("active");
+  welcomePage.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function showLoginPage(pageId) {
