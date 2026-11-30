@@ -3,402 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Driver Login | RideMitra</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(150deg,#e8f1ff,#f5fff9);
-  min-height: 100vh;
-}
-
-.header {
-  background: linear-gradient(110deg,#092b61,#123d9e);
-  padding: 18px;
-  color: white;
-  text-align: center;
-}
-
-.header img {
-  width: 230px;
-  background: white;
-  border-radius: 12px;
-  padding: 8px;
-}
-
-.container {
-  max-width: 440px;
-  margin: 35px auto;
-  padding: 25px;
-}
-
-.login-card {
-  background: white;
-  padding: 28px 22px;
-  border-radius: 25px;
-  box-shadow: 0 10px 35px #123c9b18;
-}
-
-h2 {
-  text-align: center;
-  color: #102b59;
-  font-size: 28px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #718096;
-  margin-bottom: 25px;
-}
-
-.tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 25px;
-}
-
-.tabs button {
-  flex: 1;
-  padding: 14px;
-  border: 1px solid #d5e3f4;
-  border-radius: 12px;
-  background: #f3f7ff;
-  color: #123c9b;
-  font-weight: bold;
-}
-
-.tabs button.active {
-  background: #123c9b;
-  color: white;
-}
-
-label {
-  display: block;
-  margin: 15px 0 8px;
-  color: #102b59;
-  font-weight: bold;
-}
-
-input {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid #cbdbea;
-  border-radius: 12px;
-  font-size: 16px;
-}
-
-.submit-btn {
-  width: 100%;
-  padding: 16px;
-  margin-top: 22px;
-  border: none;
-  border-radius: 30px;
-  color: white;
-  background: linear-gradient(110deg,#123c9b,#092b61);
-  font-size: 17px;
-  font-weight: bold;
-}
-
-#message {
-  text-align: center;
-  color: #078b4b;
-  margin-top: 18px;
-}
-
-.back {
-  display: block;
-  margin: 20px auto;
-  border: none;
-  background: transparent;
-  color: #123c9b;
-  font-size: 16px;
-}
-
-.footer {
-  text-align: center;
-  color: #718096;
-  font-size: 13px;
-  margin-top: 30px;
-}
-
-/* PREMIUM RIDEMITRA AUTH PAGE */
-body { background:linear-gradient(135deg,#eaf7f2 0%,#f7faf9 52%,#e8f1f7 100%);color:#12334b; }
-.header {
-  max-width:1120px;margin:0 auto;padding:16px 22px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  background:transparent;color:#12334b;text-align:left;border-bottom:1px solid rgba(18,51,75,.10);
-}
-.header img { width:64px;max-width:24%;background:#fff;border-radius:16px;padding:5px;box-shadow:0 5px 18px rgba(18,51,75,.10); }
-.header h2 { margin:0 0 4px;font-size:24px;color:#12334b!important;text-align:left; }
-.header p { margin:0;color:#71838b;font-weight:600; }
-.container { margin:38px auto 28px; }
-.login-card { border:1px solid #e1eee8;border-radius:26px;padding:30px 24px;box-shadow:0 18px 45px rgba(18,51,75,.10); }
-h2 { color:#12334b; }
-.tabs button { border-color:#dce9e3;background:#f5faf7;color:#12334b;cursor:pointer; }
-.tabs button.active { background:#12334b;color:#fff;border-color:#12334b; }
-label { color:#12334b; }
-input { border-color:#dce9e3;background:#fbfdfc; }
-.submit-btn { background:linear-gradient(110deg,#19a875,#087b58);border-radius:14px;box-shadow:0 9px 20px rgba(25,168,117,.22);cursor:pointer; }
-.back {
-  display:block;margin:22px auto 0;padding:13px 22px;border:1px solid rgba(25,168,117,.24);
-  border-radius:999px;background:linear-gradient(135deg,#12334b,#1c5268);
-  color:#fff;font-size:14px;font-weight:800;cursor:pointer;
-  box-shadow:0 8px 20px rgba(18,51,75,.18);transition:transform .2s,box-shadow .2s;
-}
-.back:hover { transform:translateY(-2px);box-shadow:0 12px 24px rgba(18,51,75,.23); }
-.footer { margin:25px auto;color:#71838b; }
-@media(max-width:520px) {
- .header { padding:14px 16px; }
- .header img { width:50px; }
- .header h2 { font-size:20px; }
- .header p { font-size:12px; }
- .container { margin:25px auto; }
-}
-
-
-.rm-auth-header{width:100%;min-height:84px;padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-sizing:border-box;border:1px solid rgba(255,255,255,.95);border-radius:0 0 20px 20px;background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%);box-shadow:0 8px 24px rgba(17,55,83,.10);position:relative;z-index:20}
-.rm-auth-menu,.rm-auth-home{flex:0 0 66px;width:66px;height:52px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;border-radius:999px;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(8,48,91,.16)}
-.rm-auth-menu{background:linear-gradient(135deg,#073f91,#092e55);font-size:35px;line-height:1;padding:0 0 5px}.rm-auth-home{background:linear-gradient(110deg,#08a84d,#16b96c);font-size:25px}
-.rm-auth-brand{min-width:0;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#12334b}.rm-auth-brand img{width:54px;height:62px;object-fit:contain;flex:0 0 54px}.rm-auth-brand span{font-size:clamp(22px,5vw,31px);line-height:1;font-weight:900;letter-spacing:-.8px;white-space:nowrap}.rm-auth-brand b{color:#19a875}.rm-auth-brand small{display:block;margin-top:5px;color:#617783;font-size:clamp(8px,2vw,11px);font-weight:700;letter-spacing:0;white-space:nowrap}
-@media(max-width:390px){.rm-auth-header{min-height:78px;padding:8px 9px;gap:6px}.rm-auth-menu,.rm-auth-home{flex-basis:52px;width:52px;height:46px}.rm-auth-menu{font-size:31px}.rm-auth-home{font-size:22px}.rm-auth-brand{gap:5px}.rm-auth-brand img{width:42px;height:50px;flex-basis:42px}.rm-auth-brand span{font-size:20px}.rm-auth-brand small{font-size:7px}}
-
-/* HOMEPAGE HEADER — SHARED ACROSS ALL RIDEMITRA PAGES */
-.rm-site-header{position:relative;z-index:9999;width:100%;box-sizing:border-box;padding:2px 0;background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%);border-bottom:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(17,55,83,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.rm-site-nav{max-width:1240px;min-height:84px;height:84px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box}
-.rm-site-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;text-decoration:none;color:#082b48}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:51px!important;height:58px!important;flex:0 0 51px}
-.rm-site-brand-copy{min-width:0;display:block}.rm-site-brand-name{display:block;font-size:34px;line-height:1.05;letter-spacing:-1px;font-weight:900;white-space:nowrap;color:#082b48}.rm-site-brand-name b{color:#19a875}.rm-site-brand-tag{display:block;font-size:11px;line-height:1.2;color:#617783;white-space:nowrap;font-weight:700}
-.rm-site-menu-toggle{flex:0 0 58px;width:58px;height:48px;border:2px solid #fff;border-radius:999px;background:linear-gradient(135deg,#073f91,#092e55);color:#fff;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(8,48,91,.16)}
-.rm-site-links{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;padding:14px 18px 18px;background:linear-gradient(105deg,#eaf6ff,#effff7);box-shadow:0 12px 22px rgba(17,55,83,.12);flex-direction:column;gap:8px}.rm-site-links.open{display:flex}.rm-site-links a,.rm-site-links button{display:block;width:100%;padding:12px 15px;border:1px solid #d7e9e5;border-radius:12px;background:#fff;color:#12334b;text-align:left;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer}
-.rm-site-get-started{flex:0 0 auto;min-height:48px;padding:10px 20px;border:2px solid #fff;border-radius:999px;background:linear-gradient(110deg,#08a84d,#16b96c);color:#fff;font-weight:900;font-size:15px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px rgba(8,48,91,.16)}
-@media(max-width:700px){.rm-site-nav{min-height:80px;height:80px;padding:0 10px;gap:7px}.rm-site-brand{gap:5px}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:50px!important;height:58px!important;flex-basis:50px}.rm-site-brand-name{font-size:clamp(21px,5.8vw,25px);letter-spacing:-.7px}.rm-site-brand-tag{font-size:clamp(8px,2.25vw,9.5px)}.rm-site-menu-toggle{flex-basis:56px;width:56px;height:48px;font-size:32px}.rm-site-get-started{padding:8px 12px;font-size:12px;min-height:48px}}
-@media(max-width:380px){.rm-site-nav{min-height:76px;height:76px;padding:0 7px;gap:5px}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:40px!important;height:49px!important;flex-basis:40px}.rm-site-brand-name{font-size:19px}.rm-site-brand-tag{font-size:7px}.rm-site-menu-toggle{flex-basis:52px;width:52px;font-size:29px}.rm-site-get-started{padding:8px 9px;font-size:10px}}
-
-/* KEEP THE SAME HEADER FIXED AT THE TOP WHILE SCROLLING — ALL PAGES */
-.rm-site-header{
-  position:fixed !important;
-  top:0 !important;
-  left:0 !important;
-  right:0 !important;
-  width:100% !important;
-  margin:0 !important;
-  z-index:999999 !important;
-  transform:none !important;
-  box-sizing:border-box !important;
-}
-html{scroll-padding-top:92px !important;}
-body{padding-top:84px !important;}
-@media(max-width:700px){body{padding-top:80px !important;}}
-@media(max-width:380px){body{padding-top:76px !important;}}
-
-/* WELCOME PAGE HOME BUTTON — SHARED ACROSS ALL NON-HOMEPAGE PAGES */
-.rm-site-home-btn{
-  box-sizing:border-box!important;display:inline-flex!important;
-  align-items:center!important;justify-content:center!important;gap:8px!important;
-  flex:0 0 112px!important;width:112px!important;min-width:112px!important;max-width:112px!important;
-  height:54px!important;min-height:54px!important;padding:0 14px!important;
-  border:2px solid rgba(255,255,255,.98)!important;border-radius:999px!important;
-  background:linear-gradient(135deg,#08a84d 0%,#16b96c 100%)!important;
-  color:#fff!important;text-decoration:none!important;
-  box-shadow:0 5px 0 #087b42,0 9px 18px rgba(8,85,55,.22),inset 0 1px 2px rgba(255,255,255,.35)!important;
-  font-size:16px!important;font-weight:800!important;line-height:1!important;
-  white-space:nowrap!important;cursor:pointer!important;
-}
-.rm-site-home-btn svg{display:block!important;width:25px!important;height:25px!important;flex:0 0 25px!important;}
-.rm-site-home-btn span{display:inline-block!important;}
-@media(max-width:700px){
-  .rm-site-home-btn{flex-basis:104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;height:50px!important;min-height:50px!important;padding:0 12px!important;gap:7px!important;font-size:15px!important;}
-  .rm-site-home-btn svg{width:23px!important;height:23px!important;flex-basis:23px!important;}
-}
-@media(max-width:390px){
-  .rm-site-home-btn{flex-basis:94px!important;width:94px!important;min-width:94px!important;max-width:94px!important;height:46px!important;min-height:46px!important;padding:0 9px!important;gap:6px!important;font-size:14px!important;}
-  .rm-site-home-btn svg{width:21px!important;height:21px!important;flex-basis:21px!important;}
-}
-
-
-/* WELCOME-STYLE 2D BACK BUTTON — GO BACK ONE PAGE */
-.rm-site-home-btn{
-  order:3!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;
-  height:52px!important;min-height:52px!important;padding:0!important;
-  border:1.5px solid rgba(255,255,255,.98)!important;border-radius:999px!important;
-  background:#18a77f!important;color:#12334b!important;text-decoration:none!important;
-  box-shadow:none!important;text-shadow:none!important;outline:none!important;
-  transform:none!important;
-}
-.rm-site-home-btn svg{display:block!important;width:36px!important;height:36px!important;flex:0 0 36px!important;}
-.rm-site-home-btn:active,.rm-site-home-btn:hover{background:#087b68!important;box-shadow:none!important;transform:none!important;}
-@media(max-width:390px){
- .rm-site-home-btn{flex-basis:74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;height:48px!important;min-height:48px!important;}
- .rm-site-home-btn svg{width:33px!important;height:33px!important;flex-basis:33px!important;}
-}
-
-/* BRANDING SIZE — MATCH HOMEPAGE HEADER EXACTLY */
-.rm-site-brand{gap:10px!important;}
-.rm-site-brand .ridemitra-logo-icon,
-.rm-site-brand .ridemitra-logo-icon svg{
-  width:52px!important;height:60px!important;flex:0 0 52px!important;
-}
-.rm-site-brand-name{
-  font-size:clamp(20px,3vw,30px)!important;
-  line-height:1.05!important;letter-spacing:-.5px!important;
-  font-weight:900!important;white-space:nowrap!important;
-}
-.rm-site-brand-tag{
-  font-size:11px!important;line-height:1.25!important;
-  white-space:nowrap!important;font-weight:700!important;
-}
-@media(max-width:700px){
-  .rm-site-brand{gap:7px!important;}
-  .rm-site-brand .ridemitra-logo-icon,
-  .rm-site-brand .ridemitra-logo-icon svg{
-    width:44px!important;height:54px!important;flex:0 0 44px!important;
-  }
-  .rm-site-brand-name{font-size:20px!important;letter-spacing:-.5px!important;}
-  .rm-site-brand-tag{font-size:9px!important;line-height:1.2!important;}
-}
-@media(max-width:390px){
-  .rm-site-brand{gap:6px!important;}
-  .rm-site-brand .ridemitra-logo-icon,
-  .rm-site-brand .ridemitra-logo-icon svg{
-    width:44px!important;height:54px!important;flex:0 0 44px!important;
-  }
-  .rm-site-brand-name{font-size:20px!important;}
-  .rm-site-brand-tag{font-size:8px!important;}
-}
-
-
-/* WELCOME PAGE 2D HOME BUTTON — PASSENGER, DRIVER AND ADMIN LOGIN */
-.rm-site-home-btn,.rm-passenger-home-button{
- box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
- flex:0 0 112px!important;width:112px!important;min-width:112px!important;max-width:112px!important;height:54px!important;min-height:54px!important;padding:0 14px!important;
- border:1.5px solid rgba(255,255,255,.98)!important;border-radius:999px!important;background:#18a77f!important;color:#fff!important;text-decoration:none!important;
- box-shadow:none!important;text-shadow:none!important;outline:none!important;transform:none!important;font-size:16px!important;font-weight:800!important;line-height:1!important;cursor:pointer!important;
-}
-.rm-site-home-btn svg,.rm-passenger-home-button svg{display:block!important;width:25px!important;height:25px!important;flex:0 0 25px!important}
-.rm-site-home-btn span{display:inline-block!important;white-space:nowrap!important}
-.rm-site-home-btn:hover,.rm-site-home-btn:focus-visible,.rm-passenger-home-button:hover,.rm-passenger-home-button:focus-visible{background:#087b68!important;box-shadow:none!important}
-.rm-site-home-btn:active,.rm-passenger-home-button:active{background:#087b68!important;box-shadow:none!important;transform:none!important}
-@media(max-width:700px){.rm-site-home-btn,.rm-passenger-home-button{flex-basis:112px!important;width:112px!important;min-width:112px!important;max-width:112px!important;height:54px!important;min-height:54px!important;font-size:16px!important}}
-@media(max-width:390px){.rm-site-home-btn,.rm-passenger-home-button{flex-basis:100px!important;width:100px!important;min-width:100px!important;max-width:100px!important;height:50px!important;min-height:50px!important;padding:0 10px!important;gap:6px!important;font-size:14px!important}.rm-site-home-btn svg,.rm-passenger-home-button svg{width:23px!important;height:23px!important;flex-basis:23px!important}}
-
-
-/* DRIVER LOGIN HEADER — REMOVE MENU, CENTER BRAND, MOVE HOME LEFT */
-.rm-site-nav{
-  position:relative!important;display:flex!important;
-  align-items:center!important;justify-content:center!important;
-}
-.rm-site-menu-toggle,.rm-site-links{display:none!important;}
-.rm-site-brand{
-  position:absolute!important;left:50%!important;top:50%!important;
-  transform:translate(-50%,-50%)!important;
-  order:2!important;margin:0!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:max-content!important;max-width:calc(100% - 150px)!important;
-}
-.rm-site-home-btn{
-  position:absolute!important;left:20px!important;right:auto!important;top:50%!important;
-  transform:translateY(-50%)!important;order:1!important;margin:0!important;z-index:5!important;
-}
-@media(max-width:390px){
-  .rm-site-brand{max-width:calc(100% - 130px)!important;gap:5px!important;}
-  .rm-site-home-btn{left:10px!important;}
-  .rm-site-brand-name{font-size:18px!important;}
-  .rm-site-brand-tag{font-size:7px!important;}
-}
-
-
-/* FINAL HEADER SPACING FIX — KEEP HOME BUTTON CLEAR OF CENTERED BRAND */
-.rm-site-nav{position:relative!important;overflow:visible!important;}
-.rm-site-brand{
-  left:50%!important;top:50%!important;
-  transform:translate(-50%,-50%)!important;
-  width:max-content!important;max-width:calc(100% - 118px)!important;
-  z-index:1!important;
-}
-.rm-site-home-btn{
-  position:absolute!important;left:10px!important;right:auto!important;
-  top:50%!important;transform:translateY(-50%)!important;
-  flex:0 0 88px!important;width:88px!important;min-width:88px!important;max-width:88px!important;
-  height:50px!important;min-height:50px!important;padding:0 6px!important;gap:5px!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  z-index:3!important;font-size:14px!important;white-space:nowrap!important;
-}
-.rm-site-home-btn svg{width:22px!important;height:22px!important;flex:0 0 22px!important;}
-@media(max-width:390px){
- .rm-site-brand{max-width:calc(100% - 112px)!important;gap:5px!important;}
- .rm-site-brand-name{font-size:18px!important;}
- .rm-site-brand-tag{font-size:7px!important;}
- .rm-site-home-btn{
-   left:8px!important;flex-basis:82px!important;width:82px!important;
-   min-width:82px!important;max-width:82px!important;height:46px!important;min-height:46px!important;
-   padding:0 5px!important;gap:4px!important;font-size:13px!important;
- }
- .rm-site-home-btn svg{width:20px!important;height:20px!important;flex-basis:20px!important;}
-}
-
-
-
-/* DRIVER LOGIN HEADER: remove both side buttons and left-align RideMitra branding */
-.rm-site-nav{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  position:relative!important;
-  min-height:84px!important;
-  height:84px!important;
-  padding:0 18px!important;
-  gap:0!important;
-}
-.rm-site-nav .rm-site-menu-toggle,
-.rm-site-nav .rm-site-home-btn{
-  display:none!important;
-}
-.rm-site-nav .rm-site-brand{
-  position:relative!important;
-  left:auto!important;
-  right:auto!important;
-  top:auto!important;
-  transform:none!important;
-  order:0!important;
-  margin:0!important;
-  width:auto!important;
-  max-width:100%!important;
-  flex:0 1 auto!important;
-  justify-content:flex-start!important;
-  z-index:1!important;
-}
-@media(max-width:700px){
-  .rm-site-nav{
-    min-height:84px!important;
-    height:84px!important;
-    padding:0 18px!important;
-  }
-  .rm-site-nav .rm-site-brand{
-    gap:7px!important;
-    max-width:100%!important;
-  }
-}
-@media(max-width:390px){
-  .rm-site-nav{
-    min-height:78px!important;
-    height:78px!important;
-    padding:0 14px!important;
-  }
-  .rm-site-nav .rm-site-brand-name{font-size:20px!important;}
-  .rm-site-nav .rm-site-brand-tag{font-size:8px!important;}
-}
-
+*{box-sizing:border-box}
+:root{--navy:#12334b;--green:#087b58;--mint:#19a875;--muted:#617783}
+html{min-height:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:var(--navy);background:linear-gradient(135deg,#eaf7f2 0%,#f7faf9 52%,#e8f1f7 100%);padding-top:84px}
+.rm-site-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:999999!important;width:100%;padding:2px 0;background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%);border-bottom:1px solid rgba(255,255,255,.95);border-radius:0 0 20px 20px;box-shadow:0 8px 24px rgba(17,55,83,.10)}
+.rm-site-nav{max-width:1240px;height:84px;min-height:84px;margin:auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between}
+.rm-site-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#082b48}
+.ridemitra-logo-icon,.ridemitra-logo-icon svg{display:block;width:52px;height:60px;flex:0 0 52px}
+.rm-site-brand-copy{display:block}
+.rm-site-brand-name{display:block;font-size:30px;line-height:1.05;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+.rm-site-brand-name b{color:#19a875}
+.rm-site-brand-tag{display:block;margin-top:3px;color:#617783;font-size:11px;font-weight:700;white-space:nowrap}
+.rm-site-home-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:104px;height:50px;border:1.5px solid #fff;border-radius:999px;background:#18a77f;color:#fff;text-decoration:none;font-weight:800}
+.rm-site-home-btn svg{width:24px;height:24px}
+.auth-page-shell{max-width:510px;margin:28px auto 0;padding:0 14px 30px}
+.auth-page-kicker{display:table;margin:0 auto 18px;padding:10px 18px;border-radius:999px;background:#d7f2e7;color:#087b58;font-size:12px;font-weight:900;letter-spacing:.04em;text-align:center}
+h1{text-align:center;color:#12334b;font-size:clamp(34px,6vw,46px);line-height:1.12;margin:0 0 10px}
+h1 span{color:#19a875}
+.subtitle{text-align:center;color:#617783;font-size:16px;margin:0 0 12px}
+.driver-login-card{background:#fff;border:1px solid #e1eee8;border-radius:30px;padding:28px 24px 30px;box-shadow:0 18px 45px rgba(18,51,75,.10)}
+.auth-tabs{display:flex;gap:10px;margin-bottom:24px}
+.auth-tabs button{flex:1;min-height:54px;padding:13px;border:1px solid #c7e3d5;border-radius:15px;background:#f1faf4;color:#087b58;font-size:16px;font-weight:800;cursor:pointer}
+.auth-tabs button.active{background:#087b42;color:#fff;border-color:#087b42}
+.field{margin-top:17px}
+.field label{display:block;margin:0 0 9px;color:#285b4b;font-size:16px;font-weight:800}
+.field input{display:block;width:100%;min-width:0;min-height:58px;padding:15px 16px;border:1px solid #dce9e3;border-radius:15px;background:#fbfdfc;font-size:16px;color:#12334b;outline:none}
+.field input:focus{border-color:#19a875;box-shadow:0 0 0 3px rgba(25,168,117,.12)}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:74px}
+.password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#087b58;font-size:14px;font-weight:800;padding:10px;cursor:pointer}
+.forgot-row{text-align:right;margin-top:12px}
+.forgot-row button{border:0;background:transparent;color:#087b58;font-size:14px;font-weight:800;cursor:pointer}
+.submit-btn{width:100%;min-height:62px;margin-top:22px;padding:14px;border:0;border-radius:17px;background:linear-gradient(110deg,#19b95a,#08783e);color:#fff;font-size:19px;font-weight:900;box-shadow:0 9px 20px rgba(25,168,117,.22);cursor:pointer}
+.submit-btn:disabled{opacity:.65;cursor:wait}
+#message{min-height:20px;margin:14px 0 0;text-align:center;color:#087b58;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.signup-extra{display:none}
+.otp-box{display:none;margin-top:18px;padding:16px;border:1px solid #c7e8d7;border-radius:16px;background:#f5fcf8}
+.otp-box .submit-btn{margin-top:12px;min-height:52px;font-size:16px}
+.auth-footer{text-align:center;color:#71838b;font-size:14px;line-height:1.6;margin:18px auto 30px;padding:0 14px}
+.auth-footer .verified{display:block;color:#087b58;font-weight:800;margin-bottom:12px}
+.auth-footer a{color:#71838b;text-decoration:none}
+@media(max-width:600px){body{padding-top:80px}.rm-site-nav{height:80px;min-height:80px;padding:0 12px}.ridemitra-logo-icon,.ridemitra-logo-icon svg{width:46px;height:55px;flex-basis:46px}.rm-site-brand{gap:7px}.rm-site-brand-name{font-size:22px}.rm-site-brand-tag{font-size:9px}.rm-site-home-btn{width:78px;height:46px;font-size:13px;gap:4px}.rm-site-home-btn svg{width:21px;height:21px}.auth-page-shell{margin-top:25px}.auth-page-kicker{font-size:10px;padding:9px 12px}.driver-login-card{padding:22px 18px 26px;border-radius:25px}.subtitle{font-size:16px;margin-bottom:12px}.field label{font-size:15px}.field input{min-height:56px}.submit-btn{min-height:58px}}
+@media(max-width:380px){.rm-site-nav{padding:0 9px}.rm-site-brand{gap:5px}.ridemitra-logo-icon,.ridemitra-logo-icon svg{width:41px;height:51px;flex-basis:41px}.rm-site-brand-name{font-size:20px}.rm-site-brand-tag{font-size:8px}.rm-site-home-btn{width:70px;height:44px;font-size:12px}}
 </style>
 </head>
-
 <body>
-
 <header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleSharedRideMitraMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -416,189 +68,177 @@ body{padding-top:84px !important;}
       <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
     </svg>
   </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a></div></header>
+<main class="auth-page-shell">
+  <div class="auth-page-kicker">🤝 TRAVEL SMARTER • TRAVEL TOGETHER</div>
+  <h1>Welcome to<br><span>RideMitra</span></h1>
+  <p class="subtitle" id="driverAuthSubtitle">Login to manage your rides.</p>
 
-<div class="container">
+  <section class="driver-login-card">
+    <div class="auth-tabs">
+      <button type="button" id="loginTab" class="active" onclick="setMode('login')">Login</button>
+      <button type="button" id="signupTab" onclick="setMode('signup')">Sign Up</button>
+    </div>
 
-<div class="login-card">
+    <div class="field signup-extra" id="driverNameField">
+      <label for="driverFullName">Full Name</label>
+      <input type="text" id="driverFullName" placeholder="Enter your full name" autocomplete="name">
+    </div>
 
-  <h2 id="title">Driver Login</h2>
+    <div class="field signup-extra" id="driverMobileField">
+      <label for="driverMobile">Mobile Number</label>
+      <input type="tel" id="driverMobile" placeholder="Enter your mobile number" autocomplete="tel" inputmode="tel">
+    </div>
 
-  <p class="subtitle" id="subtitle">
-    Login to manage your rides.
-  </p>
+    <div class="field">
+      <label for="email" id="emailLabel">Email or Mobile Number</label>
+      <input type="text" id="email" placeholder="Enter email or mobile number" autocomplete="username">
+    </div>
 
-  <div class="tabs">
-    <button type="button"
-      id="loginTab"
-      class="active"
-      onclick="setMode('login')">
-      Login
-    </button>
+    <div class="field">
+      <label for="password" id="passwordLabel">Password</label>
+      <div class="password-wrap">
+        <input type="password" id="password" placeholder="Enter password" autocomplete="current-password">
+        <button type="button" class="password-toggle" id="passwordToggle" onclick="toggleDriverPassword()" aria-label="Show password">Show</button>
+      </div>
+    </div>
 
-    <button type="button"
-      id="signupTab"
-      onclick="setMode('signup')">
-      Sign Up
-    </button>
-  </div>
+    <div class="field signup-extra" id="confirmPasswordField">
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password">
+    </div>
 
-  <label>Email Address</label>
-  <input type="email"
-    id="email"
-    placeholder="Enter your email">
+    <div class="forgot-row" id="forgotRow">
+      <button type="button" onclick="driverForgotPassword()">Forgot password?</button>
+    </div>
 
-  <label>Password</label>
-  <input type="password"
-    id="password"
-    placeholder="Enter password">
+    <button type="button" class="submit-btn" id="submitBtn" onclick="driverLogin()">Login as Driver</button>
+    <p id="message" role="status" aria-live="polite"></p>
 
-  <button type="button"
-    class="submit-btn"
-    id="submitBtn"
-    onclick="driverLogin()">
-    Login as Driver
-  </button>
+    <div class="otp-box" id="driverOtpBox">
+      <div class="field" style="margin:0">
+        <label for="driverOtp">SMS Verification Code</label>
+        <input type="text" id="driverOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit code">
+      </div>
+      <button type="button" class="submit-btn" onclick="verifyDriverPhoneOtp()">Verify Mobile Number</button>
+    </div>
+  </section>
+</main>
 
-  <p id="message"></p>
-
-</div>
-
-
-
-<div class="footer">
-  🛡 Verified Driver Network
-  <br><br>
-  Terms & Conditions • Privacy Policy
-</div>
-
-</div>
+<footer class="auth-footer">
+  <span class="verified">🛡 Verified Driver Network</span>
+  <a href="index.html#terms">Terms &amp; Conditions</a> &nbsp;•&nbsp;
+  <a href="index.html#privacy">Privacy Policy</a>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
+const SUPABASE_URL="https://kokxrkrwdsogdtookepb.supabase.co";
+const SUPABASE_KEY="sb_publishable_KraLjOOY3GBGeNJwbo-vFQ_njFkMSTS";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let mode="login";
+let pendingDriverPhone="";
 
-const SUPABASE_URL =
-"https://kokxrkrwdsogdtookepb.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_KraLjOOY3GBGeNJwbo-vFQ_njFkMSTS";
-
-const supabaseClient =
-window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-let mode = "login";
-
-function setMode(value) {
-
-  mode = value;
-
-  document.getElementById("loginTab")
-    .classList.toggle("active",value==="login");
-
-  document.getElementById("signupTab")
-    .classList.toggle("active",value==="signup");
-
-  document.getElementById("title").innerText =
-    value==="login" ? "Driver Login" : "Create Driver Account";
-
-  document.getElementById("subtitle").innerText =
-    value==="login"
-    ? "Login to manage your rides."
-    : "Register as a RideMitra Driver.";
-
-  document.getElementById("submitBtn").innerText =
-    value==="login" ? "Login as Driver" : "Create Account";
-
-  document.getElementById("submitBtn").onclick =
-    value==="login" ? driverLogin : driverSignup;
-
-  document.getElementById("message").innerText = "";
+function setMode(value){
+  mode=value;
+  document.getElementById("loginTab").classList.toggle("active",value==="login");
+  document.getElementById("signupTab").classList.toggle("active",value==="signup");
+  document.getElementById("driverAuthSubtitle").textContent=value==="login"?"Login to manage your rides.":"Create your RideMitra Driver account.";
+  document.getElementById("submitBtn").textContent=value==="login"?"Login as Driver":"Create Account";
+  document.getElementById("submitBtn").onclick=value==="login"?driverLogin:driverSignup;
+  document.getElementById("emailLabel").textContent=value==="login"?"Email or Mobile Number":"Email Address (Optional)";
+  document.getElementById("email").placeholder=value==="login"?"Enter email or mobile number":"Enter email (optional)";
+  document.getElementById("email").type=value==="login"?"text":"email";
+  document.getElementById("email").autocomplete=value==="login"?"username":"email";
+  document.getElementById("password").autocomplete=value==="login"?"current-password":"new-password";
+  document.querySelectorAll(".signup-extra").forEach(el=>el.style.display=value==="signup"?"block":"none");
+  document.getElementById("forgotRow").style.display=value==="login"?"block":"none";
+  document.getElementById("driverOtpBox").style.display="none";
+  document.getElementById("message").textContent="";
 }
-
-async function driverLogin() {
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("message");
-
-  if (!email || !password) {
-    message.innerText = "Enter email and password.";
-    return;
-  }
-
-  try {
-
-    const {data,error} =
-      await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    if (error) throw error;
-
-    if (data.user.user_metadata?.role !== "driver") {
+function toggleDriverPassword(){
+  const input=document.getElementById("password");
+  const button=document.getElementById("passwordToggle");
+  const visible=input.type==="password";
+  input.type=visible?"text":"password";
+  button.textContent=visible?"Hide":"Show";
+  button.setAttribute("aria-label",visible?"Hide password":"Show password");
+}
+function normalizeDriverPhone(value){
+  const digits=value.replace(/\D/g,"");
+  if(digits.length<10||digits.length>13) throw new Error("Enter a valid mobile number with country code if required.");
+  return value.trim().startsWith("+")?"+"+digits:(digits.length===10?"+91"+digits:"+"+digits);
+}
+async function driverLogin(){
+  const identity=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const message=document.getElementById("message");
+  if(!identity||!password){message.textContent="Enter your email or mobile number and password.";return;}
+  try{
+    const credentials=identity.includes("@")?{email:identity,password}:{phone:normalizeDriverPhone(identity),password};
+    const {data,error}=await supabaseClient.auth.signInWithPassword(credentials);
+    if(error)throw error;
+    if(data.user?.user_metadata?.role!=="driver"){
       await supabaseClient.auth.signOut();
       throw new Error("Please use a Driver account.");
     }
-
-    message.textContent = "Login successful! Opening Driver Account...";
-    // Send the authenticated driver straight to their own account.
-    setTimeout(() => {
-      location.replace("driver-account.html");
-    }, 200);
-
-  } catch(error) {
-    message.innerText = error.message;
-  }
+    message.textContent="Login successful! Opening Driver Account...";
+    setTimeout(()=>location.replace("driver-account.html"),250);
+  }catch(error){message.textContent=error.message||"Unable to log in. Please try again.";}
 }
-
-window.addEventListener("popstate", async () => {
-  try {
-    await supabaseClient.auth.signOut();
-  } catch (error) {
-    console.error("Driver logout on Back:", error);
-  }
+async function driverSignup(){
+  const name=document.getElementById("driverFullName").value.trim();
+  const mobile=document.getElementById("driverMobile").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const confirm=document.getElementById("confirmPassword").value;
+  const message=document.getElementById("message");
+  if(!name||!mobile||!password||!confirm){message.textContent="Please complete all required signup fields.";return;}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){message.textContent="Enter a valid email address or leave it blank.";return;}
+  if(password.length<6){message.textContent="Password must be at least 6 characters.";return;}
+  if(password!==confirm){message.textContent="Passwords do not match.";document.getElementById("confirmPassword").focus();return;}
+  try{
+    const phone=normalizeDriverPhone(mobile);
+    const options={data:{role:"driver",full_name:name,name:name,phone:phone,mobile:mobile}};
+    const payload=email?{email,password,options}:{phone,password,options};
+    const {data,error}=await supabaseClient.auth.signUp(payload);
+    if(error)throw error;
+    if(email){
+      message.textContent=data.session?"Driver account created successfully.":"Account created. Please verify your email, then login.";
+    }else{
+      pendingDriverPhone=phone;
+      document.getElementById("driverOtpBox").style.display="block";
+      message.textContent="Enter the SMS verification code sent to your mobile number.";
+      document.getElementById("driverOtp").focus();
+    }
+  }catch(error){message.textContent=error.message||"Unable to create your account.";}
+}
+async function verifyDriverPhoneOtp(){
+  const token=document.getElementById("driverOtp").value.trim();
+  const message=document.getElementById("message");
+  if(!pendingDriverPhone||!/^\d{6}$/.test(token)){message.textContent="Enter the 6-digit SMS verification code.";return;}
+  try{
+    const {data,error}=await supabaseClient.auth.verifyOtp({phone:pendingDriverPhone,token,type:"sms"});
+    if(error)throw error;
+    if(data.user?.user_metadata?.role!=="driver"){await supabaseClient.auth.signOut();throw new Error("Please use a Driver account.");}
+    message.textContent="Mobile verified! Opening Driver Account...";
+    setTimeout(()=>location.replace("driver-account.html"),250);
+  }catch(error){message.textContent=error.message||"Mobile verification failed.";}
+}
+async function driverForgotPassword(){
+  const identity=document.getElementById("email").value.trim();
+  const message=document.getElementById("message");
+  if(!identity||!identity.includes("@")){message.textContent="Enter your registered email address to reset your password.";return;}
+  try{
+    const {error}=await supabaseClient.auth.resetPasswordForEmail(identity);
+    if(error)throw error;
+    message.textContent="If an account exists for this email, a password reset link has been sent.";
+  }catch(error){message.textContent=error.message||"Unable to send password reset email.";}
+}
+window.addEventListener("popstate",async()=>{
+  try{await supabaseClient.auth.signOut();}catch(error){console.error("Driver logout on Back:",error);}
   location.replace("index.html");
 });
-
-async function driverSignup() {
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("message");
-
-  if (!email || password.length < 6) {
-    message.innerText =
-      "Enter valid email and password (minimum 6 characters).";
-    return;
-  }
-
-  try {
-
-    const {data,error} =
-      await supabaseClient.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { role: "driver" }
-        }
-      });
-
-    if (error) throw error;
-
-    message.innerText = data.session
-      ? "Driver account created successfully."
-      : "Verify your email, then login.";
-
-  } catch(error) {
-    message.innerText = error.message;
-  }
-}
-
+setMode("login");
 </script>
-
 </body>
 </html>
