@@ -764,6 +764,99 @@ header .logo {
 .toast.show{display:block}
 @media(max-width:800px){.admin-shell{display:block}.admin-sidebar{display:none!important}.admin-content .rides{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.admin-content .rides{grid-template-columns:1fr 1fr}.panel{padding:14px}.admin-sidebar{padding:10px}}
+
+/* DASHBOARD OVERVIEW: compact KPI layout and prevent sideways scrolling */
+#adminSection,
+#adminSection .container,
+#adminSection .admin-content,
+#adminView-overview {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+#adminView-overview .panel {
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+#adminStats,
+#adminAdvancedKPIs {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:14px !important;
+  width:100%;
+  min-width:0;
+  align-items:stretch;
+}
+#adminStats > *,
+#adminAdvancedKPIs > * {
+  min-width:0 !important;
+  max-width:100%;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+}
+#adminStats .ride-card,
+#adminAdvancedKPIs .ride-card,
+#adminAdvancedKPIs .admin-stat-card {
+  min-height:132px;
+  padding:16px 10px !important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  text-align:center;
+  border-radius:16px;
+}
+#adminStats .ride-card h2,
+#adminAdvancedKPIs .ride-card h2,
+#adminAdvancedKPIs .admin-stat-card h2 {
+  margin:2px 0;
+  font-size:clamp(23px,3vw,30px);
+  line-height:1.1;
+}
+#adminStats .ride-card strong,
+#adminAdvancedKPIs .ride-card strong,
+#adminAdvancedKPIs .admin-stat-card strong {
+  font-size:14px;
+  line-height:1.25;
+}
+#adminView-overview .panel-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+#adminView-overview .panel-title h2 {
+  margin:0;
+}
+@media(max-width:700px) {
+  #adminStats,
+  #adminAdvancedKPIs {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  #adminStats .ride-card,
+  #adminAdvancedKPIs .ride-card,
+  #adminAdvancedKPIs .admin-stat-card {
+    min-height:116px;
+    padding:13px 8px !important;
+  }
+}
+@media(max-width:360px) {
+  #adminStats,
+  #adminAdvancedKPIs {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+  #adminView-overview .panel {
+    padding:12px !important;
+  }
+}
+
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
