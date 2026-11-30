@@ -671,9 +671,30 @@ async function loadDriverRides(userId) {
       return;
     }
 
+    const rideIds = rides.map(ride => ride.id);
+    const { data: bookings, error: bookingError } = await supabaseClient
+      .from("booking_requests")
+      .select("id,ride_id,passenger_name,passenger_phone,seats_requested,status,created_at")
+      .in("ride_id", rideIds)
+      .order("created_at", { ascending: false });
+    if (bookingError) throw bookingError;
+    const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
     box.innerHTML = rides.map(ride => {
       const date = ride.ride_date ? new Date(ride.ride_date).toLocaleString("en-IN", {dateStyle:"medium",timeStyle:"short"}) : "Date not set";
-      const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      const rideBookings = (bookings || []).filter(b => String(b.ride_id) === String(ride.id));
+      const bookingHtml = rideBookings.length ? rideBookings.map(booking => {
+        const status = String(booking.status || "pending").toLowerCase();
+        return `<div style="background:#f3f7fa;border-radius:12px;padding:12px;margin-top:10px">
+          <b>Passenger Booking</b>
+          <p>Passenger: ${safe(booking.passenger_name || "Passenger")}</p>
+          <p>Phone: ${safe(booking.passenger_phone || "Not provided")}</p>
+          <p>Seats requested: <b>${safe(booking.seats_requested || 1)}</b></p>
+          <p>Status: <b>${safe(status.toUpperCase())}</b></p>
+          ${status === "pending" ? `<button class="action green" type="button" onclick="acceptDriverBooking(${Number(booking.id)})">Accept</button>
+          <button class="action" type="button" style="background:#a83232;margin-left:6px" onclick="rejectDriverBooking(${Number(booking.id)})">Reject</button>` : ""}
+        </div>`;
+      }).join("") : '<p>No passenger bookings yet.</p>';
       return `<article class="tile" style="text-align:left">
         <h3 style="margin:0 0 10px;color:#102b59">${safe(ride.from_city)} → ${safe(ride.to_city)}</h3>
         <p>📅 ${safe(date)}</p>
@@ -681,11 +702,52 @@ async function loadDriverRides(userId) {
         <p>₹ Fare per seat: <b>${safe(ride.price_per_seat)}</b></p>
         <p>🚗 Vehicle: ${safe(ride.vehicle_details || "Not provided")}</p>
         ${ride.vehicle_image_url ? `<img src="${safe(ride.vehicle_image_url)}" alt="Vehicle" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px">` : ""}
+        <h4 style="margin:18px 0 6px">Passenger Requests (${rideBookings.length})</h4>
+        ${bookingHtml}
       </article>`;
     }).join("");
   } catch (err) {
     console.error("Load driver rides:", err);
     box.innerHTML = '<div class="tile">Unable to load your rides: ' + String(err.message || err) + '</div>';
+  }
+}
+
+async function acceptDriverBooking(bookingId) {
+  if (!confirm("Accept this passenger booking?")) return;
+  try {
+    const { data, error } = await supabaseClient.rpc("accept_booking", { p_booking_id: bookingId });
+    if (error) throw error;
+    alert(data || "Booking accepted successfully.");
+    await loadDriverRides();
+    await loadDriverAccount();
+  } catch (err) {
+    console.error("Accept booking:", err);
+    alert("Accept failed: " + (err.message || err));
+  }
+}
+
+async function rejectDriverBooking(bookingId) {
+  if (!confirm("Reject this passenger booking request?")) return;
+  try {
+    const { data: booking, error: readError } = await supabaseClient
+      .from("booking_requests").select("id,ride_id,status").eq("id", bookingId).single();
+    if (readError) throw readError;
+    if (String(booking.status || "pending").toLowerCase() !== "pending") throw new Error("Booking already processed.");
+    const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+    if (userError) throw userError;
+    const { data: ride, error: rideError } = await supabaseClient
+      .from("rides").select("owner_id").eq("id", booking.ride_id).single();
+    if (rideError) throw rideError;
+    if (ride.owner_id !== userData.user.id) throw new Error("Unauthorized.");
+    const { error } = await supabaseClient.from("booking_requests")
+      .update({status:"rejected"}).eq("id", bookingId).eq("status","pending");
+    if (error) throw error;
+    alert("Booking rejected.");
+    await loadDriverRides();
+    await loadDriverAccount();
+  } catch (err) {
+    console.error("Reject booking:", err);
+    alert("Reject failed: " + (err.message || err));
   }
 }
 
