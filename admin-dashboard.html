@@ -3967,6 +3967,10 @@ function closeAdminDashboard() {
     window.location.href = "index.html";
 }
 async function initializeRideMitraAdmin(){
+ if(sessionStorage.getItem("ridemitra_admin_login_confirmed")!=="1"){
+  window.location.replace("admin.html");
+  return;
+ }
  const message=document.getElementById("adminEmail");
  const status=document.getElementById("adminStatusMessage");
  try{
@@ -3996,6 +4000,7 @@ async function initializeRideMitraAdmin(){
    inlineLogout.className="admin-status-logout";
    inlineLogout.textContent="Logout";
    inlineLogout.addEventListener("click",async()=>{
+    sessionStorage.removeItem("ridemitra_admin_login_confirmed");
     inlineLogout.disabled=true;
     inlineLogout.textContent="Logging out...";
     const {error}=await supabaseClient.auth.signOut();
@@ -4021,7 +4026,11 @@ document.addEventListener("DOMContentLoaded",()=>{
  const refresh=document.getElementById("refreshBtn");
  if(refresh)refresh.addEventListener("click",()=>loadAdminStats());
  const logout=document.getElementById("logoutBtn");
- if(logout)logout.addEventListener("click",async()=>{await supabaseClient.auth.signOut();window.location.href="index.html";});
+ if(logout)logout.addEventListener("click",async()=>{
+  sessionStorage.removeItem("ridemitra_admin_login_confirmed");
+  await supabaseClient.auth.signOut();
+  window.location.href="index.html";
+ });
 });
 </script></body>
 </html>
