@@ -3384,7 +3384,10 @@ body{padding-top:84px !important;}
   </span>
 </a>
 
-    <!-- Hamburger menu removed; Home button is positioned on the left. -->
+    <button class="menu-toggle" type="button"
+onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAttribute('aria-expanded',m.classList.contains('active'));" aria-expanded="false" aria-label="Open menu">
+☰
+</button>
 
 
     
@@ -3906,10 +3909,7 @@ currently excluded and must follow the approved pricing policy.
   </span>
 </a>
 
-    <button class="menu-toggle" type="button"
-onclick="const m=this.nextElementSibling;m.classList.toggle(\'active\');this.setAttribute(\'aria-expanded\',m.classList.contains(\'active\'));" aria-expanded="false" aria-label="Open menu">
-☰
-</button>
+    <!-- Welcome page hamburger removed; Home button is on the left. -->
 
 
     
