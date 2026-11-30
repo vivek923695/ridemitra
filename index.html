@@ -2511,6 +2511,31 @@ header .logo-tag {
   header .logo-tag { font-size:7.5px !important; }
 }
 
+
+/* SLIGHTLY REDUCED HEADER HEIGHT — KEEP BRAND AND BUTTONS FITTED */
+header { padding:2px 0 !important; }
+header .container.nav {
+  min-height:80px !important;height:80px !important;
+  padding-top:0 !important;padding-bottom:0 !important;
+  align-items:center !important;
+}
+header .ridemitra-logo-icon,
+header .ridemitra-logo-icon svg {
+  width:51px !important;height:58px !important;flex-basis:51px !important;
+}
+header .menu-toggle, header .get-started-btn {
+  height:48px !important;min-height:48px !important;
+}
+@media(min-width:701px) {
+  header .container.nav { min-height:84px !important;height:84px !important; }
+}
+@media(max-width:700px) {
+  header .container.nav { min-height:80px !important;height:80px !important; }
+}
+@media(max-width:380px) {
+  header .container.nav { min-height:76px !important;height:76px !important; }
+}
+
 </style>
     
 </head>
