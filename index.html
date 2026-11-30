@@ -218,7 +218,43 @@
     grid-template-columns:1fr;
   }
 }       
- </style>      
+ 
+/* RIDEMITRA NAVY + GREEN HOMEPAGE POLISH */
+.premium-hero {
+  background: linear-gradient(135deg, #e8f7f1 0%, #f7faf9 58%, #e8f1f7 100%);
+  padding: 62px 0 54px;
+}
+.premium-hero .hero-content { max-width: 760px; margin: 0 auto; text-align: center; }
+.premium-hero .badge { background: #d7f2e7; color: #087b58; }
+.premium-hero h1 { color: #12334b; font-size: clamp(40px, 6vw, 68px); line-height: 1.08; }
+.premium-hero h1 span { color: #19a875; }
+.premium-hero .intro { max-width: 650px; margin: 0 auto; color: #617783; font-size: 18px; }
+.premium-hero .hero-actions { justify-content: center; }
+.premium-hero .book-cta { background: #12334b; color: #fff; }
+.premium-hero .earning-cta { background: #19a875; color: #fff; }
+.premium-hero .feature-card { border: 1px solid #e1eee8; color: #12334b; }
+.premium-hero .feature-icon { color: #19a875; }
+.logo-name b { color: #19a875; }
+.nav-menu { gap: 10px; }
+.nav-menu .btn { border-radius: 12px; }
+.nav-menu { background: transparent; }
+.personal-actions { display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin:0 0 16px; }
+.personal-actions .btn { min-width:120px; }
+@media(max-width:700px) {
+  header { border-radius: 0; }
+  .nav-menu { background:#12334b; }
+  .premium-hero { padding:42px 0 34px; }
+  .premium-hero .hero-content { text-align:left; }
+  .premium-hero .hero-actions { justify-content:flex-start; }
+  .premium-hero .intro { margin:0; font-size:16px; }
+  .premium-hero .feature-cards { gap:8px; }
+  .premium-hero .feature-card { padding:13px 6px; border-radius:15px; }
+  .premium-hero .feature-card h3 { font-size:12px; }
+  .personal-actions { justify-content:stretch; }
+  .personal-actions .btn { flex:1; }
+}
+
+</style>      
 <style>
 :root{
 --navy:#12334b;
@@ -1599,30 +1635,11 @@ onclick="toggleRideMitraMenu()" aria-label="Open menu">
 
 
     
-    <div class="nav-menu" id="rideMitraNavMenu">  <button class="btn outline" onclick="openDashboard()">
-    My Dashboard
-  </button>  <button class="btn outline" onclick="showMyRides()">
-    My Rides
-  </button><button class="btn outline" id="loginNavButton"
-onclick="openLogin()">
-Login / Signup
-</button>
-
-<button class="btn primary" id="offerRideNavButton"
-onclick="openPost()" style="display:none">
-+ Offer a ride
-</button>
-
-<button class="btn outline" id="adminNavButton"
-onclick="openAdminDashboard()" style="display:none">
-Admin Panel
-</button>
-
-<button class="btn outline" id="logoutNavButton"
-onclick="logoutUser()" style="display:none">
-Logout
-</button>
-
+    <div class="nav-menu" id="rideMitraNavMenu">
+<button class="btn outline" id="loginNavButton" onclick="openLogin()">Login / Signup</button>
+<button class="btn outline" id="accountNavButton" onclick="openDashboard()" style="display:none">My Account</button>
+<button class="btn primary" id="offerRideNavButton" onclick="openPost()" style="display:none">+ Offer a ride</button>
+<button class="btn outline" id="adminNavButton" onclick="openAdminDashboard()" style="display:none">Admin Panel</button>
 </div>
     
     <button class="get-started-btn" onclick="openRoleLoginPage()">
@@ -1630,58 +1647,47 @@ Logout
     </button>
     </div>
 </header>
-</button>
 
-<!-- RIDEMITRA NEW MOBILE HERO SECTION -->
+<!-- RIDEMITRA PREMIUM HOMEPAGE HERO -->
 
 <section class="hero premium-hero">
   <div class="container">
 
     <div class="hero-content">
 
-      <span class="badge">
-        TRAVEL SMARTER • TRAVEL TOGETHER
-      </span>
+      <span class="badge">🤝 TRAVEL SMARTER • TRAVEL TOGETHER</span>
 
-      <h1>
-        Turn Your Daily Commute
-        <span>into Cost Savings.</span>
-      </h1>
+      <h1>Your Journey.<br><span>Your Mitra.</span></h1>
 
       <p class="intro">
-        Share your journey, save money and travel
-        together with verified people.
+        Find people going your way. Share your ride, save money
+        and make every journey easier with RideMitra.
       </p>
 
       <div class="hero-actions">
-
-  <button class="btn book-cta"
-    onclick="openLogin()">
-    🚗 &nbsp; Book a Ride &nbsp; →
-  </button>
-
-  <button class="btn earning-cta"
-    onclick="document.getElementById('earningsCalculator').scrollIntoView({behavior:'smooth'})">
-    ◉ &nbsp; Calculate Earnings &nbsp; →
-  </button>
-
+        <button class="btn book-cta" onclick="document.getElementById('rides').scrollIntoView({behavior:'smooth'})">
+          🔍 Find a Ride
+        </button>
+        <button class="btn earning-cta" onclick="openPost()">
+          🚗 Offer a Ride
+        </button>
       </div>
 
       <div class="feature-cards">
 
   <div class="feature-card">
     <div class="feature-icon">🛡️</div>
-    <h3>Verified<br>Users</h3>
+    <h3>Verified Users</h3>
   </div>
 
   <div class="feature-card">
     <div class="feature-icon">₹</div>
-    <h3>Transparent<br>Fares</h3>
+    <h3>Affordable Travel</h3>
   </div>
 
   <div class="feature-card">
-    <div class="feature-icon">👥</div>
-    <h3>Corporate &<br>Individual Users</h3>
+    <div class="feature-icon">🤝</div>
+    <h3>Travel Together</h3>
   </div>
 
       </div>
@@ -1898,8 +1904,13 @@ currently excluded and must follow the approved pricing policy.
 <div class="container">
 
     <div class="heading">
-        <h2>My Dashboard</h2>
-        <p>Manage your rides and booking requests.</p>
+        <h2>My Account</h2>
+        <p>Manage your rides, bookings and account.</p>
+    </div>
+
+    <div class="personal-actions">
+        <button class="btn outline" onclick="showMyRides()">My Rides</button>
+        <button class="btn outline" id="logoutNavButton" onclick="logoutUser()" style="display:none">Logout</button>
     </div>
 
     <div class="panel">
@@ -2288,6 +2299,9 @@ function updateLoginUI() {
     const loginButton =
         document.getElementById("loginNavButton");
 
+    const accountButton =
+        document.getElementById("accountNavButton");
+
     const logoutButton =
         document.getElementById("logoutNavButton");
 
@@ -2303,6 +2317,11 @@ function updateLoginUI() {
     if (loginButton) {
         loginButton.style.display =
             currentUser ? "none" : "inline-block";
+    }
+
+    if (accountButton) {
+        accountButton.style.display =
+            currentUser ? "inline-block" : "none";
     }
 
     if (logoutButton) {
