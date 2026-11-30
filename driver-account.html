@@ -888,11 +888,27 @@ async function openDriverPanel(type){
     }else if(type==="verification"){
       const {data,error}=await supabaseClient.from("driver_verifications").select("*").eq("user_id",user.id).maybeSingle();
       if(error)throw error;
-      box.innerHTML=`<article class="tile" style="text-align:left">
-        <h3>🛡️ Driver Verification</h3>
-        <p><b>Status:</b> ${safeDriverPanel(String(data?.status||"PENDING").toUpperCase())}</p>
+      const verificationStatus=String(data?.status||"PENDING").toUpperCase();
+      const isVerified=verificationStatus==="VERIFIED";
+      const driverRating=Number(user.user_metadata?.average_rating||0);
+      const ratingCount=Number(user.user_metadata?.rating_count||0);
+      const hasRating=ratingCount>0 && Number.isFinite(driverRating);
+      const ratingStars=hasRating
+        ? "★".repeat(Math.max(0,Math.min(5,Math.round(driverRating))))+"☆".repeat(5-Math.max(0,Math.min(5,Math.round(driverRating))))
+        : "☆☆☆☆☆";
+      box.innerHTML=`<article class="tile" style="text-align:left;position:relative;overflow:hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <h3 style="margin:0">🛡️ Driver Verification</h3>
+          ${isVerified?`<span style="display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:#dff7e9;color:#07833f;font-weight:900;border:2px solid #19a75b">✓ VERIFIED</span>`:""}
+        </div>
+        <p style="margin-top:16px"><b>Status:</b> <span style="color:${isVerified?"#07833f":"#a36b12"};font-weight:850">${safeDriverPanel(verificationStatus)}</span></p>
         <p>Driving licence and vehicle RC verification status.</p>
-        <p style="color:#71838b">Verification document management will be available here.</p>
+        <div style="margin-top:18px;padding:15px;border-radius:15px;background:#f0faf4;border:1px solid #d8eee0">
+          <p style="margin:0 0 7px;font-weight:850;color:#12334b">⭐ Driver Rating</p>
+          <div style="font-size:25px;letter-spacing:2px;color:${hasRating?"#e5a000":"#b8c4c0"}">${ratingStars}</div>
+          <p style="margin:5px 0 0;color:#536875;font-weight:750">${hasRating?driverRating.toFixed(1)+" / 5.0 ("+ratingCount+" ratings)":"Not rated yet"}</p>
+        </div>
+        <p style="color:#71838b;margin-top:16px">Your verified driver status and passenger rating are shown here.</p>
       </article>`;
     }else if(type==="earnings"){
       box.innerHTML="<article class='tile' style='text-align:left'><h3>₹ Earnings</h3><p>Your completed-trip earnings and payout summary will appear here when the payment and payout system is connected.</p></article>";
