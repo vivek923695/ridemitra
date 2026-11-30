@@ -254,6 +254,63 @@
   .personal-actions .btn { flex:1; }
 }
 
+
+/* FOUR-LINK HOME MENU + PASSENGER RETURN BUTTON */
+.nav-menu .nav-link {
+  border:0;
+  background:transparent;
+  color:#12334b;
+  padding:12px 14px;
+  font-weight:800;
+  letter-spacing:.04em;
+  cursor:pointer;
+  border-bottom:1px solid transparent;
+}
+.nav-menu .nav-link:hover,
+.nav-menu .nav-link:focus-visible {
+  color:#19a875;
+  border-bottom-color:#19a875;
+}
+.info-section { padding:48px 0; background:#f4faf7; }
+.info-card {
+  max-width:850px;
+  margin:0 auto;
+  padding:24px;
+  background:#fff;
+  border:1px solid #e1eee8;
+  border-radius:20px;
+  box-shadow:0 12px 35px rgba(18,51,75,.07);
+}
+.info-card h3 { color:#12334b; margin:16px 0 6px; }
+.info-card p { color:#617783; line-height:1.65; }
+.info-card details { padding:16px 0; border-bottom:1px solid #e4ece9; }
+.info-card details:last-child { border-bottom:0; }
+.info-card summary { color:#12334b; font-weight:800; cursor:pointer; }
+.back-ridemitra-btn {
+  display:block;
+  margin:0 auto 24px;
+  border:1px solid #dcebe4;
+  background:#fff;
+  color:#12334b;
+  border-radius:12px;
+  padding:12px 18px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 5px 16px rgba(18,51,75,.07);
+}
+@media(max-width:700px) {
+  .nav-menu .nav-link {
+    width:100%;
+    text-align:left;
+    color:#fff;
+    border-bottom:1px solid rgba(255,255,255,.16);
+    padding:14px 12px;
+  }
+  .nav-menu .nav-link:hover,
+  .nav-menu .nav-link:focus-visible { color:#8ce3bf; }
+  .nav-menu { background:#12334b; }
+}
+
 </style>      
 <style>
 :root{
@@ -1635,12 +1692,15 @@ onclick="toggleRideMitraMenu()" aria-label="Open menu">
 
 
     
-    <div class="nav-menu" id="rideMitraNavMenu">
+    <nav class="nav-menu" id="rideMitraNavMenu" aria-label="Main navigation">
+<button class="nav-link" type="button" onclick="goHome()">HOME</button>
+<button class="nav-link" type="button" onclick="goToSection('earningsCalculator')">FARE CALCULATOR</button>
+<button class="nav-link" type="button" onclick="goToSection('supportCenter')">SUPPORT CENTER</button>
+<button class="nav-link" type="button" onclick="goToSection('faqHub')">FAQ HUB</button>
 <button class="btn outline" id="loginNavButton" onclick="openLogin()">Login / Signup</button>
-<button class="btn outline" id="accountNavButton" onclick="openDashboard()" style="display:none">My Account</button>
 <button class="btn primary" id="offerRideNavButton" onclick="openPost()" style="display:none">+ Offer a ride</button>
 <button class="btn outline" id="adminNavButton" onclick="openAdminDashboard()" style="display:none">Admin Panel</button>
-</div>
+</nav>
     
     <button class="get-started-btn" onclick="openRoleLoginPage()">
   Get Started →
@@ -1895,6 +1955,36 @@ currently excluded and must follow the approved pricing policy.
 
 </div>
 </section>
+
+<section id="supportCenter" class="info-section">
+  <div class="container">
+    <div class="heading">
+      <h2>Support Center</h2>
+      <p>Need help using RideMitra? Start with these quick steps.</p>
+    </div>
+    <div class="info-card">
+      <h3>Account and login help</h3>
+      <p>Use Login / Signup to access your Passenger or Driver account. If login fails, check your email and password and complete email verification if requested.</p>
+      <h3>Ride and booking help</h3>
+      <p>Passengers can request a seat on rides with available seats. Drivers can review booking requests from My Dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faqHub" class="info-section">
+  <div class="container">
+    <div class="heading">
+      <h2>FAQ Hub</h2>
+      <p>Quick answers about using RideMitra.</p>
+    </div>
+    <div class="info-card">
+      <details><summary>How do I find a ride?</summary><p>Use the Find a Ride area and filter available rides by starting city, destination and date.</p></details>
+      <details><summary>How do I offer a ride?</summary><p>Sign in with a Driver account and choose Offer a Ride.</p></details>
+      <details><summary>Can I book a ride with zero seats available?</summary><p>No. Booking requests are disabled when no seats are available.</p></details>
+      <details><summary>Where can a driver review booking requests?</summary><p>Open My Dashboard and review the Driver Booking Requests section.</p></details>
+    </div>
+  </div>
+</section>
 </main>
 <!-- =====================================
      23. USER DASHBOARD
@@ -1986,7 +2076,9 @@ currently excluded and must follow the approved pricing policy.
 </footer>
 <!-- PASSENGER WELCOME PAGE -->
 
-<section class="passenger-welcome" id="passengerWelcome">  <h1>Welcome to<br>RideMitra</h1>  <p class="subtitle" id="passengerAuthSubtitle">
+<section class="passenger-welcome" id="passengerWelcome">
+  <button type="button" class="back-ridemitra-btn" onclick="backToRideMitraHome()">← Back to RideMitra</button>
+  <h1>Welcome to<br>RideMitra</h1>  <p class="subtitle" id="passengerAuthSubtitle">
     Login to continue your journey.
   </p>  <div class="passenger-login-card"><div style="display:flex;gap:10px;margin-bottom:25px">
 
@@ -7107,6 +7199,25 @@ function updateTripCalculator() {
 updateTripCalculator();
 </script>
 <script>
+function goHome() {
+  document.querySelectorAll(".passenger-welcome.active, .role-login-page.active, .driver-login-page.active").forEach(el => el.classList.remove("active"));
+  const menu = document.getElementById("rideMitraNavMenu");
+  if (menu) menu.classList.remove("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goToSection(sectionId) {
+  const target = document.getElementById(sectionId);
+  const menu = document.getElementById("rideMitraNavMenu");
+  if (menu) menu.classList.remove("active");
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function backToRideMitraHome() {
+  document.querySelectorAll(".passenger-welcome.active, .role-login-page.active, .driver-login-page.active").forEach(el => el.classList.remove("active"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function toggleRideMitraMenu() {
 const menu = document.getElementById("rideMitraNavMenu");
 if (menu) {
