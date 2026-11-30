@@ -195,12 +195,15 @@ h1 {
   z-index:5;
 }
 
-.bottom a {
+.bottom a,.bottom button {
   color:#243a78;
   text-decoration:none;
   font-size:12px;
   text-align:center;
   font-weight:700;
+}
+.bottom button{
+  border:0;background:transparent;padding:0;font-family:inherit;cursor:pointer;
 }
 
 .bottom span {
@@ -307,6 +310,36 @@ body{padding-top:84px !important;}
  .rm-site-brand-tag{font-size:8px!important;}
 }
 
+
+/* MY BOOKINGS MODAL — STAY ON ACCOUNT PAGE */
+.booking-modal{
+  display:none;position:fixed;inset:0;z-index:1000001;
+  background:rgba(8,24,48,.58);padding:18px;
+  align-items:center;justify-content:center;
+}
+.booking-modal.open{display:flex}
+.booking-modal-card{
+  width:100%;max-width:620px;max-height:82vh;overflow:auto;
+  background:#f8fffb;border-radius:22px;padding:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+.booking-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.booking-modal-head h2{margin:0;color:#12334b;font-size:22px}
+.booking-modal-close{
+  border:0;border-radius:50%;width:38px;height:38px;
+  background:#e2f4eb;color:#087b58;font-size:24px;cursor:pointer;
+}
+.account-booking-card{
+  background:#fff;border:1px solid #dcece4;border-radius:16px;
+  padding:15px;margin:12px 0;box-shadow:0 5px 16px rgba(18,51,75,.06);
+}
+.account-booking-card h3{margin:0 0 10px;color:#12334b;font-size:17px}
+.account-booking-card p{margin:7px 0;color:#536875;font-size:14px}
+.account-booking-status{
+  display:inline-block;padding:5px 10px;border-radius:999px;
+  background:#d7f2e7;color:#087b58;font-size:12px;font-weight:800;
+}
+@media(max-width:480px){.booking-modal{padding:10px}.booking-modal-card{padding:16px;border-radius:18px;max-height:86vh}}
 
 </style>
 </head>
@@ -462,10 +495,20 @@ body{padding-top:84px !important;}
 
 </main>
 
+<div class="booking-modal" id="myBookingsModal" role="dialog" aria-modal="true" aria-labelledby="myBookingsTitle" onclick="if(event.target===this)closeMyBookingsModal()">
+  <div class="booking-modal-card">
+    <div class="booking-modal-head">
+      <h2 id="myBookingsTitle">My Bookings</h2>
+      <button type="button" class="booking-modal-close" onclick="closeMyBookingsModal()" aria-label="Close">×</button>
+    </div>
+    <div id="accountBookingsContent"><p>Loading your bookings...</p></div>
+  </div>
+</div>
+
 <nav class="bottom">
   <a href="index.html"><span>⌂</span>Home</a>
   <a href="index.html#rides"><span>🚘</span>Rides</a>
-  <a href="index.html#dashboardSection"><span>▤</span>Bookings</a>
+  <button type="button" onclick="openMyBookingsModal(event)" aria-label="Open my bookings"><span>▤</span>My Bookings</button>
   <a href="#wallet"><span>▣</span>Wallet</a>
   <a href="account.html"><span>♙</span>Account</a>
 </nav>
@@ -514,6 +557,92 @@ async function loadAccount() {
     row.querySelector("span").textContent = user.phone;
   }
 }
+
+function accountEscapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+}
+
+function accountFormatDate(value) {
+  if (!value) return "Not available";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "Not available" :
+    date.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+}
+
+async function openMyBookingsModal(event) {
+  if (event) event.preventDefault();
+  const modal = document.getElementById("myBookingsModal");
+  const box = document.getElementById("accountBookingsContent");
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  box.innerHTML = "<p>Loading your bookings...</p>";
+
+  try {
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError || !sessionData.session) {
+      box.innerHTML = "<p>Your session has expired. Please log in again.</p>";
+      return;
+    }
+
+    const user = sessionData.session.user;
+    const { data: bookings, error } = await supabaseClient
+      .from("booking_requests")
+      .select("id,ride_id,passenger_name,passenger_phone,seats_requested,status,created_at,driver_completed_at,passenger_confirmed_at,completed_at")
+      .eq("passenger_id", user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+    if (!bookings || bookings.length === 0) {
+      box.innerHTML = "<p style='text-align:center;padding:24px;color:#607783'>You have no bookings yet.</p>";
+      return;
+    }
+
+    const rideIds = [...new Set(bookings.map(item => item.ride_id).filter(Boolean))];
+    let rides = [];
+    if (rideIds.length) {
+      const { data, error: rideError } = await supabaseClient
+        .from("rides")
+        .select("id,from_city,to_city,ride_date,driver_name,vehicle_details,price_per_seat")
+        .in("id", rideIds);
+      if (rideError) throw rideError;
+      rides = data || [];
+    }
+
+    box.innerHTML = bookings.map(booking => {
+      const ride = rides.find(item => Number(item.id) === Number(booking.ride_id));
+      const status = String(booking.status || "pending").toUpperCase();
+      const total = Number(ride?.price_per_seat || 0) * Number(booking.seats_requested || 1);
+      return `
+        <article class="account-booking-card">
+          <h3>${accountEscapeHTML(ride?.from_city || "Route unavailable")} → ${accountEscapeHTML(ride?.to_city || "Route unavailable")}</h3>
+          <p><b>Booking ID:</b> #${Number(booking.id)}</p>
+          <p><b>Driver:</b> ${accountEscapeHTML(ride?.driver_name || "Not available")}</p>
+          <p><b>Vehicle:</b> ${accountEscapeHTML(ride?.vehicle_details || "Not available")}</p>
+          <p><b>Travel Date:</b> ${accountFormatDate(ride?.ride_date)}</p>
+          <p><b>Seats:</b> ${Number(booking.seats_requested || 1)}</p>
+          <p><b>Fare:</b> ${ride?.price_per_seat != null ? "₹"+total : "Not available"}</p>
+          <p><b>Booking Date:</b> ${accountFormatDate(booking.created_at)}</p>
+          <p><b>Status:</b> <span class="account-booking-status">${accountEscapeHTML(status)}</span></p>
+          ${booking.completed_at ? "<p><b>Trip:</b> Completed</p>" : ""}
+        </article>`;
+    }).join("");
+  } catch (error) {
+    console.error("My Bookings modal error:", error);
+    box.innerHTML = "<p>Unable to load bookings: " + accountEscapeHTML(error.message) + "</p>";
+  }
+}
+
+function closeMyBookingsModal() {
+  const modal = document.getElementById("myBookingsModal");
+  if (modal) modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeMyBookingsModal();
+});
 
 async function logout() {
   await supabaseClient.auth.signOut();
