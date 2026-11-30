@@ -915,6 +915,90 @@ header .logo {
  #adminSection #adminView-rides .admin-driver-report-row{grid-template-columns:minmax(0,1fr) 42px 62px;gap:6px;font-size:12px}
 }
 
+
+
+/* ADVANCED BOOKING MANAGEMENT — RESPONSIVE DESKTOP + MOBILE */
+#adminSection #adminView-bookings,
+#adminSection #adminView-bookings .admin-bookings-container,
+#adminSection #adminView-bookings .admin-bookings-panel{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#adminSection #adminView-bookings .admin-bookings-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px
+}
+#adminSection #adminView-bookings .admin-bookings-title h3{margin:0 0 6px;font-size:clamp(21px,4vw,28px);color:#12334b}
+#adminSection #adminView-bookings .admin-bookings-actions{display:flex;gap:9px;flex-wrap:wrap}
+#adminSection #adminView-bookings .admin-bookings-actions button{min-height:44px}
+#adminSection #adminView-bookings .admin-bookings-filters{
+ display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(120px,1fr)) auto;
+ gap:10px;align-items:end;margin:16px 0 18px;width:100%;min-width:0
+}
+#adminSection #adminView-bookings .admin-bookings-filters>input,
+#adminSection #adminView-bookings .admin-bookings-filters>select{
+ width:100%;min-width:0;max-width:none;min-height:46px;padding:11px 13px;
+ border:1px solid #d9e5e0;border-radius:12px;background:#fff;font:inherit;box-sizing:border-box
+}
+#adminSection #adminView-bookings .admin-booking-date{display:flex;flex-direction:column;gap:5px;min-width:0;color:#718096;font-size:12px;font-weight:700}
+#adminSection #adminView-bookings .admin-booking-date input{width:100%;min-width:0;min-height:46px;padding:9px;border:1px solid #d9e5e0;border-radius:12px;background:#fff;font:inherit;box-sizing:border-box;color:#12334b}
+#adminSection #adminView-bookings .admin-booking-count{white-space:nowrap;text-align:center}
+#adminSection #adminView-bookings .admin-booking-table-wrap{width:100%;max-width:100%;overflow-x:auto;border:1px solid #e4ece9;border-radius:14px}
+#adminSection #adminView-bookings .admin-booking-table{width:100%;min-width:900px;border-collapse:collapse}
+#adminSection #adminView-bookings .admin-booking-table th,
+#adminSection #adminView-bookings .admin-booking-table td{padding:12px 10px;border-bottom:1px solid #e8efec;vertical-align:middle;font-size:13px}
+#adminSection #adminView-bookings .admin-booking-table th{position:sticky;top:0;background:#eff8f4;color:#12334b;font-weight:800;white-space:nowrap}
+#adminSection #adminView-bookings .admin-booking-table tr:last-child td{border-bottom:0}
+#adminSection #adminView-bookings .admin-route-arrow{color:#079b70;font-weight:800;padding:0 3px}
+#adminSection #adminView-bookings .admin-booking-status{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:800;text-transform:capitalize;white-space:nowrap}
+#adminSection #adminView-bookings .admin-status-pending{background:#fff4d9;color:#986400}
+#adminSection #adminView-bookings .admin-status-accepted{background:#e2f8ed;color:#087849}
+#adminSection #adminView-bookings .admin-status-rejected{background:#ffe8e8;color:#b42318}
+#adminSection #adminView-bookings .admin-status-cancelled{background:#edf0f3;color:#596579}
+#adminSection #adminView-bookings .admin-status-completed{background:#e8efff;color:#244da0}
+#adminSection #adminView-bookings .admin-status-other{background:#edf0f3;color:#596579}
+#adminSection #adminView-bookings .admin-booking-row-actions,
+#adminSection #adminView-bookings .admin-booking-card-actions{display:flex;gap:6px;flex-wrap:wrap}
+#adminSection #adminView-bookings .admin-booking-action{min-height:36px;padding:8px 11px;border:0;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}
+#adminSection #adminView-bookings .admin-approve-btn{background:#0ba879;color:#fff}
+#adminSection #adminView-bookings .admin-reject-btn{background:#fff0ef;color:#b42318;border:1px solid #f2c7c3}
+#adminSection #adminView-bookings .admin-booking-no-action{color:#718096;font-size:12px}
+#adminSection #adminView-bookings .admin-booking-cards{display:none}
+#adminSection #adminView-bookings .admin-bookings-loading,
+#adminSection #adminView-bookings .admin-bookings-empty,
+#adminSection #adminView-bookings .admin-bookings-error{padding:24px;text-align:center;color:#536579;background:#f8fcfa;border:1px dashed #d8e8e1;border-radius:14px}
+#adminSection #adminView-bookings .admin-loading-dot{display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#0ba879;animation:adminBookingPulse 1s infinite alternate}
+@keyframes adminBookingPulse{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+#adminSection #adminView-bookings .admin-bookings-message{min-height:18px;margin:10px 0 0}
+@media(max-width:900px){
+ #adminSection #adminView-bookings .admin-bookings-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ #adminSection #adminView-bookings .admin-bookings-filters>input[type="search"]{grid-column:1/-1}
+ #adminSection #adminView-bookings .admin-booking-count{justify-self:start}
+}
+@media(max-width:650px){
+ #adminSection #adminView-bookings .admin-bookings-heading{align-items:stretch}
+ #adminSection #adminView-bookings .admin-bookings-actions{display:grid;grid-template-columns:1fr 1fr}
+ #adminSection #adminView-bookings .admin-bookings-actions button{width:100%;padding:10px 8px}
+ #adminSection #adminView-bookings .admin-bookings-filters{grid-template-columns:1fr 1fr}
+ #adminSection #adminView-bookings .admin-bookings-filters>input[type="search"]{grid-column:1/-1}
+ #adminSection #adminView-bookings .admin-booking-count{grid-column:1/-1;justify-self:stretch}
+ #adminSection #adminView-bookings .admin-booking-table-wrap{display:none}
+ #adminSection #adminView-bookings .admin-booking-cards{display:grid;grid-template-columns:1fr;gap:12px}
+ #adminSection #adminView-bookings .admin-booking-card{min-width:0;padding:15px;border:1px solid #e3ece8;border-radius:16px;background:#fff;box-shadow:0 5px 16px rgba(18,51,75,.05)}
+ #adminSection #adminView-bookings .admin-booking-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+ #adminSection #adminView-bookings .admin-booking-card-top>strong{color:#12334b;font-size:15px}
+ #adminSection #adminView-bookings .admin-booking-card-route{margin-bottom:14px;color:#12334b;font-size:18px;font-weight:800;overflow-wrap:anywhere}
+ #adminSection #adminView-bookings .admin-booking-card-route span{color:#0ba879;padding:0 4px}
+ #adminSection #adminView-bookings .admin-booking-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+ #adminSection #adminView-bookings .admin-booking-card-grid>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+ #adminSection #adminView-bookings .admin-booking-card-grid small{color:#82909d;font-size:11px}
+ #adminSection #adminView-bookings .admin-booking-card-grid strong{color:#26384b;font-size:13px;overflow-wrap:anywhere}
+ #adminSection #adminView-bookings .admin-booking-card-actions{margin-top:14px;display:grid;grid-template-columns:1fr 1fr}
+ #adminSection #adminView-bookings .admin-booking-card-actions button{min-height:42px;font-size:13px}
+}
+@media(max-width:360px){
+ #adminSection #adminView-bookings .admin-bookings-filters{grid-template-columns:1fr}
+ #adminSection #adminView-bookings .admin-bookings-filters>input[type="search"],
+ #adminSection #adminView-bookings .admin-booking-count{grid-column:1}
+ #adminSection #adminView-bookings .admin-bookings-actions{grid-template-columns:1fr}
+}
+
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -1159,26 +1243,22 @@ Refresh Rides
 </div>
 
     <div id="adminView-bookings" class="admin-view">
-<div class="container" style="margin-top:22px">
-  <div class="panel">
-    <div class="admin-toolbar">
-      <div>
-        <h3 style="margin:0 0 6px">Advanced Booking Management</h3>
-        <span class="admin-refresh-note">View all bookings and securely approve or reject pending requests.</span>
+<div class="container admin-bookings-container">
+  <div class="panel admin-bookings-panel">
+    <div class="admin-bookings-heading">
+      <div class="admin-bookings-title">
+        <h3>📋 Advanced Booking Management</h3>
+        <span class="admin-refresh-note">Review passenger requests and manage booking status.</span>
       </div>
-      <button class="btn outline" id="adminBookingsRefresh" onclick="loadAdminBookings()">↻ Refresh Bookings</button>
-        <button class="btn primary"
-    onclick="exportAdminBookingsCSV()">
-    📥 Export Excel (CSV)
-        </button>
+      <div class="admin-bookings-actions">
+        <button class="btn outline" id="adminBookingsRefresh" type="button" onclick="loadAdminBookings()">↻ Refresh</button>
+        <button class="btn primary" type="button" onclick="exportAdminBookingsCSV()">📥 Export CSV</button>
+      </div>
     </div>
 
-    <div class="admin-booking-tools">
-      <input id="adminBookingSearch" type="search"
-        placeholder="Search booking, passenger or route"
-        oninput="filterAdminBookings()">
-
-      <select id="adminBookingStatusFilter" onchange="filterAdminBookings()">
+    <div class="admin-booking-tools admin-bookings-filters">
+      <input id="adminBookingSearch" type="search" placeholder="Search booking ID, passenger, phone or route" oninput="filterAdminBookings()" aria-label="Search bookings">
+      <select id="adminBookingStatusFilter" onchange="filterAdminBookings()" aria-label="Filter booking status">
         <option value="all">All statuses</option>
         <option value="pending">Pending</option>
         <option value="accepted">Accepted</option>
@@ -1186,29 +1266,18 @@ Refresh Rides
         <option value="cancelled">Cancelled</option>
         <option value="completed">Completed</option>
       </select>
-        <input
-    type="date"
-    id="adminBookingDateFrom"
-    aria-label="Travel date from"
-    onchange="filterAdminBookings()">
-
-<input
-    type="date"
-    id="adminBookingDateTo"
-    aria-label="Travel date to"
-    onchange="filterAdminBookings()">
-
-      <span class="admin-status" id="adminBookingCount">Bookings: —</span>
+      <label class="admin-booking-date"><span>From</span><input type="date" id="adminBookingDateFrom" aria-label="Travel date from" onchange="filterAdminBookings()"></label>
+      <label class="admin-booking-date"><span>To</span><input type="date" id="adminBookingDateTo" aria-label="Travel date to" onchange="filterAdminBookings()"></label>
+      <span class="admin-status admin-booking-count" id="adminBookingCount">Bookings: —</span>
     </div>
 
     <div id="adminBookingsTable">
-      <div class="empty">Load booking records from Supabase.</div>
+      <div class="empty">Booking records will appear here after loading.</div>
     </div>
-
-    <p class="admin-refresh-note" id="adminBookingsMessage" aria-live="polite"></p>
+    <p class="admin-refresh-note admin-bookings-message" id="adminBookingsMessage" aria-live="polite"></p>
   </div>
 </div>
-    </div>
+</div>
 <div id="adminView-users" class="admin-view">
 
 <div class="panel">
@@ -1775,108 +1844,113 @@ async function loadAdminRides() {
 // =====================================
 
 async function loadAdminBookings() {
+    const box = document.getElementById("adminBookingsTable");
+    const refreshButton = document.getElementById("adminBookingsRefresh");
+    const countBox = document.getElementById("adminBookingCount");
+    const message = document.getElementById("adminBookingsMessage");
 
-    const box = document.getElementById(
-        "adminBookingsTable"
-    );
-
+    if (!box) return;
     if (!currentUser || !isRideMitraAdmin) {
-        box.innerHTML = "Admin access required.";
+        box.innerHTML = '<div class="empty">Admin access required.</div>';
+        if (countBox) countBox.textContent = "Bookings: 0";
         return;
     }
 
-    box.innerHTML = "Loading bookings...";
+    if (refreshButton) {
+        refreshButton.disabled = true;
+        refreshButton.textContent = "Loading…";
+    }
+    if (countBox) countBox.textContent = "Loading bookings…";
+    if (message) message.textContent = "";
+    box.innerHTML = '<div class="admin-bookings-loading"><span class="admin-loading-dot"></span> Loading booking records…</div>';
 
     try {
-
-        const {data, error} =
-            await supabaseClient.rpc(
-                "admin_list_bookings"
-            );
-
+        const { data, error } = await supabaseClient.rpc("admin_list_bookings");
         if (error) throw error;
 
         const bookings = Array.isArray(data) ? data : [];
-
         if (!bookings.length) {
-            box.innerHTML =
-                '<div class="empty">No bookings found.</div>';
+            box.innerHTML = '<div class="empty admin-bookings-empty">📭 No bookings found.</div>';
+            if (countBox) countBox.textContent = "Bookings: 0";
+            if (message) message.textContent = "No booking records are currently available.";
             return;
         }
 
-        box.innerHTML = `
-        <div class="admin-booking-table-wrap">
-        <table class="admin-booking-table">
-
-        <thead>
-<tr>
-    <th>ID</th>
-    <th>Passenger</th>
-    <th>Phone</th>
-    <th>Route</th>
-    <th>Driver</th>
-    <th>Travel Date</th>
-    <th>Seats</th>
-    <th>Status</th>
-    <th>Action</th>
-</tr>
-        </thead>
-
-        <tbody>
-
-        ${bookings.map(b => {
-
-            const status = String(
-                b.status || "pending"
-            ).toLowerCase();
-
-            const action = status === "pending"
-            ? `
-                <button class="btn primary"
-                onclick="adminProcessBooking(${Number(b.id)},'accepted')">
-                Approve
-                </button>
-
-                <button class="btn outline"
-                onclick="adminProcessBooking(${Number(b.id)},'rejected')">
-                Reject
-                </button>
-            `
-            : status;
+        const tableRows = bookings.map(b => {
+            const id = Number(b.id);
+            const status = String(b.status || "pending").toLowerCase();
+            const statusClass = ["pending","accepted","rejected","cancelled","completed"].includes(status) ? status : "other";
+            const travelDate = String(b.ride_date || "").slice(0,10);
+            const displayDate = b.ride_date ? new Date(b.ride_date).toLocaleDateString("en-IN") : "—";
+            const action = status === "pending" ? `
+                <div class="admin-booking-row-actions">
+                  <button class="admin-booking-action admin-approve-btn" type="button" onclick="adminProcessBooking(${id},'accepted')">✓ Approve</button>
+                  <button class="admin-booking-action admin-reject-btn" type="button" onclick="adminProcessBooking(${id},'rejected')">✕ Reject</button>
+                </div>` : '<span class="admin-booking-no-action">No action</span>';
 
             return `
-            <tr data-travel-date="${escapeHTML(String(b.ride_date || "").slice(0,10))}">
-    <td>#${Number(b.id)}</td>
-    <td>${escapeHTML(b.passenger_name || "")}</td>
-    <td>${escapeHTML(b.passenger_phone || "")}</td>
-    <td>
-        ${escapeHTML(b.from_city || "")}
-        →
-        ${escapeHTML(b.to_city || "")}
-    </td>
-    <td>${escapeHTML(b.driver_name || "")}</td>
-    <td>${escapeHTML(b.ride_date ? new Date(b.ride_date).toLocaleDateString("en-IN") : "—")}</td>
-    <td>${Number(b.seats_requested || 1)}</td>
-    <td>${escapeHTML(status)}</td>
-    <td>${action}</td>
-</tr>
-            `;
+              <tr data-travel-date="${escapeHTML(travelDate)}" data-status="${escapeHTML(status)}">
+                <td data-label="Booking ID">#${id}</td>
+                <td data-label="Passenger">${escapeHTML(b.passenger_name || "—")}</td>
+                <td data-label="Phone">${escapeHTML(b.passenger_phone || "—")}</td>
+                <td data-label="Route">${escapeHTML(b.from_city || "—")} <span class="admin-route-arrow">→</span> ${escapeHTML(b.to_city || "—")}</td>
+                <td data-label="Driver">${escapeHTML(b.driver_name || "—")}</td>
+                <td data-label="Travel Date">${escapeHTML(displayDate)}</td>
+                <td data-label="Seats">${Number(b.seats_requested || 1)}</td>
+                <td data-label="Status"><span class="admin-booking-status admin-status-${statusClass}">${escapeHTML(status)}</span></td>
+                <td data-label="Action">${action}</td>
+              </tr>`;
+        }).join("");
 
-        }).join("")}
+        const mobileCards = bookings.map(b => {
+            const id = Number(b.id);
+            const status = String(b.status || "pending").toLowerCase();
+            const statusClass = ["pending","accepted","rejected","cancelled","completed"].includes(status) ? status : "other";
+            const displayDate = b.ride_date ? new Date(b.ride_date).toLocaleDateString("en-IN") : "—";
+            const actions = status === "pending" ? `
+              <div class="admin-booking-card-actions">
+                <button class="admin-booking-action admin-approve-btn" type="button" onclick="adminProcessBooking(${id},'accepted')">✓ Approve</button>
+                <button class="admin-booking-action admin-reject-btn" type="button" onclick="adminProcessBooking(${id},'rejected')">✕ Reject</button>
+              </div>` : "";
 
-        </tbody>
-        </table>
-        </div>
+            return `
+              <article class="admin-booking-card" data-travel-date="${escapeHTML(String(b.ride_date || "").slice(0,10))}" data-status="${escapeHTML(status)}">
+                <div class="admin-booking-card-top">
+                  <strong>Booking #${id}</strong>
+                  <span class="admin-booking-status admin-status-${statusClass}">${escapeHTML(status)}</span>
+                </div>
+                <div class="admin-booking-card-route">${escapeHTML(b.from_city || "—")} <span>→</span> ${escapeHTML(b.to_city || "—")}</div>
+                <div class="admin-booking-card-grid">
+                  <div><small>Passenger</small><strong>${escapeHTML(b.passenger_name || "—")}</strong></div>
+                  <div><small>Phone</small><strong>${escapeHTML(b.passenger_phone || "—")}</strong></div>
+                  <div><small>Driver</small><strong>${escapeHTML(b.driver_name || "—")}</strong></div>
+                  <div><small>Travel date</small><strong>${escapeHTML(displayDate)}</strong></div>
+                  <div><small>Seats</small><strong>${Number(b.seats_requested || 1)}</strong></div>
+                </div>
+                ${actions}
+              </article>`;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="admin-booking-table-wrap">
+            <table class="admin-booking-table">
+              <thead><tr><th>ID</th><th>Passenger</th><th>Phone</th><th>Route</th><th>Driver</th><th>Travel Date</th><th>Seats</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>${tableRows}</tbody>
+            </table>
+          </div>
+          <div class="admin-booking-cards">${mobileCards}</div>
         `;
-        // Refresh booking search, status filter and count
         filterAdminBookings();
-    } catch(error) {
-
+    } catch (error) {
         console.error(error);
-
-        box.innerHTML =
-        "Booking Error: " + escapeHTML(error.message);
-
+        box.innerHTML = '<div class="empty admin-bookings-error">Unable to load bookings: ' + escapeHTML(error.message) + '</div>';
+        if (countBox) countBox.textContent = "Bookings: —";
+        if (message) message.textContent = "Please refresh and try again.";
+    } finally {
+        if (refreshButton) {
+            refreshButton.disabled = false;
+            refreshButton.textContent = "↻ Refresh";
+        }
     }
 }
 
@@ -1884,181 +1958,49 @@ async function loadAdminBookings() {
 // ADMIN BOOKING SEARCH AND FILTER
 // =====================================
 function filterAdminBookings() {
-
-    const search = (
-        document.getElementById("adminBookingSearch")?.value || ""
-    ).toLowerCase().trim();
-
-    const selectedStatus = (
-        document.getElementById("adminBookingStatusFilter")?.value || "all"
-    ).toLowerCase();
-
-    const dateFrom =
-        document.getElementById("adminBookingDateFrom")?.value || "";
-
-    const dateTo =
-        document.getElementById("adminBookingDateTo")?.value || "";
-
+    const search = (document.getElementById("adminBookingSearch")?.value || "").toLowerCase().trim();
+    const selectedStatus = (document.getElementById("adminBookingStatusFilter")?.value || "all").toLowerCase();
+    const dateFrom = document.getElementById("adminBookingDateFrom")?.value || "";
+    const dateTo = document.getElementById("adminBookingDateTo")?.value || "";
     const countBox = document.getElementById("adminBookingCount");
-
+    const message = document.getElementById("adminBookingsMessage");
     const table = document.querySelector("#adminBookingsTable tbody");
 
     if (!table) {
-        if (countBox) countBox.textContent = "Bookings: 0";
+        if (countBox && !countBox.textContent.startsWith("Loading")) countBox.textContent = "Bookings: 0";
         return;
     }
 
     const rows = Array.from(table.querySelectorAll("tr"));
+    const cards = Array.from(document.querySelectorAll("#adminBookingsTable .admin-booking-card"));
+    if (dateFrom && dateTo && dateFrom > dateTo) {
+        if (message) message.textContent = "Date range is invalid: From date must be before or equal to To date.";
+        rows.forEach(row => row.style.display = "none");
+        cards.forEach(card => card.style.display = "none");
+        if (countBox) countBox.textContent = "Bookings: 0 / " + rows.length;
+        return;
+    }
+    if (message) message.textContent = "";
+
     let visibleCount = 0;
+    const matches = item => {
+        const text = item.innerText.toLowerCase();
+        const status = (item.dataset.status || "").toLowerCase();
+        const travelDate = item.dataset.travelDate || "";
+        return text.includes(search) &&
+            (selectedStatus === "all" || status === selectedStatus) &&
+            (!dateFrom || (travelDate && travelDate >= dateFrom)) &&
+            (!dateTo || (travelDate && travelDate <= dateTo));
+    };
 
     rows.forEach(row => {
-
-        const rowText = row.innerText.toLowerCase();
-        const rowStatus = row.cells[7]?.innerText.toLowerCase().trim() || "";
-        const travelDate = row.dataset.travelDate || "";
-
-        const matchesSearch = rowText.includes(search);
-
-        const matchesStatus =
-            selectedStatus === "all" || rowStatus === selectedStatus;
-
-        const matchesFrom =
-            !dateFrom || (travelDate && travelDate >= dateFrom);
-
-        const matchesTo =
-            !dateTo || (travelDate && travelDate <= dateTo);
-
-        const show =
-            matchesSearch &&
-            matchesStatus &&
-            matchesFrom &&
-            matchesTo;
-
+        const show = matches(row);
         row.style.display = show ? "" : "none";
-
         if (show) visibleCount++;
-
     });
+    cards.forEach(card => card.style.display = matches(card) ? "" : "none");
 
-    if (countBox) {
-        countBox.textContent =
-            "Bookings: " + visibleCount + " / " + rows.length;
-    }
-}
-    // =====================================
-// ADMIN BOOKINGS CSV EXPORT
-// =====================================
-
-function exportAdminBookingsCSV() {
-
-    const table = document.querySelector("#adminBookingsTable table");
-
-    if (!table) {
-        alert("Please refresh bookings first.");
-        return;
-    }
-
-    const headers = Array.from(
-        table.querySelectorAll("thead th")
-    ).slice(0, -1).map(th => th.innerText.trim());
-
-    const rows = Array.from(
-        table.querySelectorAll("tbody tr")
-    ).filter(row => row.style.display !== "none");
-
-    if (!rows.length) {
-        alert("No bookings available to export.");
-        return;
-    }
-
-    const csvData = [
-        headers,
-        ...rows.map(row =>
-            Array.from(row.cells)
-                .slice(0, -1)
-                .map(cell => {
-                    let value = cell.innerText.trim();
-
-                    if (/^[=+\-@]/.test(value)) {
-                        value = "'" + value;
-                    }
-
-                    return '"' + value.replace(/"/g, '""') + '"';
-                })
-        )
-    ];
-
-    const csvContent =
-        "\uFEFF" +
-        csvData.map(row => row.join(",")).join("\r\n");
-
-    const blob = new Blob(
-        [csvContent],
-        { type: "text/csv;charset=utf-8;" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download =
-        "RideMitra_Bookings_" +
-        new Date().toISOString().slice(0, 10) +
-        ".csv";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    URL.revokeObjectURL(url);
-
-    showToast(
-        rows.length + " bookings exported successfully."
-    );
-}
-// =====================================
-// APPROVE / REJECT BOOKING
-// =====================================
-
-async function adminProcessBooking(id, status) {
-
-    if (!currentUser || !isRideMitraAdmin) {
-        showToast("Admin access required.");
-        return;
-    }
-
-    if (!confirm(
-        "Are you sure you want to " + status + " booking?"
-    )) return;
-
-    try {
-
-        const {data, error} =
-            await supabaseClient.rpc(
-                "admin_process_booking",
-{
-    p_booking_id: id,
-    p_action: (
-        status === "accepted" || status === "accept"
-    ) ? "accept" : "reject"
-}
-            );
-
-        if (error) throw error;
-
-        showToast(data);
-
-        await loadAdminBookings();
-
-        await loadAdminStats();
-
-    } catch(error) {
-
-        console.error(error);
-        showToast(error.message);
-
-    }
+    if (countBox) countBox.textContent = "Bookings: " + visibleCount + " / " + rows.length;
 }
 // =====================================
 // 31. OPEN ADMIN DASHBOARD
