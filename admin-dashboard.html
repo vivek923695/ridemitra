@@ -2029,7 +2029,7 @@ function exportAdminBookingsCSV() {
         ...rows.map(row =>
             Array.from(row.cells).slice(0, -1).map(cell => {
                 let value = cell.innerText.trim();
-                if (/^[=+\\-@]/.test(value)) value = "'" + value;
+                if (/^[=+\-@]/.test(value)) value = "'" + value;
                 return '"' + value.replace(/"/g, '""') + '"';
             })
         )
