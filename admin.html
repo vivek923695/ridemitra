@@ -238,12 +238,27 @@ body{padding-top:84px !important;}
   .rm-site-home-btn svg{width:21px!important;height:21px!important;flex-basis:21px!important;}
 }
 
+
+/* MATCH THE HOMEPAGE HEADER: MENU LEFT, BRAND CENTER, ARROW RIGHT */
+.rm-site-header{padding:2px 0!important;background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%)!important;border-bottom:1px solid rgba(255,255,255,.95)!important;box-shadow:0 8px 24px rgba(17,55,83,.10)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.rm-site-nav{width:100%!important;max-width:1240px!important;min-height:80px!important;height:80px!important;margin:0 auto!important;padding:0 14px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;box-sizing:border-box!important}
+.rm-site-brand{order:2!important;flex:0 1 auto!important;min-width:0!important;max-width:calc(100% - 184px)!important;justify-content:center!important;gap:8px!important}
+.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{display:block!important;width:48px!important;height:58px!important;flex:0 0 48px!important}
+.rm-site-brand-copy{min-width:0!important;display:block!important}
+.rm-site-brand-name{font-size:clamp(20px,4.2vw,30px)!important;line-height:1.05!important;letter-spacing:-1px!important;white-space:nowrap!important;font-weight:900!important}
+.rm-site-brand-tag{font-size:clamp(7px,1.55vw,11px)!important;line-height:1.2!important;white-space:nowrap!important;font-weight:700!important}
+.rm-site-menu-toggle{order:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 84px!important;width:84px!important;height:52px!important;min-height:52px!important;padding:0!important;border:2px solid rgba(255,255,255,.98)!important;border-radius:999px!important;background:linear-gradient(145deg,#20c987 0%,#0aa76a 52%,#078653 100%)!important;color:#fff!important;font-size:34px!important;line-height:1!important;box-shadow:0 4px 0 #086b50,0 7px 15px rgba(8,76,72,.20),inset 0 2px 2px rgba(255,255,255,.35)!important}
+.rm-site-links{top:calc(100% - 1px)!important;left:0!important;right:0!important;z-index:1000000!important}
+.rm-site-home-btn{order:3!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;height:52px!important;min-height:52px!important;padding:0!important;border:2px solid rgba(255,255,255,.98)!important;border-radius:999px!important;background:linear-gradient(145deg,#20c987 0%,#0aa76a 52%,#078653 100%)!important;color:#12334b!important;text-decoration:none!important;box-shadow:0 4px 0 #086b50,0 7px 15px rgba(8,76,72,.20),inset 0 2px 2px rgba(255,255,255,.35)!important}
+.rm-site-home-btn svg{display:block!important;width:39px!important;height:39px!important;flex:0 0 39px!important}
+@media(max-width:390px){.rm-site-nav{padding:0 12px!important;gap:6px!important}.rm-site-brand{max-width:calc(100% - 160px)!important;gap:5px!important}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:42px!important;height:54px!important;flex-basis:42px!important}.rm-site-menu-toggle,.rm-site-home-btn{flex-basis:74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;height:48px!important;min-height:48px!important}.rm-site-menu-toggle{font-size:30px!important}.rm-site-home-btn svg{width:35px!important;height:35px!important;flex-basis:35px!important}}
+
 </style>
 </head>
 
 <body>
 
-<header class="rm-site-header"><div class="rm-site-nav"><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
+<header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleSharedRideMitraMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
       <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
@@ -259,7 +274,7 @@ body{padding-top:84px !important;}
       <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
       <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
     </svg>
-  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a></nav><a class="rm-site-back-btn" href="index.html?welcome=1" aria-label="Back to RideMitra welcome page">← Back</a></div></header>
+  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>
 
 <main class="container">
 <section class="card">
