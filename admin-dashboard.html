@@ -836,6 +836,43 @@ header .logo {
 .admin-status-logout:active{transform:scale(.97)}
 @media(max-width:420px){#adminStatusMessage.status.admin-session-verified{gap:8px;padding:10px 12px}.admin-status-logout{padding:9px 16px}}
 
+
+/* COPY THE HOMEPAGE GREEN MENU BUTTON STYLE INTO ADMIN DASHBOARD */
+.rm-site-header .rm-site-nav > .rm-site-menu-toggle{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ order:1!important;
+ flex:0 0 84px!important;
+ width:84px!important;
+ min-width:84px!important;
+ max-width:84px!important;
+ height:52px!important;
+ min-height:52px!important;
+ padding:0!important;
+ border:2px solid rgba(255,255,255,.98)!important;
+ border-radius:999px!important;
+ background:linear-gradient(145deg,#20c987 0%,#0aa76a 52%,#078653 100%)!important;
+ color:#fff!important;
+ font-size:34px!important;
+ line-height:1!important;
+ cursor:pointer!important;
+ box-shadow:0 4px 0 #086b50,0 7px 15px rgba(8,76,72,.20),inset 0 2px 2px rgba(255,255,255,.35)!important;
+ z-index:1000002!important;
+}
+@media(max-width:700px){
+ .rm-site-header .rm-site-nav > .rm-site-menu-toggle{
+  flex-basis:84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;
+  height:52px!important;min-height:52px!important;font-size:34px!important;
+ }
+}
+@media(max-width:390px){
+ .rm-site-header .rm-site-nav > .rm-site-menu-toggle{
+  flex-basis:74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;
+  height:48px!important;min-height:48px!important;font-size:30px!important;
+ }
+}
+
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
