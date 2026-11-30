@@ -759,6 +759,18 @@ header .menu-toggle { color:#12334b !important; }
 }
 
 
+/* PASSENGER LOGIN FORM MOBILE POLISH */
+.passenger-login-card{padding:24px 20px!important}
+.passenger-login-card input{min-width:0;max-width:100%}
+.passenger-login-card .passenger-continue{width:100%;min-height:54px;margin-top:24px}
+@media(max-width:600px){
+  .auth-page-shell{max-width:480px;margin:26px auto 0}
+  .passenger-welcome{padding-left:14px;padding-right:14px}
+  .passenger-login-card{padding:22px 18px!important;border-radius:24px}
+  .passenger-welcome .subtitle{margin-bottom:20px}
+  .passenger-welcome .verified-network{margin-top:16px}
+}
+
 /* SHARED HOMEPAGE-STYLE HEADER FOR ALL AUTH SCREENS */
 .rm-auth-header{width:100%;min-height:84px;padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-sizing:border-box;border:1px solid rgba(255,255,255,.95);border-radius:0 0 20px 20px;background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%);box-shadow:0 8px 24px rgba(17,55,83,.10);position:relative;z-index:20}
 .rm-auth-menu,.rm-auth-home{flex:0 0 66px;width:66px;height:52px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;border-radius:999px;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(8,48,91,.16)}
@@ -4091,11 +4103,25 @@ currently excluded and must follow the approved pricing policy.
   Password
 </label>
 
+<div class="rm-password-field" style="position:relative;margin-top:8px">
 <input type="password" id="passengerPassword"
   placeholder="Enter password"
   autocomplete="current-password"
-  style="width:100%;padding:16px;border:1px solid #b9e2c8;
+  style="width:100%;padding:16px 58px 16px 16px;border:1px solid #b9e2c8;
   border-radius:14px;font-size:16px;box-sizing:border-box">
+<button type="button" id="passengerPasswordToggle"
+  onclick="togglePassengerPassword()"
+  aria-label="Show password" aria-pressed="false"
+  style="position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:#087b58;font-size:14px;
+  font-weight:800;padding:10px;cursor:pointer">Show</button>
+</div>
+<button type="button" id="passengerForgotPassword"
+  onclick="passengerForgotPassword()"
+  style="display:block;margin:12px 0 0 auto;padding:4px 0;border:0;
+  background:transparent;color:#087b58;font-size:14px;font-weight:700;cursor:pointer">
+  Forgot password?
+</button>
 
 <button class="passenger-continue"
   id="passengerAuthSubmit"
@@ -6357,8 +6383,45 @@ password.autocomplete = "new-password";
 
 }
 
+const forgot = document.getElementById("passengerForgotPassword");
+if (forgot) forgot.style.display = mode === "login" ? "block" : "none";
 document.getElementById("passengerEmailMessage").textContent = "";
     }
+
+function togglePassengerPassword() {
+  const input = document.getElementById("passengerPassword");
+  const button = document.getElementById("passengerPasswordToggle");
+  if (!input || !button) return;
+  const showing = input.type === "password";
+  input.type = showing ? "text" : "password";
+  button.textContent = showing ? "Hide" : "Show";
+  button.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+  button.setAttribute("aria-pressed", String(showing));
+}
+
+async function passengerForgotPassword() {
+  const email = document.getElementById("passengerEmail").value.trim();
+  const message = document.getElementById("passengerEmailMessage");
+  if (!email) {
+    message.textContent = "Enter your email address first.";
+    document.getElementById("passengerEmail").focus();
+    return;
+  }
+  const button = document.getElementById("passengerForgotPassword");
+  button.disabled = true;
+  button.textContent = "Sending...";
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+    if (error) throw error;
+    message.textContent = "If an account exists for this email, a password reset link has been sent.";
+  } catch (error) {
+    message.textContent = error.message || "Unable to send reset email. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Forgot password?";
+  }
+}
+
     function openPassengerPage() {
   document.getElementById("passengerWelcome")
     .classList.add("active");
