@@ -544,11 +544,7 @@ async function driverLogin() {
       throw new Error("Please use a Driver account.");
     }
 
-    message.innerText = "Login successful!";
-
-    setTimeout(() => {
-      location.href = "driver-account.html";
-    },700);
+    message.innerHTML = 'Login successful!<br><br><a href="driver-account.html" class="submit-btn" style="display:inline-block;text-decoration:none;">Open Driver Account</a>';
 
   } catch(error) {
     message.innerText = error.message;
