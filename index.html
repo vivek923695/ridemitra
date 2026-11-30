@@ -2849,6 +2849,93 @@ body{padding-top:84px !important;}
  #roleLoginChooser .rm-welcome-content{padding-top:112px !important;}
 }
 
+
+/* EXACT HOMEPAGE HEADER MATCH — WELCOME PAGE (ONLY CTA REPLACED BY HOME ICON) */
+#roleLoginChooser .rm-welcome-home-header{
+  position:fixed !important;top:0 !important;left:0 !important;right:0 !important;
+  z-index:100010 !important;width:100% !important;
+  padding:8px 0 !important;border-radius:0 0 22px 22px !important;
+  min-height:0 !important;
+  background:linear-gradient(110deg,#eaf6ff 0%,#f4fff9 55%,#dff6e9 100%) !important;
+}
+#roleLoginChooser .rm-welcome-home-header .container.nav{
+  min-height:76px !important;height:auto !important;width:100% !important;max-width:none !important;
+  display:flex !important;flex-direction:row !important;align-items:center !important;
+  justify-content:space-between !important;gap:14px !important;padding:0 18px !important;
+  box-sizing:border-box !important;
+}
+#roleLoginChooser .rm-welcome-home-header .logo{
+  display:flex !important;align-items:center !important;flex:0 1 auto !important;
+  min-width:0 !important;gap:10px !important;order:2 !important;text-decoration:none !important;
+}
+#roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon,
+#roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon svg{
+  display:block !important;width:52px !important;height:60px !important;flex:0 0 52px !important;
+}
+#roleLoginChooser .rm-welcome-home-header .logo-name{
+  display:block !important;font-size:clamp(20px,3vw,30px) !important;
+  line-height:1.05 !important;white-space:nowrap !important;color:#12334b !important;
+}
+#roleLoginChooser .rm-welcome-home-header .logo-name b{color:#19a875 !important;}
+#roleLoginChooser .rm-welcome-home-header .logo-tag{
+  display:block !important;font-size:11px !important;line-height:1.25 !important;
+  white-space:nowrap !important;color:#35576b !important;
+}
+#roleLoginChooser .rm-welcome-home-header .menu-toggle{
+  display:block !important;order:1 !important;flex:0 0 42px !important;
+  width:42px !important;height:42px !important;padding:0 !important;line-height:1 !important;
+  font-size:29px !important;border:0 !important;background:transparent !important;color:#fff !important;
+}
+#roleLoginChooser .rm-welcome-home-header .nav-menu{
+  top:calc(100% + 8px) !important;max-height:calc(100vh - 120px) !important;
+  overflow-y:auto !important;
+}
+#roleLoginChooser .rm-welcome-home-header .rm-home-header-button{
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  order:3 !important;flex:0 0 auto !important;min-width:44px !important;width:44px !important;
+  height:44px !important;min-height:44px !important;padding:9px !important;
+  border-radius:999px !important;font-size:14px !important;line-height:1.1 !important;
+  background:#19a875 !important;color:#fff !important;border:2px solid #fff !important;
+  box-shadow:0 4px 12px rgba(8,123,53,.22) !important;cursor:pointer !important;
+}
+#roleLoginChooser .rm-home-header-button svg{display:block !important;width:25px !important;height:25px !important;}
+@media(min-width:701px){
+ #roleLoginChooser .rm-welcome-home-header .menu-toggle{display:none !important;}
+ #roleLoginChooser .rm-welcome-home-header .container.nav{min-height:82px !important;}
+ #roleLoginChooser .rm-welcome-home-header .logo{order:1 !important;}
+ #roleLoginChooser .rm-welcome-home-header .nav-menu{
+   display:flex !important;position:static !important;background:transparent !important;
+   box-shadow:none !important;padding:0 !important;max-height:none !important;
+ }
+ #roleLoginChooser .rm-welcome-home-header .rm-home-header-button{order:3 !important;}
+}
+@media(max-width:700px){
+ #roleLoginChooser .rm-welcome-home-header{margin:0 !important;}
+ #roleLoginChooser .rm-welcome-home-header .container.nav{
+   min-height:76px !important;padding:0 14px !important;gap:8px !important;
+ }
+ #roleLoginChooser .rm-welcome-home-header .logo{order:2 !important;flex:1 1 auto !important;gap:7px !important;}
+ #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon,
+ #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon svg{
+   width:44px !important;height:54px !important;flex-basis:44px !important;
+ }
+ #roleLoginChooser .rm-welcome-home-header .logo-name{font-size:20px !important;}
+ #roleLoginChooser .rm-welcome-home-header .logo-tag{font-size:9px !important;}
+ #roleLoginChooser .rm-welcome-home-header .rm-home-header-button{
+   order:3 !important;min-width:40px !important;width:40px !important;height:40px !important;
+   min-height:40px !important;padding:8px !important;
+ }
+ #roleLoginChooser .rm-welcome-content{padding-top:112px !important;}
+}
+@media(max-width:360px){
+ #roleLoginChooser .rm-welcome-home-header .container.nav{padding:0 9px !important;gap:5px !important;}
+ #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon,
+ #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon svg{
+   width:38px !important;height:48px !important;flex-basis:38px !important;
+ }
+ #roleLoginChooser .rm-welcome-home-header .logo-name{font-size:18px !important;}
+}
+
 </style>
     
 </head>
