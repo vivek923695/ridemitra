@@ -311,6 +311,78 @@
   .nav-menu { background:#12334b; }
 }
 
+
+/* SHARED PREMIUM AUTH PAGE DESIGN */
+.passenger-welcome {
+  background:linear-gradient(135deg,#eaf7f2 0%,#f7faf9 52%,#e8f1f7 100%);
+  padding:0 22px 42px;
+}
+.auth-page-topbar {
+  max-width:1120px;
+  margin:0 auto;
+  min-height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  border-bottom:1px solid rgba(18,51,75,.10);
+}
+.auth-brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#12334b;
+  text-decoration:none;
+  font-size:26px;
+  font-weight:900;
+}
+.auth-brand img { width:58px;height:58px;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(18,51,75,.10); }
+.auth-brand b { color:#19a875; }
+.auth-brand small { display:block;font-size:10px;color:#71838b;font-weight:700;margin-top:2px; }
+.premium-back-btn {
+  border:1px solid rgba(25,168,117,.24);
+  border-radius:999px;
+  padding:13px 20px;
+  background:linear-gradient(135deg,#12334b,#1c5268);
+  color:#fff;
+  font-weight:800;
+  font-size:14px;
+  box-shadow:0 8px 20px rgba(18,51,75,.18);
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.premium-back-btn:hover { transform:translateY(-2px);box-shadow:0 12px 24px rgba(18,51,75,.23); }
+.auth-page-shell { max-width:510px;margin:38px auto 0; }
+.auth-page-kicker {
+  display:table;margin:0 auto 18px;padding:10px 18px;
+  border-radius:999px;background:#d7f2e7;color:#087b58;
+  font-size:12px;font-weight:900;letter-spacing:.04em;
+}
+.passenger-welcome h1 { text-align:center;color:#12334b;font-size:clamp(34px,6vw,46px);margin:0 0 10px; }
+.passenger-welcome h1 span { color:#19a875; }
+.passenger-welcome .subtitle { text-align:center;color:#617783;font-size:16px;margin:0 0 26px; }
+.passenger-login-card {
+  border:1px solid #e1eee8;border-radius:26px;padding:26px 22px;
+  box-shadow:0 18px 45px rgba(18,51,75,.10);
+}
+.passenger-login-card label { color:#12334b; }
+.passenger-login-card input { background:#fbfdfc;border:1px solid #dce9e3!important;border-radius:13px!important; }
+.passenger-continue {
+  background:linear-gradient(110deg,#19a875,#087b58);
+  border-radius:14px;box-shadow:0 9px 20px rgba(25,168,117,.22);
+}
+.verified-network { background:#d7f2e7;color:#087b58; }
+@media(max-width:600px) {
+  .passenger-welcome { padding:0 16px 30px; }
+  .auth-page-topbar { min-height:76px; }
+  .auth-brand { font-size:20px;gap:8px; }
+  .auth-brand img { width:46px;height:46px; }
+  .auth-brand small { font-size:8px; }
+  .premium-back-btn { padding:11px 13px;font-size:12px; }
+  .auth-page-shell { margin-top:30px; }
+  .auth-page-kicker { font-size:10px;padding:9px 12px; }
+}
+
 </style>      
 <style>
 :root{
@@ -2077,8 +2149,16 @@ currently excluded and must follow the approved pricing policy.
 <!-- PASSENGER WELCOME PAGE -->
 
 <section class="passenger-welcome" id="passengerWelcome">
-  <button type="button" class="back-ridemitra-btn" onclick="backToRideMitraHome()">← Back to RideMitra</button>
-  <h1>Welcome to<br>RideMitra</h1>  <p class="subtitle" id="passengerAuthSubtitle">
+  <div class="auth-page-topbar">
+    <a class="auth-brand" href="index.html" onclick="backToRideMitraHome();return false;">
+      <img src="assets/ridemitra-logo.svg" alt="RideMitra logo">
+      <span>Ride<b>Mitra</b><small>Travel Together, Save Together.</small></span>
+    </a>
+    <button type="button" class="premium-back-btn" onclick="backToRideMitraHome()">← Back to Home</button>
+  </div>
+  <div class="auth-page-shell">
+  <div class="auth-page-kicker">🤝 TRAVEL SMARTER • TRAVEL TOGETHER</div>
+  <h1>Welcome to<br><span>RideMitra</span></h1>  <p class="subtitle" id="passengerAuthSubtitle">
     Login to continue your journey.
   </p>  <div class="passenger-login-card"><div style="display:flex;gap:10px;margin-bottom:25px">
 
@@ -2132,7 +2212,9 @@ currently excluded and must follow the approved pricing policy.
     🛡 Verified Network
   </div>  <p style="text-align:center;margin-top:65px;color:#b58a45">
     Terms and Conditions &nbsp; • &nbsp; Privacy Policy
-  </p></section>
+  </p>
+  </div>
+</section>
     <!-- ROLE SELECTION PAGE -->
 
 <section class="role-login-page" id="roleLoginChooser">
