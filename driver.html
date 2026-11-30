@@ -548,7 +548,7 @@ async function driverLogin() {
     // Send the authenticated driver straight to their own account.
     setTimeout(() => {
       location.replace("driver-account.html");
-    }, 500);
+    }, 200);
 
   } catch(error) {
     message.innerText = error.message;
