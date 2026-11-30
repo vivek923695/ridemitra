@@ -368,6 +368,34 @@ body{padding-top:84px !important;}
 .driver-panel-close{border:0;border-radius:50%;width:38px;height:38px;background:#e2f4eb;color:#087b58;font-size:24px;cursor:pointer}
 .driver-panel-content .tile{margin:10px 0}
 .driver-panel-content p{overflow-wrap:anywhere}
+.verification-showcase{background:linear-gradient(145deg,#f3fff9,#e6f8ef);border:1px solid #d8eee2;border-radius:22px;padding:18px;box-shadow:0 8px 22px rgba(18,51,75,.06)}
+.verification-main{background:#fff;border:1px solid #e7f0eb;border-radius:20px;padding:18px;position:relative;overflow:hidden}
+.verification-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.verification-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;color:#12334b}
+.verification-shield{width:46px;height:50px;display:grid;place-items:center;color:#fff;font-size:25px;background:linear-gradient(145deg,#20b66a,#08783e);clip-path:polygon(50% 0,94% 17%,88% 66%,50% 100%,12% 66%,6% 17%);filter:drop-shadow(0 4px 5px rgba(0,120,62,.18))}
+.verification-stamp{width:124px;height:124px;flex:0 0 124px;border:7px double #0a913f;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#07843b;transform:rotate(-12deg);position:relative;margin:6px auto 12px}
+.verification-stamp:before,.verification-stamp:after{content:"";position:absolute;inset:5px;border:2px solid #0a913f;border-radius:50%}
+.verification-stamp strong{font-size:20px;letter-spacing:1px;font-weight:1000}
+.verification-stamp span{font-size:33px;line-height:1;font-weight:900}
+.verification-status-pill{display:inline-flex;align-items:center;gap:7px;background:#078b3e;color:#fff;border-radius:10px;padding:9px 13px;font-size:15px;font-weight:900}
+.verification-description{color:#425568;line-height:1.55;margin:12px 0 16px}
+.verification-docs{background:#effaf4;border:1px solid #d8eee2;border-radius:16px;padding:8px 14px;margin-top:16px}
+.verification-doc-row{display:flex;align-items:center;gap:12px;padding:13px 0}
+.verification-doc-row+.verification-doc-row{border-top:1px solid #dcebe3}
+.verification-doc-icon{font-size:27px;width:38px;text-align:center}
+.verification-doc-info{flex:1;min-width:0}
+.verification-doc-info strong{display:block;color:#12334b;font-size:14px}
+.verification-doc-info small{display:block;margin-top:4px;color:#07843b;font-weight:800}
+.verification-view{border:0;border-radius:10px;background:#d8f3e2;color:#087b39;padding:9px 12px;font-weight:850;cursor:pointer;text-decoration:none;white-space:nowrap}
+.verification-rating{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff8e5;border:1px solid #f6e9bf;border-radius:16px;padding:15px;margin-top:15px}
+.verification-rating-label{font-weight:900;color:#12334b}
+.verification-rating-value{font-size:24px;font-weight:950;color:#12334b}
+.verification-stars{color:#e6a000;font-size:21px;letter-spacing:1px;white-space:nowrap}
+.verification-rating-count{font-size:12px;color:#536875;margin-top:3px}
+.verification-date{display:flex;align-items:center;gap:10px;background:#eaf8f0;border-radius:14px;padding:13px 14px;margin-top:15px;color:#285b4b;line-height:1.4;font-size:13px}
+.verification-date b{color:#12334b}
+@media(max-width:420px){.verification-showcase{padding:11px}.verification-main{padding:13px}.verification-stamp{width:105px;height:105px;flex-basis:105px}.verification-docs{padding:6px 10px}.verification-doc-row{gap:8px}.verification-doc-info strong{font-size:12px}.verification-view{padding:8px;font-size:12px}.verification-rating{padding:12px}}
+
 @media(max-width:480px){.driver-panel-modal{padding:9px}.driver-panel-card{padding:15px;border-radius:18px;max-height:87vh}}
 
 </style>
@@ -888,28 +916,70 @@ async function openDriverPanel(type){
     }else if(type==="verification"){
       const {data,error}=await supabaseClient.from("driver_verifications").select("*").eq("user_id",user.id).maybeSingle();
       if(error)throw error;
+
       const verificationStatus=String(data?.status||"PENDING").toUpperCase();
       const isVerified=verificationStatus==="VERIFIED";
       const driverRating=Number(user.user_metadata?.average_rating||0);
       const ratingCount=Number(user.user_metadata?.rating_count||0);
-      const hasRating=ratingCount>0 && Number.isFinite(driverRating);
-      const ratingStars=hasRating
-        ? "★".repeat(Math.max(0,Math.min(5,Math.round(driverRating))))+"☆".repeat(5-Math.max(0,Math.min(5,Math.round(driverRating))))
-        : "☆☆☆☆☆";
-      box.innerHTML=`<article class="tile" style="text-align:left;position:relative;overflow:hidden">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <h3 style="margin:0">🛡️ Driver Verification</h3>
-          ${isVerified?`<span style="display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:#dff7e9;color:#07833f;font-weight:900;border:2px solid #19a75b">✓ VERIFIED</span>`:""}
-        </div>
-        <p style="margin-top:16px"><b>Status:</b> <span style="color:${isVerified?"#07833f":"#a36b12"};font-weight:850">${safeDriverPanel(verificationStatus)}</span></p>
-        <p>Driving licence and vehicle RC verification status.</p>
-        <div style="margin-top:18px;padding:15px;border-radius:15px;background:#f0faf4;border:1px solid #d8eee0">
-          <p style="margin:0 0 7px;font-weight:850;color:#12334b">⭐ Driver Rating</p>
-          <div style="font-size:25px;letter-spacing:2px;color:${hasRating?"#e5a000":"#b8c4c0"}">${ratingStars}</div>
-          <p style="margin:5px 0 0;color:#536875;font-weight:750">${hasRating?driverRating.toFixed(1)+" / 5.0 ("+ratingCount+" ratings)":"Not rated yet"}</p>
-        </div>
-        <p style="color:#71838b;margin-top:16px">Your verified driver status and passenger rating are shown here.</p>
-      </article>`;
+      const hasRating=ratingCount>0 && Number.isFinite(driverRating) && driverRating>=0 && driverRating<=5;
+      const roundedRating=hasRating?Math.round(driverRating):0;
+      const ratingStars=hasRating?"★".repeat(roundedRating)+"☆".repeat(5-roundedRating):"☆☆☆☆☆";
+
+      const findDocumentUrl=(keys)=>{
+        for(const key of keys){
+          const value=data?.[key];
+          if(typeof value==="string" && /^https?:\/\//i.test(value.trim()))return value.trim();
+        }
+        return "";
+      };
+      const dlUrl=findDocumentUrl(["driving_license_url","driver_license_url","license_url","dl_url","driving_licence_url","license_document_url"]);
+      const rcUrl=findDocumentUrl(["vehicle_rc_url","rc_url","registration_certificate_url","vehicle_registration_url","rc_document_url"]);
+      const verifiedDateValue=data?.verified_at||data?.verification_date||data?.updated_at||data?.created_at;
+      const verifiedDate=verifiedDateValue?new Date(verifiedDateValue):null;
+      const dateText=isVerified&&verifiedDate&&!Number.isNaN(verifiedDate.getTime())
+        ?verifiedDate.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})
+        :"Date not available";
+
+      const documentRow=(icon,label,url)=>{
+        const docStatus=isVerified?"Verified":"Verification pending";
+        return `<div class="verification-doc-row">
+          <div class="verification-doc-icon">${icon}</div>
+          <div class="verification-doc-info"><strong>${label}</strong><small>${isVerified?"✓ "+docStatus:docStatus}</small></div>
+          ${url?`<a class="verification-view" href="${safeDriverPanel(url)}" target="_blank" rel="noopener noreferrer">◉ View</a>`:""}
+        </div>`;
+      };
+
+      box.innerHTML=`<div class="verification-showcase">
+        <article class="verification-main">
+          <div class="verification-topline">
+            <div class="verification-title"><span class="verification-shield">✓</span><span>Driver Verification</span></div>
+            ${isVerified?`<div class="verification-stamp" aria-label="Verified seal"><span>✓</span><strong>VERIFIED</strong><small>RIDEMITRA</small></div>`:""}
+          </div>
+          <p style="margin:8px 0 0;font-weight:850;color:#12334b">Status:
+            <span class="verification-status-pill">${isVerified?"✓ ":""}${safeDriverPanel(verificationStatus)}</span>
+          </p>
+          <p class="verification-description">${isVerified?"Your driving licence and vehicle RC verification has been completed successfully.":"Your driver documents are awaiting verification. The verified seal will appear after approval."}</p>
+
+          <div class="verification-docs">
+            ${documentRow("▤","Driving Licence (DL)",dlUrl)}
+            ${documentRow("🚘","Vehicle RC (Registration Certificate)",rcUrl)}
+          </div>
+
+          <div class="verification-rating">
+            <div>
+              <div class="verification-rating-label">⭐ Driver Rating</div>
+              <div class="verification-rating-value">${hasRating?driverRating.toFixed(1)+" / 5":"Not rated yet"}</div>
+              ${hasRating?`<div class="verification-rating-count">${ratingCount} ${ratingCount===1?"Rating":"Ratings"}</div>`:""}
+            </div>
+            <div class="verification-stars" aria-label="${hasRating?driverRating.toFixed(1)+" out of 5 stars":"No ratings yet"}">${ratingStars}</div>
+          </div>
+
+          <div class="verification-date">
+            <span style="font-size:22px;color:#078b3e">✓</span>
+            <span>${isVerified?"Verification completed on:":"Verification date:"} <b>${safeDriverPanel(dateText)}</b></span>
+          </div>
+        </article>
+      </div>`;
     }else if(type==="earnings"){
       box.innerHTML="<article class='tile' style='text-align:left'><h3>₹ Earnings</h3><p>Your completed-trip earnings and payout summary will appear here when the payment and payout system is connected.</p></article>";
     }else if(type==="account"){
