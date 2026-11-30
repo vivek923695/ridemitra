@@ -2999,6 +2999,14 @@ body{padding-top:84px !important;}
 
 
 /* PASSENGER LOGIN PAGE: MATCH HOMEPAGE HEADER */
+/* PASSENGER LOGIN: REMOVE THREE-LINE MENU; KEEP RIGHT-SIDE HOME BUTTON */
+.passenger-welcome .rm-passenger-home-header .menu-toggle{
+  display:none !important;
+}
+.passenger-welcome .rm-passenger-home-header .nav-menu{
+  display:none !important;
+}
+
 .passenger-welcome .rm-passenger-home-header{
   position:fixed !important;top:0 !important;left:0 !important;right:0 !important;
   z-index:100020 !important;width:100% !important;box-sizing:border-box !important;
@@ -3505,10 +3513,7 @@ currently excluded and must follow the approved pricing policy.
   </span>
 </a>
 
-    <button class="menu-toggle" type="button"
-onclick="togglePassengerWelcomeMenu()" aria-expanded="false" aria-label="Open menu">
-☰
-</button>
+    <!-- Passenger login: hamburger menu removed; keep the Home button on the right. -->
 
 
     
