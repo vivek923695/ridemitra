@@ -4399,6 +4399,11 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 <h2>Request a seat</h2>
 <div id="bookingInfo" class="intro"></div>
 <div class="field">
+<label>NUMBER OF SEATS</label>
+<input id="bookSeats" type="number" min="1" max="1" value="1" step="1" inputmode="numeric" oninput="updateBookingFarePreview()" style="width:100%;padding:13px;border:1px solid #d5e5dd;border-radius:12px;font:inherit">
+</div>
+<div id="bookingFareSummary" style="margin-top:14px;padding:15px;border-radius:14px;background:#eff9f3;border:1px solid #d8eee2"></div>
+<div class="field" style="margin-top:14px">
 <label>YOUR NAME</label>
 <input id="bookName" placeholder="Enter your name">
 </div>
@@ -5330,18 +5335,17 @@ async function openBooking(rideId) {
 
         selectedRide = ride;
 
+        const seatInput=document.getElementById("bookSeats");
+        seatInput.max=String(Number(ride.seats_available));
+        seatInput.value="1";
+
         document.getElementById("bookingInfo").innerHTML = `
-            <p><b>Route:</b>
-            ${escapeHTML(ride.from_city)}
-            → ${escapeHTML(ride.to_city)}</p>
-
-            <p><b>Price:</b>
-            ₹${Number(ride.price_per_seat)}</p>
-
-            <p><b>Available Seats:</b>
-            ${Number(ride.seats_available)}</p>
+            <p><b>Route:</b> ${escapeHTML(ride.from_city)} → ${escapeHTML(ride.to_city)}</p>
+            <p><b>Journey:</b> ${formatDate(ride.ride_date)}</p>
+            <p><b>Available Seats:</b> ${Number(ride.seats_available)}</p>
+            <p><b>Driver's published fare:</b> ₹${Number(ride.price_per_seat).toFixed(2)} per seat</p>
         `;
-
+        updateBookingFarePreview();
         document.getElementById("bookingModal").style.display = "flex";
 
     } catch(error) {
@@ -5358,11 +5362,31 @@ async function openBooking(rideId) {
 function closeBooking() {
 
     document.getElementById("bookingModal").style.display = "none";
-
+    document.getElementById("bookingFareSummary").innerHTML="";
     selectedRide = null;
 
 }
 
+
+function updateBookingFarePreview(){
+    const summary=document.getElementById("bookingFareSummary");
+    const seatsInput=document.getElementById("bookSeats");
+    if(!summary||!selectedRide)return;
+    const requested=Number(seatsInput.value);
+    const available=Number(selectedRide.seats_available);
+    const fare=Number(selectedRide.price_per_seat);
+    if(!Number.isInteger(requested)||requested<1||requested>available||!Number.isFinite(fare)||fare<0){
+        summary.innerHTML='<p style="margin:0;color:#b42318;font-weight:750">Enter a valid number of seats within availability.</p>';
+        return;
+    }
+    const total=fare*requested;
+    summary.innerHTML=`
+      <div style="font-weight:850;color:#126b4c;margin-bottom:9px">FARE SUMMARY</div>
+      <div style="display:flex;justify-content:space-between;gap:12px;margin:7px 0"><span>Fare per seat</span><b>₹${fare.toFixed(2)}</b></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;margin:7px 0"><span>Seats requested</span><b>${requested}</b></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;margin:7px 0;padding-top:9px;border-top:1px solid #d5e9dd;font-size:17px;color:#087b4e"><span>Total booking fare</span><b>₹${total.toFixed(2)}</b></div>
+      <small style="display:block;color:#617383;margin-top:7px">Fare is based on the driver's published per-seat price. No extra platform fee is added here.</small>`;
+}
 
 // CONFIRM BOOKING
 
@@ -5385,11 +5409,23 @@ async function confirmBooking() {
 
     const name = document.getElementById("bookName").value.trim();
     const phone = document.getElementById("bookPhone").value.trim();
+    const seatsRequested = Number(document.getElementById("bookSeats").value);
+    const farePerSeat = Number(selectedRide.price_per_seat);
+    const availableSeats = Number(selectedRide.seats_available);
 
     if (!name || !/^[0-9]{10}$/.test(phone)) {
         showToast("Enter name and valid 10-digit mobile number.");
         return;
     }
+    if (!Number.isInteger(seatsRequested) || seatsRequested < 1 || seatsRequested > availableSeats) {
+        showToast("Select a valid number of available seats.");
+        return;
+    }
+    if (!Number.isFinite(farePerSeat) || farePerSeat < 0) {
+        showToast("This ride has an invalid fare. Please contact the driver.");
+        return;
+    }
+    const totalFare = Number((farePerSeat * seatsRequested).toFixed(2));
 
     const button = document.getElementById("bookingSubmit");
 
@@ -5423,7 +5459,9 @@ async function confirmBooking() {
                 passenger_id: currentUser.id,
                 passenger_name: name,
                 passenger_phone: phone,
-                seats_requested: 1,
+                seats_requested: seatsRequested,
+                fare_per_seat: farePerSeat,
+                total_fare: totalFare,
                 status: "pending"
             }]);
 
@@ -5433,6 +5471,7 @@ async function confirmBooking() {
 
         document.getElementById("bookName").value = "";
         document.getElementById("bookPhone").value = "";
+        document.getElementById("bookSeats").value = "1";
 
         showToast("Booking request sent successfully!");
 
