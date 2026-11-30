@@ -4113,6 +4113,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (params.get("openAdmin") === "1") {
         await openAdminDashboard();
+        const requestedAdminTab = params.get("adminTab");
+        if (requestedAdminTab && isRideMitraAdmin) {
+            const adminTabButton = Array.from(
+                document.querySelectorAll("#adminSection .admin-tab")
+            ).find(button =>
+                (button.getAttribute("onclick") || "").includes("'" + requestedAdminTab + "'")
+            );
+            if (adminTabButton) showAdminTab(requestedAdminTab, adminTabButton);
+        }
         window.history.replaceState({}, document.title, "index.html");
     }
 
