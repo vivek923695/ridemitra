@@ -3549,7 +3549,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 <button class="btn outline" id="adminNavButton" onclick="window.location.href='admin-dashboard.html'" style="display:none">🔐 Admin Secure Area</button>
 </nav>
     
-    <button class="get-started-btn" type="button" aria-label="Get Started" title="Get Started" onclick="openRoleLoginPage()">→</button>
+    <button class="get-started-btn" type="button" aria-label="Get Started" title="Get Started" onclick="openRoleLoginPage()"><span class="rm-forward-arrow">→</span></button>
     </div>
 </header>
 
@@ -9617,29 +9617,32 @@ header .get-started-btn:active{
 </style>
 <style>
 
-/* HOMEPAGE GET STARTED ARROW — MITRA GREEN, HALF SIZE, CENTERED BLINK */
+/* HOMEPAGE GET STARTED ARROW — RIDE NAVY, CENTERED FORWARD PULSE */
 body > header .container.nav > .get-started-btn{
   box-sizing:border-box!important;
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   flex:0 0 77px!important;width:77px!important;min-width:77px!important;max-width:77px!important;
   height:48px!important;min-height:48px!important;margin:0!important;padding:0!important;
   border:1.5px solid rgba(255,255,255,.95)!important;border-radius:999px!important;
-  background:#18a77f!important;color:#fff!important;
+  background:#18a77f!important;color:#12334b!important;
   box-shadow:none!important;text-shadow:none!important;outline:none!important;
   font-size:54px!important;font-weight:900!important;line-height:1!important;
-  animation:rmArrowBlink 1s ease-in-out infinite!important;
-  transition:background-color .15s ease!important;
 }
-@keyframes rmArrowBlink{
-  0%,100%{opacity:1}
-  50%{opacity:.35}
+body > header .container.nav > .get-started-btn .rm-forward-arrow{
+  display:inline-block!important;color:#12334b!important;
+  line-height:1!important;transform:translateX(0);
+  animation:rmArrowForwardBlink 1s ease-in-out infinite!important;
+}
+@keyframes rmArrowForwardBlink{
+  0%,100%{opacity:.45;transform:translateX(0)}
+  50%{opacity:1;transform:translateX(7px)}
 }
 body > header .container.nav > .get-started-btn:hover,
 body > header .container.nav > .get-started-btn:focus-visible{
-  background:#087b68!important;box-shadow:none!important;
+  background:#18a77f!important;box-shadow:none!important;
 }
 body > header .container.nav > .get-started-btn:active{
-  transform:none!important;background:#087b68!important;box-shadow:none!important;
+  transform:none!important;background:#18a77f!important;box-shadow:none!important;
 }
 @media(max-width:700px){
   body > header .container.nav > .get-started-btn{
