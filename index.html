@@ -371,7 +371,29 @@
   background:linear-gradient(110deg,#19a875,#087b58);
   border-radius:14px;box-shadow:0 9px 20px rgba(25,168,117,.22);
 }
-.verified-network { background:#d7f2e7;color:#087b58; }
+.verified-network {
+  display:block;
+  width:max-content;
+  max-width:100%;
+  box-sizing:border-box;
+  margin:16px auto 0;
+  padding:10px 18px;
+  border:1px solid #c7eadb;
+  border-radius:999px;
+  background:#d7f2e7;
+  color:#087b58;
+  text-align:center;
+  font-size:14px;
+  font-weight:800;
+}
+.auth-policy-links{
+  margin:16px 0 24px;
+  color:#9b7a3d;
+  text-align:center;
+  font-size:13px;
+  font-weight:650;
+}
+.auth-policy-links span{padding:0 8px;color:#c1a36d}
 @media(max-width:600px) {
   .passenger-welcome { padding:0 16px 30px; }
   .auth-page-topbar { min-height:76px; }
@@ -4134,10 +4156,12 @@ currently excluded and must follow the approved pricing policy.
   style="color:#087b42;text-align:center;margin-top:15px">
 </p>
 
-  </div>  <div class="verified-network">
+  </div>
+  <div class="verified-network" role="note">
     🛡 Verified Network
-  </div>  <p style="text-align:center;margin-top:65px;color:#b58a45">
-    Terms and Conditions &nbsp; • &nbsp; Privacy Policy
+  </div>
+  <p class="auth-policy-links">
+    Terms and Conditions <span aria-hidden="true">•</span> Privacy Policy
   </p>
   </div>
 </section>
