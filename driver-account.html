@@ -400,7 +400,7 @@ body{padding-top:84px !important;}
 
   <div class="quick">
 
-    <a href="index.html#dashboardSection">
+    <a href="#myRidesSection" onclick="loadDriverRides()">
       <b>🚘</b>My Rides
     </a>
 
@@ -452,11 +452,18 @@ body{padding-top:84px !important;}
 
 </section>
 
+<section id="myRidesSection" style="margin-top:30px;scroll-margin-top:100px">
+  <h2 class="section-title">My Rides</h2>
+  <div id="driverRidesList" class="grid" style="grid-template-columns:1fr">
+    <div class="tile">Your rides will appear here.</div>
+  </div>
+</section>
+
 <h2 class="section-title">Manage your account</h2>
 
 <section class="grid">
 
-  <a class="tile" href="index.html#dashboardSection">
+  <a class="tile" href="#myRidesSection" onclick="loadDriverRides()">
     <div class="ico">🚗</div>
     <strong>My Rides</strong>
     <small>View and manage posted rides</small>
@@ -502,8 +509,8 @@ body{padding-top:84px !important;}
     <span>⌂</span>Home
   </a>
 
-  <a href="index.html#rides">
-    <span>🚘</span>Rides
+  <a href="#myRidesSection" onclick="loadDriverRides()">
+    <span>🚘</span>My Rides
   </a>
 
   <a href="index.html#dashboardSection">
@@ -564,6 +571,8 @@ async function loadDriverAccount() {
 
   document.getElementById("userEmail").textContent =
     user.email || "Email not available";
+
+  await loadDriverRides(user.id);
 
   if(user.phone) {
     const row = document.getElementById("userPhone");
@@ -631,6 +640,52 @@ async function loadDriverAccount() {
     document.getElementById("statusMessage").textContent =
       "Some account statistics could not be loaded: " + err.message;
 
+  }
+}
+
+async function loadDriverRides(userId) {
+  const box = document.getElementById("driverRidesList");
+  if (!box) return;
+  box.innerHTML = '<div class="tile">Loading your rides...</div>';
+
+  try {
+    let id = userId;
+    if (!id) {
+      const { data } = await supabaseClient.auth.getUser();
+      id = data?.user?.id;
+    }
+    if (!id) {
+      box.innerHTML = '<div class="tile">Please login as Driver to view your rides.</div>';
+      return;
+    }
+
+    const { data: rides, error } = await supabaseClient
+      .from("rides")
+      .select("*")
+      .eq("owner_id", id)
+      .order("ride_date", { ascending: true });
+
+    if (error) throw error;
+    if (!rides || rides.length === 0) {
+      box.innerHTML = '<div class="tile">You have not posted any rides yet.</div>';
+      return;
+    }
+
+    box.innerHTML = rides.map(ride => {
+      const date = ride.ride_date ? new Date(ride.ride_date).toLocaleString("en-IN", {dateStyle:"medium",timeStyle:"short"}) : "Date not set";
+      const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      return `<article class="tile" style="text-align:left">
+        <h3 style="margin:0 0 10px;color:#102b59">${safe(ride.from_city)} → ${safe(ride.to_city)}</h3>
+        <p>📅 ${safe(date)}</p>
+        <p>💺 Available seats: <b>${safe(ride.seats_available)}</b></p>
+        <p>₹ Fare per seat: <b>${safe(ride.price_per_seat)}</b></p>
+        <p>🚗 Vehicle: ${safe(ride.vehicle_details || "Not provided")}</p>
+        ${ride.vehicle_image_url ? `<img src="${safe(ride.vehicle_image_url)}" alt="Vehicle" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px">` : ""}
+      </article>`;
+    }).join("");
+  } catch (err) {
+    console.error("Load driver rides:", err);
+    box.innerHTML = '<div class="tile">Unable to load your rides: ' + String(err.message || err) + '</div>';
   }
 }
 
