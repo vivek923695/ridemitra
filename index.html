@@ -2609,6 +2609,98 @@ body{padding-top:84px !important;}
   box-shadow:0 10px 28px rgba(18,51,75,.08) !important;
   border:1px solid #e4eee9 !important;
 }
+
+/* NEW ROLE WELCOME PAGE — HOMEPAGE BRANDING + 3D LOGIN BUTTONS */
+#roleLoginChooser{
+  padding:0 0 54px !important;
+  background:linear-gradient(145deg,#e8f8ff 0%,#e9fff6 54%,#b9f4d9 100%) !important;
+  color:#082b55;
+}
+#roleLoginChooser .rm-welcome-home-header{
+  position:relative !important;top:auto !important;z-index:20 !important;
+  width:100%;box-sizing:border-box;
+  background:linear-gradient(105deg,#dff4ff 0%,#effff7 52%,#d2f6e3 100%);
+  border:1px solid rgba(255,255,255,.95);border-radius:0 0 22px 22px;
+  box-shadow:0 8px 22px rgba(8,43,72,.12);
+}
+#roleLoginChooser .rm-welcome-home-header .container.nav{
+  min-height:104px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 18px;box-sizing:border-box;
+}
+#roleLoginChooser .rm-welcome-home-header .logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;}
+#roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon,
+#roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon svg{display:block;width:58px;height:68px;flex:0 0 58px;}
+#roleLoginChooser .rm-welcome-home-header .logo-name{display:block;color:#082b55;font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1;white-space:nowrap;}
+#roleLoginChooser .rm-welcome-home-header .logo-name b{color:#18a77f;}
+#roleLoginChooser .rm-welcome-home-header .logo-tag{display:block;margin-top:5px;color:#35576b;font-size:clamp(8px,1.6vw,12px);font-weight:700;white-space:nowrap;}
+#roleLoginChooser .rm-welcome-home-header .menu-toggle{
+  display:flex;align-items:center;justify-content:center;flex:0 0 58px;width:58px;height:52px;
+  border:2px solid white;border-radius:50px;background:linear-gradient(145deg,#073f91,#092e55);
+  color:white;font-size:32px;box-shadow:0 5px 0 #061d3e,0 8px 15px #082b5530;
+}
+#roleLoginChooser .rm-welcome-home-header .nav-menu{display:none;position:absolute;right:16px;top:90px;z-index:30;padding:12px;background:#082b55;border-radius:16px;box-shadow:0 12px 25px #082b5540;}
+#roleLoginChooser .rm-welcome-home-header .nav-menu.active{display:grid;gap:8px;}
+#roleLoginChooser .rm-welcome-home-header .nav-link{color:white;background:transparent;border:0;padding:10px 14px;text-align:left;font-weight:800;}
+#roleLoginChooser .rm-home-icon-btn{
+  flex:0 0 64px;width:64px;height:54px;border:2px solid #fff;border-radius:50px;
+  color:#fff;font-size:37px;line-height:1;background:linear-gradient(145deg,#19c94c,#078b36);
+  box-shadow:0 5px 0 #05652c,0 8px 16px #087b3540;cursor:pointer;
+}
+#roleLoginChooser .rm-welcome-content{max-width:760px;margin:0 auto;padding:38px 24px 64px;text-align:center;}
+#roleLoginChooser .rm-welcome-badge{display:inline-block;padding:13px 22px;border:2px solid #9cebc7;border-radius:40px;background:#effff7;color:#087348;font-size:clamp(12px,2.5vw,17px);font-weight:900;letter-spacing:.3px;}
+#roleLoginChooser .rm-welcome-content h1{margin:36px 0 0;color:#092d70;font-size:clamp(34px,7vw,58px);line-height:1.08;font-weight:900;}
+#roleLoginChooser .rm-welcome-content h1 span{display:inline-block;margin-top:6px;font-size:clamp(48px,10vw,82px);font-style:italic;letter-spacing:-3px;color:#092d70;text-shadow:0 3px 0 #b9d9ef;}
+#roleLoginChooser .rm-welcome-content h1 span b{color:#08a947;}
+#roleLoginChooser .rm-welcome-underline{width:58%;height:9px;margin:8px auto 24px;border-bottom:7px solid #0aa84b;border-radius:50%;transform:rotate(-2deg);}
+#roleLoginChooser .rm-welcome-copy{margin:22px auto 58px;color:#17385f;font-size:clamp(15px,3vw,21px);line-height:1.65;font-weight:500;}
+#roleLoginChooser .rm-login-actions{display:grid;gap:28px;max-width:690px;margin:0 auto;}
+#roleLoginChooser .rm-3d-login{
+  width:100%;min-height:126px;display:grid;grid-template-columns:105px 1fr 58px;align-items:center;gap:12px;
+  padding:18px 24px;border-radius:70px;border:3px solid rgba(255,255,255,.95);
+  font-size:clamp(21px,4vw,34px);font-weight:900;cursor:pointer;
+  transition:transform .16s ease,filter .16s ease;
+}
+#roleLoginChooser .rm-3d-login:active{transform:translateY(5px);filter:brightness(.96);}
+#roleLoginChooser .rm-3d-login.passenger{
+  color:#fff;background:linear-gradient(180deg,#087df5 0%,#0645b4 58%,#032d80 100%);
+  box-shadow:inset 0 4px 5px #ffffff80,inset 0 -7px 0 #032568,0 9px 0 #032568,0 16px 22px #063c8b45;
+  text-shadow:0 2px 3px #001c55;
+}
+#roleLoginChooser .rm-3d-login.driver{
+  color:#fff;background:linear-gradient(180deg,#36ed18 0%,#0bb72b 56%,#00822d 100%);
+  box-shadow:inset 0 4px 5px #ffffff90,inset 0 -7px 0 #006b26,0 9px 0 #006b26,0 16px 22px #07833d40;
+  text-shadow:0 2px 3px #00621f;
+}
+#roleLoginChooser .rm-3d-login.admin{
+  color:#082e70;background:linear-gradient(180deg,#fff 0%,#eaf1ff 62%,#c6d8f5 100%);
+  border-color:#fff;box-shadow:inset 0 4px 5px #fff,inset 0 -7px 0 #8da9d7,0 9px 0 #063b8e,0 16px 22px #063c8b35;
+}
+#roleLoginChooser .rm-login-icon{font-size:clamp(33px,6vw,49px);line-height:1;}
+#roleLoginChooser .rm-login-label{white-space:nowrap;text-align:left;}
+#roleLoginChooser .rm-login-arrow{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#fff,#d9eaff);color:#0645a6;box-shadow:0 4px 0 #9ab6df,0 5px 10px #001c5540;font-size:34px;}
+#roleLoginChooser .driver .rm-login-arrow{color:#078b31;}
+#roleLoginChooser .admin .rm-login-arrow{background:linear-gradient(145deg,#087df5,#063b9b);color:#fff;box-shadow:0 4px 0 #032568;}
+@media(max-width:520px){
+ #roleLoginChooser .rm-welcome-home-header .container.nav{min-height:88px;padding:7px 10px;gap:7px;}
+ #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon,
+ #roleLoginChooser .rm-welcome-home-header .ridemitra-logo-icon svg{width:43px;height:54px;flex-basis:43px;}
+ #roleLoginChooser .rm-welcome-home-header .logo{gap:5px;}
+ #roleLoginChooser .rm-welcome-home-header .logo-name{font-size:21px;}
+ #roleLoginChooser .rm-welcome-home-header .logo-tag{font-size:7px;}
+ #roleLoginChooser .rm-welcome-home-header .menu-toggle{flex-basis:48px;width:48px;height:45px;font-size:28px;}
+ #roleLoginChooser .rm-home-icon-btn{flex-basis:50px;width:50px;height:45px;font-size:31px;}
+ #roleLoginChooser .rm-welcome-content{padding:30px 18px 55px;}
+ #roleLoginChooser .rm-welcome-badge{padding:11px 13px;font-size:11px;}
+ #roleLoginChooser .rm-welcome-content h1{margin-top:30px;}
+ #roleLoginChooser .rm-welcome-content h1 span{letter-spacing:-2px;}
+ #roleLoginChooser .rm-welcome-copy{margin:18px auto 42px;}
+ #roleLoginChooser .desktop-break{display:none;}
+ #roleLoginChooser .rm-login-actions{gap:23px;}
+ #roleLoginChooser .rm-3d-login{min-height:96px;grid-template-columns:55px 1fr 42px;gap:7px;padding:13px 12px;font-size:clamp(17px,4.5vw,23px);}
+ #roleLoginChooser .rm-login-icon{font-size:32px;}
+ #roleLoginChooser .rm-login-arrow{width:39px;height:39px;font-size:26px;}
+}
+
 </style>
     
 </head>
@@ -3113,47 +3205,58 @@ currently excluded and must follow the approved pricing policy.
     <!-- ROLE SELECTION PAGE -->
 
 <section class="role-login-page" id="roleLoginChooser">
+  <header class="rm-welcome-home-header">
+    <div class="container nav">
+      <a class="logo" href="#" onclick="goHome();return false;" aria-label="RideMitra Home">
+        <span class="ridemitra-logo-icon">
+          <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
+            <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
+            <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
+            <path d="M32 2 C15 2 4 15 4 30 C4 47 22 62 32 72 C42 62 60 47 60 30 C60 15 49 2 32 2Z" fill="#18a77f"/>
+            <circle cx="32" cy="29" r="18" fill="white"/>
+            <path d="M19 29 L23 21 Q24 19 27 19 H38 Q41 19 43 22 L47 29 Z" fill="#082b48"/>
+            <path d="M25 22 H31 V28 H22 Z" fill="#8bd7e9"/>
+            <path d="M34 22 H39 Q41 22 42 25 L44 28 H34 Z" fill="#8bd7e9"/>
+            <path d="M14 29 Q14 27 17 27 H47 Q50 27 50 30 L51 36 Q51 39 48 39 H16 Q13 39 13 36 Z" fill="#082b48"/>
+            <rect x="14" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
+            <rect x="46" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
+            <path d="M18 37 H46" stroke="#8bd7e9" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
+            <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
+          </svg>
+        </span>
+        <span><span class="logo-name">Ride<b>Mitra</b></span><span class="logo-tag">Travel Together, Save Together.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+        onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAttribute('aria-expanded',m.classList.contains('active'));">☰</button>
+      <nav class="nav-menu" aria-label="Welcome navigation">
+        <button class="nav-link" type="button" onclick="goHome()">HOME</button>
+        <button class="nav-link" type="button" onclick="goToSection('earningsCalculator')">FARE CALCULATOR</button>
+        <button class="nav-link" type="button" onclick="goToSection('supportCenter')">SUPPORT CENTER</button>
+        <button class="nav-link" type="button" onclick="goToSection('faqHub')">FAQ HUB</button>
+      </nav>
+      <button class="rm-home-icon-btn" type="button" aria-label="Go to home" onclick="goHome()">⌂</button>
+    </div>
+  </header>
 
-  <header class="rm-site-header"><div class="rm-site-nav"><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
-    <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
-      <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
-      <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
-      <path d="M32 2 C15 2 4 15 4 30 C4 47 22 62 32 72 C42 62 60 47 60 30 C60 15 49 2 32 2Z" fill="#18a77f"/>
-      <circle cx="32" cy="29" r="18" fill="white"/>
-      <path d="M19 29 L23 21 Q24 19 27 19 H38 Q41 19 43 22 L47 29 Z" fill="#082b48"/>
-      <path d="M25 22 H31 V28 H22 Z" fill="#8bd7e9"/>
-      <path d="M34 22 H39 Q41 22 42 25 L44 28 H34 Z" fill="#8bd7e9"/>
-      <path d="M14 29 Q14 27 17 27 H47 Q50 27 50 30 L51 36 Q51 39 48 39 H16 Q13 39 13 36 Z" fill="#082b48"/>
-      <rect x="14" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
-      <rect x="46" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
-      <path d="M18 37 H46" stroke="#8bd7e9" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
-      <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
-    </svg>
-  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><button class="rm-site-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleSharedRideMitraMenu(this)">☰</button><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a></nav><button class="rm-site-get-started" type="button" onclick="location.href='index.html'">Get Started →</button></div></header>
+  <main class="rm-welcome-content">
+    <div class="rm-welcome-badge">🤝 TRAVEL SMARTER <span>•</span> TRAVEL TOGETHER</div>
+    <h1>Welcome to<br><span>Ride<b>Mitra</b></span></h1>
+    <div class="rm-welcome-underline"></div>
+    <p class="rm-welcome-copy">Find people going your way. Share your ride, save money<br class="desktop-break"> and make every journey easier with RideMitra.</p>
 
-  <div class="role-login-box"> 
-<h2>Welcome to RideMitra</h2>
-    <p style="text-align:center;color:#607080">
-      Select your account type
-    </p>
-
-    <button type="button" class="role-choice"
-  onclick="showLoginPage('passengerWelcome')">
-  👥 Passenger Login →
-    </button>
-
-    <button type="button" class="role-choice"
-  onclick="location.href='driver.html'">
-  🚗 Driver Login →
-    </button>
-
-    <button type="button" class="role-choice"
-  onclick="location.href='admin.html'">
-  🛡 Admin Login →
-    </button>
-
-  </div>
+    <div class="rm-login-actions">
+      <button type="button" class="rm-3d-login passenger" onclick="showLoginPage('passengerWelcome')">
+        <span class="rm-login-icon">♟</span><span class="rm-login-label">Passenger Login</span><span class="rm-login-arrow">➜</span>
+      </button>
+      <button type="button" class="rm-3d-login driver" onclick="location.href='driver.html'">
+        <span class="rm-login-icon">🚘</span><span class="rm-login-label">Driver Login</span><span class="rm-login-arrow">➜</span>
+      </button>
+      <button type="button" class="rm-3d-login admin" onclick="location.href='admin.html'">
+        <span class="rm-login-icon">🛡</span><span class="rm-login-label">Admin Login</span><span class="rm-login-arrow">➜</span>
+      </button>
+    </div>
+  </main>
 </section>
 
 
