@@ -1123,7 +1123,31 @@ header .logo {
 .admin-payment-empty{padding:24px;text-align:center;color:#718096;background:#f8fcfa}
 .admin-payments-footnote{margin-top:15px;padding:12px;border-left:4px solid #0b9c6c;background:#f5faf8;color:#617887;font-size:12px;line-height:1.5}
 @media(max-width:700px){.admin-payments-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-payments-filters{grid-template-columns:1fr}.admin-payments-actions{width:100%}.admin-payments-actions button{flex:1}}
-</style></head><body><header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open admin overview menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
+
+/* ADMIN HEADER: reuse the flat Passenger Login Home button; keep brand truly centered */
+.rm-site-nav{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0 88px!important;min-height:84px!important;height:84px!important}
+.rm-admin-home{position:absolute!important;left:18px!important;top:50%!important;transform:translateY(-50%)!important;z-index:2!important;flex:0 0 66px!important;width:66px!important;height:52px!important;min-width:66px!important;display:flex!important;align-items:center!important;justify-content:center!important;border:2px solid #fff!important;border-radius:999px!important;background:linear-gradient(110deg,#08a84d,#16b96c)!important;color:#fff!important;text-decoration:none!important;box-shadow:0 4px 12px rgba(8,48,91,.16)!important}
+.rm-admin-home svg{display:block!important;width:25px!important;height:25px!important}
+.rm-site-nav>.rm-site-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;width:max-content!important;max-width:calc(100% - 170px)!important;min-width:0!important;margin:0!important;gap:8px!important}
+.rm-site-nav>.rm-site-brand .ridemitra-logo-icon,.rm-site-nav>.rm-site-brand .ridemitra-logo-icon svg{width:48px!important;height:56px!important;flex:0 0 48px!important}
+.rm-site-nav>.rm-site-brand .rm-site-brand-name{font-size:clamp(21px,4vw,32px)!important}
+.rm-site-nav>.rm-site-brand .rm-site-brand-tag{font-size:clamp(7px,1.4vw,10px)!important}
+@media(max-width:700px){
+ .rm-site-nav{padding:0 72px!important;min-height:84px!important;height:84px!important}
+ .rm-admin-home{left:12px!important;width:52px!important;min-width:52px!important;height:46px!important;flex-basis:52px!important}
+ .rm-admin-home svg{width:23px!important;height:23px!important}
+ .rm-site-nav>.rm-site-brand{max-width:calc(100% - 126px)!important;gap:5px!important}
+ .rm-site-nav>.rm-site-brand .ridemitra-logo-icon,.rm-site-nav>.rm-site-brand .ridemitra-logo-icon svg{width:38px!important;height:48px!important;flex:0 0 38px!important}
+ .rm-site-nav>.rm-site-brand .rm-site-brand-name{font-size:clamp(18px,5vw,24px)!important;letter-spacing:-.5px!important}
+ .rm-site-nav>.rm-site-brand .rm-site-brand-tag{font-size:7px!important;white-space:normal!important}
+}
+@media(max-width:360px){
+ .rm-site-nav>.rm-site-brand .rm-site-brand-tag{display:none!important}
+ .rm-site-nav>.rm-site-brand .ridemitra-logo-icon,.rm-site-nav>.rm-site-brand .ridemitra-logo-icon svg{width:34px!important;height:44px!important;flex-basis:34px!important}
+ .rm-site-nav>.rm-site-brand .rm-site-brand-name{font-size:18px!important}
+}
+
+</style></head><body><header class="rm-site-header"><div class="rm-site-nav"><a class="rm-auth-home rm-admin-home" href="index.html" aria-label="Go to RideMitra Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
       <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
