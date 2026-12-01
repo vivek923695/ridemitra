@@ -751,6 +751,9 @@ async function loadDriverRides(userId) {
       return;
     }
 
+    const now = Date.now();
+    const activeRides = rides.filter(ride => new Date(ride.ride_date).getTime() + 86400000 > now);
+    const historyRides = rides.filter(ride => new Date(ride.ride_date).getTime() + 86400000 <= now);
     const rideIds = rides.map(ride => ride.id);
     const { data: bookings, error: bookingError } = await supabaseClient
       .from("booking_requests")
@@ -760,7 +763,7 @@ async function loadDriverRides(userId) {
     if (bookingError) throw bookingError;
     const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-    box.innerHTML = rides.map(ride => {
+    const renderRideCard = (ride, isHistory = false) => {
       const date = ride.ride_date ? new Date(ride.ride_date).toLocaleString("en-IN", {dateStyle:"medium",timeStyle:"short"}) : "Date not set";
       const rideBookings = (bookings || []).filter(b => String(b.ride_id) === String(ride.id));
       const bookingHtml = rideBookings.length ? rideBookings.map(booking => {
@@ -775,21 +778,31 @@ async function loadDriverRides(userId) {
           <button class="action" type="button" style="background:#a83232;margin-left:6px" onclick="rejectDriverBooking(${Number(booking.id)})">Reject</button>` : ""}
         </div>`;
       }).join("") : '<p>No passenger bookings yet.</p>';
-      return `<article class="tile" style="text-align:left">
+      return `<article class="tile" style="text-align:left;opacity:${isHistory?0.88:1}">
+        ${isHistory ? '<p style="color:#718096;font-weight:700">📁 RIDE HISTORY · Booking closed</p>' : (new Date(ride.ride_date).getTime() <= Date.now() ? '<p style="color:#a35b16;font-weight:700">⏱ Departure passed · New bookings closed</p>' : '<p style="color:#087b4e;font-weight:700">● Active ride</p>')}
         <h3 style="margin:0 0 10px;color:#102b59">${safe(ride.from_city)} → ${safe(ride.to_city)}</h3>
         <p>📅 ${safe(date)}</p>
         <p>💺 Available seats: <b>${safe(ride.seats_available)}</b></p>
         <p>₹ Fare per seat: <b>${safe(ride.price_per_seat)}</b></p>
         <p>🚗 Vehicle: ${safe(ride.vehicle_details || "Not provided")}</p>
         ${ride.vehicle_image_url ? `<img src="${safe(ride.vehicle_image_url)}" alt="Vehicle" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px">` : ""}
-        ${rideBookings.length === 0 ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        ${!isHistory && new Date(ride.ride_date).getTime() > Date.now() && rideBookings.length === 0 ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
           <button class="action green" type="button" onclick="editDriverRide(${Number(ride.id)})">✏️ Edit Ride</button>
           <button class="action" type="button" style="background:#a83232" onclick="deleteDriverRide(${Number(ride.id)})">🗑️ Delete Ride</button>
         </div><small style="display:block;color:#607080;margin-top:8px">Edit or delete is available while there are no passenger booking requests.</small>` : `<p style="margin-top:14px;color:#8a5b12;font-weight:650">Ride locked for editing/deletion because passenger requests exist.</p>`}
         <h4 style="margin:18px 0 6px">Passenger Requests (${rideBookings.length})</h4>
         ${bookingHtml}
       </article>`;
-    }).join("");
+    };
+    const activeHtml = activeRides.map(ride => renderRideCard(ride, false)).join("");
+    const historyHtml = historyRides.map(ride => renderRideCard(ride, true)).join("");
+    box.innerHTML = `
+      <h3 style="margin:8px 0">Active & Upcoming Rides</h3>
+      ${activeHtml || '<div class="tile">No active or upcoming rides.</div>'}
+      <h3 style="margin:22px 0 8px">Ride History</h3>
+      <p style="color:#718096;font-size:13px">Rides move here 24 hours after departure. Booking records remain saved.</p>
+      ${historyHtml || '<div class="tile">No past rides in history yet.</div>'}
+    `;
   } catch (err) {
     console.error("Load driver rides:", err);
     box.innerHTML = '<div class="tile">Unable to load your rides: ' + String(err.message || err) + '</div>';
@@ -802,6 +815,7 @@ async function editDriverRide(rideId) {
     if(userError||!userData.user) throw new Error("Please login again.");
     const {data:ride,error:rideError}=await supabaseClient.from("rides").select("*").eq("id",rideId).eq("owner_id",userData.user.id).single();
     if(rideError) throw rideError;
+    if(new Date(ride.ride_date).getTime() <= Date.now()) throw new Error("Departure time has passed. This ride is read-only in history.");
     const {data:requests,error:requestError}=await supabaseClient.from("booking_requests").select("id").eq("ride_id",rideId).limit(1);
     if(requestError) throw requestError;
     if(requests?.length) throw new Error("This ride has passenger requests. Editing is locked to protect existing bookings.");
@@ -836,6 +850,9 @@ async function deleteDriverRide(rideId) {
   try {
     const {data:userData,error:userError}=await supabaseClient.auth.getUser();
     if(userError||!userData.user) throw new Error("Please login again.");
+    const {data:ride,error:rideError}=await supabaseClient.from("rides").select("ride_date").eq("id",rideId).eq("owner_id",userData.user.id).single();
+    if(rideError) throw rideError;
+    if(new Date(ride.ride_date).getTime() <= Date.now()) throw new Error("Departure time has passed. Historical rides cannot be deleted here.");
     const {data:requests,error:requestError}=await supabaseClient.from("booking_requests").select("id").eq("ride_id",rideId).limit(1);
     if(requestError) throw requestError;
     if(requests?.length) throw new Error("This ride has passenger requests and cannot be deleted.");
