@@ -786,10 +786,10 @@ async function loadDriverRides(userId) {
         <p>₹ Fare per seat: <b>${safe(ride.price_per_seat)}</b></p>
         <p>🚗 Vehicle: ${safe(ride.vehicle_details || "Not provided")}</p>
         ${ride.vehicle_image_url ? `<img src="${safe(ride.vehicle_image_url)}" alt="Vehicle" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px">` : ""}
-        ${!isHistory && new Date(ride.ride_date).getTime() > Date.now() && rideBookings.length === 0 ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-          <button class="action green" type="button" onclick="editDriverRide(${Number(ride.id)})">✏️ Edit Ride</button>
-          <button class="action" type="button" style="background:#a83232" onclick="deleteDriverRide(${Number(ride.id)})">🗑️ Delete Ride</button>
-        </div><small style="display:block;color:#607080;margin-top:8px">Edit or delete is available while there are no passenger booking requests.</small>` : `<p style="margin-top:14px;color:#8a5b12;font-weight:650">Ride locked for editing/deletion because passenger requests exist.</p>`}
+        ${!isHistory && new Date(ride.ride_date).getTime() > Date.now() && !rideBookings.some(b => String(b.status || "").toLowerCase() === "accepted") ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="action green" type="button" onclick="editDriverRide(${Number(ride.id)})">✏️ Edit Ride / Extend Time</button>
+          ${rideBookings.length === 0 ? `<button class="action" type="button" style="background:#a83232" onclick="deleteDriverRide(${Number(ride.id)})">🗑️ Delete Ride</button>` : ""}
+        </div><small style="display:block;color:#607080;margin-top:8px">${rideBookings.length ? "You can edit this ride while requests are still pending. Passengers will see the updated departure time." : "Edit or delete this ride before departure."}</small>` : rideBookings.some(b => String(b.status || "").toLowerCase() === "accepted") ? `<p style="margin-top:14px;color:#8a5b12;font-weight:650">Ride locked: a passenger booking has already been accepted.</p>` : isHistory ? "" : `<p style="margin-top:14px;color:#8a5b12;font-weight:650">Departure time has passed. This ride is read-only.</p>`}
         <h4 style="margin:18px 0 6px">Passenger Requests (${rideBookings.length})</h4>
         ${bookingHtml}
       </article>`;
@@ -816,9 +816,9 @@ async function editDriverRide(rideId) {
     const {data:ride,error:rideError}=await supabaseClient.from("rides").select("*").eq("id",rideId).eq("owner_id",userData.user.id).single();
     if(rideError) throw rideError;
     if(new Date(ride.ride_date).getTime() <= Date.now()) throw new Error("Departure time has passed. This ride is read-only in history.");
-    const {data:requests,error:requestError}=await supabaseClient.from("booking_requests").select("id").eq("ride_id",rideId).limit(1);
+    const {data:requests,error:requestError}=await supabaseClient.from("booking_requests").select("id,status").eq("ride_id",rideId);
     if(requestError) throw requestError;
-    if(requests?.length) throw new Error("This ride has passenger requests. Editing is locked to protect existing bookings.");
+    if((requests||[]).some(r=>String(r.status||"").toLowerCase()==="accepted")) throw new Error("A passenger booking has already been accepted. Editing is locked to protect the confirmed booking.");
     const from=prompt("From city:",ride.from_city); if(from===null)return;
     const to=prompt("To city:",ride.to_city); if(to===null)return;
     const currentDate=new Date(ride.ride_date);
