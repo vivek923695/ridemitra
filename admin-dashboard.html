@@ -1197,6 +1197,88 @@ header .logo {
  .rm-site-nav .rm-admin-home>span{font-size:12px!important}
 }
 
+
+/* FINAL ADMIN DASHBOARD HEADER — MATCH OTHER RIDEMITRA PAGES; PRESERVE EXISTING BRANDING */
+.rm-site-header{
+ position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;
+ z-index:999999!important;padding:2px 0!important;box-sizing:border-box!important;
+ background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%)!important;
+ border-bottom:1px solid rgba(255,255,255,.95)!important;box-shadow:0 8px 24px rgba(17,55,83,.10)!important;
+}
+body{padding-top:84px!important}
+.rm-site-header .rm-site-nav{
+ position:relative!important;display:grid!important;
+ grid-template-columns:90px minmax(0,1fr) 74px!important;
+ grid-template-rows:80px!important;align-items:center!important;
+ justify-content:stretch!important;gap:0!important;
+ width:100%!important;max-width:1240px!important;margin:0 auto!important;
+ padding:0 12px!important;box-sizing:border-box!important;
+}
+.rm-site-header .rm-site-nav>.rm-admin-home{
+ position:static!important;grid-column:1!important;grid-row:1!important;
+ justify-self:start!important;align-self:center!important;transform:none!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex-direction:row!important;gap:5px!important;width:86px!important;min-width:86px!important;
+ max-width:86px!important;height:48px!important;min-height:48px!important;padding:0 6px!important;
+ border:1.5px solid #fff!important;border-radius:999px!important;
+ background:#18a77f!important;color:#fff!important;box-shadow:none!important;
+ text-decoration:none!important;font-size:13px!important;font-weight:800!important;line-height:1!important;
+}
+.rm-site-header .rm-site-nav>.rm-admin-home svg{display:block!important;width:21px!important;height:21px!important;flex:0 0 21px!important}
+.rm-site-header .rm-site-nav>.rm-admin-home span{display:inline-block!important;color:#fff!important;white-space:nowrap!important}
+.rm-site-header .rm-site-nav>.rm-site-brand{
+ position:static!important;grid-column:2!important;grid-row:1!important;
+ justify-self:center!important;align-self:center!important;transform:none!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:max-content!important;max-width:100%!important;min-width:0!important;margin:0!important;
+}
+.rm-site-header .rm-site-nav>.rm-site-menu-toggle{
+ grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:58px!important;min-width:58px!important;height:48px!important;min-height:48px!important;
+ border:2px solid #fff!important;border-radius:999px!important;background:#12334b!important;
+ color:#fff!important;font-size:30px!important;line-height:1!important;cursor:pointer!important;
+ box-shadow:none!important;padding:0!important;
+}
+.rm-site-header .rm-site-nav>.rm-site-links{
+ display:none!important;position:absolute!important;top:calc(100% - 1px)!important;
+ left:10px!important;right:10px!important;z-index:1000001!important;
+ padding:12px!important;border:1px solid #d8eee7!important;border-radius:0 0 18px 18px!important;
+ background:linear-gradient(110deg,#eaf6ff,#effff7)!important;
+ box-shadow:0 12px 24px rgba(17,55,83,.16)!important;flex-direction:column!important;gap:7px!important;
+}
+.rm-site-header .rm-site-nav>.rm-site-links.open{display:flex!important}
+.rm-site-header .rm-site-nav>.rm-site-links a,
+.rm-site-header .rm-site-nav>.rm-site-links button{
+ display:block!important;width:100%!important;padding:12px 14px!important;
+ border:1px solid #d7e9e5!important;border-radius:12px!important;background:#fff!important;
+ color:#12334b!important;text-align:left!important;text-decoration:none!important;
+ font-weight:800!important;font-size:14px!important;cursor:pointer!important;
+}
+.rm-site-header .rm-site-nav>.rm-site-home-btn{display:none!important}
+@media(max-width:700px){
+ body{padding-top:80px!important}
+ .rm-site-header .rm-site-nav{grid-template-columns:86px minmax(0,1fr) 58px!important;grid-template-rows:76px!important;padding:0 9px!important}
+ .rm-site-header .rm-site-nav>.rm-admin-home{width:82px!important;min-width:82px!important;max-width:82px!important;height:46px!important;min-height:46px!important;font-size:12px!important}
+ .rm-site-header .rm-site-nav>.rm-site-brand{gap:5px!important}
+ .rm-site-header .rm-site-nav>.rm-site-brand .ridemitra-logo-icon,
+ .rm-site-header .rm-site-nav>.rm-site-brand .ridemitra-logo-icon svg{width:42px!important;height:52px!important;flex:0 0 42px!important}
+ .rm-site-header .rm-site-nav>.rm-site-brand .rm-site-brand-name{font-size:clamp(18px,5vw,24px)!important}
+ .rm-site-header .rm-site-nav>.rm-site-brand .rm-site-brand-tag{font-size:clamp(6px,1.8vw,9px)!important}
+}
+@media(max-width:390px){
+ body{padding-top:76px!important}
+ .rm-site-header .rm-site-nav{grid-template-columns:78px minmax(0,1fr) 48px!important;grid-template-rows:72px!important;padding:0 7px!important}
+ .rm-site-header .rm-site-nav>.rm-admin-home{width:76px!important;min-width:76px!important;max-width:76px!important;height:44px!important;min-height:44px!important;padding:0 4px!important;gap:3px!important;font-size:11px!important}
+ .rm-site-header .rm-site-nav>.rm-admin-home svg{width:19px!important;height:19px!important;flex-basis:19px!important}
+ .rm-site-header .rm-site-nav>.rm-site-menu-toggle{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;font-size:27px!important}
+ .rm-site-header .rm-site-nav>.rm-site-brand{gap:3px!important}
+ .rm-site-header .rm-site-nav>.rm-site-brand .ridemitra-logo-icon,
+ .rm-site-header .rm-site-nav>.rm-site-brand .ridemitra-logo-icon svg{width:36px!important;height:46px!important;flex-basis:36px!important}
+ .rm-site-header .rm-site-nav>.rm-site-brand .rm-site-brand-name{font-size:17px!important;letter-spacing:-.5px!important}
+ .rm-site-header .rm-site-nav>.rm-site-brand .rm-site-brand-tag{font-size:6px!important}
+}
+
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><a class="rm-auth-home rm-admin-home" href="index.html" aria-label="Go to RideMitra Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -1213,7 +1295,7 @@ header .logo {
       <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
       <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
     </svg>
-  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks" aria-label="Admin overview menu">
+  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><button class="rm-site-menu-toggle" type="button" aria-label="Open admin menu" aria-expanded="false" onclick="toggleAdminOverviewMenu(this)">☰</button><nav class="rm-site-links" id="rmSiteLinks" aria-label="Admin overview menu">
 <a href="#adminView-overview" onclick="openAdminMenuTab('overview');return false;">📈 Overview &amp; Analytics</a>
 <a href="#adminView-rides" onclick="openAdminMenuTab('rides');return false;">🚗 Ride Management</a>
 <a href="#adminView-bookings" onclick="openAdminMenuTab('bookings');return false;">📋 Booking Management</a>
