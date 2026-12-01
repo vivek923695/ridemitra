@@ -1112,8 +1112,14 @@ async function openDriverPanel(type){
 
       const verificationStatus=String(data?.status||"PENDING").toUpperCase();
       const isVerified=verificationStatus==="VERIFIED";
-      const driverRating=Number(user.user_metadata?.average_rating||0);
-      const ratingCount=Number(user.user_metadata?.rating_count||0);
+      const {data:ratingSummary,error:ratingSummaryError}=await supabaseClient
+        .from("driver_rating_summary")
+        .select("average_rating,rating_count")
+        .eq("driver_id",user.id)
+        .maybeSingle();
+      if(ratingSummaryError)throw ratingSummaryError;
+      const driverRating=Number(ratingSummary?.average_rating||0);
+      const ratingCount=Number(ratingSummary?.rating_count||0);
       const hasRating=ratingCount>0 && Number.isFinite(driverRating) && driverRating>=0 && driverRating<=5;
       const fullStars=hasRating?Math.floor(driverRating):0;
       const hasHalfStar=hasRating && driverRating-fullStars>=0.25 && driverRating-fullStars<0.75;
