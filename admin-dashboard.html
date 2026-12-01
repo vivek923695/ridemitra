@@ -1171,7 +1171,28 @@ header .logo {
 @media(max-width:700px){.admin-review-list{grid-template-columns:1fr}.admin-review-filters{grid-template-columns:1fr 1fr}.admin-review-filters input{grid-column:1/-1}.admin-review-filters span{grid-column:1/-1}.admin-review-stats{gap:8px}.admin-review-stats>div{padding:12px}.admin-review-stats strong{font-size:20px}}
 @media(max-width:390px){.admin-review-filters{grid-template-columns:1fr}.admin-review-filters input,.admin-review-filters span{grid-column:1}.admin-review-stats small{font-size:11px}.admin-review-stats strong{font-size:18px}}
 
-</style></head><body><header class="rm-site-header"><div class="rm-site-nav"><a class="rm-auth-home rm-admin-home" href="index.html" aria-label="Go to RideMitra Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
+
+/* ADMIN DASHBOARD HOME BUTTON — MATCH ADMIN LOGIN PAGE 2D BUTTON */
+.rm-admin-home{
+ position:absolute!important;left:12px!important;top:50%!important;transform:translateY(-50%)!important;z-index:4!important;
+ display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+ box-sizing:border-box!important;flex:none!important;
+ width:90px!important;min-width:90px!important;max-width:90px!important;height:48px!important;min-height:48px!important;padding:0 7px!important;
+ border:1.5px solid #fff!important;border-radius:999px!important;background:#18a77f!important;color:#fff!important;
+ box-shadow:none!important;text-decoration:none!important;font-size:14px!important;font-weight:800!important;line-height:1!important;white-space:nowrap!important;
+}
+.rm-admin-home svg{display:block!important;width:21px!important;height:21px!important;flex:0 0 21px!important}
+.rm-admin-home span{display:inline-block!important;white-space:nowrap!important}
+@media(max-width:700px){
+ .rm-admin-home{left:8px!important;width:86px!important;min-width:86px!important;max-width:86px!important;height:46px!important;min-height:46px!important;padding:0 5px!important;gap:4px!important;font-size:13px!important}
+ .rm-admin-home svg{width:20px!important;height:20px!important;flex-basis:20px!important}
+}
+@media(max-width:390px){
+ .rm-admin-home{left:7px!important;width:82px!important;min-width:82px!important;max-width:82px!important;height:44px!important;min-height:44px!important;padding:0 4px!important;gap:3px!important;font-size:12px!important}
+ .rm-admin-home svg{width:19px!important;height:19px!important;flex-basis:19px!important}
+}
+
+</style></head><body><header class="rm-site-header"><div class="rm-site-nav"><a class="rm-auth-home rm-admin-home" href="index.html" aria-label="Go to RideMitra Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
       <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
