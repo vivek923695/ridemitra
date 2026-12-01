@@ -371,6 +371,19 @@ body{padding-top:84px !important;}
  .rm-site-brand-tag{font-size:6.5px!important}
 }
 
+
+/* RESTORED LEGACY DASHBOARD BUTTON */
+.admin-dashboard-button{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;box-sizing:border-box;margin-top:12px;padding:14px 16px;
+  border:1px solid #d5e4ef;border-radius:13px;
+  background:linear-gradient(110deg,#eaf3fb,#f4f8fc);
+  color:#123c83;text-decoration:none;font-size:16px;font-weight:800;
+  box-shadow:0 3px 10px rgba(18,51,75,.07);
+}
+.admin-dashboard-button span{font-size:19px;line-height:1}
+.admin-dashboard-button:active{transform:translateY(1px)}
+
 </style>
 </head>
 
@@ -429,6 +442,10 @@ body{padding-top:84px !important;}
 
   </form>
 
+  <a href="admin-dashboard.html" id="adminDashboardButton" class="admin-dashboard-button">
+    <span aria-hidden="true">▦</span> Dashboard
+  </a>
+
   <p id="message" role="status"></p>
 
   
@@ -460,6 +477,26 @@ window.addEventListener("pageshow",()=>sessionStorage.removeItem("ridemitra_admi
 
 document.getElementById("adminLoginForm")
 .addEventListener("submit",adminLogin);
+
+// Dashboard shortcut: allow only an already authenticated, allowlisted admin.
+// This does not replace the manual email/password login or bypass admin_users.
+document.getElementById("adminDashboardButton")
+.addEventListener("click",async function(event){
+  event.preventDefault();
+  const message=document.getElementById("message");
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user) throw new Error("Please log in with your admin email and password first.");
+    const {data:admin,error:adminError}=await supabaseClient
+      .from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+    if(adminError) throw adminError;
+    if(!admin) throw new Error("Admin access denied. This account is not authorized.");
+    sessionStorage.setItem("ridemitra_admin_login_confirmed","1");
+    window.location.href="admin-dashboard.html";
+  }catch(error){
+    message.textContent=error.message||"Unable to open admin dashboard.";
+  }
+});
 
 async function adminLogin(event){
 
