@@ -1249,7 +1249,22 @@ async function logout() {
 
 loadDriverAccount();
 
-</script>
+/* SECURITY: browser/system Back from Driver Account signs the user out. */
+(function installDriverAccountBackLogout(){
+  let leavingAccount = false;
+  history.pushState({ rideMitraAccountGuard: true }, "", location.href);
+  window.addEventListener("popstate", async function(){
+    if (leavingAccount) return;
+    leavingAccount = true;
+    try {
+      await supabaseClient.auth.signOut();
+    } catch (error) {
+      console.error("Driver account logout on Back failed:", error);
+    } finally {
+      location.replace("driver.html");
+    }
+  });
+})();
 
 </body>
 </html>
