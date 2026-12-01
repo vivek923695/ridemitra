@@ -465,9 +465,12 @@ async function adminLogin(event){
     },700);
 
   }catch(error){
-
-    message.textContent=
-      error.message||"Admin login failed.";
+    // Never leave a partially authenticated session after a failed admin check.
+    try { await supabaseClient.auth.signOut(); } catch (signOutError) {
+      console.error("Failed to clear rejected admin session:", signOutError);
+    }
+    sessionStorage.removeItem("ridemitra_admin_login_confirmed");
+    message.textContent=error.message||"Admin login failed.";
 
   }finally{
 
