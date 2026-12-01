@@ -908,7 +908,12 @@ async function logout() {
   location.replace("index.html");
 }
 
-loadAccount();
+loadAccount().then(() => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("section") === "find-ride") {
+    setTimeout(() => openAccountPopup("findRide"), 250);
+  }
+});
 
 </script>
 </body>
