@@ -138,6 +138,7 @@ h1 span{color:#19a875}
   <p class="subtitle">Sign in with your authorized administrator account.</p>
 
   <section class="admin-login-card">
+    <form id="adminLoginForm">
     <div class="field">
       <label for="adminEmail">Admin Email</label>
       <input id="adminEmail" type="email" autocomplete="username" placeholder="Enter admin email" required>
@@ -146,7 +147,6 @@ h1 span{color:#19a875}
       <label for="adminPassword">Password</label>
       <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter password" required>
     </div>
-    <form id="adminLoginForm">
       <button class="submit-btn" type="submit" id="loginButton">Login as Admin</button>
     </form>
     <p id="message" role="status" aria-live="polite"></p>
