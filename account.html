@@ -345,6 +345,7 @@ body{padding-top:84px !important;}
 }
 @media(max-width:480px){.booking-modal{padding:10px}.booking-modal-card{padding:16px;border-radius:18px;max-height:86vh}}
 
+.account-pay-now{display:block;width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:12px;background:#087b58;color:#fff;font-weight:700;font-size:16px;cursor:pointer}.account-pay-now:disabled{opacity:.65}.account-payment-paid{color:#087b58;font-weight:700;margin-top:14px}
 </style>
 </head>
 
@@ -590,10 +591,31 @@ async function openMyBookingsModal(event) {
       rides = data || [];
     }
 
+    const { data: paymentRows, error: paymentError } = await supabaseClient
+      .from("payment_transactions")
+      .select("id,booking_id,status,razorpay_payment_id,created_at")
+      .eq("user_id", user.id)
+      .in("booking_id", bookings.map(item => item.id))
+      .order("created_at", { ascending: false });
+    if (paymentError) console.warn("Payment history unavailable:", paymentError.message);
+    const paymentByBooking = new Map();
+    (paymentRows || []).forEach(p => {
+      if (!paymentByBooking.has(Number(p.booking_id))) paymentByBooking.set(Number(p.booking_id), p);
+    });
+
     box.innerHTML = bookings.map(booking => {
       const ride = rides.find(item => Number(item.id) === Number(booking.ride_id));
-      const status = String(booking.status || "pending").toUpperCase();
-      const total = Number(ride?.price_per_seat || 0) * Number(booking.seats_requested || 1);
+      const status = String(booking.status || "pending").toLowerCase();
+      const payment = paymentByBooking.get(Number(booking.id));
+      const paymentStatus = String(payment?.status || "").toLowerCase();
+      const total = Number(booking.total_fare ?? (booking.fare_per_seat ?? ride?.price_per_seat ?? 0) * Number(booking.seats_requested || 1));
+      const paymentAction = status === "accepted"
+        ? (paymentStatus === "captured"
+          ? '<p class="account-payment-paid">✓ Payment completed</p>'
+          : paymentStatus === "authorized"
+            ? '<p>Payment authorized — awaiting capture confirmation</p>'
+            : `<button type="button" class="account-pay-now" onclick="startAccountRideMitraPayment(${Number(booking.id)}, this)">💳 Pay Now — ₹${total.toFixed(2)}</button>`)
+        : "";
       return `
         <article class="account-booking-card">
           <h3>${accountEscapeHTML(ride?.from_city || "Route unavailable")} → ${accountEscapeHTML(ride?.to_city || "Route unavailable")}</h3>
@@ -602,15 +624,75 @@ async function openMyBookingsModal(event) {
           <p><b>Vehicle:</b> ${accountEscapeHTML(ride?.vehicle_details || "Not available")}</p>
           <p><b>Travel Date:</b> ${accountFormatDate(ride?.ride_date)}</p>
           <p><b>Seats:</b> ${Number(booking.seats_requested || 1)}</p>
-          <p><b>Fare:</b> ${ride?.price_per_seat != null ? "₹"+total : "Not available"}</p>
+          <p><b>Fare:</b> ₹${total.toFixed(2)}</p>
           <p><b>Booking Date:</b> ${accountFormatDate(booking.created_at)}</p>
-          <p><b>Status:</b> <span class="account-booking-status">${accountEscapeHTML(status)}</span></p>
+          <p><b>Status:</b> <span class="account-booking-status">${accountEscapeHTML(status.toUpperCase())}</span></p>
+          ${paymentAction}
+          ${payment?.razorpay_payment_id ? `<p>Payment ID: ${accountEscapeHTML(payment.razorpay_payment_id)}</p>` : ""}
           ${booking.completed_at ? "<p><b>Trip:</b> Completed</p>" : ""}
         </article>`;
     }).join("");
   } catch (error) {
     console.error("My Bookings modal error:", error);
     box.innerHTML = "<p>Unable to load bookings: " + accountEscapeHTML(error.message) + "</p>";
+  }
+}
+
+let accountRazorpayScriptPromise;
+async function loadAccountRazorpay() {
+  if (window.Razorpay) return;
+  if (!accountRazorpayScriptPromise) accountRazorpayScriptPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = resolve;
+    script.onerror = () => reject(new Error("Unable to load Razorpay checkout."));
+    document.head.appendChild(script);
+  });
+  return accountRazorpayScriptPromise;
+}
+
+async function startAccountRideMitraPayment(bookingId, button) {
+  const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+  const user = sessionData?.session?.user;
+  if (sessionError || !user) { alert("Please login again before payment."); return; }
+  button.disabled = true;
+  button.textContent = "Preparing payment…";
+  try {
+    await loadAccountRazorpay();
+    const { data: order, error: orderError } = await supabaseClient.functions.invoke("create-order", { body: { booking_id: Number(bookingId) } });
+    if (orderError) throw orderError;
+    if (order?.error) throw new Error(order.error);
+    if (!order?.order_id || !order?.key_id || !order?.transaction_id) throw new Error("Payment order response is incomplete.");
+    const checkout = new window.Razorpay({
+      key: order.key_id, amount: Number(order.amount), currency: order.currency || "INR",
+      name: "RideMitra", description: "Ride booking #" + bookingId, order_id: order.order_id,
+      prefill: { email: user.email || "" }, theme: { color: "#0ba879" },
+      handler: async function(response) {
+        try {
+          const { data: verified, error: verifyError } = await supabaseClient.functions.invoke("verify-payment", { body: {
+            transaction_id: Number(order.transaction_id), razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id, razorpay_signature: response.razorpay_signature
+          }});
+          if (verifyError) throw verifyError;
+          if (verified?.error) throw new Error(verified.error);
+          alert(verified?.status === "captured" ? "Payment successful!" : "Payment authorized; awaiting capture confirmation.");
+          await openMyBookingsModal();
+        } catch (err) {
+          alert("Payment verification pending: " + (err.message || "Please refresh."));
+          button.disabled = false; button.textContent = "💳 Check / Retry Payment";
+          await openMyBookingsModal();
+        }
+      },
+      modal: { ondismiss: () => { button.disabled = false; button.textContent = "💳 Pay Now"; } }
+    });
+    checkout.on("payment.failed", response => {
+      alert("Payment failed: " + (response.error?.description || "Please try again."));
+      button.disabled = false; button.textContent = "💳 Retry Payment";
+    });
+    checkout.open();
+  } catch (err) {
+    alert(err.message || "Unable to start payment.");
+    button.disabled = false; button.textContent = "💳 Retry Payment";
   }
 }
 
