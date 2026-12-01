@@ -4801,18 +4801,13 @@ async function renderRides(options = {}) {
     ridesBox.innerHTML = '<div class="empty">Loading rides...</div>';
 
     try {
-        const today = new Date();
-        const todayString = [
-            today.getFullYear(),
-            String(today.getMonth() + 1).padStart(2, "0"),
-            String(today.getDate()).padStart(2, "0")
-        ].join("-");
-
+        // Public ride discovery only shows rides whose exact departure time is still in the future.
+        const nowIso = new Date().toISOString();
         let query = supabaseClient
             .from("rides")
             .select("*")
             .gt("seats_available", 0)
-            .gte("ride_date", todayString)
+            .gt("ride_date", nowIso)
             .order("ride_date", { ascending: true });
 
         // Show only logged-in user's rides
