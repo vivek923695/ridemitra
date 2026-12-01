@@ -346,6 +346,15 @@ body{padding-top:84px !important;}
 @media(max-width:480px){.booking-modal{padding:10px}.booking-modal-card{padding:16px;border-radius:18px;max-height:86vh}}
 
 .account-pay-now{display:block;width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:12px;background:#087b58;color:#fff;font-weight:700;font-size:16px;cursor:pointer}.account-pay-now:disabled{opacity:.65}.account-payment-paid{color:#087b58;font-weight:700;margin-top:14px}
+.account-ride-search{display:grid;gap:10px;margin:16px 0}
+.account-ride-search input{width:100%;padding:13px 14px;border:1px solid #d5e5dd;border-radius:12px;font:inherit;box-sizing:border-box}
+.account-ride-result{background:#f7fbf9;border:1px solid #dcebe4;border-radius:16px;padding:15px;margin:12px 0}
+.account-ride-result h3{margin:0 0 10px;font-size:18px}
+.account-ride-result p{margin:7px 0;color:#536875}
+.account-ride-result button{width:100%;margin-top:10px}
+.account-booking-form{display:grid;gap:10px;margin-top:14px}
+.account-booking-form input{width:100%;padding:13px;border:1px solid #d5e5dd;border-radius:12px;font:inherit;box-sizing:border-box}
+.account-fare-preview{background:#eff9f3;padding:12px;border-radius:12px;color:#087b52;font-weight:700}
 </style>
 </head>
 
@@ -756,13 +765,124 @@ async function openAccountPopup(type) {
         <button type="button" class="action green" onclick="confirmAccountLogout()">Yes, Logout</button>
       </div>`;
   } else if (type === "findRide") {
-    box.innerHTML = `<p>${item[1]}</p>
-      <button type="button" class="action green" style="width:100%;margin-top:16px" onclick="closeAccountPopup();location.href='index.html#rides'">Continue to Find a Ride</button>`;
+    box.innerHTML = `
+      <p style="color:#536875;line-height:1.5">Search available rides and send a booking request from your Passenger account.</p>
+      <div class="account-ride-search">
+        <input id="accountSearchFrom" placeholder="From city" aria-label="From city">
+        <input id="accountSearchTo" placeholder="To city" aria-label="To city">
+        <input id="accountSearchDate" type="date" aria-label="Journey date">
+        <button type="button" class="action green" onclick="searchAccountRides()">Search Rides</button>
+      </div>
+      <div id="accountRideResults"><p>Enter your journey details and search.</p></div>`;
   } else {
     box.innerHTML = `<p style="line-height:1.6;color:#536875">${item[1]}</p>`;
   }
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
+}
+
+let accountSelectedRide = null;
+async function searchAccountRides() {
+  const box = document.getElementById("accountRideResults");
+  const from = document.getElementById("accountSearchFrom").value.trim();
+  const to = document.getElementById("accountSearchTo").value.trim();
+  const date = document.getElementById("accountSearchDate").value;
+  box.innerHTML = "<p>Searching rides...</p>";
+  try {
+    const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+    const user = authData?.user;
+    const role = user?.user_metadata?.role || user?.app_metadata?.role;
+    if (authError || !user || role !== "passenger") throw new Error("Please login with your Passenger account.");
+    let query = supabaseClient.from("rides")
+      .select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat,driver_name,vehicle_details,trip_toll_share_per_seat,trip_gst_per_seat,trip_commission_per_seat")
+      .gt("seats_available",0).gte("ride_date",new Date().toISOString()).order("ride_date",{ascending:true}).limit(50);
+    if (from) query = query.ilike("from_city","%"+from+"%");
+    if (to) query = query.ilike("to_city","%"+to+"%");
+    if (date) query = query.gte("ride_date",date+"T00:00:00").lte("ride_date",date+"T23:59:59");
+    const {data,error}=await query;
+    if(error) throw error;
+    const rides=(data||[]).filter(r=>r.owner_id!==user.id);
+    if(!rides.length){box.innerHTML="<p>No matching rides found. Try another route or date.</p>";return;}
+    box.innerHTML=rides.map(r=>`
+      <article class="account-ride-result">
+        <h3>${accountEscapeHTML(r.from_city)} → ${accountEscapeHTML(r.to_city)}</h3>
+        <p><b>Date:</b> ${accountFormatDate(r.ride_date)}</p>
+        <p><b>Driver:</b> ${accountEscapeHTML(r.driver_name||"Not available")}</p>
+        <p><b>Vehicle:</b> ${accountEscapeHTML(r.vehicle_details||"Not specified")}</p>
+        <p><b>Seats:</b> ${Number(r.seats_available)}</p>
+        <p><b>Fare per seat:</b> ₹${Number(r.price_per_seat).toFixed(2)}</p>
+        <button type="button" class="action green" onclick="showAccountBookingForm(${Number(r.id)})">Book Now</button>
+      </article>`).join("");
+  } catch(e){box.innerHTML="<p>Unable to search: "+accountEscapeHTML(e.message)+"</p>";}
+}
+async function showAccountBookingForm(rideId) {
+  const box=document.getElementById("accountRideResults");
+  try {
+    const {data:auth,error:authError}=await supabaseClient.auth.getUser();
+    const user=auth?.user;
+    const role=user?.user_metadata?.role||user?.app_metadata?.role;
+    if(authError||!user||role!=="passenger") throw new Error("Please login with your Passenger account.");
+    const {data:ride,error}=await supabaseClient.from("rides")
+      .select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat,trip_toll_share_per_seat,trip_gst_per_seat,trip_commission_per_seat")
+      .eq("id",rideId).single();
+    if(error) throw error;
+    if(ride.owner_id===user.id) throw new Error("You cannot book your own ride.");
+    if(Number(ride.seats_available)<1) throw new Error("No seats available.");
+    accountSelectedRide=ride;
+    box.innerHTML=`
+      <article class="account-ride-result">
+        <h3>${accountEscapeHTML(ride.from_city)} → ${accountEscapeHTML(ride.to_city)}</h3>
+        <p>Available seats: ${Number(ride.seats_available)}</p>
+        <p>Fare per seat: ₹${Number(ride.price_per_seat).toFixed(2)}</p>
+        <div class="account-booking-form">
+          <label>Number of seats<input id="accountBookSeats" type="number" min="1" max="${Number(ride.seats_available)}" value="1"></label>
+          <label>Your name<input id="accountBookName" placeholder="Enter your name"></label>
+          <label>Mobile number<input id="accountBookPhone" type="tel" maxlength="10" placeholder="10-digit mobile number"></label>
+          <div id="accountFarePreview" class="account-fare-preview">Total: ₹${Number(ride.price_per_seat).toFixed(2)}</div>
+          <button type="button" class="action green" id="accountBookingSubmit" onclick="submitAccountRideBooking()">Send booking request</button>
+          <button type="button" class="action" onclick="searchAccountRides()">Back to rides</button>
+        </div>
+      </article>`;
+    document.getElementById("accountBookSeats").addEventListener("input",()=>{
+      const n=Number(document.getElementById("accountBookSeats").value);
+      document.getElementById("accountFarePreview").textContent="Total: ₹"+(Number(ride.price_per_seat)*n).toFixed(2);
+    });
+  } catch(e){box.innerHTML="<p>"+accountEscapeHTML(e.message)+"</p>";}
+}
+async function submitAccountRideBooking() {
+  const button=document.getElementById("accountBookingSubmit");
+  if(!accountSelectedRide||button.disabled)return;
+  button.disabled=true;button.textContent="Sending...";
+  try {
+    const {data:auth,error:authError}=await supabaseClient.auth.getUser();
+    const user=auth?.user;
+    const role=user?.user_metadata?.role||user?.app_metadata?.role;
+    if(authError||!user||role!=="passenger") throw new Error("Please login with your Passenger account.");
+    const name=document.getElementById("accountBookName").value.trim();
+    const phone=document.getElementById("accountBookPhone").value.trim();
+    const seats=Number(document.getElementById("accountBookSeats").value);
+    const ride=accountSelectedRide;
+    if(!name||!/^\\d{10}$/.test(phone)) throw new Error("Enter your name and valid 10-digit mobile number.");
+    if(!Number.isInteger(seats)||seats<1||seats>Number(ride.seats_available)) throw new Error("Select a valid number of seats.");
+    const {data:existing,error:checkError}=await supabaseClient.from("booking_requests")
+      .select("id,status").eq("ride_id",ride.id).eq("passenger_id",user.id).in("status",["pending","accepted"]);
+    if(checkError) throw checkError;
+    if(existing?.length) throw new Error("You have already booked this ride.");
+    const fare=Number(ride.price_per_seat);
+    const {error}=await supabaseClient.from("booking_requests").insert([{
+      ride_id:ride.id,passenger_id:user.id,passenger_name:name,passenger_phone:phone,
+      seats_requested:seats,fare_per_seat:fare,
+      toll_share_per_seat:Number(ride.trip_toll_share_per_seat||0),
+      gst_amount:Number((Number(ride.trip_gst_per_seat||0)*seats).toFixed(2)),
+      platform_commission:Number((Number(ride.trip_commission_per_seat||0)*seats).toFixed(2)),
+      total_fare:Number((fare*seats).toFixed(2)),status:"pending"
+    }]);
+    if(error) throw error;
+    accountSelectedRide=null;
+    document.getElementById("accountRideResults").innerHTML="<p style='color:#087b52;font-weight:700'>Booking request sent successfully! Check My Bookings for updates.</p>";
+    await openMyBookingsModal();
+  } catch(e){alert(e.message||"Booking failed.");}
+  finally {button.disabled=false;button.textContent="Send booking request";}
 }
 
 async function confirmAccountLogout() {
