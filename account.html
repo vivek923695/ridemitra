@@ -893,6 +893,12 @@ async function showAccountBookingForm(rideId) {
     if(ride.owner_id===user.id) throw new Error("You cannot book your own ride.");
     if(Number(ride.seats_available)<1) throw new Error("No seats available.");
     accountSelectedRide=ride;
+    const profile = user.user_metadata || {};
+    const savedName = String(profile.full_name || profile.name || "").trim();
+    const rawPhone = String(profile.mobile || profile.phone || user.phone || "").trim();
+    let savedPhone = rawPhone.replace(/\\D/g, "");
+    if (savedPhone.length === 12 && savedPhone.startsWith("91")) savedPhone = savedPhone.slice(2);
+    if (savedPhone.length === 11 && savedPhone.startsWith("0")) savedPhone = savedPhone.slice(1);
     box.innerHTML=`
       <article class="account-ride-result">
         <h3>${accountEscapeHTML(ride.from_city)} → ${accountEscapeHTML(ride.to_city)}</h3>
@@ -900,8 +906,8 @@ async function showAccountBookingForm(rideId) {
         <p>Fare per seat: ₹${Number(ride.price_per_seat).toFixed(2)}</p>
         <div class="account-booking-form">
           <label>Number of seats<input id="accountBookSeats" type="number" min="1" max="${Number(ride.seats_available)}" value="1"></label>
-          <label>Your name<input id="accountBookName" placeholder="Enter your name"></label>
-          <label>Mobile number<input id="accountBookPhone" type="tel" maxlength="10" placeholder="10-digit mobile number"></label>
+          <label>Your name<input id="accountBookName" value="${accountEscapeHTML(savedName)}" placeholder="Enter your name" autocomplete="name"></label>
+          <label>Mobile number<input id="accountBookPhone" type="tel" inputmode="numeric" maxlength="10" value="${accountEscapeHTML(savedPhone.length === 10 ? savedPhone : "")}" placeholder="10-digit mobile number" autocomplete="tel-national"></label>
           <div id="accountFarePreview" class="account-fare-preview">Total: ₹${Number(ride.price_per_seat).toFixed(2)}</div>
           <button type="button" class="action green" id="accountBookingSubmit" onclick="submitAccountRideBooking()">Send booking request</button>
           <button type="button" class="action" onclick="searchAccountRides()">Back to rides</button>
@@ -922,11 +928,15 @@ async function submitAccountRideBooking() {
     const user=auth?.user;
     const role=user?.user_metadata?.role||user?.app_metadata?.role;
     if(authError||!user||role!=="passenger") throw new Error("Please login with your Passenger account.");
-    const name=document.getElementById("accountBookName").value.trim();
-    const phone=document.getElementById("accountBookPhone").value.trim();
+    const profile = user.user_metadata || {};
+    const name = (document.getElementById("accountBookName")?.value || profile.full_name || profile.name || "").trim();
+    const rawPhone = (document.getElementById("accountBookPhone")?.value || profile.mobile || profile.phone || user.phone || "").trim();
+    let phone = rawPhone.replace(/\\D/g, "");
+    if (phone.length === 12 && phone.startsWith("91")) phone = phone.slice(2);
+    if (phone.length === 11 && phone.startsWith("0")) phone = phone.slice(1);
     const seats=Number(document.getElementById("accountBookSeats").value);
     const ride=accountSelectedRide;
-    if(!name||!/^\\d{10}$/.test(phone)) throw new Error("Enter your name and valid 10-digit mobile number.");
+    if(!name || !/^\\d{10}$/.test(phone)) throw new Error("Please add your name and a valid 10-digit mobile number in your Passenger profile or booking form.");
     if(!Number.isInteger(seats)||seats<1||seats>Number(ride.seats_available)) throw new Error("Select a valid number of seats.");
     const {data:existing,error:checkError}=await supabaseClient.from("booking_requests")
       .select("id,status").eq("ride_id",ride.id).eq("passenger_id",user.id).in("status",["pending","accepted"]);
