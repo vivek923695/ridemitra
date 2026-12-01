@@ -1192,6 +1192,69 @@ header .logo {
  .rm-admin-home svg{width:19px!important;height:19px!important;flex-basis:19px!important}
 }
 
+ 
+/* R I D E M I T R A — ADMIN COMMAND CENTER UPGRADE */
+:root{
+ --rm-admin-ink:#102d43;--rm-admin-muted:#647b8b;--rm-admin-line:#e4edf0;
+ --rm-admin-green:#10ad78;--rm-admin-mint:#e9faf3;--rm-admin-shadow:0 12px 34px rgba(17,48,69,.07);
+}
+body{background:linear-gradient(180deg,#f1f7f8 0%,#f6f9fb 42%,#f3f7fa 100%)!important;color:var(--rm-admin-ink)!important}
+#adminSection{background:transparent!important;padding:clamp(18px,3vw,34px) 0!important}
+#adminSection>.container{max-width:1440px!important;padding-left:clamp(12px,2.4vw,30px)!important;padding-right:clamp(12px,2.4vw,30px)!important}
+#adminSection .heading{margin:8px 0 22px!important;text-align:left!important}
+#adminSection .heading h2{font-size:clamp(25px,3vw,34px)!important;letter-spacing:-.7px!important;color:#102d43!important}
+#adminSection .heading p{color:#647b8b!important;font-size:14px!important}
+.admin-shell{gap:20px!important;align-items:start!important}
+.admin-sidebar{position:sticky!important;top:104px!important;border:1px solid #e1ebee!important;border-radius:18px!important;background:#fff!important;box-shadow:var(--rm-admin-shadow)!important;padding:15px!important}
+.admin-sidebar h3{font-size:11px!important;letter-spacing:1.2px!important;color:#8295a1!important;padding:7px 10px 12px!important}
+.admin-tab{border-radius:11px!important;margin:3px 0!important;padding:12px 13px!important;font-size:13px!important;font-weight:800!important;transition:background .18s ease,transform .18s ease!important}
+.admin-tab:hover{transform:translateX(2px)!important;background:#effaf5!important}
+.admin-tab.active{background:#e6f8f0!important;color:#087c58!important;box-shadow:inset 3px 0 #10ad78!important}
+.admin-content{min-width:0!important}
+.admin-content>.admin-view>.panel,.admin-content>.admin-view>.container>.panel,
+#adminView-overview>.panel{border:1px solid var(--rm-admin-line)!important;border-radius:18px!important;background:#fff!important;box-shadow:var(--rm-admin-shadow)!important;padding:clamp(15px,2vw,24px)!important}
+.admin-content .panel h2{color:#15374d!important;letter-spacing:-.25px}
+#adminView-overview>.panel{margin-top:16px!important}
+#adminView-overview .panel-title{margin:0 0 16px!important}
+#adminView-overview #adminStats,#adminView-overview #adminAdvancedKPIs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+#adminView-overview #adminStats>*,
+#adminView-overview #adminAdvancedKPIs>*{min-height:116px!important;border:1px solid #e3eee9!important;border-radius:15px!important;background:linear-gradient(145deg,#fff 0%,#f5fbf8 100%)!important;box-shadow:0 5px 16px rgba(16,64,52,.045)!important}
+#adminView-overview #adminStats>*:hover,
+#adminView-overview #adminAdvancedKPIs>*:hover{border-color:#b8e7d3!important;transform:translateY(-2px)!important;transition:transform .18s ease,border-color .18s ease!important}
+.admin-command-center{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:20px;align-items:center;overflow:hidden;margin:0 0 18px;padding:clamp(20px,3vw,30px);border-radius:20px;background:radial-gradient(circle at 88% 10%,rgba(16,173,120,.28),transparent 35%),linear-gradient(120deg,#08253e 0%,#103e55 62%,#0a7259 100%);color:#fff;box-shadow:0 16px 36px rgba(6,36,57,.16)}
+.admin-command-center:after{content:"";position:absolute;width:220px;height:220px;right:22%;bottom:-160px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);pointer-events:none}
+.admin-command-copy,.admin-command-actions{position:relative;z-index:1;min-width:0}
+.admin-command-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#9cebd0;font-size:10px;font-weight:900;letter-spacing:1.3px}
+.admin-command-eyebrow i{width:7px;height:7px;border-radius:50%;background:#35e5a4;box-shadow:0 0 0 5px rgba(53,229,164,.14)}
+.admin-command-copy h2{margin:12px 0 7px;color:#fff!important;font-size:clamp(23px,3vw,32px)!important;letter-spacing:-.8px!important}
+.admin-command-copy p{max-width:560px;margin:0;color:#d0e2e9;font-size:13px;line-height:1.6}
+.admin-command-meta{display:flex;flex-wrap:wrap;gap:9px 16px;margin-top:17px;color:#c3e5dc;font-size:11px;font-weight:700}
+.admin-command-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.admin-command-actions button{min-height:44px;padding:10px 12px;border:1px solid rgba(255,255,255,.24);border-radius:11px;background:rgba(255,255,255,.10);color:#fff;font-size:12px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px);transition:background .18s ease,transform .18s ease}
+.admin-command-actions button:hover{background:rgba(255,255,255,.19);transform:translateY(-1px)}
+.admin-command-actions .admin-command-primary{grid-column:1/-1;background:#22d49b;color:#063b35;border-color:#22d49b}
+.admin-command-actions .admin-command-primary:hover{background:#5ce6b6}
+#adminView-overview .panel>h2{font-size:18px!important;margin:0 0 14px!important}
+#adminView-overview .panel-title h2{font-size:19px!important}
+#adminView-overview .panel-title .btn{border-radius:10px!important}
+#adminView-overview [id$="Chart"]{min-width:0;overflow-x:auto}
+@media(max-width:1000px){
+ #adminView-overview #adminStats,#adminView-overview #adminAdvancedKPIs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .admin-sidebar{top:90px!important}
+}
+@media(max-width:760px){
+ .admin-command-center{grid-template-columns:1fr;gap:18px}
+ .admin-command-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminView-overview #adminStats,#adminView-overview #adminAdvancedKPIs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .admin-content>.admin-view>.panel,#adminView-overview>.panel{border-radius:15px!important}
+}
+@media(max-width:390px){
+ .admin-command-center{padding:18px 15px;border-radius:16px}
+ .admin-command-actions{gap:7px}
+ .admin-command-actions button{font-size:11px;padding:9px 7px}
+ #adminView-overview #adminStats>*,#adminView-overview #adminAdvancedKPIs>*{min-height:102px!important;padding:10px 4px!important}
+}
+
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><a class="rm-auth-home rm-admin-home" href="index.html" aria-label="Go to RideMitra Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -1284,6 +1347,21 @@ onclick="showAdminTab('users',this)">
 
 <div id="adminView-overview"
 class="admin-view active">
+
+<div id="adminCommandCenter" class="admin-command-center">
+  <div class="admin-command-copy">
+    <span class="admin-command-eyebrow"><i></i> SECURE PLATFORM CONTROL</span>
+    <h2>Welcome to RideMitra Admin</h2>
+    <p>Monitor platform activity, manage trips and keep your community moving.</p>
+    <div class="admin-command-meta"><span>🛡️ Admin session protected</span><span id="adminCommandDate">Platform overview</span></div>
+  </div>
+  <div class="admin-command-actions">
+    <button type="button" class="admin-command-primary" onclick="loadAdminStats()">↻ Refresh overview</button>
+    <button type="button" onclick="openAdminMenuTab('rides')">＋ Manage rides</button>
+    <button type="button" onclick="openAdminMenuTab('bookings')">▤ View bookings</button>
+    <button type="button" onclick="openAdminMenuTab('verification')">✓ Verify drivers</button>
+  </div>
+</div>
 
 <div class="panel">
 
