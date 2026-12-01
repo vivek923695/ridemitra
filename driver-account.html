@@ -782,6 +782,10 @@ async function loadDriverRides(userId) {
         <p>₹ Fare per seat: <b>${safe(ride.price_per_seat)}</b></p>
         <p>🚗 Vehicle: ${safe(ride.vehicle_details || "Not provided")}</p>
         ${ride.vehicle_image_url ? `<img src="${safe(ride.vehicle_image_url)}" alt="Vehicle" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px">` : ""}
+        ${rideBookings.length === 0 ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="action green" type="button" onclick="editDriverRide(${Number(ride.id)})">✏️ Edit Ride</button>
+          <button class="action" type="button" style="background:#a83232" onclick="deleteDriverRide(${Number(ride.id)})">🗑️ Delete Ride</button>
+        </div><small style="display:block;color:#607080;margin-top:8px">Edit or delete is available while there are no passenger booking requests.</small>` : `<p style="margin-top:14px;color:#8a5b12;font-weight:650">Ride locked for editing/deletion because passenger requests exist.</p>`}
         <h4 style="margin:18px 0 6px">Passenger Requests (${rideBookings.length})</h4>
         ${bookingHtml}
       </article>`;
@@ -790,6 +794,59 @@ async function loadDriverRides(userId) {
     console.error("Load driver rides:", err);
     box.innerHTML = '<div class="tile">Unable to load your rides: ' + String(err.message || err) + '</div>';
   }
+}
+
+async function editDriverRide(rideId) {
+  try {
+    const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+    if(userError||!userData.user) throw new Error("Please login again.");
+    const {data:ride,error:rideError}=await supabaseClient.from("rides").select("*").eq("id",rideId).eq("owner_id",userData.user.id).single();
+    if(rideError) throw rideError;
+    const {data:requests,error:requestError}=await supabaseClient.from("booking_requests").select("id").eq("ride_id",rideId).limit(1);
+    if(requestError) throw requestError;
+    if(requests?.length) throw new Error("This ride has passenger requests. Editing is locked to protect existing bookings.");
+    const from=prompt("From city:",ride.from_city); if(from===null)return;
+    const to=prompt("To city:",ride.to_city); if(to===null)return;
+    const currentDate=new Date(ride.ride_date);
+    const pad=n=>String(n).padStart(2,"0");
+    const localValue=`${currentDate.getFullYear()}-${pad(currentDate.getMonth()+1)}-${pad(currentDate.getDate())}T${pad(currentDate.getHours())}:${pad(currentDate.getMinutes())}`;
+    const dateTime=prompt("Departure date and time (YYYY-MM-DDTHH:MM):",localValue); if(dateTime===null)return;
+    if(!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$/.test(dateTime)||Number.isNaN(new Date(dateTime).getTime())) throw new Error("Enter date/time in YYYY-MM-DDTHH:MM format.");
+    if(new Date(dateTime)<=new Date()) throw new Error("Departure must be in the future.");
+    const seatsText=prompt("Available seats:",String(ride.seats_available)); if(seatsText===null)return;
+    const seats=Number(seatsText);
+    const priceText=prompt("Fare per seat (₹):",String(ride.price_per_seat)); if(priceText===null)return;
+    const price=Number(priceText);
+    if(!from.trim()||!to.trim()||!Number.isInteger(seats)||seats<1||!Number.isFinite(price)||price<0) throw new Error("Please enter valid route, seats and fare.");
+    const {error:updateError}=await supabaseClient.from("rides").update({
+      from_city:from.trim(),to_city:to.trim(),ride_date:dateTime.replace("T"," ")+":00",
+      seats_available:seats,price_per_seat:Math.round(price)
+    }).eq("id",rideId).eq("owner_id",userData.user.id);
+    if(updateError) throw updateError;
+    alert("Ride updated successfully.");
+    await loadDriverRides(userData.user.id);
+    await loadDriverAccount();
+    const modal=document.getElementById("driverPanelModal");
+    if(modal?.classList.contains("open")) await openDriverPanel("rides");
+  } catch(err) { alert("Edit ride failed: "+(err.message||err)); }
+}
+
+async function deleteDriverRide(rideId) {
+  if(!confirm("Delete this ride permanently? This is allowed only when no passenger requests exist.")) return;
+  try {
+    const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+    if(userError||!userData.user) throw new Error("Please login again.");
+    const {data:requests,error:requestError}=await supabaseClient.from("booking_requests").select("id").eq("ride_id",rideId).limit(1);
+    if(requestError) throw requestError;
+    if(requests?.length) throw new Error("This ride has passenger requests and cannot be deleted.");
+    const {error:deleteError}=await supabaseClient.from("rides").delete().eq("id",rideId).eq("owner_id",userData.user.id);
+    if(deleteError) throw deleteError;
+    alert("Ride deleted successfully.");
+    await loadDriverRides(userData.user.id);
+    await loadDriverAccount();
+    const modal=document.getElementById("driverPanelModal");
+    if(modal?.classList.contains("open")) await openDriverPanel("rides");
+  } catch(err) { alert("Delete ride failed: "+(err.message||err)); }
 }
 
 async function acceptDriverBooking(bookingId) {
