@@ -4261,20 +4261,15 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
       Secure RideMitra Administration
     </p>
 
-    <input type="email" id="adminEmail"
-      placeholder="Admin Email">
+    <p style="text-align:center;color:#607080">
+      Admin credentials must be entered on the dedicated secure login page.
+    </p>
 
-    <input type="password" id="adminPassword"
-      placeholder="Admin Password">
-
-    <button class="role-login-btn"
-      style="background:linear-gradient(100deg,#6520a8,#321064)"
-      onclick="adminEmailLogin()">
-      Login as Admin
-    </button>
-
-    <p id="adminLoginMessage"
-      style="text-align:center;color:#087b42"></p>
+    <a class="role-login-btn"
+      href="admin.html"
+      style="display:block;text-align:center;text-decoration:none;background:linear-gradient(100deg,#6520a8,#321064)">
+      Open Manual Admin Login
+    </a>
 
     <button class="role-back-btn"
       onclick="backToRoleLogin()">
@@ -6806,54 +6801,8 @@ async function driverEmailSignup() {
 }
 
 
-// ADMIN LOGIN
+// Admin credentials are handled only by the dedicated admin.html manual login page.
 
-async function adminEmailLogin() {
-
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-  const message = document.getElementById("adminLoginMessage");
-
-  if (!email || !password) {
-    message.textContent = "Enter admin email and password.";
-    return;
-  }
-
-  try {
-
-    const { data, error } =
-      await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    if (error) throw error;
-
-    currentUser = data.user;
-    currentRole = data.user.user_metadata?.role || null;
-
-    await checkAdminAccess();
-
-    if (!isRideMitraAdmin) {
-      await supabaseClient.auth.signOut();
-      currentUser = null;
-      currentRole = null;
-      throw new Error("Admin access denied.");
-    }
-
-    updateLoginUI();
-
-    sessionStorage.setItem("ridemitra_admin_login_confirmed","1");
-    message.textContent = "Admin login successful. Redirecting...";
-
-window.location.href =
-"https://ridemitra.pages.dev/admin-dashboard.html";
-
-  } catch (error) {
-    message.textContent = error.message;
-  }
-}
-    
 function togglePassengerWelcomeMenu(){
   const menu=document.getElementById('passengerWelcomeNavMenu');
   const button=document.querySelector('.rm-passenger-home-header .menu-toggle');
