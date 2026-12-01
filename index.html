@@ -5004,28 +5004,45 @@ alert("Edit Ride button working! ID: " + rideId);
 }
  // DELETE RIDE FUNCTION
 async function deleteRide(rideId) {
-
-    if (!currentUser || currentRole !== "driver") {
-        showToast("Please login as Driver.");
-        return;
-    }
-
-    if (!confirm("Are you sure you want to delete this ride?")) {
-        return;
-    }
-
     try {
+        // Verify the live Supabase session; do not trust cached page state.
+        const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+        if (authError || !user) {
+            currentUser = null;
+            currentRole = null;
+            updateLoginUI();
+            showToast("Login required. Guest users cannot delete rides.");
+            return;
+        }
 
-        // Check whether this ride has booking history
-        const { data: bookings, error: checkError } =
-            await supabaseClient
-                .from("booking_requests")
-                .select("id")
-                .eq("ride_id", rideId)
-                .limit(1);
+        const liveRole = user.user_metadata?.role || null;
+        if (liveRole !== "driver") {
+            showToast("Only a logged-in driver can delete a ride.");
+            return;
+        }
+
+        const { data: ownedRide, error: ownerCheckError } = await supabaseClient
+            .from("rides")
+            .select("id")
+            .eq("id", rideId)
+            .eq("owner_id", user.id)
+            .maybeSingle();
+
+        if (ownerCheckError) throw ownerCheckError;
+        if (!ownedRide) {
+            showToast("You can delete only your own ride.");
+            return;
+        }
+
+        if (!confirm("Are you sure you want to delete this ride?")) return;
+
+        const { data: bookings, error: checkError } = await supabaseClient
+            .from("booking_requests")
+            .select("id")
+            .eq("ride_id", rideId)
+            .limit(1);
 
         if (checkError) throw checkError;
-
         if (bookings && bookings.length > 0) {
             showToast("Cannot delete ride with booking history.");
             return;
@@ -5035,28 +5052,24 @@ async function deleteRide(rideId) {
             .from("rides")
             .delete()
             .eq("id", rideId)
-            .eq("owner_id", currentUser.id)
+            .eq("owner_id", user.id)
             .select("id")
             .maybeSingle();
 
         if (error) throw error;
-
         if (!data) {
-            showToast("Delete blocked. Check permissions.");
+            showToast("Delete blocked by security policy.");
             return;
         }
 
         showToast("Ride deleted successfully!");
-
         await renderRides({ myOnly: true });
-
     } catch (error) {
-
         console.error("Delete ride error:", error);
-        showToast("Delete failed: " + error.message);
-
+        showToast("Delete failed: " + (error.message || "Unknown error"));
     }
 }
+
 // SEARCH RIDES FUNCTION
 function searchRides(event) {
     if (event) event.preventDefault();
