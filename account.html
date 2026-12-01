@@ -915,6 +915,24 @@ loadAccount().then(() => {
   }
 });
 
+
+/* SECURITY: browser/system Back from an account page signs the user out. */
+(function installAccountBackLogout(){
+  let leavingAccount = false;
+  // Add a same-page history entry so the first Back action is caught here.
+  history.pushState({ rideMitraAccountGuard: true }, "", location.href);
+  window.addEventListener("popstate", async function(){
+    if (leavingAccount) return;
+    leavingAccount = true;
+    try {
+      await supabaseClient.auth.signOut();
+    } catch (error) {
+      console.error("Account logout on Back failed:", error);
+    } finally {
+      location.replace("index.html");
+    }
+  });
+})();
 </script>
 </body>
 </html>
