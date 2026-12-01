@@ -3710,25 +3710,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
   </div>
 </section>
 
-<!-- AVAILABLE RIDES SEARCH -->
-<section id="availableRides" style="padding:42px 0;background:#f4faf7;scroll-margin-top:20px">
-  <div class="container">
-    <div class="heading">
-      <span class="badge">🔎 FIND YOUR JOURNEY</span>
-      <h2>Available Rides</h2>
-      <p>Search rides shared by drivers. Sign in as a passenger when you are ready to book.</p>
-    </div>
-    <form id="searchForm" onsubmit="searchRides(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0">
-      <input id="searchFrom" type="text" placeholder="From city" aria-label="From city" style="min-width:0;padding:14px;border:1px solid #d5e5dd;border-radius:12px;font:inherit">
-      <input id="searchTo" type="text" placeholder="To city" aria-label="To city" style="min-width:0;padding:14px;border:1px solid #d5e5dd;border-radius:12px;font:inherit">
-      <input id="searchDate" type="date" aria-label="Journey date" style="min-width:0;padding:14px;border:1px solid #d5e5dd;border-radius:12px;font:inherit">
-      <button class="btn primary" type="submit">Search Rides</button>
-    </form>
-    <div id="rides" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
-      <div class="empty">Loading available rides...</div>
-    </div>
-  </div>
-</section>
+
 <section style="background:#eef7f4">
 <div class="container">
 <div class="heading">
