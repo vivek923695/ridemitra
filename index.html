@@ -5285,12 +5285,17 @@ async function loadDriverVerificationStatus() {
 
 function startRideBooking(rideId) {
     if (!currentUser) {
-        showToast("Please login as a Passenger to book this ride.");
-        openLogin();
+        alert("Please login first to book this ride.");
+        showLoginPage("passengerWelcome");
         return;
     }
     if (currentRole !== "passenger") {
-        showToast("Please login with a Passenger account to book.");
+        alert("Please login with a Passenger account to book this ride.");
+        if (currentRole === "driver") {
+            showLoginPage("roleLoginChooser");
+        } else {
+            showLoginPage("passengerWelcome");
+        }
         return;
     }
     openBooking(rideId);
