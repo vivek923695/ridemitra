@@ -4159,23 +4159,36 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 
 <section class="role-login-page" id="driverLoginPage">
 
-  <header class="rm-site-header"><div class="rm-site-nav"><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
-    <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
-      <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
-      <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
-      <path d="M32 2 C15 2 4 15 4 30 C4 47 22 62 32 72 C42 62 60 47 60 30 C60 15 49 2 32 2Z" fill="#18a77f"/>
-      <circle cx="32" cy="29" r="18" fill="white"/>
-      <path d="M19 29 L23 21 Q24 19 27 19 H38 Q41 19 43 22 L47 29 Z" fill="#082b48"/>
-      <path d="M25 22 H31 V28 H22 Z" fill="#8bd7e9"/>
-      <path d="M34 22 H39 Q41 22 42 25 L44 28 H34 Z" fill="#8bd7e9"/>
-      <path d="M14 29 Q14 27 17 27 H47 Q50 27 50 30 L51 36 Q51 39 48 39 H16 Q13 39 13 36 Z" fill="#082b48"/>
-      <rect x="14" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
-      <rect x="46" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
-      <path d="M18 37 H46" stroke="#8bd7e9" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
-      <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
-    </svg>
-  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><button class="rm-site-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleSharedRideMitraMenu(this)">☰</button><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a></div></header>
+  <header class="rm-welcome-home-header rm-driver-login-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="RideMitra Home">
+        <span class="ridemitra-logo-icon">
+          <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
+            <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
+            <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
+            <path d="M32 2 C15 2 4 15 4 30 C4 47 22 62 32 72 C42 62 60 47 60 30 C60 15 49 2 32 2Z" fill="#18a77f"/>
+            <circle cx="32" cy="29" r="18" fill="white"/>
+            <path d="M19 29 L23 21 Q24 19 27 19 H38 Q41 19 43 22 L47 29 Z" fill="#082b48"/>
+            <path d="M25 22 H31 V28 H22 Z" fill="#8bd7e9"/>
+            <path d="M34 22 H39 Q41 22 42 25 L44 28 H34 Z" fill="#8bd7e9"/>
+            <path d="M14 29 Q14 27 17 27 H47 Q50 27 50 30 L51 36 Q51 39 48 39 H16 Q13 39 13 36 Z" fill="#082b48"/>
+            <rect x="14" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
+            <rect x="46" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
+            <path d="M18 37 H46" stroke="#8bd7e9" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
+            <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
+          </svg>
+        </span>
+        <span>
+          <span class="logo-name">Ride<b>Mitra</b></span>
+          <span class="logo-tag">Travel Together, Save Together.</span>
+        </span>
+      </a>
+      <button class="get-started-btn rm-home-header-button" type="button" aria-label="Go to Home" title="Home" onclick="location.href='index.html'">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span>
+      </button>
+    </div>
+  </header>
   <div class="role-login-box">
 
     <div class="role-brand">
@@ -7331,6 +7344,62 @@ body > header .container.nav > .get-started-btn:active{
  }
 }
 
+
+
+/* DRIVER LOGIN HEADER — exact welcome-page header layout */
+#driverLoginPage .rm-driver-login-header{
+  position:relative!important;top:auto!important;z-index:30!important;width:100%!important;
+  box-sizing:border-box!important;background:linear-gradient(105deg,#dff4ff 0%,#effff7 52%,#d2f6e3 100%)!important;
+  border:1px solid rgba(255,255,255,.95)!important;border-radius:0 0 22px 22px!important;
+  box-shadow:0 8px 22px rgba(8,43,72,.12)!important;
+}
+#driverLoginPage .rm-driver-login-header .container.nav{
+  position:relative!important;width:100%!important;max-width:none!important;min-height:104px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:8px 150px!important;gap:0!important;box-sizing:border-box!important;
+}
+#driverLoginPage .rm-driver-login-header .logo{
+  position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  width:max-content!important;max-width:calc(100% - 170px)!important;min-width:0!important;
+  margin:0!important;text-decoration:none!important;
+}
+#driverLoginPage .rm-driver-login-header .ridemitra-logo-icon,
+#driverLoginPage .rm-driver-login-header .ridemitra-logo-icon svg{
+  display:block!important;width:58px!important;height:68px!important;flex:0 0 58px!important;
+}
+#driverLoginPage .rm-driver-login-header .logo-name{display:block!important;color:#082b55!important;font-size:clamp(22px,4vw,32px)!important;font-weight:900!important;line-height:1!important;white-space:nowrap!important}
+#driverLoginPage .rm-driver-login-header .logo-name b{color:#18a77f!important}
+#driverLoginPage .rm-driver-login-header .logo-tag{display:block!important;margin-top:5px!important;color:#35576b!important;font-size:clamp(8px,1.6vw,12px)!important;font-weight:700!important;white-space:nowrap!important}
+#driverLoginPage .rm-driver-login-header .rm-home-header-button{
+  position:absolute!important;left:18px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  width:112px!important;min-width:112px!important;max-width:112px!important;height:54px!important;min-height:54px!important;
+  flex:0 0 112px!important;padding:0 16px!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#08a84d 0%,#16b96c 100%)!important;color:#fff!important;
+  border:2px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 5px 0 #087b42,0 9px 18px rgba(8,85,55,.22),inset 0 1px 2px rgba(255,255,255,.35)!important;
+  font-size:16px!important;font-weight:800!important;line-height:1!important;white-space:nowrap!important;cursor:pointer!important;
+}
+#driverLoginPage .rm-driver-login-header .rm-home-header-button svg{display:block!important;width:25px!important;height:25px!important;flex:0 0 25px!important}
+@media(max-width:700px){
+ #driverLoginPage .rm-driver-login-header .container.nav{min-height:104px!important;padding:8px 128px!important}
+ #driverLoginPage .rm-driver-login-header .rm-home-header-button{left:18px!important;width:104px!important;min-width:104px!important;max-width:104px!important;height:50px!important;min-height:50px!important;flex-basis:104px!important;padding:0 12px!important;gap:7px!important;font-size:15px!important}
+ #driverLoginPage .rm-driver-login-header .rm-home-header-button svg{width:23px!important;height:23px!important;flex-basis:23px!important}
+ #driverLoginPage .rm-driver-login-header .logo{max-width:calc(100% - 145px)!important;gap:6px!important}
+ #driverLoginPage .rm-driver-login-header .ridemitra-logo-icon,
+ #driverLoginPage .rm-driver-login-header .ridemitra-logo-icon svg{width:48px!important;height:62px!important;flex-basis:48px!important}
+}
+@media(max-width:390px){
+ #driverLoginPage .rm-driver-login-header .container.nav{min-height:92px!important;padding:8px 112px!important}
+ #driverLoginPage .rm-driver-login-header .rm-home-header-button{left:10px!important;width:94px!important;min-width:94px!important;max-width:94px!important;height:46px!important;min-height:46px!important;flex-basis:94px!important;padding:0 9px!important;gap:6px!important;font-size:14px!important}
+ #driverLoginPage .rm-driver-login-header .rm-home-header-button svg{width:21px!important;height:21px!important;flex-basis:21px!important}
+ #driverLoginPage .rm-driver-login-header .logo{max-width:calc(100% - 120px)!important;gap:5px!important}
+ #driverLoginPage .rm-driver-login-header .ridemitra-logo-icon,
+ #driverLoginPage .rm-driver-login-header .ridemitra-logo-icon svg{width:40px!important;height:52px!important;flex-basis:40px!important}
+ #driverLoginPage .rm-driver-login-header .logo-name{font-size:20px!important}
+ #driverLoginPage .rm-driver-login-header .logo-tag{font-size:7.5px!important}
+}
 
 </style>
 </body>
