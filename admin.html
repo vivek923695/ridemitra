@@ -7,162 +7,157 @@
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  font-family:Arial,sans-serif;
-  background:linear-gradient(150deg,#e8f1ff,#f4fff8);
-  color:#172b4d;
+:root{--navy:#12334b;--green:#087b58;--mint:#19a875;--muted:#617783}
+html{min-height:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:var(--navy);background:linear-gradient(135deg,#eaf7f2 0%,#f7faf9 52%,#e8f1f7 100%);padding-top:84px}
+.rm-site-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:999999!important;width:100%;padding:2px 0;background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%);border-bottom:1px solid rgba(255,255,255,.95);border-radius:0 0 20px 20px;box-shadow:0 8px 24px rgba(17,55,83,.10)}
+.rm-site-nav{max-width:1240px;height:84px;min-height:84px;margin:auto;padding:0 18px;display:flex;align-items:center;justify-content:flex-start}
+.rm-site-menu-toggle,.rm-site-home-btn,.rm-site-links{display:none!important}
+.rm-site-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#082b48}
+.ridemitra-logo-icon,.ridemitra-logo-icon svg{display:block;width:52px;height:60px;flex:0 0 52px}
+.rm-site-brand-copy{display:block}
+.rm-site-brand-name{display:block;font-size:30px;line-height:1.05;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+.rm-site-brand-name b{color:#19a875}
+.rm-site-brand-tag{display:block;margin-top:3px;color:#617783;font-size:11px;font-weight:700;white-space:nowrap}
+.rm-site-home-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:104px;height:50px;border:1.5px solid #fff;border-radius:999px;background:#18a77f;color:#fff;text-decoration:none;font-weight:800}
+.rm-site-home-btn svg{width:24px;height:24px}
+.auth-page-shell{max-width:510px;margin:28px auto 0;padding:0 14px 30px}
+.auth-page-kicker{display:table;margin:0 auto 18px;padding:10px 18px;border-radius:999px;background:#d7f2e7;color:#087b58;font-size:12px;font-weight:900;letter-spacing:.04em;text-align:center}
+h1{text-align:center;color:#12334b;font-size:clamp(34px,6vw,46px);line-height:1.12;margin:0 0 10px}
+h1 span{color:#19a875}
+.subtitle{text-align:center;color:#617783;font-size:16px;margin:0 0 12px}
+.driver-login-card{background:#fff;border:1px solid #e1eee8;border-radius:30px;padding:28px 24px 30px;box-shadow:0 18px 45px rgba(18,51,75,.10)}
+.auth-tabs{display:flex;gap:10px;margin-bottom:24px}
+.auth-tabs button{flex:1;min-height:54px;padding:13px;border:1px solid #c7e3d5;border-radius:15px;background:#f1faf4;color:#087b58;font-size:16px;font-weight:800;cursor:pointer}
+.auth-tabs button.active{background:#087b42;color:#fff;border-color:#087b42}
+.field{margin-top:17px}
+.field label{display:block;margin:0 0 9px;color:#285b4b;font-size:16px;font-weight:800}
+.field input{display:block;width:100%;min-width:0;min-height:58px;padding:15px 16px;border:1px solid #dce9e3;border-radius:15px;background:#fbfdfc;font-size:16px;color:#12334b;outline:none}
+.field input:focus{border-color:#19a875;box-shadow:0 0 0 3px rgba(25,168,117,.12)}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:74px}
+.password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#087b58;font-size:14px;font-weight:800;padding:10px;cursor:pointer}
+.forgot-row{text-align:right;margin-top:12px}
+.forgot-row button{border:0;background:transparent;color:#087b58;font-size:14px;font-weight:800;cursor:pointer}
+.submit-btn{width:100%;min-height:62px;margin-top:22px;padding:14px;border:0;border-radius:17px;background:linear-gradient(110deg,#19b95a,#08783e);color:#fff;font-size:19px;font-weight:900;box-shadow:0 9px 20px rgba(25,168,117,.22);cursor:pointer}
+.submit-btn:disabled{opacity:.65;cursor:wait}
+#message{min-height:20px;margin:14px 0 0;text-align:center;color:#087b58;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.signup-extra{display:none}
+.otp-box{display:none;margin-top:18px;padding:16px;border:1px solid #c7e8d7;border-radius:16px;background:#f5fcf8}
+.otp-box .submit-btn{margin-top:12px;min-height:52px;font-size:16px}
+.auth-footer{text-align:center;color:#71838b;font-size:14px;line-height:1.6;margin:18px auto 30px;padding:0 14px}
+.auth-footer .verified{display:block;color:#087b58;font-weight:800;margin-bottom:12px}
+.auth-footer a{color:#71838b;text-decoration:none}
+@media(max-width:600px){body{padding-top:80px}.rm-site-nav{height:80px;min-height:80px;padding:0 12px}.ridemitra-logo-icon,.ridemitra-logo-icon svg{width:46px;height:55px;flex-basis:46px}.rm-site-brand{gap:7px}.rm-site-brand-name{font-size:22px}.rm-site-brand-tag{font-size:9px}.rm-site-home-btn{width:78px;height:46px;font-size:13px;gap:4px}.rm-site-home-btn svg{width:21px;height:21px}.auth-page-shell{margin-top:25px}.auth-page-kicker{font-size:10px;padding:9px 12px}.driver-login-card{padding:22px 18px 26px;border-radius:25px}.subtitle{font-size:16px;margin-bottom:12px}.field label{font-size:15px}.field input{min-height:56px}.submit-btn{min-height:58px}}
+@media(max-width:380px){.rm-site-nav{padding:0 9px}.rm-site-brand{gap:5px}.ridemitra-logo-icon,.ridemitra-logo-icon svg{width:41px;height:51px;flex-basis:41px}.rm-site-brand-name{font-size:20px}.rm-site-brand-tag{font-size:8px}.rm-site-home-btn{width:70px;height:44px;font-size:12px}}
+
+/* DRIVER LOGIN: match the Welcome page header exactly — Home left, brand centered */
+.rm-site-nav{position:relative!important;max-width:none!important;width:100%!important;height:104px!important;min-height:104px!important;padding:8px 150px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+.rm-site-menu-toggle,.rm-site-links{display:none!important}
+.rm-site-home-btn{display:inline-flex!important;position:absolute!important;left:18px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;align-items:center!important;justify-content:center!important;gap:9px!important;width:112px!important;min-width:112px!important;height:54px!important;padding:0 16px!important;border:2px solid rgba(255,255,255,.98)!important;border-radius:999px!important;background:linear-gradient(135deg,#08a84d 0%,#16b96c 100%)!important;color:#fff!important;text-decoration:none!important;box-shadow:0 5px 0 #087b42,0 9px 18px rgba(8,85,55,.22),inset 0 1px 2px rgba(255,255,255,.35)!important;font-size:16px!important;font-weight:800!important;line-height:1!important;white-space:nowrap!important;z-index:2!important}
+.rm-site-home-btn svg{display:block!important;width:25px!important;height:25px!important;flex:0 0 25px!important}
+.rm-site-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:max-content!important;max-width:calc(100% - 170px)!important;min-width:0!important;margin:0!important}
+@media(max-width:600px){
+ body{padding-top:104px!important}
+ .rm-site-nav{height:104px!important;min-height:104px!important;padding:8px 128px!important}
+ .rm-site-home-btn{left:18px!important;width:104px!important;min-width:104px!important;height:50px!important;padding:0 12px!important;gap:7px!important;font-size:15px!important}
+ .rm-site-home-btn svg{width:23px!important;height:23px!important;flex-basis:23px!important}
+ .rm-site-brand{max-width:calc(100% - 145px)!important;gap:6px!important}
+ .ridemitra-logo-icon,.ridemitra-logo-icon svg{width:48px!important;height:62px!important;flex:0 0 48px!important}
+ .rm-site-brand-name{font-size:clamp(20px,5vw,24px)!important}
+ .rm-site-brand-tag{font-size:clamp(7px,1.8vw,9px)!important}
 }
-.header{
-  background:linear-gradient(110deg,#092b61,#123d9e);
-  padding:20px;
-  color:#fff;
-  text-align:center;
-  border-radius:0 0 24px 24px;
-}
-.header img{
-  width:210px;
-  max-width:75%;
-  background:#fff;
-  padding:8px;
-  border-radius:12px;
-}
-.header h1{font-size:25px;margin:15px 0 5px}
-.header p{margin:0;color:#dbe7f5}
-.container{max-width:440px;margin:35px auto;padding:0 18px}
-.card{
-  background:#fff;
-  padding:28px 23px;
-  border-radius:24px;
-  box-shadow:0 12px 35px #102b5918;
-}
-.badge{
-  width:68px;height:68px;border-radius:50%;
-  display:grid;place-items:center;
-  margin:-2px auto 15px;
-  background:#f0eaff;color:#54209a;font-size:32px;
-}
-h2{text-align:center;color:#102b59;margin:8px 0}
-.subtitle{text-align:center;color:#718096;font-size:14px;margin:0 0 25px}
-label{display:block;font-weight:700;color:#102b59;margin:16px 0 8px}
-input{
-  width:100%;padding:15px;
-  border:1px solid #cbdbea;border-radius:12px;font-size:16px;
-}
-button{
-  width:100%;padding:15px;border:0;
-  border-radius:13px;font-size:16px;
-  font-weight:700;cursor:pointer;
-}
-.login{
-  margin-top:22px;color:white;
-  background:linear-gradient(110deg,#6520a8,#321064);
-}
-.back{margin-top:12px;background:#edf2fa;color:#123c83}
-#message{
-  min-height:22px;text-align:center;
-  margin:16px 0 0;color:#b42318;
-  font-size:14px;overflow-wrap:anywhere;
-}
-.note{
-  text-align:center;color:#7b8794;
-  font-size:12px;margin-top:22px;line-height:1.5;
+@media(max-width:390px){
+ .rm-site-nav{height:92px!important;min-height:92px!important;padding:8px 112px!important}
+ body{padding-top:92px!important}
+ .rm-site-home-btn{left:10px!important;width:94px!important;min-width:94px!important;height:46px!important;padding:0 9px!important;gap:6px!important;font-size:14px!important}
+ .rm-site-home-btn svg{width:21px!important;height:21px!important;flex-basis:21px!important}
+ .rm-site-brand{max-width:calc(100% - 120px)!important;gap:5px!important}
+ .ridemitra-logo-icon,.ridemitra-logo-icon svg{width:40px!important;height:52px!important;flex-basis:40px!important}
+ .rm-site-brand-name{font-size:20px!important}
+ .rm-site-brand-tag{font-size:7.5px!important}
 }
 
-/* PREMIUM RIDEMITRA AUTH PAGE */
-body { background:linear-gradient(135deg,#eaf7f2 0%,#f7faf9 52%,#e8f1f7 100%);color:#12334b; }
-.header {
-  max-width:1120px;margin:0 auto;padding:16px 22px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  background:transparent;color:#12334b;text-align:left;border-radius:0;
-  border-bottom:1px solid rgba(18,51,75,.10);
-}
-.header img { width:64px;max-width:24%;background:#fff;border-radius:16px;padding:5px;box-shadow:0 5px 18px rgba(18,51,75,.10); }
-.header h1 { margin:0 0 4px;font-size:24px;color:#12334b; }
-.header p { margin:0;color:#71838b;font-weight:600; }
-.container { margin:38px auto 28px; }
-.card { border:1px solid #e1eee8;border-radius:26px;padding:30px 24px;box-shadow:0 18px 45px rgba(18,51,75,.10); }
-.badge { background:#d7f2e7;color:#087b58; }
-h2 { color:#12334b; }
-label { color:#12334b; }
-input { border-color:#dce9e3;background:#fbfdfc; }
-.login { background:linear-gradient(110deg,#19a875,#087b58);border-radius:14px;box-shadow:0 9px 20px rgba(25,168,117,.22); }
-.back {
-  margin:22px auto 0;display:block;width:auto;padding:13px 22px;
-  border:1px solid rgba(25,168,117,.24);border-radius:999px;
-  background:linear-gradient(135deg,#12334b,#1c5268);color:#fff;
-  box-shadow:0 8px 20px rgba(18,51,75,.18);cursor:pointer;
-  transition:transform .2s,box-shadow .2s;
-}
-.back:hover { transform:translateY(-2px);box-shadow:0 12px 24px rgba(18,51,75,.23); }
-.note { color:#71838b; }
-@media(max-width:520px) {
- .header { padding:14px 16px; }
- .header img { width:50px; }
- .header h1 { font-size:20px; }
- .header p { font-size:12px; }
- .container { margin:25px auto; }
-}
 
+/* HOME BUTTON — FLAT 2D STYLE */
+.rm-site-home-btn{background:#16a36b!important;border:1px solid #16a36b!important;box-shadow:none!important;text-shadow:none!important;}
+.rm-site-home-btn:active{box-shadow:none!important;filter:brightness(.94)!important;}
+
+/* Slightly shorter flat Home button */
+.rm-site-home-btn{height:46px!important;min-height:46px!important;padding-top:0!important;padding-bottom:0!important}
+@media(max-width:600px){.rm-site-home-btn{height:44px!important;min-height:44px!important}}
+@media(max-width:390px){.rm-site-home-btn{height:42px!important;min-height:42px!important}}
+
+/* Reduce Home button horizontal length (width), keep flat 2D styling */
+.rm-site-home-btn{width:100px!important;min-width:100px!important}
+@media(max-width:600px){.rm-site-home-btn{width:94px!important;min-width:94px!important}}
+@media(max-width:390px){.rm-site-home-btn{width:84px!important;min-width:84px!important;font-size:13px!important;gap:5px!important;padding-left:7px!important;padding-right:7px!important}}
+
+/* Restore Home button height to original; retain shortened width */
+.rm-site-home-btn{height:54px!important;min-height:54px!important}
+@media(max-width:600px){.rm-site-home-btn{height:50px!important;min-height:50px!important}}
+@media(max-width:390px){.rm-site-home-btn{height:46px!important;min-height:46px!important}}
+
+/* ADMIN LOGIN FORM — same driver login visual system */
+.admin-login-card{background:#fff;border:1px solid #e1eee8;border-radius:30px;padding:28px 24px 30px;box-shadow:0 18px 45px rgba(18,51,75,.10)}
+.admin-login-card .field{margin-top:17px}
+.admin-login-card .field label{display:block;margin:0 0 9px;color:#285b4b;font-size:16px;font-weight:800}
+.admin-login-card .field input{display:block;width:100%;min-width:0;min-height:58px;padding:15px 16px;border:1px solid #dce9e3;border-radius:15px;background:#fbfdfc;font-size:16px;color:#12334b;outline:none}
+.admin-login-card .field input:focus{border-color:#19a875;box-shadow:0 0 0 3px rgba(25,168,117,.12)}
+.admin-login-card .submit-btn{width:100%;min-height:62px;margin-top:22px;padding:14px;border:0;border-radius:17px;background:linear-gradient(110deg,#19b95a,#08783e);color:#fff;font-size:19px;font-weight:900;box-shadow:0 9px 20px rgba(25,168,117,.22);cursor:pointer}
+.admin-login-card .submit-btn:disabled{opacity:.65;cursor:wait}
+.admin-login-card .note{color:#71838b;text-align:center;font-size:13px;line-height:1.6;margin:20px auto 0}
+@media(max-width:600px){.admin-login-card{padding:22px 18px 26px;border-radius:25px}.admin-login-card .field label{font-size:15px}.admin-login-card .field input{min-height:56px}.admin-login-card .submit-btn{min-height:58px}}
 </style>
+
 </head>
 
 <body>
 
-<header class="header">
-  <img src="assets/ridemitra-logo.svg" alt="RideMitra">
-  <div><h1>Admin Portal</h1><p>Secure RideMitra Administration</p></div>
-  <button class="back" type="button" onclick="location.href='index.html'">← Back to Home</button>
-</header>
+<header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleSharedRideMitraMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
+    <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
+      <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
+      <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
+      <path d="M32 2 C15 2 4 15 4 30 C4 47 22 62 32 72 C42 62 60 47 60 30 C60 15 49 2 32 2Z" fill="#18a77f"/>
+      <circle cx="32" cy="29" r="18" fill="white"/>
+      <path d="M19 29 L23 21 Q24 19 27 19 H38 Q41 19 43 22 L47 29 Z" fill="#082b48"/>
+      <path d="M25 22 H31 V28 H22 Z" fill="#8bd7e9"/>
+      <path d="M34 22 H39 Q41 22 42 25 L44 28 H34 Z" fill="#8bd7e9"/>
+      <path d="M14 29 Q14 27 17 27 H47 Q50 27 50 30 L51 36 Q51 39 48 39 H16 Q13 39 13 36 Z" fill="#082b48"/>
+      <rect x="14" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
+      <rect x="46" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
+      <path d="M18 37 H46" stroke="#8bd7e9" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
+      <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
+    </svg>
+  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a></div></header>
 
-<main class="container">
-<section class="card">
+<main class="auth-page-shell">
+  <div class="auth-page-kicker">🛡️ SECURE ADMIN ACCESS</div>
+  <h1>Welcome to<br><span>RideMitra</span></h1>
+  <p class="subtitle">Sign in with your authorized administrator account.</p>
 
-  <div class="badge">🛡️</div>
-  <h2>Admin Login</h2>
-  <p class="subtitle">
-    Sign in with your authorized administrator account.
-  </p>
-
-  <form id="adminLoginForm">
-
-    <label for="adminEmail">Admin Email</label>
-    <input
-      id="adminEmail"
-      type="email"
-      autocomplete="username"
-      placeholder="Enter admin email"
-      required
-    >
-
-    <label for="adminPassword">Password</label>
-    <input
-      id="adminPassword"
-      type="password"
-      autocomplete="current-password"
-      placeholder="Enter password"
-      required
-    >
-
-    <button class="login" type="submit" id="loginButton">
-      Login as Admin
-    </button>
-
-  </form>
-
-  <p id="message" role="status"></p>
-
-  
-
-  <p class="note">
-    🔒 Admin access is restricted to accounts authorized
-    in RideMitra's admin_users list.
-    There is no public admin sign-up.
-  </p>
-
-</section>
+  <section class="admin-login-card">
+    <div class="field">
+      <label for="adminEmail">Admin Email</label>
+      <input id="adminEmail" type="email" autocomplete="username" placeholder="Enter admin email" required>
+    </div>
+    <div class="field">
+      <label for="adminPassword">Password</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter password" required>
+    </div>
+    <form id="adminLoginForm">
+      <button class="submit-btn" type="submit" id="loginButton">Login as Admin</button>
+    </form>
+    <p id="message" role="status" aria-live="polite"></p>
+    <p class="note">🔒 Admin access is restricted to accounts authorized in RideMitra's admin_users list. There is no public admin sign-up.</p>
+  </section>
 </main>
+<footer class="auth-footer">
+  <span class="verified">🛡 Secure Administrator Access</span>
+  <a href="index.html#terms">Terms &amp; Conditions</a> &nbsp;•&nbsp;
+  <a href="index.html#privacy">Privacy Policy</a>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
