@@ -5980,7 +5980,9 @@ const bookingFareTotal=Number(booking.total_fare??(bookingFarePerSeat*Number(boo
 const actions = `
     ${status === "accepted" ? (paymentCaptured
         ? '<p class="rm-payment-status rm-payment-paid">✓ Payment completed</p>'
-        : `<button class="btn primary full rm-pay-now" type="button" onclick="startRideMitraPayment(${Number(booking.id)}, this)">💳 Pay Now — ₹${bookingFareTotal.toFixed(2)}</button>`) : ""}
+        : (paymentStatus === "authorized"
+            ? '<p class="rm-payment-status">Payment authorized — awaiting capture confirmation</p>'
+            : `<button class="btn primary full rm-pay-now" type="button" onclick="startRideMitraPayment(${Number(booking.id)}, this)">💳 Pay Now — ₹${bookingFareTotal.toFixed(2)}</button>`)) : ""}
     ${payment && status === "accepted" ? `<p class="rm-payment-status">Payment: ${escapeHTML(paymentLabel)}${payment.razorpay_payment_id ? " · ID: " + escapeHTML(payment.razorpay_payment_id) : ""}</p>` : ""}
 
     ${status === "pending" ? `
@@ -6145,6 +6147,11 @@ async function startRideMitraPayment(bookingId, button) {
                 } catch (error) {
                     console.error("Payment verification failed:", error);
                     showToast("Payment verification pending: " + (error.message || "Please refresh payment status."));
+                    if (button) {
+                        button.disabled = false;
+                        button.textContent = "💳 Check / Retry Payment";
+                    }
+                    await loadPassengerBookings();
                 }
             },
             modal: {
