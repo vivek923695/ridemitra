@@ -1147,6 +1147,30 @@ header .logo {
  .rm-site-nav>.rm-site-brand .rm-site-brand-name{font-size:18px!important}
 }
 
+
+/* ADMIN DRIVER REVIEW MANAGEMENT */
+.admin-reviews-container,.admin-reviews-panel{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.admin-reviews-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.admin-reviews-heading h2{margin:0 0 6px;color:#12334b;font-size:clamp(21px,4vw,28px)}
+.admin-review-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.admin-review-stats>div{padding:16px;border:1px solid #dcebe4;border-radius:14px;background:#f4fbf7;display:flex;flex-direction:column;gap:7px}
+.admin-review-stats small{color:#718096;font-weight:700}.admin-review-stats strong{color:#12334b;font-size:24px}
+.admin-review-filters{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:10px;align-items:center;margin:14px 0}
+.admin-review-filters input,.admin-review-filters select{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #d9e5e0;border-radius:10px;font:inherit;background:#fff}
+.admin-review-filters span{font-weight:800;color:#536579;white-space:nowrap}
+.admin-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-review-card{min-width:0;padding:16px;border:1px solid #e0ebe5;border-radius:16px;background:#fff;box-shadow:0 5px 16px rgba(18,51,75,.05)}
+.admin-review-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.admin-review-stars{color:#e2a400;font-size:20px;letter-spacing:1px;white-space:nowrap}
+.admin-review-card h3{margin:10px 0 5px;color:#12334b;font-size:17px}
+.admin-review-route{color:#087b58;font-weight:800;margin:8px 0}
+.admin-review-text{padding:11px;background:#f6faf8;border-radius:10px;color:#43566a;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;min-height:40px}
+.admin-review-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:#718096;font-size:12px}
+.admin-review-meta b{display:block;color:#34495e;font-size:13px;overflow-wrap:anywhere}
+.admin-review-delete{margin-top:13px;width:100%;min-height:40px;border:1px solid #f2c7c3;border-radius:10px;background:#fff0ef;color:#b42318;font-weight:800;cursor:pointer}
+@media(max-width:700px){.admin-review-list{grid-template-columns:1fr}.admin-review-filters{grid-template-columns:1fr 1fr}.admin-review-filters input{grid-column:1/-1}.admin-review-filters span{grid-column:1/-1}.admin-review-stats{gap:8px}.admin-review-stats>div{padding:12px}.admin-review-stats strong{font-size:20px}}
+@media(max-width:390px){.admin-review-filters{grid-template-columns:1fr}.admin-review-filters input,.admin-review-filters span{grid-column:1}.admin-review-stats small{font-size:11px}.admin-review-stats strong{font-size:18px}}
+
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><a class="rm-auth-home rm-admin-home" href="index.html" aria-label="Go to RideMitra Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -1167,6 +1191,7 @@ header .logo {
 <a href="#adminView-overview" onclick="openAdminMenuTab('overview');return false;">📈 Overview &amp; Analytics</a>
 <a href="#adminView-rides" onclick="openAdminMenuTab('rides');return false;">🚗 Ride Management</a>
 <a href="#adminView-bookings" onclick="openAdminMenuTab('bookings');return false;">📋 Booking Management</a>
+<a href="#adminView-reviews" onclick="openAdminMenuTab('reviews');return false;">⭐ Driver Reviews</a>
 <a href="#adminView-users" onclick="openAdminMenuTab('users');return false;">👥 User Management</a>
 <a href="#adminView-verification" onclick="openAdminMenuTab('verification');return false;">🪪 Driver Verification</a>
 <a href="#adminView-payments" onclick="openAdminMenuTab('payments');return false;">💳 Payment Management</a>
@@ -1205,6 +1230,11 @@ onclick="showAdminTab('rides',this)">
 <button class="admin-tab"
 onclick="showAdminTab('bookings',this)">
 📋 Bookings
+</button>
+
+<button class="admin-tab"
+onclick="showAdminTab('reviews',this)">
+⭐ Driver Reviews
 </button>
 
 <button class="admin-tab"
@@ -1432,6 +1462,31 @@ Refresh Rides
   </div>
 </div>
 </div>
+<div id="adminView-reviews" class="admin-view">
+  <div class="container admin-reviews-container">
+    <div class="panel admin-reviews-panel">
+      <div class="admin-reviews-heading">
+        <div><h2>⭐ Driver Rating &amp; Review Management</h2><p class="admin-refresh-note">Review passenger feedback and manage inappropriate reviews.</p></div>
+        <button class="btn outline" id="adminReviewsRefresh" type="button" onclick="loadAdminReviews()">↻ Refresh</button>
+      </div>
+      <div class="admin-review-stats">
+        <div><small>Total reviews</small><strong id="adminReviewTotal">—</strong></div>
+        <div><small>Average rating</small><strong id="adminReviewAverage">—</strong></div>
+        <div><small>Low ratings (1–2★)</small><strong id="adminReviewLow">—</strong></div>
+      </div>
+      <div class="admin-review-filters">
+        <input id="adminReviewSearch" type="search" placeholder="Search driver, passenger, route or review" oninput="filterAdminReviews()" aria-label="Search driver reviews">
+        <select id="adminReviewRatingFilter" onchange="filterAdminReviews()" aria-label="Filter by star rating">
+          <option value="all">All ratings</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option>
+        </select>
+        <span id="adminReviewCount">Reviews: —</span>
+      </div>
+      <div id="adminReviewsList"><div class="empty">Review records will appear here after loading.</div></div>
+      <p id="adminReviewsMessage" class="admin-refresh-note" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
 <div id="adminView-users" class="admin-view">
 
 <div class="panel admin-users-panel">
@@ -1957,6 +2012,9 @@ function showAdminTab(tab, button) {
     if (tab === "bookings") {
     loadAdminBookings();
     }
+    if (tab === "reviews") {
+        loadAdminReviews();
+    }
     if (tab === "users") {
     loadAdminUsers();
     }
@@ -2079,6 +2137,84 @@ async function loadAdminRides() {
     }
 
 }  
+
+/* ADMIN DRIVER RATING & REVIEW MANAGEMENT */
+let adminDriverReviewRecords = [];
+function filterAdminReviews() {
+  const query = (document.getElementById("adminReviewSearch")?.value || "").trim().toLowerCase();
+  const selected = document.getElementById("adminReviewRatingFilter")?.value || "all";
+  const filtered = adminDriverReviewRecords.filter(review => {
+    const haystack = [review.id,review.booking_id,review.driver_name,review.passenger_name,review.from_city,review.to_city,review.review,review.driver_id].join(" ").toLowerCase();
+    return haystack.includes(query) && (selected === "all" || Number(review.rating) === Number(selected));
+  });
+  renderAdminReviews(filtered);
+}
+function renderAdminReviews(reviews) {
+  const box = document.getElementById("adminReviewsList");
+  const count = document.getElementById("adminReviewCount");
+  if (!box) return;
+  if (count) count.textContent = "Reviews: " + reviews.length + " / " + adminDriverReviewRecords.length;
+  if (!reviews.length) { box.innerHTML = '<div class="empty">No reviews match the selected filters.</div>'; return; }
+  box.innerHTML = '<div class="admin-review-list">' + reviews.map(review => {
+    const id = Number(review.id);
+    const rating = Math.max(1,Math.min(5,Number(review.rating)||0));
+    const stars = "★".repeat(rating) + "☆".repeat(5-rating);
+    const date = review.created_at ? new Date(review.created_at).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}) : "Date unavailable";
+    return `<article class="admin-review-card">
+      <div class="admin-review-card-head"><b>Review #${id} · Booking #${Number(review.booking_id)}</b><span class="admin-review-stars" aria-label="${rating} out of 5 stars">${stars}</span></div>
+      <h3>${escapeHTML(review.driver_name || "Driver")}</h3>
+      <div class="admin-review-route">${escapeHTML(review.from_city || "—")} → ${escapeHTML(review.to_city || "—")}</div>
+      <div class="admin-review-text">${escapeHTML(review.review || "No written comment provided.")}</div>
+      <div class="admin-review-meta">
+        <div>Passenger<b>${escapeHTML(review.passenger_name || "Passenger")}</b></div>
+        <div>Submitted<b>${escapeHTML(date)}</b></div>
+        <div>Driver ID<b>${escapeHTML(review.driver_id || "—")}</b></div>
+        <div>Booking status<b>${escapeHTML(review.booking_status || "—")}</b></div>
+      </div>
+      <button class="admin-review-delete" type="button" onclick="adminDeleteDriverReview(${id})">🗑 Remove inappropriate review</button>
+    </article>`;
+  }).join("") + "</div>";
+}
+async function loadAdminReviews() {
+  const box = document.getElementById("adminReviewsList");
+  const button = document.getElementById("adminReviewsRefresh");
+  const message = document.getElementById("adminReviewsMessage");
+  if (!box) return;
+  if (!currentUser || !isRideMitraAdmin) { box.innerHTML = '<div class="empty">Admin access required.</div>'; return; }
+  if (button) {button.disabled=true;button.textContent="Loading…";}
+  box.innerHTML='<div class="empty">Loading driver reviews…</div>';
+  if(message)message.textContent="";
+  try {
+    const {data,error}=await supabaseClient.rpc("admin_list_driver_reviews");
+    if(error)throw error;
+    adminDriverReviewRecords=Array.isArray(data)?data:[];
+    const total=adminDriverReviewRecords.length;
+    const average=total?adminDriverReviewRecords.reduce((sum,item)=>sum+Number(item.rating||0),0)/total:0;
+    const low=adminDriverReviewRecords.filter(item=>Number(item.rating)<=2).length;
+    document.getElementById("adminReviewTotal").textContent=String(total);
+    document.getElementById("adminReviewAverage").textContent=total?average.toFixed(2)+" / 5":"—";
+    document.getElementById("adminReviewLow").textContent=String(low);
+    filterAdminReviews();
+    if(message)message.textContent="Review data loaded securely for administrator access.";
+  } catch(error) {
+    console.error("Load admin driver reviews:",error);
+    box.innerHTML='<div class="empty">Unable to load reviews: '+escapeHTML(error.message||error)+'</div>';
+    if(message)message.textContent="Please refresh and try again.";
+  } finally { if(button){button.disabled=false;button.textContent="↻ Refresh";} }
+}
+async function adminDeleteDriverReview(ratingId) {
+  const review=adminDriverReviewRecords.find(item=>Number(item.id)===Number(ratingId));
+  if(!review)return;
+  const confirmed=confirm("Permanently remove review #"+ratingId+"? This will recalculate the driver's average rating and record the action in the admin audit log.");
+  if(!confirmed)return;
+  try {
+    const {data,error}=await supabaseClient.rpc("admin_delete_driver_review",{p_rating_id:Number(ratingId)});
+    if(error)throw error;
+    showToast(data||"Review removed successfully.");
+    await loadAdminReviews();
+  } catch(error) { console.error("Remove driver review:",error); showToast(error.message||"Unable to remove review."); }
+}
+
 // =====================================
 // ADMIN BOOKING MANAGEMENT
 // =====================================
