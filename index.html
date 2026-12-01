@@ -5944,6 +5944,21 @@ async function loadPassengerBookings() {
             rides = data || [];
         }
 
+        // Load payment status for this passenger's bookings.
+        const { data: paymentRows, error: paymentError } = await supabaseClient
+            .from("payment_transactions")
+            .select("id, booking_id, amount_paise, currency, status, razorpay_payment_id, created_at")
+            .eq("user_id", currentUser.id)
+            .in("booking_id", bookings.map(b => b.id))
+            .order("created_at", { ascending: false });
+        if (paymentError) console.warn("Passenger payment history unavailable:", paymentError.message);
+        const paymentByBooking = new Map();
+        (paymentRows || []).forEach(payment => {
+            if (!paymentByBooking.has(Number(payment.booking_id))) {
+                paymentByBooking.set(Number(payment.booking_id), payment);
+            }
+        });
+
         box.innerHTML = bookings.map(booking => {
 
             const ride = rides.find(
