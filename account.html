@@ -355,6 +355,18 @@ body{padding-top:84px !important;}
 .account-booking-form{display:grid;gap:10px;margin-top:14px}
 .account-booking-form input{width:100%;padding:13px;border:1px solid #d5e5dd;border-radius:12px;font:inherit;box-sizing:border-box}
 .account-fare-preview{background:#eff9f3;padding:12px;border-radius:12px;color:#087b52;font-weight:700}
+
+/* PASSENGER DRIVER-RATING FORM */
+.rm-rate-driver,.rm-rating-submitted{margin-top:14px;padding:14px;border:1px solid #cfe8da;border-radius:14px;background:#f2fbf6}
+.rm-rate-driver>b{display:block;color:#12334b;margin-bottom:8px}
+.rm-rating-stars{display:flex;gap:7px;margin:5px 0 10px}
+.rm-rating-stars button{border:0;background:transparent;color:#e2a400;font-size:32px;line-height:1;cursor:pointer;padding:2px}
+.rm-rate-driver textarea{display:block;width:100%;min-height:76px;resize:vertical;padding:11px;border:1px solid #cbded4;border-radius:10px;font:inherit;box-sizing:border-box}
+.rm-submit-rating{margin-top:10px;width:100%;padding:12px;border:0;border-radius:11px;background:linear-gradient(110deg,#08a84d,#087b58);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.rm-submit-rating:disabled{opacity:.6;cursor:wait}
+.rm-rate-driver small{display:block;margin-top:8px;color:#607783}
+.rm-rating-submitted{color:#087b58}.rm-rating-submitted p{margin:7px 0 0;color:#536875;white-space:pre-wrap;overflow-wrap:anywhere}
+
 </style>
 </head>
 
@@ -612,6 +624,14 @@ async function openMyBookingsModal(event) {
       if (!paymentByBooking.has(Number(p.booking_id))) paymentByBooking.set(Number(p.booking_id), p);
     });
 
+    const { data: existingRatings, error: ratingError } = await supabaseClient
+      .from("driver_ratings")
+      .select("booking_id,rating,review")
+      .eq("reviewer_id", user.id)
+      .in("booking_id", bookings.map(item => item.id));
+    if (ratingError) throw ratingError;
+    const ratingByBooking = new Map((existingRatings || []).map(row => [Number(row.booking_id), row]));
+
     box.innerHTML = bookings.map(booking => {
       const ride = rides.find(item => Number(item.id) === Number(booking.ride_id));
       const status = String(booking.status || "pending").toLowerCase();
@@ -638,12 +658,56 @@ async function openMyBookingsModal(event) {
           <p><b>Status:</b> <span class="account-booking-status">${accountEscapeHTML(status.toUpperCase())}</span></p>
           ${paymentAction}
           ${payment?.razorpay_payment_id ? `<p>Payment ID: ${accountEscapeHTML(payment.razorpay_payment_id)}</p>` : ""}
-          ${booking.completed_at ? "<p><b>Trip:</b> Completed</p>" : ""}
+          ${status === "completed" && booking.completed_at
+            ? (ratingByBooking.has(Number(booking.id))
+              ? `<div class="rm-rating-submitted"><b>✓ Your rating:</b> ${"★".repeat(Number(ratingByBooking.get(Number(booking.id)).rating))}${"☆".repeat(5-Number(ratingByBooking.get(Number(booking.id)).rating))}<p>${accountEscapeHTML(ratingByBooking.get(Number(booking.id)).review || "Thank you for your feedback.")}</p></div>`
+              : `<div class="rm-rate-driver"><b>⭐ Rate your driver</b><div class="rm-rating-stars" role="group" aria-label="Choose a rating">${[1,2,3,4,5].map(n => `<button type="button" aria-label="${n} stars" onclick="selectDriverRating(${Number(booking.id)},${n})" id="rm-star-${Number(booking.id)}-${n}">☆</button>`).join("")}</div><textarea id="rm-review-${Number(booking.id)}" maxlength="1000" placeholder="Share your trip experience (optional)"></textarea><button class="rm-submit-rating" type="button" id="rm-submit-rating-${Number(booking.id)}" onclick="submitDriverRating(${Number(booking.id)},${Number(ride?.id || 0)})">Submit Rating</button><small id="rm-rating-msg-${Number(booking.id)}">Your feedback helps other passengers.</small></div>`)
+            : (booking.completed_at ? "<p><b>Trip:</b> Completed</p>" : "")}
         </article>`;
     }).join("");
   } catch (error) {
     console.error("My Bookings modal error:", error);
     box.innerHTML = "<p>Unable to load bookings: " + accountEscapeHTML(error.message) + "</p>";
+  }
+}
+
+
+let selectedDriverRatings = {};
+function selectDriverRating(bookingId, rating) {
+  selectedDriverRatings[bookingId] = Math.max(1, Math.min(5, Number(rating)));
+  for (let n = 1; n <= 5; n++) {
+    const star = document.getElementById(`rm-star-${bookingId}-${n}`);
+    if (star) star.textContent = n <= selectedDriverRatings[bookingId] ? "★" : "☆";
+  }
+}
+async function submitDriverRating(bookingId, driverId) {
+  const button = document.getElementById(`rm-submit-rating-${bookingId}`);
+  const message = document.getElementById(`rm-rating-msg-${bookingId}`);
+  const rating = Number(selectedDriverRatings[bookingId] || 0);
+  const review = (document.getElementById(`rm-review-${bookingId}`)?.value || "").trim();
+  if (!rating) { if (message) message.textContent = "Please select 1 to 5 stars."; return; }
+  if (!driverId) { if (message) message.textContent = "Driver information is unavailable. Please refresh and try again."; return; }
+  if (button) { button.disabled = true; button.textContent = "Submitting..."; }
+  try {
+    const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+    if (authError || !authData.user) throw new Error("Please sign in again to submit your rating.");
+    const { error } = await supabaseClient.from("driver_ratings").insert([{
+      booking_id: Number(bookingId),
+      reviewer_id: authData.user.id,
+      driver_id: driverId,
+      rating,
+      review
+    }]);
+    if (error) {
+      if (error.code === "23505") throw new Error("You have already rated this completed trip.");
+      throw error;
+    }
+    if (message) message.textContent = "Rating submitted successfully. Thank you!";
+    await openMyBookingsModal();
+  } catch (error) {
+    console.error("Submit driver rating:", error);
+    if (message) message.textContent = error.message || "Unable to submit rating. Please try again.";
+    if (button) { button.disabled = false; button.textContent = "Submit Rating"; }
   }
 }
 
