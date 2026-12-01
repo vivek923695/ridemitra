@@ -1104,7 +1104,40 @@ async function openDriverPanel(type){
         </article>
       </div>`;
     }else if(type==="earnings"){
-      box.innerHTML="<article class='tile' style='text-align:left'><h3>₹ Earnings</h3><p>Your completed-trip earnings and payout summary will appear here when the payment and payout system is connected.</p></article>";
+      box.innerHTML="<article class='tile' style='text-align:left'><p>Loading your captured payments...</p></article>";
+      const {data:earningsData,error:earningsError}=await supabaseClient.functions.invoke("driver-earnings",{body:{}});
+      if(earningsError)throw earningsError;
+      if(earningsData?.error)throw new Error(earningsData.error);
+      const summary=earningsData?.summary||{};
+      const money=value=>"₹"+Number(value||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+      const cards=[
+        ["Passenger collections",summary.gross],
+        ["RideMitra commission",summary.commission],
+        ["Driver net earnings",summary.net],
+        ["Eligible for settlement review",summary.pendingSettlement]
+      ];
+      const rows=(earningsData.items||[]).map(item=>`<article class="tile" style="text-align:left;margin:10px 0">
+        <h3>Booking #${Number(item.booking_id)}</h3>
+        <p><b>Passenger:</b> ${safeDriverPanel(item.passenger_name||"Passenger")}</p>
+        <p><b>Payment:</b> ${money(item.amount)} · <b>Commission:</b> ${money(item.commission)}</p>
+        <p><b>Net:</b> <strong style="color:#087b4e">${money(item.net)}</strong></p>
+        <p><b>Trip status:</b> ${safeDriverPanel(String(item.booking_status||"").toUpperCase())}</p>
+        <p><b>Settlement:</b> ${safeDriverPanel(item.settlement_status)}</p>
+        <small>Payment ID: ${safeDriverPanel(item.payment_id||"Not available")}</small>
+      </article>`).join("");
+      box.innerHTML=`<div style="text-align:left">
+        <p style="color:#607080">Only successful captured payments are included.</p>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          ${cards.map(([label,value])=>`<article class="tile" style="text-align:left;padding:14px"><strong style="font-size:22px;color:#078b72">${money(value)}</strong><small style="display:block;margin-top:6px">${label}</small></article>`).join("")}
+        </div>
+        <article class="tile" style="text-align:left;margin-top:12px">
+          <b>Commission:</b> ${summary.commissionConfigured?"Booking-wise commission applied":"Not configured — current booking commission values are used as saved."}
+          <p style="margin-bottom:0"><b>Payout:</b> Bank/UPI payout is not connected. Eligible amounts are not marked as paid.</p>
+        </article>
+        <h3 style="margin-top:20px">Payment history</h3>
+        ${rows||"<article class='tile' style='text-align:left'>No captured passenger payments found yet.</article>"}
+        <button class="action" type="button" onclick="openDriverPanel('earnings')">↻ Refresh Earnings</button>
+      </div>`;
     }else if(type==="account"){
       const name=user.user_metadata?.full_name||user.user_metadata?.name||"Driver";
       box.innerHTML=`<article class="tile" style="text-align:left">
