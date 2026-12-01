@@ -5283,35 +5283,45 @@ async function loadDriverVerificationStatus() {
 // RIDEMITRA BOOKING SYSTEM
 // =====================================
 
-function startRideBooking(rideId) {
-    if (!currentUser) {
+async function startRideBooking(rideId) {
+    // Always verify the live Supabase session; do not trust stale page variables.
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError || !sessionData?.session?.user) {
+        currentUser = null;
+        currentRole = null;
+        document.getElementById("bookingModal").style.display = "none";
         alert("Please login first to book this ride.");
         showLoginPage("passengerWelcome");
         return;
     }
-    if (currentRole !== "passenger") {
+
+    const liveUser = sessionData.session.user;
+    const liveRole = liveUser.user_metadata?.role || currentRole;
+    currentUser = liveUser;
+    currentRole = liveRole;
+
+    if (liveRole !== "passenger") {
+        document.getElementById("bookingModal").style.display = "none";
         alert("Please login with a Passenger account to book this ride.");
-        if (currentRole === "driver") {
-            showLoginPage("roleLoginChooser");
-        } else {
-            showLoginPage("passengerWelcome");
-        }
+        showLoginPage(liveRole === "driver" ? "roleLoginChooser" : "passengerWelcome");
         return;
     }
-    openBooking(rideId);
+
+    await openBooking(rideId);
 }
 async function openBooking(rideId) {
 
-    if (!currentUser) {
-        showToast("Please login first.");
-        openLogin();
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    const liveUser = sessionData?.session?.user;
+    const liveRole = liveUser?.user_metadata?.role || currentRole;
+    if (sessionError || !liveUser || liveRole !== "passenger") {
+        document.getElementById("bookingModal").style.display = "none";
+        alert(!liveUser ? "Please login first to book this ride." : "Please login with a Passenger account to book this ride.");
+        showLoginPage("passengerWelcome");
         return;
     }
-
-    if (currentRole !== "passenger") {
-        showToast("Please login with Passenger account.");
-        return;
-    }
+    currentUser = liveUser;
+    currentRole = liveRole;
 
     try {
 
