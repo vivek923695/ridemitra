@@ -1255,6 +1255,49 @@ body{background:linear-gradient(180deg,#f1f7f8 0%,#f6f9fb 42%,#f3f7fa 100%)!impo
  #adminView-overview #adminStats>*,#adminView-overview #adminAdvancedKPIs>*{min-height:102px!important;padding:10px 4px!important}
 }
 
+
+/* ADVANCED SVG ANALYTICS + REALTIME ADMIN ACTIVITY */
+.admin-chart-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:center}
+.admin-donut-wrap{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:8px}
+.admin-donut{width:190px;height:190px;max-width:48vw;border-radius:50%;position:relative;flex:0 0 auto}
+.admin-donut:after{content:"";position:absolute;inset:25%;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #edf2ef}
+.admin-donut-center{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.admin-donut-center strong{font-size:29px;color:#12334b}.admin-donut-center small{font-size:11px;color:#718096;font-weight:800}
+.admin-chart-legend{display:grid;gap:11px;min-width:145px}
+.admin-chart-legend-row{display:flex;align-items:center;gap:8px;font-size:12px;color:#526778}
+.admin-chart-legend-row i{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.admin-chart-legend-row b{margin-left:auto;color:#173042}
+.admin-revenue-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;min-height:220px;padding:14px 8px 4px}
+.admin-revenue-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-width:0;height:205px}
+.admin-revenue-value{font-size:10px;font-weight:800;color:#496173;overflow-wrap:anywhere;text-align:center}
+.admin-revenue-bar-area{height:145px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #dce8e4}
+.admin-revenue-bar{width:min(42px,72%);min-height:3px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#35d6a0,#0c9870);box-shadow:0 4px 12px rgba(16,173,120,.16);transition:height .35s ease}
+.admin-revenue-label{font-size:10px;color:#708491;text-align:center;white-space:nowrap}
+.admin-driver-bars{display:grid;gap:13px}
+.admin-driver-bar-row{display:grid;grid-template-columns:minmax(85px,130px) minmax(0,1fr) 42px;gap:9px;align-items:center}
+.admin-driver-bar-name{font-size:12px;font-weight:800;color:#40596a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-driver-bar-track{height:12px;border-radius:20px;background:#edf3f1;overflow:hidden}
+.admin-driver-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#3988c8,#12ad7b)}
+.admin-driver-bar-count{text-align:right;font-size:12px;font-weight:900;color:#173b52}
+.admin-live-panel{border:1px solid #dcece5!important;background:linear-gradient(145deg,#fff,#f7fcf9)!important}
+.admin-live-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.admin-live-head h2{margin:0!important}.admin-live-head p{margin:6px 0 0;color:#718096;font-size:12px}
+.admin-live-status{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:30px;background:#fff4d9;color:#936200;font-size:11px;font-weight:900;white-space:nowrap}
+.admin-live-status i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.admin-live-status.connected{background:#e3f8ed;color:#087b50}
+.admin-live-status.connected i{box-shadow:0 0 0 4px rgba(8,123,80,.12);animation:adminLivePulse 1.8s infinite}
+.admin-live-status.error{background:#fff0ee;color:#b42318}
+@keyframes adminLivePulse{50%{box-shadow:0 0 0 7px rgba(8,123,80,0)}}
+.admin-live-summary{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:15px 0;padding:12px 14px;border-radius:12px;background:#eff9f4}
+.admin-live-summary strong{font-size:23px;color:#0a9a6a}.admin-live-summary span{font-size:12px;font-weight:800;color:#38566a}.admin-live-summary small{margin-left:auto;color:#718096;font-size:11px}
+.admin-live-list{display:grid;gap:8px}
+.admin-live-event{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;border:1px solid #e8efeb;border-radius:12px;background:#fff}
+.admin-live-event-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#e8f8f0;font-size:17px}
+.admin-live-event strong{display:block;color:#18384c;font-size:12px}.admin-live-event p{margin:3px 0 0;color:#718096;font-size:11px;overflow-wrap:anywhere}
+.admin-live-event time{font-size:10px;color:#8797a1;white-space:nowrap}
+@media(max-width:700px){.admin-chart-layout{grid-template-columns:1fr}.admin-donut-wrap{justify-content:space-around}.admin-revenue-chart{gap:5px}.admin-revenue-value{font-size:9px}}
+@media(max-width:390px){.admin-live-event{grid-template-columns:34px minmax(0,1fr);gap:8px}.admin-live-event time{grid-column:2}.admin-live-summary small{margin-left:0;width:100%}.admin-driver-bar-row{grid-template-columns:80px minmax(0,1fr) 30px;gap:6px}}
+
 </style></head><body><header class="rm-site-header"><div class="rm-site-nav"><a class="rm-auth-home rm-admin-home" href="index.html" aria-label="Go to RideMitra Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
     <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
       <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
@@ -1416,6 +1459,11 @@ onclick="loadAdminStats()">
 
 </div>
 
+<div class="panel admin-live-panel" style="margin-top:20px">
+  <div class="admin-live-head"><div><h2>⚡ Live Platform Activity</h2><p>New ride, booking and review events as they happen.</p></div><span id="adminRealtimeStatus" class="admin-live-status pending"><i></i> Connecting…</span></div>
+  <div class="admin-live-summary"><strong id="adminLiveEventCount">0</strong><span>events received this session</span><small id="adminLiveLastUpdate">Waiting for live events</small></div>
+  <div id="adminLiveActivityList" class="admin-live-list" aria-live="polite"><div class="empty">Connecting to live platform updates…</div></div>
+</div>
 <div class="panel" style="margin-top:20px">
 
     <h2>🔔 Recent Activity</h2>
@@ -2562,7 +2610,7 @@ async function adminProcessBooking(id, status) {
 // 32. LOAD ADMIN STATISTICS
 // =====================================
 
-async function loadAdminStats() {
+async function loadAdminStats(options = {}) {
 
     if (!currentUser || !isRideMitraAdmin) {
         showToast("Admin access required.");
@@ -2610,7 +2658,7 @@ async function loadAdminStats() {
 
         `).join("");
 
-        showToast("Admin statistics updated.");
+        if (!options.silent) showToast("Admin statistics updated.");
         await loadAdminDashboardReports();
 
     } catch(error) {
@@ -3726,177 +3774,38 @@ function renderAdminDriverPerformance(report) {
 // =====================================
 
 function renderAdminAnalyticsCharts(data) {
+ const statusBox=document.getElementById("adminBookingStatusChart");
+ const revenueBox=document.getElementById("adminMonthlyRevenueChart");
+ const driverBox=document.getElementById("adminDriverComparisonChart");
+ const status=data.status_breakdown||{};
+ const statusItems=[
+  {label:"Accepted",value:Number(status.accepted||0),color:"#18a875"},
+  {label:"Pending",value:Number(status.pending||0),color:"#e6a23c"},
+  {label:"Rejected",value:Number(status.rejected||0),color:"#df625b"},
+  {label:"Cancelled",value:Number(status.cancelled||0),color:"#8495a2"}
+ ];
+ const total=statusItems.reduce((sum,item)=>sum+item.value,0);
+ let cursor=0;
+ const gradient=total?statusItems.map(item=>{const from=cursor;cursor+=item.value/total*100;return item.color+" "+from+"% "+cursor+"%";}).join(", "):"#e9eff0 0% 100%";
+ if(statusBox){
+  statusBox.innerHTML=`<div class="admin-chart-layout">
+   <div class="admin-donut-wrap"><div class="admin-donut" style="background:conic-gradient(${gradient})"><div class="admin-donut-center"><strong>${total}</strong><small>BOOKINGS</small></div></div>
+   <div class="admin-chart-legend">${statusItems.map(item=>`<div class="admin-chart-legend-row"><i style="background:${item.color}"></i><span>${item.label}</span><b>${item.value}</b></div>`).join("")}</div></div>
+   <div style="min-width:0"><div style="font-size:12px;color:#718096;margin-bottom:12px">Booking distribution by current status</div>${statusItems.map(item=>`<div style="margin:11px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800"><span>${item.label}</span><span>${total?Math.round(item.value/total*100):0}%</span></div><div style="height:9px;background:#edf2f3;border-radius:20px;overflow:hidden;margin-top:6px"><div style="height:100%;width:${total?item.value/total*100:0}%;background:${item.color};border-radius:20px"></div></div></div>`).join("")}</div></div>`;
+ }
+ const months=(data.monthly||[]).slice(-6);
+ const revenueValues=months.map(item=>Number(item.estimatedValue||item.estimated_value||item.revenue||0));
+ const revenueMax=Math.max(1,...revenueValues);
+ if(revenueBox){
+  revenueBox.innerHTML=months.length?`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px"><span style="font-size:12px;color:#718096">Estimated booking value · last ${months.length} months</span><strong style="font-size:12px;color:#087b58">₹${revenueValues.reduce((a,b)=>a+b,0).toLocaleString("en-IN")}</strong></div>
+   <div class="admin-revenue-chart">${months.map((item,index)=>{const value=revenueValues[index],height=value?Math.max(5,value/revenueMax*100):2;return `<div class="admin-revenue-col"><span class="admin-revenue-value">${value>=100000?(value/100000).toFixed(1)+"L":value>=1000?(value/1000).toFixed(1)+"k":value.toLocaleString("en-IN")}</span><div class="admin-revenue-bar-area"><div class="admin-revenue-bar" title="₹${value.toLocaleString("en-IN")}" style="height:${height}%"></div></div><span class="admin-revenue-label">${escapeHTML(item.month||"")}</span></div>`;}).join("")}</div>
+   <p style="font-size:10px;color:#8998a1;margin:8px 0 0">Values are estimated from accepted bookings, not confirmed payment settlements.</p>`:'<div class="empty">No monthly revenue data available.</div>';
+ }
+ const drivers=[...(data.driver_performance||[])].sort((a,b)=>Number(b.bookings||0)-Number(a.bookings||0)).slice(0,8);
+ const driverMax=Math.max(1,...drivers.map(item=>Number(item.bookings||0)));
+ if(driverBox)driverBox.innerHTML=drivers.length?`<div class="admin-driver-bars">${drivers.map((item,index)=>{const value=Number(item.bookings||0);return `<div class="admin-driver-bar-row"><span class="admin-driver-bar-name" title="${escapeHTML(item.driver_name||"Driver")}">${index+1}. ${escapeHTML(item.driver_name||"Driver")}</span><div class="admin-driver-bar-track"><div class="admin-driver-bar-fill" style="width:${value/driverMax*100}%"></div></div><strong class="admin-driver-bar-count">${value}</strong></div>`;}).join("")}</div><p style="font-size:10px;color:#8998a1;margin:12px 0 0">Ranked by booking count.</p>`:'<div class="empty">No driver comparison data available.</div>';
+}
 
-    const statusBox =
-        document.getElementById("adminBookingStatusChart");
-
-    const revenueBox =
-        document.getElementById("adminMonthlyRevenueChart");
-
-    const driverBox =
-        document.getElementById("adminDriverComparisonChart");
-
-    // BOOKING STATUS CHART
-
-    const status = data.status_breakdown || {};
-
-    const statusItems = [
-        {label:"Accepted", value:Number(status.accepted || 0), color:"#19a875"},
-        {label:"Pending", value:Number(status.pending || 0), color:"#e6a23c"},
-        {label:"Rejected", value:Number(status.rejected || 0), color:"#d9534f"},
-        {label:"Cancelled", value:Number(status.cancelled || 0), color:"#718096"}
-    ];
-
-    const statusMax = Math.max(
-        1,
-        ...statusItems.map(x => x.value)
-    );
-
-    if (statusBox) {
-
-        statusBox.innerHTML = statusItems.map(item => `
-
-            <div style="margin:14px 0">
-
-                <div style="
-                    display:flex;
-                    justify-content:space-between;
-                ">
-                    <strong>${item.label}</strong>
-                    <strong>${item.value}</strong>
-                </div>
-
-                <div style="
-                    height:13px;
-                    background:#edf2f7;
-                    border-radius:20px;
-                    overflow:hidden;
-                    margin-top:7px;
-                ">
-                    <div style="
-                        height:100%;
-                        width:${item.value / statusMax * 100}%;
-                        background:${item.color};
-                    "></div>
-                </div>
-
-            </div>
-
-        `).join("");
-
-    }
-
-    // MONTHLY REVENUE TREND
-
-    const months = data.monthly || [];
-
-    const revenueMax = Math.max(
-        1,
-        ...months.map(x => Number(x.estimatedValue || 0))
-    );
-
-    if (revenueBox) {
-
-        revenueBox.innerHTML = months.map(item => {
-
-            const value = Number(
-                item.estimatedValue || 0
-            );
-
-            return `
-
-                <div style="margin:14px 0">
-
-                    <div style="
-                        display:flex;
-                        justify-content:space-between;
-                    ">
-                        <strong>${escapeHTML(item.month || "")}</strong>
-                        <strong>₹${value.toLocaleString("en-IN")}</strong>
-                    </div>
-
-                    <div style="
-                        height:14px;
-                        background:#edf2f7;
-                        border-radius:20px;
-                        overflow:hidden;
-                        margin-top:7px;
-                    ">
-                        <div style="
-                            height:100%;
-                            width:${value / revenueMax * 100}%;
-                            background:#19a875;
-                        "></div>
-                    </div>
-
-                </div>
-
-            `;
-
-        }).join("") || "No monthly revenue data.";
-
-    }
-
-    // DRIVER BOOKING COMPARISON
-
-    const drivers = [
-        ...(data.driver_performance || [])
-    ]
-    .sort((a,b) =>
-        Number(b.bookings || 0) -
-        Number(a.bookings || 0)
-    )
-    .slice(0,8);
-
-    const driverMax = Math.max(
-        1,
-        ...drivers.map(x => Number(x.bookings || 0))
-    );
-
-    if (driverBox) {
-
-        driverBox.innerHTML = drivers.map((item,index) => {
-
-            const value = Number(item.bookings || 0);
-
-            return `
-
-                <div style="margin:14px 0">
-
-                    <div style="
-                        display:flex;
-                        justify-content:space-between;
-                    ">
-                        <strong>
-                            ${index + 1}. ${escapeHTML(item.driver_name || "Driver")}
-                        </strong>
-
-                        <strong>${value} bookings</strong>
-                    </div>
-
-                    <div style="
-                        height:14px;
-                        background:#edf2f7;
-                        border-radius:20px;
-                        overflow:hidden;
-                        margin-top:7px;
-                    ">
-                        <div style="
-                            height:100%;
-                            width:${value / driverMax * 100}%;
-                            background:#2878b5;
-                        "></div>
-                    </div>
-
-                </div>
-
-            `;
-
-        }).join("") || "No driver data available.";
-
-    }
-
-    }
 function renderAdminAdvancedKPIs(kpis) {
 
     const box = document.getElementById(
@@ -4391,6 +4300,40 @@ async function deleteAdminRide(rideId) {
 function closeAdminDashboard() {
     window.location.href = "index.html";
 }
+
+let rideMitraAdminRealtimeChannel=null,rideMitraAdminRealtimeEvents=[],rideMitraAdminRealtimeRefreshTimer=null;
+function setAdminRealtimeStatus(state,label){const el=document.getElementById("adminRealtimeStatus");if(!el)return;el.className="admin-live-status "+state;el.innerHTML="<i></i>"+escapeHTML(label);}
+function renderAdminRealtimeEvents(){
+ const box=document.getElementById("adminLiveActivityList"),count=document.getElementById("adminLiveEventCount"),last=document.getElementById("adminLiveLastUpdate");
+ if(count)count.textContent=String(rideMitraAdminRealtimeEvents.length);
+ if(last)last.textContent=rideMitraAdminRealtimeEvents.length?"Last update "+new Date(rideMitraAdminRealtimeEvents[0].at).toLocaleTimeString("en-IN"):"Waiting for live events";
+ if(!box)return;
+ box.innerHTML=rideMitraAdminRealtimeEvents.length?rideMitraAdminRealtimeEvents.map(item=>`<article class="admin-live-event"><span class="admin-live-event-icon">${item.icon}</span><div><strong>${escapeHTML(item.title)}</strong><p>${escapeHTML(item.detail)}</p></div><time>${new Date(item.at).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</time></article>`).join(""):'<div class="empty">Live connection is ready. New platform events will appear here.</div>';
+}
+function handleAdminRealtimeChange(table,payload){
+ if(!currentUser||!isRideMitraAdmin)return;
+ const record=payload?.new&&Object.keys(payload.new).length?payload.new:(payload?.old||{}),event=String(payload?.eventType||"UPDATE").toUpperCase();
+ const labels={booking_requests:"Booking",rides:"Ride",driver_ratings:"Driver review"},icons={booking_requests:"📋",rides:"🚗",driver_ratings:"⭐"};
+ const route=(record.from_city||record.from||record.pickup_location)&&(record.to_city||record.to||record.drop_location)?String(record.from_city||record.from||record.pickup_location)+" → "+String(record.to_city||record.to||record.drop_location):"";
+ const identifier=record.id||record.booking_id||record.ride_id||record.rating_id;
+ const detail=[route,identifier?"Record #"+identifier:"",record.status?"Status: "+String(record.status):""].filter(Boolean).join(" · ")||"A record changed in the platform.";
+ rideMitraAdminRealtimeEvents.unshift({icon:icons[table]||"🔔",title:(labels[table]||table)+" "+(event==="INSERT"?"created":event==="DELETE"?"deleted":"updated"),detail,at:new Date().toISOString()});
+ rideMitraAdminRealtimeEvents=rideMitraAdminRealtimeEvents.slice(0,8);renderAdminRealtimeEvents();
+ if(rideMitraAdminRealtimeRefreshTimer)clearTimeout(rideMitraAdminRealtimeRefreshTimer);
+ rideMitraAdminRealtimeRefreshTimer=setTimeout(()=>{if(currentUser&&isRideMitraAdmin)loadAdminStats({silent:true});},1800);
+}
+function startAdminRealtimeMonitoring(){
+ if(!currentUser||!isRideMitraAdmin)return;
+ if(rideMitraAdminRealtimeChannel){supabaseClient.removeChannel(rideMitraAdminRealtimeChannel);rideMitraAdminRealtimeChannel=null;}
+ setAdminRealtimeStatus("pending","Connecting…");
+ rideMitraAdminRealtimeChannel=supabaseClient.channel("ridemitra-admin-live-"+currentUser.id)
+ .on("postgres_changes",{event:"*",schema:"public",table:"booking_requests"},payload=>handleAdminRealtimeChange("booking_requests",payload))
+ .on("postgres_changes",{event:"*",schema:"public",table:"rides"},payload=>handleAdminRealtimeChange("rides",payload))
+ .on("postgres_changes",{event:"*",schema:"public",table:"driver_ratings"},payload=>handleAdminRealtimeChange("driver_ratings",payload))
+ .subscribe((status,error)=>{if(status==="SUBSCRIBED")setAdminRealtimeStatus("connected","LIVE · Connected");else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){setAdminRealtimeStatus("error","Live updates unavailable");console.warn("Admin realtime status:",status,error||"");}else if(status==="CLOSED")setAdminRealtimeStatus("error","Disconnected");});
+}
+function stopAdminRealtimeMonitoring(){if(rideMitraAdminRealtimeRefreshTimer)clearTimeout(rideMitraAdminRealtimeRefreshTimer);if(rideMitraAdminRealtimeChannel){supabaseClient.removeChannel(rideMitraAdminRealtimeChannel);rideMitraAdminRealtimeChannel=null;}setAdminRealtimeStatus("error","Disconnected");}
+
 async function initializeRideMitraAdmin(){
  const adminLoginTicket=sessionStorage.getItem("ridemitra_admin_login_confirmed")==="1";
  // Consume the ticket immediately so refresh, revisit, or direct URL entry cannot reuse it.
@@ -4414,6 +4357,7 @@ async function initializeRideMitraAdmin(){
   if(adminError)throw adminError;
   if(!data){
    sessionStorage.removeItem("ridemitra_admin_login_confirmed");
+   stopAdminRealtimeMonitoring();
    await supabaseClient.auth.signOut();
    window.location.replace("admin.html");
    return;
@@ -4440,6 +4384,8 @@ async function initializeRideMitraAdmin(){
    status.appendChild(inlineLogout);
   }
   await loadAdminStats();
+  renderAdminRealtimeEvents();
+  startAdminRealtimeMonitoring();
   const first=document.querySelector("#adminSection .admin-tab.active");
   if(first)first.classList.add("active");
  }catch(error){
