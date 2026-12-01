@@ -3661,9 +3661,6 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
       </p>
 
       <div class="hero-actions">
-        <button class="btn book-cta" onclick="goToSection('availableRides')">
-          🔍 Find a Ride
-        </button>
         <button class="btn earning-cta" onclick="handleOfferRideClick()">
           🚗 Offer a Ride
         </button>
@@ -4084,7 +4081,11 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
   <div class="auth-page-kicker">🤝 TRAVEL SMARTER • TRAVEL TOGETHER</div>
   <h1>Welcome to<br><span>RideMitra</span></h1>  <p class="subtitle" id="passengerAuthSubtitle">
     Login to continue your journey.
-  </p>  <div class="passenger-login-card"><div style="display:flex;gap:10px;margin-bottom:25px">
+  </p>
+  <button type="button" onclick="openPassengerRideSearch()" style="display:block;width:100%;max-width:520px;margin:0 auto 22px;padding:17px 22px;border:2px solid #fff;border-radius:18px;background:linear-gradient(110deg,#12334b,#0d4260);color:#fff;font-size:19px;font-weight:850;box-shadow:0 8px 20px rgba(18,51,75,.18);cursor:pointer">
+    🔍 Find a Ride
+  </button>
+  <div class="passenger-login-card"><div style="display:flex;gap:10px;margin-bottom:25px">
 
   <button type="button" id="passengerLoginTab"
     onclick="switchPassengerAuthMode('login')"
@@ -6415,6 +6416,16 @@ function goToSection(sectionId) {
   const menu = document.getElementById("rideMitraNavMenu");
   if (menu) menu.classList.remove("active");
   if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function openPassengerRideSearch() {
+  document.getElementById("passengerWelcome")?.classList.remove("active");
+  document.querySelectorAll(".role-login-page.active, .driver-login-page.active").forEach(el => el.classList.remove("active"));
+  const target = document.getElementById("availableRides");
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => document.getElementById("searchFrom")?.focus({preventScroll:true}), 450);
+  }
 }
 
 function backToRideMitraHome() {
