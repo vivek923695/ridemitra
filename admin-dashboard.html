@@ -1343,10 +1343,14 @@ onclick="loadAdminStats()">
 
     <h2>🏆 Driver Performance</h2>
 
+    <div class="admin-driver-performance-toolbar" style="display:flex;justify-content:flex-end;margin:12px 0">
+        <button class="btn outline" type="button" onclick="loadAdminDriverPerformance()">↻ Refresh Performance</button>
+    </div>
+    <div id="adminDriverPerformanceKPIs" class="rides" style="margin:14px 0">
+        <div class="empty">Loading driver performance KPIs...</div>
+    </div>
     <div id="adminDriverPerformance">
-        <div class="empty">
-            Loading driver performance...
-        </div>
+        <div class="empty">Loading top driver leaderboard...</div>
     </div>
 
 </div>
@@ -3409,7 +3413,7 @@ const completedTripsBox =
 renderAdminAdvancedKPIs(data.kpis || {});
         renderAdminAnalyticsCharts(data);
         // STEP 6.3 DRIVER PERFORMANCE
-renderAdminDriverPerformance(data.driver_performance || []);
+loadAdminDriverPerformance();
 
         // RECENT ACTIVITY
 
@@ -3535,119 +3539,88 @@ if (completedTripsBox) {
 // STEP 6.3 DRIVER PERFORMANCE
 // =====================================
 
-function renderAdminDriverPerformance(drivers) {
-
-    const box = document.getElementById(
-        "adminDriverPerformance"
-    );
-
-    if (!box) return;
-
-    if (!drivers || drivers.length === 0) {
-        box.innerHTML =
-            '<div class="empty">No driver data available.</div>';
+async function loadAdminDriverPerformance() {
+    const box = document.getElementById("adminDriverPerformance");
+    const kpiBox = document.getElementById("adminDriverPerformanceKPIs");
+    if (!currentUser || !isRideMitraAdmin) {
+        if (box) box.innerHTML = '<div class="empty">Admin access required.</div>';
         return;
     }
-
-    const ranked = [...drivers].sort((a, b) =>
-        Number(b.bookings || 0) - Number(a.bookings || 0) ||
-        Number(b.rides || 0) - Number(a.rides || 0)
-    );
-
-    box.innerHTML = ranked.map((driver, index) => {
-
-        const name = escapeHTML(
-            driver.driver_name || "Unknown Driver"
-        );
-
-        const rides = Number(driver.rides || 0);
-        const bookings = Number(driver.bookings || 0);
-        const accepted = Number(driver.accepted || 0);
-        const pending = Number(driver.pending || 0);
-        const rejected = Number(driver.rejected || 0);
-
-        const value = Number(
-            driver.estimated_value || 0
-        );
-
-        const medal =
-            index === 0 ? "🥇" :
-            index === 1 ? "🥈" :
-            index === 2 ? "🥉" : "🚗";
-
-        return `
-            <div style="
-                background:#f4f9f7;
-                border:1px solid var(--border);
-                border-radius:15px;
-                padding:16px;
-                margin-bottom:14px;
-            ">
-
-                <div style="
-                    display:flex;
-                    justify-content:space-between;
-                    flex-wrap:wrap;
-                    gap:10px;
-                ">
-
-                    <h3 style="margin:0">
-                        ${medal} ${name}
-                    </h3>
-
-                    <strong>
-                        Rank #${index + 1}
-                    </strong>
-
-                </div>
-
-                <div style="
-                    display:grid;
-                    grid-template-columns:1fr 1fr;
-                    gap:14px;
-                    margin-top:16px;
-                ">
-
-                    <div>
-                        <small>Total Rides</small>
-                        <h3>${rides}</h3>
-                    </div>
-
-                    <div>
-                        <small>Total Bookings</small>
-                        <h3>${bookings}</h3>
-                    </div>
-
-                    <div>
-                        <small>Accepted</small>
-                        <h3>${accepted}</h3>
-                    </div>
-
-                    <div>
-                        <small>Pending</small>
-                        <h3>${pending}</h3>
-                    </div>
-
-                    <div>
-                        <small>Rejected</small>
-                        <h3>${rejected}</h3>
-                    </div>
-
-                </div>
-
-                <hr>
-
-                <strong style="color:var(--green)">
-                    Estimated Value: ₹${value.toLocaleString("en-IN")}
-                </strong>
-
-            </div>
-        `;
-
-    }).join("");
+    if (box) box.innerHTML = '<div class="empty">Loading driver leaderboard...</div>';
+    if (kpiBox) kpiBox.innerHTML = '<div class="empty">Calculating driver performance...</div>';
+    try {
+        const { data, error } = await supabaseClient.rpc("admin_driver_performance");
+        if (error) throw error;
+        const report = data || {};
+        renderAdminDriverPerformance(report);
+    } catch (error) {
+        console.error("Driver performance dashboard error:", error);
+        if (box) box.innerHTML = '<div class="empty">Unable to load driver performance: ' + escapeHTML(error.message || "Unknown error") + '</div>';
+        if (kpiBox) kpiBox.innerHTML = '<div class="empty">Performance KPIs are unavailable. Please refresh.</div>';
+    }
 }
-    // =====================================
-// STEP 6.4: ADVANCED KPI DASHBOARD
+
+function renderAdminDriverPerformance(report) {
+    const box = document.getElementById("adminDriverPerformance");
+    const kpiBox = document.getElementById("adminDriverPerformanceKPIs");
+    if (!box || !kpiBox) return;
+    const summary = report?.summary || {};
+    const drivers = Array.isArray(report?.drivers) ? report.drivers : [];
+    const metrics = [
+        {icon:"🏁",label:"Completed Trips",value:Number(summary.completed_trips || 0)},
+        {icon:"⭐",label:"Average Rating",value:Number(summary.average_rating || 0).toFixed(2) + " / 5"},
+        {icon:"💬",label:"Passenger Reviews",value:Number(summary.total_reviews || 0)},
+        {icon:"✅",label:"Acceptance Rate",value:Number(summary.acceptance_rate || 0) + "%"},
+        {icon:"↩️",label:"Cancellation Rate",value:Number(summary.cancellation_rate || 0) + "%"},
+        {icon:"🪪",label:"Verified Drivers",value:Number(summary.verified_drivers || 0) + " / " + Number(summary.total_drivers || 0)}
+    ];
+    kpiBox.innerHTML = metrics.map(item => `
+        <div class="ride-card" style="min-width:0;text-align:center;padding:16px 10px">
+            <div style="font-size:25px">${item.icon}</div>
+            <div style="font-size:clamp(22px,3vw,29px);font-weight:900;color:var(--green);margin:8px 0">${escapeHTML(item.value)}</div>
+            <strong style="font-size:12px;color:var(--muted)">${item.label}</strong>
+        </div>
+    `).join("");
+    if (!drivers.length) {
+        box.innerHTML = '<div class="empty">No driver activity available yet. Driver rankings will appear when rides or verification records are added.</div>';
+        return;
+    }
+    box.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:13px">
+        ${drivers.map((driver,index) => {
+            const rank = index + 1;
+            const rating = Number(driver.average_rating || 0);
+            const verified = driver.is_verified === true;
+            const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : "🏅";
+            return `
+              <article class="ride-card" style="min-width:0;padding:17px;border:1px solid #e3ece8;border-radius:15px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+                  <div style="min-width:0">
+                    <div style="font-size:12px;color:var(--muted);font-weight:800">${medal} RANK #${rank}</div>
+                    <h3 style="margin:6px 0;overflow-wrap:anywhere">${escapeHTML(driver.driver_name || "Driver")}</h3>
+                    <span style="display:inline-flex;align-items:center;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;background:${verified ? "#e2f8ed" : "#edf0f3"};color:${verified ? "#087849" : "#596579"}">${verified ? "✓ Verified Driver" : "Not Verified"}</span>
+                  </div>
+                  <div style="text-align:right;white-space:nowrap">
+                    <strong style="font-size:20px;color:#d99a16">★ ${rating.toFixed(2)}</strong>
+                    <small style="display:block;color:var(--muted)">${Number(driver.review_count || 0)} reviews</small>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px;padding-top:13px;border-top:1px solid #edf2ef">
+                  <div><small style="color:var(--muted)">Completed trips</small><strong style="display:block;font-size:19px">${Number(driver.completed_trips || 0)}</strong></div>
+                  <div><small style="color:var(--muted)">Total rides</small><strong style="display:block;font-size:19px">${Number(driver.total_rides || 0)}</strong></div>
+                  <div><small style="color:var(--muted)">Acceptance</small><strong style="display:block;color:#087849">${Number(driver.acceptance_rate || 0)}%</strong></div>
+                  <div><small style="color:var(--muted)">Cancellation</small><strong style="display:block;color:#b45309">${Number(driver.cancellation_rate || 0)}%</strong></div>
+                  <div><small style="color:var(--muted)">Accepted bookings</small><strong style="display:block">${Number(driver.accepted_bookings || 0)}</strong></div>
+                  <div><small style="color:var(--muted)">Total requests</small><strong style="display:block">${Number(driver.total_bookings || 0)}</strong></div>
+                </div>
+              </article>
+            `;
+        }).join("")}
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin:12px 2px 0">Acceptance rate = accepted ÷ (accepted + rejected + cancelled). Cancellation rate = cancelled ÷ all booking requests. Ranking prioritizes completed trips, then rating, accepted bookings and ride count.</p>
+    `;
+}
+    // STEP 6.4: ADVANCED KPI DASHBOARD
 // =====================================
 // =====================================
 // STEP 6.5: ADMIN ANALYTICS CHARTS
