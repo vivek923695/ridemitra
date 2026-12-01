@@ -4888,13 +4888,7 @@ ${ride.vehicle_image_url ? `
                 </p>
                 ${Number(ride.seats_available) <= 0
                     ? '<p class="empty">No seats available.</p>'
-                    : (!currentUser
-                        ? `<button class="btn primary full" onclick="startRideBooking(${Number(ride.id)})">Login to Book</button>`
-                        : (currentRole === "passenger" && ride.owner_id !== currentUser.id
-                            ? `<button class="btn primary full" onclick="startRideBooking(${Number(ride.id)})">Book Now</button>`
-                            : (ride.owner_id === currentUser.id
-                                ? '<p class="empty">You cannot book your own ride.</p>'
-                                : '<p class="empty">Please login with a passenger account to book.</p>')))
+                    : `<button class="btn primary full" onclick="goToPassengerBooking()">Book from Passenger Account</button>`
                 }
                 ${currentUser &&
                   currentRole === "driver" &&
@@ -5308,6 +5302,23 @@ async function requirePassengerForBooking() {
     currentUser = user;
     currentRole = "passenger";
     return user;
+}
+
+function goToPassengerBooking() {
+    // Booking is intentionally available only inside the signed-in Passenger account.
+    const go = async () => {
+        const { data, error } = await supabaseClient.auth.getUser();
+        const user = data?.user;
+        const role = user?.user_metadata?.role || user?.app_metadata?.role;
+        if (!error && user && role === "passenger") {
+            location.href = "account.html?section=find-ride";
+            return;
+        }
+        showLoginPage("passengerWelcome");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("Please login as a Passenger to search and book rides.");
+    };
+    go().catch(() => showLoginPage("passengerWelcome"));
 }
 
 async function startRideBooking(rideId) {
