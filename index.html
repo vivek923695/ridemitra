@@ -5283,45 +5283,42 @@ async function loadDriverVerificationStatus() {
 // RIDEMITRA BOOKING SYSTEM
 // =====================================
 
-async function startRideBooking(rideId) {
-    // Always verify the live Supabase session; do not trust stale page variables.
-    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
-    if (sessionError || !sessionData?.session?.user) {
-        currentUser = null;
-        currentRole = null;
-        document.getElementById("bookingModal").style.display = "none";
-        alert("Please login first to book this ride.");
+async function getVerifiedPassengerUser() {
+    // Ask Supabase Auth to validate the token with the server, not just the cached page state.
+    const { data, error } = await supabaseClient.auth.getUser();
+    if (error || !data?.user) return { user: null, role: null };
+    const user = data.user;
+    const role = user.user_metadata?.role || user.app_metadata?.role || null;
+    return { user, role };
+}
+
+async function requirePassengerForBooking() {
+    const { user, role } = await getVerifiedPassengerUser();
+    if (!user || role !== "passenger") {
+        currentUser = user;
+        currentRole = role;
+        const modal = document.getElementById("bookingModal");
+        if (modal) modal.style.display = "none";
+        alert(!user
+            ? "Please login first to book this ride."
+            : "Please login with a Passenger account to book this ride.");
         showLoginPage("passengerWelcome");
-        return;
+        return null;
     }
+    currentUser = user;
+    currentRole = "passenger";
+    return user;
+}
 
-    const liveUser = sessionData.session.user;
-    const liveRole = liveUser.user_metadata?.role || currentRole;
-    currentUser = liveUser;
-    currentRole = liveRole;
-
-    if (liveRole !== "passenger") {
-        document.getElementById("bookingModal").style.display = "none";
-        alert("Please login with a Passenger account to book this ride.");
-        showLoginPage(liveRole === "driver" ? "roleLoginChooser" : "passengerWelcome");
-        return;
-    }
-
+async function startRideBooking(rideId) {
+    const user = await requirePassengerForBooking();
+    if (!user) return;
     await openBooking(rideId);
 }
 async function openBooking(rideId) {
 
-    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
-    const liveUser = sessionData?.session?.user;
-    const liveRole = liveUser?.user_metadata?.role || currentRole;
-    if (sessionError || !liveUser || liveRole !== "passenger") {
-        document.getElementById("bookingModal").style.display = "none";
-        alert(!liveUser ? "Please login first to book this ride." : "Please login with a Passenger account to book this ride.");
-        showLoginPage("passengerWelcome");
-        return;
-    }
-    currentUser = liveUser;
-    currentRole = liveRole;
+    const verifiedUser = await requirePassengerForBooking();
+    if (!verifiedUser) return;
 
     try {
 
@@ -5416,10 +5413,8 @@ async function confirmBooking() {
 
     if (bookingSubmissionInProgress) return;
 
-    if (!currentUser || currentRole !== "passenger") {
-        showToast("Please login with Passenger account.");
-        return;
-    }
+    const verifiedUser = await requirePassengerForBooking();
+    if (!verifiedUser) return;
 
     if (!selectedRide) {
         showToast("Please select a ride.");
@@ -5459,7 +5454,7 @@ async function confirmBooking() {
                 .from("booking_requests")
                 .select("id,status")
                 .eq("ride_id", selectedRide.id)
-                .eq("passenger_id", currentUser.id)
+                .eq("passenger_id", verifiedUser.id)
                 .in("status", ["pending", "accepted"]);
 
         if (checkError) throw checkError;
@@ -5475,7 +5470,7 @@ async function confirmBooking() {
             .from("booking_requests")
             .insert([{
                 ride_id: selectedRide.id,
-                passenger_id: currentUser.id,
+                passenger_id: verifiedUser.id,
                 passenger_name: name,
                 passenger_phone: phone,
                 seats_requested: seatsRequested,
