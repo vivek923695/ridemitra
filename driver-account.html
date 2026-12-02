@@ -113,6 +113,13 @@ h1 {
   gap:8px;
   margin-top:20px;
 }
+.driver-edit-profile-btn{display:block;width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:13px;background:linear-gradient(110deg,#19b95a,#08783e);color:#fff;font:700 15px Arial,sans-serif;cursor:pointer;box-shadow:0 5px 14px #08783e22}
+.driver-profile-form{display:grid;gap:12px}
+.driver-profile-form label{display:grid;gap:7px;color:#12334b;font-weight:700;font-size:14px}
+.driver-profile-form input{width:100%;padding:13px;border:1px solid #d5e5dd;border-radius:12px;font:inherit;box-sizing:border-box}
+.driver-profile-form input:focus{outline:2px solid #9ad9bd;border-color:#087b58}
+.driver-profile-save{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(110deg,#19b95a,#08783e);color:#fff;font-weight:800;font-size:15px}
+
 
 .quick a {
   background:#f4f6fa;
@@ -514,6 +521,7 @@ body{padding-top:84px !important;}
     <button type="button" onclick="openDriverPanel('verification')"><b>♢</b>Verification</button>
     <button type="button" onclick="openDriverPanel('earnings')"><b>₹</b>Earnings</button>
   </div>
+  <button type="button" class="driver-edit-profile-btn" onclick="openDriverPanel('profile')">✏️ Edit Profile</button>
 
   <p id="statusMessage"></p>
 
@@ -1048,6 +1056,33 @@ async function publishDriverRide(event) {
   }
 }
 
+async function saveDriverProfile(event){
+  event.preventDefault();
+  const button=document.getElementById("saveDriverProfileButton");
+  const message=document.getElementById("driverProfileMessage");
+  const name=document.getElementById("editDriverName")?.value.trim()||"";
+  const phone=(document.getElementById("editDriverPhone")?.value||"").replace(/\D/g,"");
+  if(!name){message.textContent="Please enter your full name.";return;}
+  if(!/^\d{10}$/.test(phone)){message.textContent="Please enter a valid 10-digit mobile number.";return;}
+  button.disabled=true;button.textContent="Saving...";message.textContent="";
+  try{
+    const {data:authData,error:authError}=await supabaseClient.auth.getUser();
+    if(authError||!authData?.user)throw new Error("Session expired. Please log in again.");
+    const meta=authData.user.user_metadata||{};
+    const {data,error}=await supabaseClient.auth.updateUser({data:{...meta,full_name:name,name,mobile:phone,phone}});
+    if(error)throw error;
+    document.getElementById("userName").textContent=name;
+    const row=document.getElementById("userPhone");
+    if(row){row.hidden=false;row.querySelector("span").textContent=phone;}
+    message.style.color="#087b58";message.textContent="Driver profile updated successfully.";
+    button.textContent="Saved";
+    setTimeout(closeDriverPanel,800);
+  }catch(error){
+    message.style.color="#b42318";message.textContent=error.message||"Unable to update profile.";
+    button.disabled=false;button.textContent="Save Profile";
+  }
+}
+
 function closeDriverPanel(){
   const modal=document.getElementById("driverPanelModal");
   if(modal)modal.classList.remove("open");
@@ -1060,7 +1095,7 @@ async function openDriverPanel(type){
   const modal=document.getElementById("driverPanelModal");
   const title=document.getElementById("driverPanelTitle");
   const box=document.getElementById("driverPanelContent");
-  const titles={rides:"My Rides",bookings:"Booking Requests",verification:"Driver Verification",earnings:"Earnings",account:"My Account",logout:"Confirm Logout"};
+  const titles={rides:"My Rides",bookings:"Booking Requests",verification:"Driver Verification",earnings:"Earnings",account:"My Account",profile:"Edit Driver Profile",logout:"Confirm Logout"};
   title.textContent=titles[type]||"Driver Account";
   box.innerHTML="<p style='text-align:center;padding:20px'>Loading...</p>";
   modal.classList.add("open");
@@ -1069,7 +1104,17 @@ async function openDriverPanel(type){
     const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
     if(sessionError||!sessionData.session)throw new Error("Your session has expired. Please log in again.");
     const user=sessionData.session.user;
-    if(type==="rides"){
+    if(type==="profile"){
+      const meta=user.user_metadata||{};
+      const phone=String(meta.mobile||meta.phone||user.phone||"").replace(/\D/g,"").replace(/^(?:91|0)(?=\d{10}$)/,"");
+      box.innerHTML=`<form class="driver-profile-form" onsubmit="saveDriverProfile(event)">
+        <label>Full name<input id="editDriverName" type="text" maxlength="80" required autocomplete="name" value="${safeDriverPanel(meta.full_name||meta.name||"")}" placeholder="Enter your full name"></label>
+        <label>10-digit mobile number<input id="editDriverPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required autocomplete="tel-national" value="${safeDriverPanel(phone)}" placeholder="Enter 10-digit mobile number"></label>
+        <p style="margin:0;color:#607783;font-size:13px">These details are used for your driver account and ride listings.</p>
+        <div id="driverProfileMessage" role="status"></div>
+        <button class="driver-profile-save" id="saveDriverProfileButton" type="submit">Save Profile</button>
+      </form>`;
+    }else if(type==="rides"){
       await loadDriverRides(user.id);
       box.innerHTML=document.getElementById("driverRidesList").innerHTML;
     }else if(type==="bookings"){
