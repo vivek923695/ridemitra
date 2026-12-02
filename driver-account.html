@@ -878,13 +878,48 @@ async function editDriverRide(rideId) {
     const seats=Number(seatsText);
     const priceText=prompt("Fare per seat (₹):",String(ride.price_per_seat)); if(priceText===null)return;
     const price=Number(priceText);
-    if(!from.trim()||!to.trim()||!Number.isInteger(seats)||seats<1||!Number.isFinite(price)||price<0) throw new Error("Please enter valid route, seats and fare.");
-    const {error:updateError}=await supabaseClient.from("rides").update({
+    if(!from.trim()||!to.trim()||!Number.isInteger(seats)||seats<1||!Number.isFinite(price)||price<1) throw new Error("Please enter valid route, seats and fare (minimum ₹1).");
+
+    const newFare = Math.round(price);
+    const fareChanged = newFare !== Number(ride.price_per_seat);
+    const {data:pendingBookings,error:pendingReadError}=await supabaseClient
+      .from("booking_requests")
+      .select("id,seats_requested")
+      .eq("ride_id",rideId)
+      .eq("status","pending");
+    if(pendingReadError) throw pendingReadError;
+
+    if(fareChanged && (pendingBookings||[]).length) {
+      const pendingCount = pendingBookings.length;
+      const ok = confirm(`You are changing the fare to ₹${newFare} per seat. This new fare will also apply to all ${pendingCount} pending booking request(s), and passengers will see the updated amount. Continue?`);
+      if(!ok) return;
+    }
+
+    const rideUpdate = {
       from_city:from.trim(),to_city:to.trim(),ride_date:dateTime.replace("T"," ")+":00",
-      seats_available:seats,price_per_seat:Math.round(price)
-    }).eq("id",rideId).eq("owner_id",userData.user.id);
+      seats_available:seats,price_per_seat:newFare
+    };
+    const {error:updateError}=await supabaseClient.from("rides").update(rideUpdate)
+      .eq("id",rideId).eq("owner_id",userData.user.id);
     if(updateError) throw updateError;
-    alert("Ride updated successfully.");
+
+    if(fareChanged && (pendingBookings||[]).length) {
+      const {error:pendingFareError}=await supabaseClient.from("booking_requests")
+        .update({fare_per_seat:newFare})
+        .eq("ride_id",rideId)
+        .eq("status","pending");
+      if(pendingFareError) {
+        const {error:rollbackError}=await supabaseClient.from("rides").update({
+          from_city:ride.from_city,to_city:ride.to_city,ride_date:ride.ride_date,
+          seats_available:ride.seats_available,price_per_seat:ride.price_per_seat
+        }).eq("id",rideId).eq("owner_id",userData.user.id);
+        if(rollbackError) console.error("Ride rollback failed after pending fare update error:",rollbackError);
+        throw new Error("Pending booking fare could not be updated. " + pendingFareError.message + (rollbackError ? " Please contact support to verify the ride details." : " The ride changes were rolled back."));
+      }
+    }
+    alert(fareChanged && (pendingBookings||[]).length
+      ? `Ride updated. The new ₹${newFare} per-seat fare has been applied to all pending booking requests.`
+      : "Ride updated successfully.");
     await loadDriverRides(userData.user.id);
     await loadDriverAccount();
     const modal=document.getElementById("driverPanelModal");
