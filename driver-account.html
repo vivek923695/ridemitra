@@ -1303,13 +1303,16 @@ async function openDriverPanel(type){
         ["Driver net earnings",summary.net],
         ["Eligible for settlement review",summary.pendingSettlement]
       ];
+      const payoutLabels={"24_hours_hold":"24 Hours Hold","payable":"Payable","processing":"Processing","paid":"Paid","disputed_on_hold":"Disputed / On Hold","Pending passenger confirmation":"Pending passenger confirmation","Awaiting trip completion":"Awaiting trip completion"};
       const rows=(earningsData.items||[]).map(item=>`<article class="tile" style="text-align:left;margin:10px 0">
         <h3>Booking #${Number(item.booking_id)}</h3>
         <p><b>Passenger:</b> ${safeDriverPanel(item.passenger_name||"Passenger")}</p>
         <p><b>Payment:</b> ${money(item.amount)} · <b>Commission:</b> ${money(item.commission)}</p>
         <p><b>Net:</b> <strong style="color:#087b4e">${money(item.net)}</strong></p>
         <p><b>Trip status:</b> ${safeDriverPanel(String(item.booking_status||"").toUpperCase())}</p>
-        <p><b>Settlement:</b> ${safeDriverPanel(item.settlement_status)}</p>
+        <p><b>Payout status:</b> <strong>${safeDriverPanel(payoutLabels[item.settlement_status]||item.settlement_status||"Awaiting trip completion")}</strong></p>
+        ${item.dispute_deadline?`<p><b>24-hour dispute window ends:</b> ${safeDriverPanel(new Date(item.dispute_deadline).toLocaleString("en-IN"))}</p>`:""}
+        ${item.paid_at?`<p><b>Paid on:</b> ${safeDriverPanel(new Date(item.paid_at).toLocaleString("en-IN"))}</p>`:""}
         <small>Payment ID: ${safeDriverPanel(item.payment_id||"Not available")}</small>
       </article>`).join("");
       box.innerHTML=`<div style="text-align:left">
@@ -1319,7 +1322,7 @@ async function openDriverPanel(type){
         </div>
         <article class="tile" style="text-align:left;margin-top:12px">
           <b>Commission:</b> ${summary.commissionConfigured?"Booking-wise commission applied":"Not configured — current booking commission values are used as saved."}
-          <p style="margin-bottom:0"><b>Payout:</b> Bank/UPI payout is not connected. Eligible amounts are not marked as paid.</p>
+          <p style="margin-bottom:0"><b>Payout policy:</b> Passenger confirmation ke baad 24-hour dispute window. No valid dispute hone par payout Payable hoga. Admin manual bank transfer karega; processing start hone ke baad 1–3 working days ka target hai.</p>
         </article>
         <h3 style="margin-top:20px">Payment history</h3>
         ${rows||"<article class='tile' style='text-align:left'>No captured passenger payments found yet.</article>"}
