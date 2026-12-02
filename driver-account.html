@@ -825,29 +825,34 @@ function pickRideDepartureDateTime(initialValue) {
     panel.style.cssText = "width:100%;max-width:420px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003";
     const now = new Date();
     const pad = n => String(n).padStart(2,"0");
-    const minValue = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+    const [initialDate, initialTime] = initialValue.split("T");
     panel.innerHTML = `
       <h3 style="margin:0 0 8px;color:#102b59">📅 Departure Date & Time</h3>
-      <p style="margin:0 0 16px;color:#64748b;font-size:14px">Select the new departure date and time.</p>
-      <label for="rmEditDeparture" style="display:block;font-weight:700;margin-bottom:7px">Departure</label>
-      <input id="rmEditDeparture" type="datetime-local" min="${minValue}" value="${initialValue}"
-        style="width:100%;padding:14px;border:1px solid #b8c7d8;border-radius:12px;font:16px Arial;min-height:50px">
+      <p style="margin:0 0 16px;color:#64748b;font-size:14px">Choose departure date and time below.</p>
+      <label for="rmEditDate" style="display:block;font-weight:700;margin-bottom:7px">Departure Date</label>
+      <input id="rmEditDate" type="date" min="${today}" value="${initialDate || today}"
+        style="width:100%;padding:13px;border:1px solid #b8c7d8;border-radius:12px;font:16px Arial;min-height:50px;margin-bottom:15px">
+      <label for="rmEditTime" style="display:block;font-weight:700;margin-bottom:7px">Departure Time</label>
+      <input id="rmEditTime" type="time" value="${initialTime || "09:00"}"
+        style="width:100%;padding:13px;border:1px solid #b8c7d8;border-radius:12px;font:16px Arial;min-height:50px">
       <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
         <button type="button" id="rmDateCancel" style="padding:11px 18px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-weight:700">Cancel</button>
         <button type="button" id="rmDateSave" style="padding:11px 20px;border:0;background:#078b4b;color:#fff;border-radius:10px;font-weight:700">Continue</button>
       </div>`;
     overlay.appendChild(panel);
     document.body.appendChild(overlay);
-    const input = panel.querySelector("#rmEditDeparture");
+    const dateInput = panel.querySelector("#rmEditDate");
+    const timeInput = panel.querySelector("#rmEditTime");
     const close = value => { overlay.remove(); resolve(value); };
     panel.querySelector("#rmDateCancel").addEventListener("click",()=>close(null));
     panel.querySelector("#rmDateSave").addEventListener("click",()=>{
-      if (!input.value) { alert("Please select departure date and time."); input.focus(); return; }
-      if (new Date(input.value).getTime() <= Date.now()) { alert("Departure must be in the future."); input.focus(); return; }
-      close(input.value);
+      if (!dateInput.value || !timeInput.value) { alert("Please select both departure date and time."); return; }
+      const value = dateInput.value + "T" + timeInput.value;
+      if (new Date(value).getTime() <= Date.now()) { alert("Departure must be in the future."); return; }
+      close(value);
     });
     overlay.addEventListener("click",event=>{ if(event.target===overlay) close(null); });
-    input.focus();
   });
 }
 
