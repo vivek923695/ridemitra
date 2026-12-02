@@ -884,7 +884,7 @@ async function editDriverRide(rideId) {
     const fareChanged = newFare !== Number(ride.price_per_seat);
     const {data:pendingBookings,error:pendingReadError}=await supabaseClient
       .from("booking_requests")
-      .select("id,seats_requested")
+      .select("id,seats_requested,fare_per_seat,total_fare")
       .eq("ride_id",rideId)
       .eq("status","pending");
     if(pendingReadError) throw pendingReadError;
@@ -904,11 +904,21 @@ async function editDriverRide(rideId) {
     if(updateError) throw updateError;
 
     if(fareChanged && (pendingBookings||[]).length) {
-      const {error:pendingFareError}=await supabaseClient.from("booking_requests")
-        .update({fare_per_seat:newFare})
-        .eq("ride_id",rideId)
-        .eq("status","pending");
+      let pendingFareError = null;
+      for (const booking of pendingBookings) {
+        const bookingSeats = Math.max(1, Number(booking.seats_requested || 1));
+        const {error} = await supabaseClient.from("booking_requests")
+          .update({fare_per_seat:newFare,total_fare:Number((newFare * bookingSeats).toFixed(2))})
+          .eq("id",booking.id).eq("status","pending");
+        if (error) { pendingFareError = error; break; }
+      }
       if(pendingFareError) {
+        for (const booking of pendingBookings) {
+          await supabaseClient.from("booking_requests").update({
+            fare_per_seat:booking.fare_per_seat,
+            total_fare:booking.total_fare
+          }).eq("id",booking.id).eq("status","pending");
+        }
         const {error:rollbackError}=await supabaseClient.from("rides").update({
           from_city:ride.from_city,to_city:ride.to_city,ride_date:ride.ride_date,
           seats_available:ride.seats_available,price_per_seat:ride.price_per_seat
