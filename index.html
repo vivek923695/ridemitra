@@ -1149,6 +1149,12 @@ header .menu-toggle { color:#12334b !important; }
 
 /* PASSENGER RAZORPAY PAYMENT STATUS */
 .rm-payment-status{margin:9px 0;padding:10px 12px;border-radius:10px;background:#fff6df;color:#805b00;font-size:13px;font-weight:700;overflow-wrap:anywhere}.rm-payment-paid{background:#e5f8ef;color:#087849}.rm-pay-now{margin:8px 0;min-height:46px}
+
+/* DRIVER RATING ON AVAILABLE RIDE CARDS */
+.rm-driver-rating{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 12px;padding:8px 11px;width:max-content;max-width:100%;border:1px solid #d8eee4;border-radius:999px;background:#effaf4;color:#35576b;font-size:13px;line-height:1.2}
+.rm-driver-rating strong{color:#12334b;font-size:14px;font-weight:900}
+.rm-driver-rating-stars{color:#e2a400;font-size:17px;line-height:1}
+.rm-driver-rating-new{background:#f4f8f6;color:#607783;border-color:#e0e9e4}
 </style>      
 <style>
 :root{
@@ -4763,7 +4769,37 @@ async function renderRides(options = {}) {
             return;
         }
 
-        ridesBox.innerHTML = data.map(ride => `
+        // Load public driver rating summaries for the drivers offering these rides.
+        // Ratings are linked to driver_id in driver_ratings (written by the passenger rating form).
+        const driverIds = [...new Set(data.map(ride => ride.owner_id).filter(Boolean))];
+        const driverRatingSummary = new Map();
+        if (driverIds.length) {
+            const { data: ratingRows, error: ratingError } = await supabaseClient
+                .from("driver_ratings")
+                .select("driver_id,rating")
+                .in("driver_id", driverIds);
+            if (ratingError) {
+                // Keep ride discovery working even if public rating reads are restricted by RLS.
+                console.warn("Driver ratings are not publicly readable:", ratingError.message);
+            } else {
+                (ratingRows || []).forEach(row => {
+                    const driverId = row.driver_id;
+                    const value = Number(row.rating);
+                    if (!driverId || !Number.isFinite(value) || value < 1 || value > 5) return;
+                    const summary = driverRatingSummary.get(driverId) || { total: 0, count: 0 };
+                    summary.total += value;
+                    summary.count += 1;
+                    driverRatingSummary.set(driverId, summary);
+                });
+            }
+        }
+
+        ridesBox.innerHTML = data.map(ride => {
+            const driverRating = driverRatingSummary.get(ride.owner_id);
+            const ratingMarkup = driverRating && driverRating.count
+                ? `<div class="rm-driver-rating" aria-label="Driver rating ${(driverRating.total / driverRating.count).toFixed(1)} out of 5 from ${driverRating.count} reviews"><span class="rm-driver-rating-stars">★</span><strong>${(driverRating.total / driverRating.count).toFixed(1)}/5</strong><span>(${driverRating.count} ${driverRating.count === 1 ? "review" : "reviews"})</span></div>`
+                : '<div class="rm-driver-rating rm-driver-rating-new"><span class="rm-driver-rating-stars">☆</span><span>New driver · No ratings yet</span></div>';
+            return `
             <div class="ride-card" style="margin:15px 0;padding:20px">
                 <h3>
                     ${escapeHTML(ride.from_city)}
@@ -4783,6 +4819,7 @@ ${ride.vehicle_image_url ? `
                 <p><b>Driver:</b>
                     ${escapeHTML(ride.driver_name)}
                 </p>
+                ${ratingMarkup}
 
                 <p><b>Vehicle:</b>
                     ${escapeHTML(ride.vehicle_details || "Not specified")}
@@ -4816,7 +4853,8 @@ ${ride.vehicle_image_url ? `
                     : ""
                 }
             </div>
-        `).join("");
+        `;
+        }).join("");
 
     } catch (error) {
         console.error("Load rides error:", error);
