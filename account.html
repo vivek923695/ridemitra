@@ -354,6 +354,8 @@ body{padding-top:84px !important;}
 .account-ride-result button{width:100%;margin-top:10px}
 .account-booking-form{display:grid;gap:10px;margin-top:14px}
 .account-booking-form input{width:100%;padding:13px;border:1px solid #d5e5dd;border-radius:12px;font:inherit;box-sizing:border-box}
+.account-booking-form label{display:grid;gap:7px;color:#12334b;font-weight:700;font-size:14px}
+.account-booking-form input:focus{outline:2px solid #9ad9bd;border-color:#087b58}
 .account-fare-preview{background:#eff9f3;padding:12px;border-radius:12px;color:#087b52;font-weight:700}
 
 /* PASSENGER DRIVER-RATING FORM */
@@ -416,6 +418,7 @@ body{padding-top:84px !important;}
     <button type="button" onclick="openAccountPopup('rides')"><b>🚘</b>My Rides</button>
     <button type="button" onclick="openAccountPopup('earnings')"><b>₹</b>Earnings</button>
   </div>
+  <button type="button" class="action green" style="width:100%;margin-top:14px" onclick="openAccountPopup('profile')">✏️ Edit Profile</button>
 
 </section>
 
@@ -553,10 +556,11 @@ async function loadAccount() {
   document.getElementById("userEmail").textContent =
     user.email || "Email not available";
 
-  if(user.phone) {
+  const savedPhone = meta.mobile || meta.phone || user.phone || "";
+  if(savedPhone) {
     const row = document.getElementById("userPhone");
     row.hidden = false;
-    row.querySelector("span").textContent = user.phone;
+    row.querySelector("span").textContent = savedPhone;
   }
 }
 
@@ -787,7 +791,8 @@ async function openAccountPopup(type) {
     offers: ["Offers & Promos", "There are no active offers to display right now. Check back for RideMitra promotions."],
     refer: ["Refer & Earn", "Invite friends and earn rewards when the RideMitra referral programme becomes available."],
     findRide: ["Find a Ride", "Continue to RideMitra search to find and book a ride."],
-    logout: ["Logout", "Are you sure you want to log out of your RideMitra account?"]
+    logout: ["Logout", "Are you sure you want to log out of your RideMitra account?"],
+    profile: ["Edit Passenger Profile", "Update your passenger details."]
   };
 
   if (type === "rides") {
@@ -828,6 +833,18 @@ async function openAccountPopup(type) {
         <button type="button" class="action" onclick="closeAccountPopup()">Cancel</button>
         <button type="button" class="action green" onclick="confirmAccountLogout()">Yes, Logout</button>
       </div>`;
+  } else if (type === "profile") {
+    const meta = user?.user_metadata || {};
+    const name = meta.full_name || meta.name || "";
+    const phone = meta.mobile || meta.phone || user?.phone || "";
+    box.innerHTML = `
+      <form class="account-booking-form" onsubmit="savePassengerProfile(event)">
+        <label>Full name<input id="editPassengerName" type="text" maxlength="80" required autocomplete="name" value="${accountEscapeHTML(name)}" placeholder="Enter your full name"></label>
+        <label>10-digit mobile number<input id="editPassengerPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required autocomplete="tel-national" value="${accountEscapeHTML(phone.replace(/\\D/g, "").replace(/^91(?=\\d{10}$)/, "").replace(/^0(?=\\d{10}$)/, ""))}" placeholder="Enter 10-digit mobile number"></label>
+        <p style="margin:0;color:#607783;font-size:13px">Your name and mobile number will be used for ride booking requests.</p>
+        <div id="passengerProfileMessage" role="status" style="font-size:13px"></div>
+        <button type="submit" class="action green" id="savePassengerProfileButton">Save Profile</button>
+      </form>`;
   } else if (type === "findRide") {
     box.innerHTML = `
       <p style="color:#536875;line-height:1.5">Search available rides and send a booking request from your Passenger account.</p>
@@ -957,6 +974,41 @@ async function submitAccountRideBooking() {
     await openMyBookingsModal();
   } catch(e){alert(e.message||"Booking failed.");}
   finally {button.disabled=false;button.textContent="Send booking request";}
+}
+
+async function savePassengerProfile(event) {
+  event.preventDefault();
+  const button = document.getElementById("savePassengerProfileButton");
+  const message = document.getElementById("passengerProfileMessage");
+  const name = document.getElementById("editPassengerName")?.value.trim() || "";
+  const phone = document.getElementById("editPassengerPhone")?.value.replace(/\\D/g, "") || "";
+  if (!name) { message.textContent = "Please enter your full name."; return; }
+  if (!/^\\d{10}$/.test(phone)) { message.textContent = "Please enter a valid 10-digit mobile number."; return; }
+  button.disabled = true;
+  button.textContent = "Saving...";
+  message.textContent = "";
+  try {
+    const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+    if (authError || !authData?.user) throw new Error("Session expired. Please log in again.");
+    const existingMeta = authData.user.user_metadata || {};
+    const { data, error } = await supabaseClient.auth.updateUser({
+      data: { ...existingMeta, full_name: name, name, mobile: phone, phone }
+    });
+    if (error) throw error;
+    const updatedUser = data?.user;
+    document.getElementById("userName").textContent = name;
+    const phoneRow = document.getElementById("userPhone");
+    if (phoneRow) { phoneRow.hidden = false; phoneRow.querySelector("span").textContent = phone; }
+    message.style.color = "#087b58";
+    message.textContent = "Profile updated successfully.";
+    button.textContent = "Saved";
+    setTimeout(() => closeAccountPopup(), 900);
+  } catch (error) {
+    message.style.color = "#b42318";
+    message.textContent = error.message || "Unable to update profile.";
+    button.disabled = false;
+    button.textContent = "Save Profile";
+  }
 }
 
 async function confirmAccountLogout() {
