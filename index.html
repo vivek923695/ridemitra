@@ -3640,7 +3640,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 
 </nav>
     
-    <button class="get-started-btn" type="button" aria-label="Get Started" title="Get Started" onclick="openRoleLoginPage()"><span class="rm-forward-arrow">➜</span></button>
+    <button class="get-started-btn rm-home-login-btn" type="button" aria-label="Login" title="Login" onclick="openRoleLoginPage()">LOGIN</button>
     </div>
 </header>
 
@@ -7351,5 +7351,44 @@ body > header .container.nav > .get-started-btn:active{
 }
 
 </style>
+
+<style>
+/* HOMEPAGE HEADER LOGIN BUTTON — replace arrow with blinking LOGIN label */
+body > header .container.nav > .get-started-btn.rm-home-login-btn{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 88px!important;
+  width:88px!important;min-width:88px!important;max-width:88px!important;
+  height:48px!important;min-height:48px!important;
+  margin:0!important;padding:0 12px!important;
+  border:1.5px solid rgba(255,255,255,.98)!important;
+  border-radius:999px!important;
+  background:#18a77f!important;color:#fff!important;
+  box-shadow:none!important;text-shadow:none!important;
+  font-size:15px!important;font-weight:900!important;
+  letter-spacing:1.1px!important;line-height:1!important;
+  animation:rmLoginPulse 1.15s ease-in-out infinite!important;
+}
+@keyframes rmLoginPulse{
+  0%,100%{opacity:1}
+  50%{opacity:.48}
+}
+body > header .container.nav > .get-started-btn.rm-home-login-btn:hover,
+body > header .container.nav > .get-started-btn.rm-home-login-btn:focus-visible{
+  background:#087b68!important;color:#fff!important;
+}
+@media(max-width:700px){
+  body > header .container.nav > .get-started-btn.rm-home-login-btn{
+    flex-basis:82px!important;width:82px!important;min-width:82px!important;max-width:82px!important;
+    height:46px!important;min-height:46px!important;font-size:14px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body > header .container.nav > .get-started-btn.rm-home-login-btn{animation:none!important}
+}
+</style>
+
 </body>
 </html>
