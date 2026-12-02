@@ -6125,11 +6125,18 @@ async function startRideMitraPayment(bookingId, button) {
                 } catch (error) {
                     console.error("Payment verification failed:", error);
                     showToast("Payment verification pending: " + (error.message || "Please refresh payment status."));
+                    // The gateway may have accepted the payment even if our
+                    // verification request failed. Do not invite another charge.
                     if (button) {
-                        button.disabled = false;
-                        button.textContent = "💳 Check / Retry Payment";
+                        button.disabled = true;
+                        button.textContent = "⏳ Payment verification pending";
                     }
                     await loadPassengerBookings();
+                    window.setTimeout(() => {
+                        loadPassengerBookings().catch((refreshError) =>
+                            console.warn("Payment status refresh failed:", refreshError)
+                        );
+                    }, 5000);
                 }
             },
             modal: {
