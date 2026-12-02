@@ -1459,6 +1459,7 @@ body{padding-top:92px!important}
 <a href="#adminView-users" onclick="openAdminMenuTab('users');return false;">👥 User Management</a>
 <a href="#adminView-verification" onclick="openAdminMenuTab('verification');return false;">🪪 Driver Verification</a>
 <a href="#adminView-payments" onclick="openAdminMenuTab('payments');return false;">💳 Payment Management</a>
+<a href="#adminView-payouts" onclick="openAdminMenuTab('payouts');return false;">💸 Driver Payouts</a>
 <a href="#adminView-settings" onclick="openAdminMenuTab('settings');return false;">⚙️ Admin Settings</a>
 <a href="#adminAuditLogs" onclick="openAdminMenuTab('users','audit');return false;">🔐 Security &amp; Audit Logs</a>
 <button type="button" id="refreshBtn">↻ Refresh Dashboard</button>
@@ -1520,6 +1521,8 @@ onclick="showAdminTab('users',this)">
     onclick="showAdminTab('payments',this)">
     💳 Payment Management
 </button>
+
+<button class="admin-tab" onclick="showAdminTab('payouts',this)">💸 Driver Payouts</button>
 
 </aside>
 
@@ -1953,6 +1956,25 @@ Refresh Rides
     <div class="admin-payments-footnote">Security: this panel is read-only. Refunds and driver payouts must be executed through a verified payment gateway and server-side admin authorization. No payment or refund is initiated from this screen.</div>
   </div>
 </div>
+<div id="adminView-payouts" class="admin-view">
+  <div class="panel admin-payments-panel">
+    <div class="admin-payments-heading">
+      <div><h2>💸 Driver Payout Management</h2><p>24-hour dispute window · Manual bank transfer · 1–3 working days after processing starts.</p></div>
+      <div class="admin-payments-actions"><button class="btn primary" type="button" onclick="loadAdminPayouts()">↻ Refresh</button></div>
+    </div>
+    <div class="admin-payments-notice">Passenger confirmation starts a 24-hour dispute window. After it expires without a recorded dispute, the payout becomes Payable. Admin transfers funds manually; record the bank/UPI reference before marking Paid.</div>
+    <div class="admin-payments-stats">
+      <div class="admin-payment-stat"><strong id="payoutStatHold">0</strong><span>24 Hours Hold</span></div>
+      <div class="admin-payment-stat"><strong id="payoutStatPayable">0</strong><span>Payable</span></div>
+      <div class="admin-payment-stat"><strong id="payoutStatProcessing">0</strong><span>Processing</span></div>
+      <div class="admin-payment-stat"><strong id="payoutStatPaid">0</strong><span>Paid</span></div>
+      <div class="admin-payment-stat"><strong id="payoutStatDisputed">0</strong><span>Disputed / On Hold</span></div>
+      <div class="admin-payment-stat"><strong id="payoutStatAmount">₹0</strong><span>Outstanding Amount</span></div>
+    </div>
+    <div id="adminPayoutsMessage" class="admin-payments-notice" role="status">Loading payout records…</div>
+    <div id="adminPayoutsList" class="admin-verification-list"><div class="admin-payment-empty">Payout records will appear here.</div></div>
+  </div>
+</div>
 <div id="adminView-settings"
 class="admin-view">
 
@@ -2311,6 +2333,9 @@ function showAdminTab(tab, button) {
 }
     if (tab === "payments") {
         loadAdminPayments();
+    }
+    if (tab === "payouts") {
+        loadAdminPayouts();
     }
 }
 
@@ -4551,5 +4576,63 @@ document.addEventListener("DOMContentLoaded",()=>{
   window.location.replace("admin.html");
  });
 });
+
+let rideMitraAdminPayouts = [];
+function payoutMoney(value){return "₹"+Number(value||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function payoutStatusLabel(status){
+ const labels={"24_hours_hold":"24 Hours Hold","payable":"Payable","processing":"Processing","paid":"Paid","disputed_on_hold":"Disputed / On Hold"};
+ return labels[status]||String(status||"Unknown");
+}
+async function adminPayoutAction(action,payoutId){
+ if(!currentUser||!isRideMitraAdmin){showToast("Admin access required.");return;}
+ let payload={action,payout_id:payoutId};
+ if(action==="mark_paid"){
+  const ref=prompt("Enter bank/UPI transaction reference (recommended):")||"";
+  const note=prompt("Optional admin note:")||"";
+  payload.payout_reference=ref;payload.admin_note=note;
+ }
+ if(action==="mark_disputed"){
+  const reason=prompt("Enter dispute/complaint reason:")||"";
+  if(!reason.trim()){showToast("Dispute reason is required.");return;}
+  payload.dispute_reason=reason;
+ }
+ if(action==="resolve_dispute"){
+  payload.admin_note=prompt("Resolution note:")||"Dispute reviewed and resolved";
+ }
+ try{
+  const {data,error}=await supabaseClient.functions.invoke("admin-driver-payouts",{body:payload});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  showToast("Payout status updated.");await loadAdminPayouts();
+ }catch(error){showToast(error.message||"Unable to update payout.");}
+}
+async function loadAdminPayouts(){
+ const box=document.getElementById("adminPayoutsList"),message=document.getElementById("adminPayoutsMessage");
+ if(!currentUser||!isRideMitraAdmin){if(message)message.textContent="Admin access required.";return;}
+ if(box)box.innerHTML='<div class="admin-payment-empty">Loading payout records…</div>';
+ try{
+  const {data,error}=await supabaseClient.functions.invoke("admin-driver-payouts",{body:{action:"list"}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  rideMitraAdminPayouts=Array.isArray(data?.payouts)?data.payouts:[];
+  const rows=rideMitraAdminPayouts;
+  const count=s=>rows.filter(p=>p.status===s).length;
+  document.getElementById("payoutStatHold").textContent=count("24_hours_hold");
+  document.getElementById("payoutStatPayable").textContent=count("payable");
+  document.getElementById("payoutStatProcessing").textContent=count("processing");
+  document.getElementById("payoutStatPaid").textContent=count("paid");
+  document.getElementById("payoutStatDisputed").textContent=count("disputed_on_hold");
+  document.getElementById("payoutStatAmount").textContent=payoutMoney(rows.filter(p=>!["paid","disputed_on_hold"].includes(p.status)).reduce((s,p)=>s+Number(p.amount||0),0));
+  if(message)message.textContent="Policy: 24-hour dispute window, then manual payout within 1–3 working days after processing starts. "+rows.length+" payout record(s).";
+  if(!rows.length){box.innerHTML='<div class="admin-payment-empty">No passenger-confirmed, successfully paid bookings are ready for payout tracking yet.</div>';return;}
+  box.innerHTML=rows.map(p=>{
+   const deadline=p.dispute_deadline?formatDate(p.dispute_deadline):"—";
+   let actions="";
+   if(p.status==="payable")actions+='<button class="admin-booking-action" onclick="adminPayoutAction(\'mark_processing\','+Number(p.id)+')">Start Processing</button>';
+   if(p.status==="processing")actions+='<button class="admin-booking-action" onclick="adminPayoutAction(\'mark_paid\','+Number(p.id)+')">Mark Paid</button>';
+   if(!["paid","disputed_on_hold"].includes(p.status))actions+='<button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="adminPayoutAction(\'mark_disputed\','+Number(p.id)+')">Place on Hold</button>';
+   if(p.status==="disputed_on_hold")actions+='<button class="admin-booking-action" onclick="adminPayoutAction(\'resolve_dispute\','+Number(p.id)+')">Resolve Dispute</button>';
+   return '<article class="admin-verification-card"><div class="admin-verification-card-head"><h3>Booking #'+Number(p.booking_id)+' · '+escapeHTML(p.passenger_name||"Passenger")+'</h3><span class="admin-verification-badge '+(p.status==="paid"?"verified":p.status==="disputed_on_hold"?"rejected":"")+'">'+escapeHTML(payoutStatusLabel(p.status))+'</span></div><div class="admin-verification-meta"><div><small>Route</small>'+escapeHTML((p.from_city||"—")+" → "+(p.to_city||"—"))+'</div><div><small>Driver Net Payout</small><strong>'+payoutMoney(p.amount)+'</strong></div><div><small>Passenger Confirmed</small>'+escapeHTML(formatDate(p.passenger_confirmed_at))+'</div><div><small>Dispute Window Ends</small>'+escapeHTML(deadline)+'</div><div><small>Processing Started</small>'+escapeHTML(p.processing_started_at?formatDate(p.processing_started_at):"Not started")+'</div><div><small>Paid At</small>'+escapeHTML(p.paid_at?formatDate(p.paid_at):"Not paid")+'</div><div><small>Bank/UPI Reference</small>'+escapeHTML(p.payout_reference||"Not entered")+'</div><div><small>Dispute Note</small>'+escapeHTML(p.dispute_reason||"None")+'</div></div><div class="admin-verification-actions">'+actions+'</div></article>';
+  }).join("");
+ }catch(error){if(message)message.textContent=error.message||"Unable to load payouts.";if(box)box.innerHTML='<div class="admin-payment-empty">Unable to load payout records.</div>';}
+}
 </script></body>
 </html>
