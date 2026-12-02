@@ -860,7 +860,8 @@ async function editDriverRide(rideId) {
   try {
     const {data:userData,error:userError}=await supabaseClient.auth.getUser();
     if(userError||!userData.user) throw new Error("Please login again.");
-    const {data:ride,error:rideError}=await supabaseClient.from("rides").select("*").eq("id",rideId).eq("owner_id",userData.user.id).single();
+    // Edit Ride intentionally reads and updates only the five permitted fields. Vehicle details (model, registration number, photo, etc.) are never editable here.
+    const {data:ride,error:rideError}=await supabaseClient.from("rides").select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat").eq("id",rideId).eq("owner_id",userData.user.id).single();
     if(rideError) throw rideError;
     if(new Date(ride.ride_date).getTime() <= Date.now()) throw new Error("Departure time has passed. This ride is read-only in history.");
     const {data:requests,error:requestError}=await supabaseClient.from("booking_requests").select("id,status").eq("ride_id",rideId);
