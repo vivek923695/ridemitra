@@ -871,7 +871,9 @@ async function editDriverRide(rideId) {
     const currentDate=new Date(ride.ride_date);
     const pad=n=>String(n).padStart(2,"0");
     const localValue=`${currentDate.getFullYear()}-${pad(currentDate.getMonth()+1)}-${pad(currentDate.getDate())}T${pad(currentDate.getHours())}:${pad(currentDate.getMinutes())}`;
-    const dateTime=await pickRideDepartureDateTime(localValue); if(dateTime===null)return;\n    if(Number.isNaN(new Date(dateTime).getTime())) throw new Error("Please select a valid departure date and time.");\n    if(new Date(dateTime)<=new Date()) throw new Error("Departure must be in the future.");
+    const dateTime=await pickRideDepartureDateTime(localValue); if(dateTime===null)return;
+    if(Number.isNaN(new Date(dateTime).getTime())) throw new Error("Please select a valid departure date and time.");
+    if(new Date(dateTime)<=new Date()) throw new Error("Departure must be in the future.");
     const seatsText=prompt("Available seats:",String(ride.seats_available)); if(seatsText===null)return;
     const seats=Number(seatsText);
     const priceText=prompt("Fare per seat (₹):",String(ride.price_per_seat)); if(priceText===null)return;
