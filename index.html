@@ -5619,6 +5619,49 @@ try {
 
 }
 
+async function submitDriverRating(bookingId, driverId) {
+    const ratingEl = document.getElementById("rm-rating-" + bookingId);
+    const reviewEl = document.getElementById("rm-review-" + bookingId);
+    const rating = Number(ratingEl?.value);
+    const review = String(reviewEl?.value || "").trim();
+
+    if (!currentUser || currentRole !== "passenger") {
+        showToast("Please login with your passenger account.");
+        return;
+    }
+    if (!driverId || !Number.isInteger(rating) || rating < 1 || rating > 5) {
+        showToast("Please select a valid rating.");
+        return;
+    }
+    if (review.length > 1000) {
+        showToast("Review must be 1000 characters or fewer.");
+        return;
+    }
+    if (!confirm("Submit your driver rating and review? You can submit only once per booking.")) return;
+
+    try {
+        const { error } = await supabaseClient
+            .from("driver_ratings")
+            .insert({
+                booking_id: Number(bookingId),
+                reviewer_id: currentUser.id,
+                driver_id: driverId,
+                rating,
+                review
+            });
+        if (error) throw error;
+
+        showToast("Thank you! Your driver review has been submitted.");
+        await loadPassengerBookings();
+        await renderRides();
+    } catch (error) {
+        console.error("Driver review submission failed:", error);
+        showToast(error.code === "23505"
+            ? "A review has already been submitted for this booking."
+            : (error.message || "Unable to submit review."));
+    }
+}
+
 async function confirmPassengerTripCompleted(bookingId) {
 
 if (!confirm("Confirm that your trip is completed?")) return;
@@ -5716,11 +5759,13 @@ const tripCompletionAction =
     status === "accepted" && !booking.driver_completed_at
     ? `<button class="btn primary full"
         onclick="markDriverTripCompleted(${Number(booking.id)})">
-        Mark Trip Completed
+        Mark Journey Completed
        </button>`
-    : (booking.driver_completed_at
-        ? "<p><b>Driver:</b> Trip completion marked</p>"
-        : "");
+    : (booking.completed_at && status === "completed"
+        ? '<p class="rm-payment-status rm-payment-paid">✓ JOURNEY COMPLETED · Passenger confirmed</p>'
+        : (booking.driver_completed_at
+            ? "<p><b>Driver:</b> Completion marked · Waiting for passenger confirmation</p>"
+            : ""));
 
             return `
                 <div class="ride-card" style="margin:12px 0">
@@ -5917,11 +5962,24 @@ async function loadPassengerBookings() {
         if (rideIds.length) {
             const { data, error: rideError } = await supabaseClient
                 .from("rides")
-                .select("id, from_city, to_city, ride_date, driver_name, vehicle_details, price_per_seat")
+                .select("id, owner_id, from_city, to_city, ride_date, driver_name, vehicle_details, price_per_seat")
                 .in("id", rideIds);
 
             if (rideError) throw rideError;
             rides = data || [];
+        }
+
+        // Load whether this passenger has already reviewed each completed booking.
+        const ratedBookingIds = new Set();
+        const { data: existingRatings, error: ratingsReadError } = await supabaseClient
+            .from("driver_ratings")
+            .select("booking_id")
+            .eq("reviewer_id", currentUser.id)
+            .in("booking_id", bookings.map(b => b.id));
+        if (ratingsReadError) {
+            console.warn("Existing driver reviews could not be loaded:", ratingsReadError.message);
+        } else {
+            (existingRatings || []).forEach(row => ratedBookingIds.add(Number(row.booking_id)));
         }
 
         // Load payment status for this passenger's bookings.
@@ -5983,11 +6041,29 @@ const actions = `
         </button>
     ` : ""}
 
-    ${booking.driver_completed_at ? "<p><b>Driver:</b> Trip completion marked</p>" : ""}
+    ${booking.driver_completed_at ? "<p><b>Driver:</b> Trip completion marked ✓</p>" : ""}
 
-    ${booking.passenger_confirmed_at ? "<p><b>Passenger:</b> Completion confirmed</p>" : ""}
+    ${booking.passenger_confirmed_at ? "<p><b>Passenger:</b> Completion confirmed ✓</p>" : ""}
 
-    ${booking.completed_at ? "<p><b>Trip Status:</b> COMPLETED</p>" : ""}
+    ${booking.completed_at && status === "completed" ? (
+        ratedBookingIds.has(Number(booking.id))
+            ? '<p class="rm-payment-status rm-payment-paid">✓ Trip completed · Review submitted</p>'
+            : `<div class="rm-review-box" style="margin-top:14px;padding:14px;border:1px solid #dcebe4;border-radius:14px;background:#f7fbf9">
+                <h4 style="margin:0 0 10px;color:#12334b">Rate your driver</h4>
+                <label for="rm-rating-${Number(booking.id)}" style="display:block;font-weight:700;margin-bottom:6px">Rating</label>
+                <select id="rm-rating-${Number(booking.id)}" style="width:100%;margin-bottom:10px">
+                    <option value="5">★★★★★ — Excellent (5)</option>
+                    <option value="4">★★★★☆ — Good (4)</option>
+                    <option value="3">★★★☆☆ — Average (3)</option>
+                    <option value="2">★★☆☆☆ — Poor (2)</option>
+                    <option value="1">★☆☆☆☆ — Very poor (1)</option>
+                </select>
+                <label for="rm-review-${Number(booking.id)}" style="display:block;font-weight:700;margin-bottom:6px">Review (optional)</label>
+                <textarea id="rm-review-${Number(booking.id)}" maxlength="1000" rows="3" placeholder="Share your experience..." style="width:100%;box-sizing:border-box;margin-bottom:10px"></textarea>
+                <button class="btn primary full" type="button" onclick="submitDriverRating(${Number(booking.id)}, '${String(ride?.owner_id || "")}')">Submit Review</button>
+            </div>`
+    ) : ""}
+
 `;
 
             return `
