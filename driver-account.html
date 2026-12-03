@@ -936,6 +936,25 @@ async function deleteDriverRide(rideId) {
   } catch(err) { alert("Delete ride failed: "+(err.message||err)); }
 }
 
+async function markDriverTripCompleted(bookingId) {
+  if (!Number.isInteger(Number(bookingId)) || Number(bookingId) <= 0) {
+    alert("Invalid booking ID.");
+    return;
+  }
+  if (!confirm("Confirm that this journey has been completed? The passenger will be asked to confirm it too.")) return;
+  try {
+    const { data, error } = await supabaseClient.rpc("driver_mark_trip_completed", {
+      p_booking_id: Number(bookingId)
+    });
+    if (error) throw error;
+    alert(data || "Journey completion recorded. Waiting for passenger confirmation.");
+    await openDriverPanel("bookings");
+    await loadDriverAccount();
+  } catch (err) {
+    console.error("Mark journey completed:", err);
+    alert("Unable to mark journey completed: " + (err.message || err));
+  }
+}
 async function acceptDriverBooking(bookingId) {
   if (!confirm("Accept this passenger booking?")) return;
   try {
@@ -1184,7 +1203,7 @@ async function openDriverPanel(type){
       if(ridesError)throw ridesError;
       const ids=(rides||[]).map(r=>r.id);
       if(!ids.length){box.innerHTML="<p>No booking requests yet.</p>";return;}
-      const {data:bookings,error}=await supabaseClient.from("booking_requests").select("id,ride_id,passenger_name,passenger_phone,seats_requested,status,created_at").in("ride_id",ids).order("created_at",{ascending:false});
+      const {data:bookings,error}=await supabaseClient.from("booking_requests").select("id,ride_id,passenger_name,passenger_phone,seats_requested,status,created_at,driver_completed_at,passenger_confirmed_at,completed_at").in("ride_id",ids).order("created_at",{ascending:false});
       if(error)throw error;
       if(!bookings?.length){box.innerHTML="<p>No booking requests yet.</p>";return;}
       box.innerHTML=bookings.map(b=>{
@@ -1210,7 +1229,10 @@ async function openDriverPanel(type){
           ${Number(b.gst_amount||0)>0?`<p><b>GST included:</b> ₹${Number(b.gst_amount).toFixed(2)}</p>`:""}
           ${Number(b.platform_commission||0)>0?`<p><b>Platform commission:</b> ₹${Number(b.platform_commission).toFixed(2)}</p>`:""}
           <p><b>Status:</b> ${safeDriverPanel(String(b.status||"pending").toUpperCase())}</p>
-          ${String(b.status||"pending").toLowerCase()==="pending"?`<button class="action green" type="button" onclick="acceptDriverBooking(${Number(b.id)});openDriverPanel('bookings')">Accept</button> <button class="action" type="button" onclick="rejectDriverBooking(${Number(b.id)});openDriverPanel('bookings')">Reject</button>`:""}
+          ${String(b.status||"pending").trim().toLowerCase()==="pending"?`<button class="action green" type="button" onclick="acceptDriverBooking(${Number(b.id)});openDriverPanel(\'bookings\')">Accept</button> <button class="action" type="button" onclick="rejectDriverBooking(${Number(b.id)});openDriverPanel(\'bookings\')">Reject</button>`:""}
+          ${String(b.status||"pending").trim().toLowerCase()==="accepted" && !b.driver_completed_at ? `<button class="action green rm-mark-journey-completed" style="width:100%;margin-top:12px;background:#087b4e;color:#fff;font-weight:700" type="button" onclick="markDriverTripCompleted(${Number(b.id)})">✓ Mark Journey Completed</button>` : ""}
+          ${b.driver_completed_at && !b.completed_at ? `<p style="margin-top:12px;color:#946200;font-weight:700">✓ Driver marked journey completed · Waiting for passenger confirmation</p>` : ""}
+          ${b.completed_at && String(b.status||"").trim().toLowerCase()==="completed" ? `<p style="margin-top:12px;color:#087b4e;font-weight:700">✓ JOURNEY COMPLETED</p>` : ""}
         </article>`;
       }).join("");
     }else if(type==="verification"){
