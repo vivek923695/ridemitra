@@ -5758,15 +5758,16 @@ async function loadDriverBookings() {
                 item => Number(item.id) === Number(booking.ride_id)
             );
 
-            const status = booking.status || "pending";
-            
+            const status = String(booking.status || "pending").trim().toLowerCase();
+
 const tripCompletionAction =
     status === "accepted" && !booking.driver_completed_at
-    ? `<button class="btn primary full"
+    ? `<button class="btn primary full rm-mark-journey-completed"
+        type="button"
         onclick="markDriverTripCompleted(${Number(booking.id)})">
-        Mark Journey Completed
+        ✓ Mark Journey Completed
        </button>`
-    : (booking.completed_at && status === "completed"
+    : (status === "completed" && booking.completed_at
         ? '<p class="rm-payment-status rm-payment-paid">✓ JOURNEY COMPLETED · Passenger confirmed</p>'
         : (booking.driver_completed_at
             ? "<p><b>Driver:</b> Completion marked · Waiting for passenger confirmation</p>"
