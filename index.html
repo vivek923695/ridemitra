@@ -4776,8 +4776,9 @@ async function renderRides(options = {}) {
         if (driverIds.length) {
             const { data: ratingRows, error: ratingError } = await supabaseClient
                 .from("driver_ratings")
-                .select("driver_id,rating")
-                .in("driver_id", driverIds);
+                .select("driver_id,rating,review,created_at")
+                .in("driver_id", driverIds)
+                .order("created_at", { ascending: false });
             if (ratingError) {
                 // Keep ride discovery working even if public rating reads are restricted by RLS.
                 console.warn("Driver ratings are not publicly readable:", ratingError.message);
@@ -4786,9 +4787,13 @@ async function renderRides(options = {}) {
                     const driverId = row.driver_id;
                     const value = Number(row.rating);
                     if (!driverId || !Number.isFinite(value) || value < 1 || value > 5) return;
-                    const summary = driverRatingSummary.get(driverId) || { total: 0, count: 0 };
+                    const summary = driverRatingSummary.get(driverId) || { total: 0, count: 0, reviews: [] };
                     summary.total += value;
                     summary.count += 1;
+                    const reviewText = String(row.review || "").trim();
+                    if (reviewText && summary.reviews.length < 2) {
+                        summary.reviews.push(reviewText);
+                    }
                     driverRatingSummary.set(driverId, summary);
                 });
             }
@@ -4797,7 +4802,7 @@ async function renderRides(options = {}) {
         ridesBox.innerHTML = data.map(ride => {
             const driverRating = driverRatingSummary.get(ride.owner_id);
             const ratingMarkup = driverRating && driverRating.count
-                ? `<div class="rm-driver-rating" aria-label="Driver rating ${(driverRating.total / driverRating.count).toFixed(1)} out of 5 from ${driverRating.count} reviews"><span class="rm-driver-rating-stars">★</span><strong>${(driverRating.total / driverRating.count).toFixed(1)}/5</strong><span>(${driverRating.count} ${driverRating.count === 1 ? "review" : "reviews"})</span></div>`
+                ? `<div class="rm-driver-rating" aria-label="Driver rating ${(driverRating.total / driverRating.count).toFixed(1)} out of 5 from ${driverRating.count} reviews"><span class="rm-driver-rating-stars">★</span><strong>${(driverRating.total / driverRating.count).toFixed(1)}/5</strong><span>(${driverRating.count} ${driverRating.count === 1 ? "review" : "reviews"})</span></div>${driverRating.reviews.length ? `<div class="rm-driver-review-snippets" style="margin:6px 0 10px;padding:10px 12px;background:#f7fbf9;border-radius:10px;color:#526875;font-size:13px">${driverRating.reviews.map(review => `<p style="margin:3px 0">“${escapeHTML(review)}”</p>`).join("")}</div>` : ""}`
                 : '<div class="rm-driver-rating rm-driver-rating-new"><span class="rm-driver-rating-stars">☆</span><span>New driver · No ratings yet</span></div>';
             return `
             <div class="ride-card" style="margin:15px 0;padding:20px">
@@ -6037,7 +6042,7 @@ const actions = `
         ${["accepted", "completed"].includes(status) && booking.driver_completed_at && !booking.passenger_confirmed_at ? `
         <button class="btn primary full"
             onclick="confirmPassengerTripCompleted(${Number(booking.id)})">
-            Confirm Trip Completed
+            Confirm Journey Completed
         </button>
     ` : ""}
 
