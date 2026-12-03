@@ -662,6 +662,8 @@ async function openMyBookingsModal(event) {
           <p><b>Status:</b> <span class="account-booking-status">${accountEscapeHTML(status.toUpperCase())}</span></p>
           ${paymentAction}
           ${payment?.razorpay_payment_id ? `<p>Payment ID: ${accountEscapeHTML(payment.razorpay_payment_id)}</p>` : ""}
+          ${booking.driver_completed_at && !booking.passenger_confirmed_at && status !== "completed" ? `<div class="rm-confirm-journey" style="margin:14px 0;padding:14px;border:1px solid #cfe9dd;border-radius:14px;background:#f3fbf7"><p style="margin:0 0 10px;color:#176b4b;font-weight:700">✓ Driver has marked this journey completed.</p><button type="button" class="action green" style="width:100%;background:#087b4e;color:#fff;font-weight:700" onclick="confirmPassengerTripCompleted(${Number(booking.id)}, this)">Confirm Journey Completed</button></div>` : ""}
+          ${booking.passenger_confirmed_at && !booking.completed_at ? `<p style="color:#946200;font-weight:700">✓ You confirmed the journey · Waiting for driver confirmation</p>` : ""}
           ${status === "completed" && booking.completed_at
             ? (ratingByBooking.has(Number(booking.id))
               ? `<div class="rm-rating-submitted"><b>✓ Your rating:</b> ${"★".repeat(Number(ratingByBooking.get(Number(booking.id)).rating))}${"☆".repeat(5-Number(ratingByBooking.get(Number(booking.id)).rating))}<p>${accountEscapeHTML(ratingByBooking.get(Number(booking.id)).review || "Thank you for your feedback.")}</p></div>`
@@ -676,6 +678,22 @@ async function openMyBookingsModal(event) {
 }
 
 
+async function confirmPassengerTripCompleted(bookingId, button) {
+  if (!confirm("Confirm that you completed this journey? This will be recorded for this booking.")) return;
+  if (button) { button.disabled = true; button.textContent = 'Confirming...'; }
+  try {
+    const { data, error } = await supabaseClient.rpc("passenger_confirm_trip_completed", {
+      p_booking_id: Number(bookingId)
+    });
+    if (error) throw error;
+    alert(data || "Journey confirmation saved.");
+    await openMyBookingsModal();
+  } catch (error) {
+    console.error("Passenger journey confirmation:", error);
+    alert(error.message || "Unable to confirm journey. Please try again.");
+    if (button) { button.disabled = false; button.textContent = 'Confirm Journey Completed'; }
+  }
+}
 let selectedDriverRatings = {};
 function selectDriverRating(bookingId, rating) {
   selectedDriverRatings[bookingId] = Math.max(1, Math.min(5, Number(rating)));
