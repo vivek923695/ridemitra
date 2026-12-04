@@ -5138,7 +5138,12 @@ async function postRide(event) {
                 price_per_seat: price,
                 driver_name: driver,
                 vehicle_details: vehicle,
-vehicle_image_url: photoUrl
+                vehicle_image_url: photoUrl,
+                pickup_latitude: window.RideMitraMapSelection?.pickup?.lat ?? null,
+                pickup_longitude: window.RideMitraMapSelection?.pickup?.lng ?? null,
+                drop_latitude: window.RideMitraMapSelection?.drop?.lat ?? null,
+                drop_longitude: window.RideMitraMapSelection?.drop?.lng ?? null,
+                trip_distance_km: window.RideMitraMapSelection?.distanceKm ?? null
             }])
             .select();
 
@@ -7618,7 +7623,9 @@ body > header .logo-tag{
   const pickupSummary=document.getElementById("rmPickupSummary");
   const dropSummary=document.getElementById("rmDropSummary");
   const routeSummary=document.getElementById("rmRouteSummary");
-  let target="from", pickup=null, drop=null, pickupMarker=null, dropMarker=null, routeLayer=null;
+  let target="from", pickup=null, drop=null, pickupMarker=null, dropMarker=null, routeLayer=null, distanceKm=null;
+  window.RideMitraMapSelection={pickup:null,drop:null,distanceKm:null};
+  const syncSelection=()=>{window.RideMitraMapSelection={pickup,drop,distanceKm};};
   const map=L.map("rmRideMap").setView([22.9734,78.6569],5);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   function setStatus(t){status.textContent=t;}
@@ -7637,11 +7644,13 @@ body > header .logo-tag{
   }
   function drawRoute(){
     if(routeLayer){map.removeLayer(routeLayer);routeLayer=null;}
+    distanceKm=null;syncSelection();
     if(!pickup||!drop){routeSummary.textContent="Select both locations to preview route distance.";return;}
     const url="https://router.project-osrm.org/route/v1/driving/"+pickup.lng+","+pickup.lat+";"+drop.lng+","+drop.lat+"?overview=full&geometries=geojson";
     fetch(url).then(r=>{if(!r.ok)throw new Error("Route service unavailable");return r.json();}).then(data=>{
       if(!data.routes||!data.routes.length)throw new Error("No driving route found");
       const r=data.routes[0], coords=r.geometry.coordinates.map(c=>[c[1],c[0]]);
+      distanceKm=Number((r.distance/1000).toFixed(1));syncSelection();
       routeLayer=L.polyline(coords,{color:"#19a875",weight:5,opacity:.9}).addTo(map);
       map.fitBounds(routeLayer.getBounds(),{padding:[24,24]});
       routeSummary.textContent="Estimated road distance: "+(r.distance/1000).toFixed(1)+" km · Driving time: "+Math.round(r.duration/60)+" min";
@@ -7652,14 +7661,14 @@ body > header .logo-tag{
     try{
       const label=await reverseGeocode(latlng), point={lat:latlng.lat,lng:latlng.lng,label};
       if(target==="from"){
-        pickup=point;
+        pickup=point;syncSelection();
         document.getElementById("postFrom").value=label;
         pickupSummary.textContent=label;
         if(pickupMarker)map.removeLayer(pickupMarker);
         pickupMarker=L.marker(latlng).addTo(map).bindPopup("Pickup").openPopup();
         setTarget("to");
       }else{
-        drop=point;
+        drop=point;syncSelection();
         document.getElementById("postTo").value=label;
         dropSummary.textContent=label;
         if(dropMarker)map.removeLayer(dropMarker);
