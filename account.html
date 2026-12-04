@@ -806,6 +806,17 @@ async function startAccountRideMitraPayment(bookingId, button) {
 function closeAccountPopup() {
   const modal = document.getElementById("accountActionModal");
   if (modal) modal.classList.remove("open");
+  // The Find Ride modal rebuilds its innerHTML each time it opens.
+  // Destroy Leaflet before that map DOM node is discarded, otherwise the
+  // next opening reuses a map instance attached to a detached element.
+  if (typeof accountMap !== "undefined" && accountMap) {
+    try { accountMap.off(); accountMap.remove(); } catch (e) { console.warn("Map cleanup:",e); }
+    accountMap=null;
+    accountPickupMarker=null;
+    accountDropMarker=null;
+    accountRouteLine=null;
+    accountRouteRequest++;
+  }
   document.body.style.overflow = "";
 }
 
@@ -971,6 +982,10 @@ async function initAccountRideMap(){
   const status=document.getElementById("accountMapStatus");if(status)status.textContent="Loading map…";
   const loaded=await loadPassengerLeaflet();
   if(!loaded){if(status)status.textContent="Map could not load. Check internet connection and reopen this page.";return;}
+ }
+ if(accountMap && accountMap.getContainer()!==el){
+  try{accountMap.off();accountMap.remove();}catch(e){}
+  accountMap=null;accountPickupMarker=null;accountDropMarker=null;accountRouteLine=null;
  }
  if(!accountMap){
   accountMap=L.map(el,{preferCanvas:true}).setView([22.9734,78.6569],5);
