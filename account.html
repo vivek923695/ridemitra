@@ -370,6 +370,17 @@ body{padding-top:84px !important;}
 .rm-rating-submitted{color:#087b58}.rm-rating-submitted p{margin:7px 0 0;color:#536875;white-space:pre-wrap;overflow-wrap:anywhere}
 
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+.account-map-tools{margin:12px 0;padding:12px;background:#f1faf6;border:1px solid #d6eee3;border-radius:14px}
+.account-map-tools p{margin:0 0 9px;font-size:13px;color:#526a75;line-height:1.45}
+.account-map-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.account-map-actions button{flex:1 1 120px;padding:10px;border:1px solid #cde5db;border-radius:10px;background:#fff;color:#12334b;font-weight:800}
+.account-map-actions button.active{background:#087b58;color:#fff;border-color:#087b58}
+#accountRideMap{height:250px;width:100%;border-radius:12px;border:1px solid #d3e5df;z-index:1}
+.account-map-status{display:block;margin-top:8px;font-size:12px;color:#176b53}
+.account-map-distance{display:inline-block;margin:4px 0 8px;padding:5px 9px;background:#e5f7ef;border-radius:20px;color:#087b58;font-size:12px;font-weight:800}
+</style>
 </head>
 
 <body>
@@ -583,6 +594,7 @@ async function openMyBookingsModal(event) {
   const box = document.getElementById("accountBookingsContent");
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
+  if(type==="findRide")setTimeout(initAccountRideMap,120);
   box.innerHTML = "<p>Loading your bookings...</p>";
 
   try {
@@ -872,12 +884,61 @@ async function openAccountPopup(type) {
         <input id="accountSearchDate" type="date" aria-label="Journey date">
         <button type="button" class="action green" onclick="searchAccountRides()">Search Rides</button>
       </div>
+      <div class="account-map-tools">
+        <p><b>Optional map filter:</b> Select pickup and drop to find rides within 15 km of both points.</p>
+        <div class="account-map-actions">
+          <button type="button" id="accountMapPickup" class="active" onclick="setAccountMapTarget('pickup')">Choose Pickup</button>
+          <button type="button" id="accountMapDrop" onclick="setAccountMapTarget('drop')">Choose Drop</button>
+          <button type="button" onclick="clearAccountMapPoints()">Clear Map</button>
+        </div>
+        <div id="accountRideMap" aria-label="Passenger pickup and drop map"></div>
+        <span class="account-map-status" id="accountMapStatus">Choose pickup, then tap the map. Next choose drop.</span>
+      </div>
       <div id="accountRideResults"><p>Enter your journey details and search.</p></div>`;
   } else {
     box.innerHTML = `<p style="line-height:1.6;color:#536875">${item[1]}</p>`;
   }
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
+}
+
+ 
+let accountMap=null,accountPickupMarker=null,accountDropMarker=null,accountMapTarget="pickup";
+window.RideMitraPassengerMap={pickup:null,drop:null};
+function setAccountMapTarget(target){
+ accountMapTarget=target;
+ document.getElementById("accountMapPickup")?.classList.toggle("active",target==="pickup");
+ document.getElementById("accountMapDrop")?.classList.toggle("active",target==="drop");
+ const s=document.getElementById("accountMapStatus");if(s)s.textContent="Tap map to choose "+target+" location.";
+}
+function clearAccountMapPoints(){
+ window.RideMitraPassengerMap={pickup:null,drop:null};
+ if(accountPickupMarker&&accountMap){accountMap.removeLayer(accountPickupMarker);accountPickupMarker=null;}
+ if(accountDropMarker&&accountMap){accountMap.removeLayer(accountDropMarker);accountDropMarker=null;}
+ const s=document.getElementById("accountMapStatus");if(s)s.textContent="Map points cleared. Choose pickup, then drop.";
+ setAccountMapTarget("pickup");
+}
+function initAccountRideMap(){
+ const el=document.getElementById("accountRideMap");if(!el||!window.L)return;
+ if(!accountMap){
+  accountMap=L.map(el).setView([22.9734,78.6569],5);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(accountMap);
+  accountMap.on("click",e=>{
+   const p={lat:e.latlng.lat,lng:e.latlng.lng};
+   if(accountMapTarget==="pickup"){
+    window.RideMitraPassengerMap.pickup=p;
+    if(accountPickupMarker)accountMap.removeLayer(accountPickupMarker);
+    accountPickupMarker=L.marker(e.latlng).addTo(accountMap).bindPopup("Search pickup").openPopup();
+    setAccountMapTarget("drop");
+   }else{
+    window.RideMitraPassengerMap.drop=p;
+    if(accountDropMarker)accountMap.removeLayer(accountDropMarker);
+    accountDropMarker=L.marker(e.latlng).addTo(accountMap).bindPopup("Search drop").openPopup();
+    const s=document.getElementById("accountMapStatus");if(s)s.textContent="Both points selected. Search matches rides within 15 km of each point.";
+   }
+  });
+ }
+ setTimeout(()=>accountMap.invalidateSize(),180);
 }
 
 let accountSelectedRide = null;
@@ -893,25 +954,34 @@ async function searchAccountRides() {
     const role = user?.user_metadata?.role || user?.app_metadata?.role;
     if (authError || !user || role !== "passenger") throw new Error("Please login with your Passenger account.");
     let query = supabaseClient.from("rides")
-      .select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat,driver_name,vehicle_details,trip_toll_share_per_seat,trip_gst_per_seat,trip_commission_per_seat")
+      .select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat,driver_name,vehicle_details,trip_toll_share_per_seat,trip_gst_per_seat,trip_commission_per_seat,pickup_latitude,pickup_longitude,drop_latitude,drop_longitude,trip_distance_km")
       .gt("seats_available",0).gte("ride_date",new Date().toISOString()).order("ride_date",{ascending:true}).limit(50);
     if (from) query = query.ilike("from_city","%"+from+"%");
     if (to) query = query.ilike("to_city","%"+to+"%");
     if (date) query = query.gte("ride_date",date+"T00:00:00").lte("ride_date",date+"T23:59:59");
     const {data,error}=await query;
     if(error) throw error;
-    const rides=(data||[]).filter(r=>r.owner_id!==user.id);
-    if(!rides.length){box.innerHTML="<p>No matching rides found. Try another route or date.</p>";return;}
-    box.innerHTML=rides.map(r=>`
+    let rides=(data||[]).filter(r=>r.owner_id!==user.id);
+    const points=window.RideMitraPassengerMap||{};
+    const haversineKm=(a,b)=>{const rad=x=>x*Math.PI/180,dLat=rad(b.lat-a.lat),dLon=rad(b.lng-a.lng),q=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q));};
+    if(points.pickup)rides=rides.filter(r=>r.pickup_latitude!=null&&r.pickup_longitude!=null&&haversineKm(points.pickup,{lat:Number(r.pickup_latitude),lng:Number(r.pickup_longitude)})<=15);
+    if(points.drop)rides=rides.filter(r=>r.drop_latitude!=null&&r.drop_longitude!=null&&haversineKm(points.drop,{lat:Number(r.drop_latitude),lng:Number(r.drop_longitude)})<=15);
+    if(!rides.length){box.innerHTML="<p>No matching rides found. Try another route/date or clear the map filter.</p>";return;}
+    box.innerHTML=rides.map(r=>{
+      const pKm=points.pickup&&r.pickup_latitude!=null?haversineKm(points.pickup,{lat:Number(r.pickup_latitude),lng:Number(r.pickup_longitude)}):null;
+      const dKm=points.drop&&r.drop_latitude!=null?haversineKm(points.drop,{lat:Number(r.drop_latitude),lng:Number(r.drop_longitude)}):null;
+      return `
       <article class="account-ride-result">
         <h3>${accountEscapeHTML(r.from_city)} → ${accountEscapeHTML(r.to_city)}</h3>
+        ${pKm!==null?'<span class="account-map-distance">Pickup '+pKm.toFixed(1)+' km away</span> ':''}
+        ${dKm!==null?'<span class="account-map-distance">Drop '+dKm.toFixed(1)+' km away</span>':''}
         <p><b>Date:</b> ${accountFormatDate(r.ride_date)}</p>
         <p><b>Driver:</b> ${accountEscapeHTML(r.driver_name||"Not available")}</p>
         <p><b>Vehicle:</b> ${accountEscapeHTML(r.vehicle_details||"Not specified")}</p>
         <p><b>Seats:</b> ${Number(r.seats_available)}</p>
         <p><b>Fare per seat:</b> ₹${Number(r.price_per_seat).toFixed(2)}</p>
         <button type="button" class="action green" onclick="showAccountBookingForm(${Number(r.id)})">Book Now</button>
-      </article>`).join("");
+      </article>`;}).join("");
   } catch(e){box.innerHTML="<p>Unable to search: "+accountEscapeHTML(e.message)+"</p>";}
 }
 async function showAccountBookingForm(rideId) {
@@ -1131,5 +1201,6 @@ loadAccount().then(() => {
 }
 </style>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </body>
 </html>
