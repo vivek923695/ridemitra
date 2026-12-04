@@ -900,6 +900,10 @@ async function openAccountPopup(type) {
   }
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
+  if(type==="findRide"){
+    // Initialize only after the popup is visible so Leaflet gets real dimensions.
+    setTimeout(()=>initAccountRideMap(),250);
+  }
 }
 
  
