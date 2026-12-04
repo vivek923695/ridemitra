@@ -5150,6 +5150,7 @@ async function postRide(event) {
         if (error) throw error;
 
         document.getElementById("postForm").reset();
+        if (typeof window.resetRideMitraMapSelection === "function") window.resetRideMitraMapSelection();
 
         showToast("Ride published successfully!");
 
@@ -7626,6 +7627,15 @@ body > header .logo-tag{
   let target="from", pickup=null, drop=null, pickupMarker=null, dropMarker=null, routeLayer=null, distanceKm=null;
   window.RideMitraMapSelection={pickup:null,drop:null,distanceKm:null};
   const syncSelection=()=>{window.RideMitraMapSelection={pickup,drop,distanceKm};};
+  window.resetRideMitraMapSelection=()=>{
+    pickup=null;drop=null;distanceKm=null;syncSelection();
+    if(pickupMarker){map.removeLayer(pickupMarker);pickupMarker=null;}
+    if(dropMarker){map.removeLayer(dropMarker);dropMarker=null;}
+    if(routeLayer){map.removeLayer(routeLayer);routeLayer=null;}
+    pickupSummary.textContent="Not selected";dropSummary.textContent="Not selected";
+    routeSummary.textContent="Route distance will appear when both are selected.";
+    setStatus("Choose pickup and drop locations on the map (optional).");
+  };
   const map=L.map("rmRideMap").setView([22.9734,78.6569],5);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   function setStatus(t){status.textContent=t;}
