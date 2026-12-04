@@ -1109,7 +1109,7 @@ async function publishDriverRide(event) {
     const email = document.getElementById("dPostEmail").value.trim();
     const vehicle = document.getElementById("dPostVehicle").value.trim();
     const photo = document.getElementById("dPostPhoto").files[0];
-    if (!from || !to || !date || !time || !driver || !phone || !email || !Number.isInteger(seats) || seats < 1 || !Number.isFinite(price) || price < 0) throw new Error("Please complete all required fields.");
+    if (!from || !to || !date || !time || !driver || !phone || !email || !Number.isInteger(seats) || seats < 1) throw new Error("Please complete all required fields.");
 
     message.textContent="Finding pickup and drop coordinates…";
     const pickupPoint=await geocodeRideMitraAddress(from);
@@ -1122,6 +1122,7 @@ async function publishDriverRide(event) {
     const fareCalculation=updateDriverOfferFare();
     if(!fareCalculation)throw new Error("Please complete valid trip fare details.");
     const price=fareCalculation.farePerSeat;
+     if (!Number.isFinite(price) || price < 1) throw new Error("Calculated fare is invalid. Please check trip details.");
     message.textContent="Road distance: "+drivingRoute.distanceKm+" km. Calculating fare…";
 
     let photoUrl = null;
