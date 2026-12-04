@@ -1045,7 +1045,10 @@ function updateDriverOfferFare(){
   const farePerSeat=Math.ceil(exactFare);
   const fuelQuantity=distance/mileage;
   const fuelCost=fuelQuantity*fuelPrice;
-  const driverPayoutPerSeat=baseFarePerSeat-commissionPerSeat+tollSharePerSeat;
+  // Passenger fare is rounded up to a whole rupee (price_per_seat is an integer column).
+  // Reconcile that rounding so 0% commission never creates a hidden shortfall.
+  const roundingAdjustment=farePerSeat-exactFare;
+  const driverPayoutPerSeat=farePerSeat-gstPerSeat-commissionPerSeat;
   const fuelUnit=document.getElementById("dTripFuelType").value==="Electric"?"kWh":document.getElementById("dTripFuelType").value==="CNG"?"kg":"L";
   priceInput.value=String(farePerSeat);
   preview.innerHTML=`
@@ -1054,9 +1057,10 @@ function updateDriverOfferFare(){
     <div style="display:flex;justify-content:space-between;gap:10px"><span>Toll share per seat</span><b>₹${tollSharePerSeat.toFixed(2)}</b></div>
     <div style="display:flex;justify-content:space-between;gap:10px"><span>GST per seat</span><b>₹${gstPerSeat.toFixed(2)}</b></div>
     <div style="display:flex;justify-content:space-between;gap:10px"><span>Commission per seat</span><b>₹${commissionPerSeat.toFixed(2)}</b></div>
-    <div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid #dcebe2;padding-top:8px;margin-top:7px;color:#087b4e;font-size:15px"><span><b>Passenger fare per seat</b></span><b>₹${farePerSeat}</b></div>
+    <div style="display:flex;justify-content:space-between;gap:10px"><span>Whole-rupee rounding adjustment</span><b>₹${roundingAdjustment.toFixed(2)}</b></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid #dcebe2;padding-top:8px;margin-top:7px;color:#087b4e;font-size:15px"><span><b>Passenger fare per seat</b></span><b>₹${farePerSeat.toFixed(2)}</b></div>
     <div style="display:flex;justify-content:space-between;gap:10px"><span>Total if all ${seats} seats are booked</span><b>₹${(farePerSeat*seats).toFixed(2)}</b></div>
-    <small style="display:block;color:#647782;margin-top:7px">Estimated driver payout per occupied seat before fuel and other vehicle expenses: ₹${driverPayoutPerSeat.toFixed(2)}. Fuel prices and mileage are editable estimates.</small>`;
+    <small style="display:block;color:#647782;margin-top:7px">Estimated driver payout per occupied seat before fuel and other vehicle expenses: ₹${driverPayoutPerSeat.toFixed(2)} (passenger fare less GST and platform commission). Fuel prices and mileage are editable estimates.</small>`;
   return {distance,toll,seats,mileage,fuelPrice,rate,multiplier,gstRate,commissionRate,baseFarePerSeat,tollSharePerSeat,gstPerSeat,commissionPerSeat,fuelCost,farePerSeat};
 }
 
