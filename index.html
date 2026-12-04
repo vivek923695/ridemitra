@@ -3599,17 +3599,6 @@ body{padding-top:84px !important;}
 </style>
 
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<style>
-.rm-map-picker{margin-top:20px;padding:18px;background:#fff;border:1px solid #dcebe5;border-radius:18px;box-shadow:0 8px 24px rgba(18,51,75,.06)}
-.rm-map-picker h3{margin:0 0 6px;color:#12334b}.rm-map-help{margin:0 0 12px;color:#617783;font-size:14px}
-.rm-map-controls{display:flex;gap:8px;margin-bottom:10px}.rm-map-controls input{flex:1;min-width:0;padding:12px;border:1px solid #cbdcd5;border-radius:10px;font:inherit}
-.rm-map-targets{display:flex;gap:8px;margin-bottom:10px}.rm-map-target{flex:1}
-#rmRideMap{height:340px;width:100%;border-radius:14px;z-index:1;border:1px solid #dcebe5}
-.rm-map-status{font-size:13px;color:#35576b;margin:10px 0}.rm-map-summary{display:grid;gap:6px;font-size:13px;color:#35576b}
-.rm-map-target.active{background:#19a875!important;color:#fff!important;border-color:#19a875!important}
-@media(max-width:600px){.rm-map-picker{padding:12px}.rm-map-controls{flex-wrap:wrap}.rm-map-controls input{flex-basis:100%}#rmRideMap{height:290px}}
-</style>
 </head>
 
 <body>
@@ -3725,22 +3714,6 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
       <label style="grid-column:1/-1">Vehicle Photo (optional)<input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
       <button class="btn primary" type="submit" style="grid-column:1/-1">Publish Ride</button>
     </form>
-
-    <div class="rm-map-picker" aria-label="Map location picker">
-      <h3>Choose pickup and drop on map</h3>
-      <p class="rm-map-help">Search a place or tap the map. Choose which location you are setting first.</p>
-      <div class="rm-map-controls">
-        <input id="rmMapSearch" type="search" placeholder="Search city, area or landmark" aria-label="Search map location">
-        <button type="button" class="btn primary" id="rmMapSearchBtn">Search</button>
-      </div>
-      <div class="rm-map-targets">
-        <button type="button" class="btn primary rm-map-target active" data-target="from">Set Pickup</button>
-        <button type="button" class="btn outline rm-map-target" data-target="to">Set Drop</button>
-      </div>
-      <div id="rmRideMap" role="application" aria-label="Interactive pickup and drop map"></div>
-      <p id="rmMapStatus" class="rm-map-status" aria-live="polite">Select Pickup, then tap the map or search for a place.</p>
-      <div class="rm-map-summary"><span>Pickup: <b id="rmPickupSummary">Not selected</b></span><span>Drop: <b id="rmDropSummary">Not selected</b></span><span id="rmRouteSummary">Route distance will appear when both are selected.</span></div>
-    </div>
   </div>
 </section>
 
@@ -5139,18 +5112,12 @@ async function postRide(event) {
                 driver_name: driver,
                 vehicle_details: vehicle,
                 vehicle_image_url: photoUrl,
-                pickup_latitude: window.RideMitraMapSelection?.pickup?.lat ?? null,
-                pickup_longitude: window.RideMitraMapSelection?.pickup?.lng ?? null,
-                drop_latitude: window.RideMitraMapSelection?.drop?.lat ?? null,
-                drop_longitude: window.RideMitraMapSelection?.drop?.lng ?? null,
-                trip_distance_km: window.RideMitraMapSelection?.distanceKm ?? null
             }])
             .select();
 
         if (error) throw error;
 
         document.getElementById("postForm").reset();
-        if (typeof window.resetRideMitraMapSelection === "function") window.resetRideMitraMapSelection();
 
         showToast("Ride published successfully!");
 
@@ -7614,97 +7581,6 @@ body > header .logo-tag{
 </style>
 
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
-(function(){
-  const mapEl=document.getElementById("rmRideMap");
-  if(!mapEl || !window.L) return;
-  const status=document.getElementById("rmMapStatus");
-  const search=document.getElementById("rmMapSearch");
-  const pickupSummary=document.getElementById("rmPickupSummary");
-  const dropSummary=document.getElementById("rmDropSummary");
-  const routeSummary=document.getElementById("rmRouteSummary");
-  let target="from", pickup=null, drop=null, pickupMarker=null, dropMarker=null, routeLayer=null, distanceKm=null;
-  window.RideMitraMapSelection={pickup:null,drop:null,distanceKm:null};
-  const syncSelection=()=>{window.RideMitraMapSelection={pickup,drop,distanceKm};};
-  window.resetRideMitraMapSelection=()=>{
-    pickup=null;drop=null;distanceKm=null;syncSelection();
-    if(pickupMarker){map.removeLayer(pickupMarker);pickupMarker=null;}
-    if(dropMarker){map.removeLayer(dropMarker);dropMarker=null;}
-    if(routeLayer){map.removeLayer(routeLayer);routeLayer=null;}
-    pickupSummary.textContent="Not selected";dropSummary.textContent="Not selected";
-    routeSummary.textContent="Route distance will appear when both are selected.";
-    setStatus("Choose pickup and drop locations on the map (optional).");
-  };
-  const map=L.map("rmRideMap").setView([22.9734,78.6569],5);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-  function setStatus(t){status.textContent=t;}
-  function setTarget(t){
-    target=t;
-    document.querySelectorAll(".rm-map-target").forEach(b=>b.classList.toggle("active",b.dataset.target===t));
-    setStatus("Now selecting "+(t==="from"?"Pickup":"Drop")+". Tap the map or search for a place.");
-  }
-  document.querySelectorAll(".rm-map-target").forEach(b=>b.addEventListener("click",()=>setTarget(b.dataset.target)));
-  async function reverseGeocode(latlng){
-    const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(latlng.lat)+"&lon="+encodeURIComponent(latlng.lng);
-    const res=await fetch(url,{headers:{Accept:"application/json"}});
-    if(!res.ok) throw new Error("Location lookup failed");
-    const data=await res.json();
-    return data.display_name || (latlng.lat.toFixed(5)+", "+latlng.lng.toFixed(5));
-  }
-  function drawRoute(){
-    if(routeLayer){map.removeLayer(routeLayer);routeLayer=null;}
-    distanceKm=null;syncSelection();
-    if(!pickup||!drop){routeSummary.textContent="Select both locations to preview route distance.";return;}
-    const url="https://router.project-osrm.org/route/v1/driving/"+pickup.lng+","+pickup.lat+";"+drop.lng+","+drop.lat+"?overview=full&geometries=geojson";
-    fetch(url).then(r=>{if(!r.ok)throw new Error("Route service unavailable");return r.json();}).then(data=>{
-      if(!data.routes||!data.routes.length)throw new Error("No driving route found");
-      const r=data.routes[0], coords=r.geometry.coordinates.map(c=>[c[1],c[0]]);
-      distanceKm=Number((r.distance/1000).toFixed(1));syncSelection();
-      routeLayer=L.polyline(coords,{color:"#19a875",weight:5,opacity:.9}).addTo(map);
-      map.fitBounds(routeLayer.getBounds(),{padding:[24,24]});
-      routeSummary.textContent="Estimated road distance: "+(r.distance/1000).toFixed(1)+" km · Driving time: "+Math.round(r.duration/60)+" min";
-    }).catch(()=>{routeSummary.textContent="Route preview unavailable right now; locations are still selected.";});
-  }
-  async function chooseLocation(latlng){
-    setStatus("Finding address…");
-    try{
-      const label=await reverseGeocode(latlng), point={lat:latlng.lat,lng:latlng.lng,label};
-      if(target==="from"){
-        pickup=point;syncSelection();
-        document.getElementById("postFrom").value=label;
-        pickupSummary.textContent=label;
-        if(pickupMarker)map.removeLayer(pickupMarker);
-        pickupMarker=L.marker(latlng).addTo(map).bindPopup("Pickup").openPopup();
-        setTarget("to");
-      }else{
-        drop=point;syncSelection();
-        document.getElementById("postTo").value=label;
-        dropSummary.textContent=label;
-        if(dropMarker)map.removeLayer(dropMarker);
-        dropMarker=L.marker(latlng).addTo(map).bindPopup("Drop").openPopup();
-        setStatus("Drop location selected. You can publish the ride after completing the remaining details.");
-      }
-      drawRoute();
-    }catch(e){setStatus("Could not identify this location. Try searching a nearby landmark.");}
-  }
-  map.on("click",e=>chooseLocation(e.latlng));
-  async function searchPlace(){
-    const q=search.value.trim();if(!q){setStatus("Enter a city, area or landmark to search.");return;}
-    setStatus("Searching location…");
-    try{
-      const res=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="+encodeURIComponent(q),{headers:{Accept:"application/json"}});
-      if(!res.ok)throw new Error("Search failed");
-      const rows=await res.json();if(!rows.length){setStatus("No matching place found. Try a more specific name.");return;}
-      const p=rows[0], ll=L.latLng(Number(p.lat),Number(p.lon));map.setView(ll,15);await chooseLocation(ll);
-    }catch(e){setStatus("Location search is temporarily unavailable. Please try again.");}
-  }
-  document.getElementById("rmMapSearchBtn").addEventListener("click",searchPlace);
-  search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchPlace();}});
-  window.addEventListener("resize",()=>map.invalidateSize());
-  const observer=new MutationObserver(()=>{if(mapEl.offsetWidth>0)map.invalidateSize();});
-  observer.observe(document.getElementById("offerRideSection") || mapEl,{attributes:true,attributeFilter:["style"]});
-})();
-</script>
+
 </body>
 </html>
