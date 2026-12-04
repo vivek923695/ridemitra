@@ -370,7 +370,7 @@ body{padding-top:84px !important;}
 .rm-rating-submitted{color:#087b58}.rm-rating-submitted p{margin:7px 0 0;color:#536875;white-space:pre-wrap;overflow-wrap:anywhere}
 
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 .account-map-tools{margin:12px 0;padding:12px;background:#f1faf6;border:1px solid #d6eee3;border-radius:14px}
 .account-map-tools p{margin:0 0 9px;font-size:13px;color:#526a75;line-height:1.45}
@@ -918,11 +918,35 @@ function clearAccountMapPoints(){
  const s=document.getElementById("accountMapStatus");if(s)s.textContent="Map points cleared. Choose pickup, then drop.";
  setAccountMapTarget("pickup");
 }
-function initAccountRideMap(){
- const el=document.getElementById("accountRideMap");if(!el||!window.L)return;
+let accountLeafletLoading=false;
+function loadPassengerLeaflet(){
+ if(window.L)return Promise.resolve(true);
+ if(window.accountLeafletPromise)return window.accountLeafletPromise;
+ window.accountLeafletPromise=new Promise(resolve=>{
+  const urls=["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js","https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
+  const load=(i)=>{
+   if(i>=urls.length){resolve(false);return;}
+   const script=document.createElement("script");
+   script.src=urls[i];script.async=true;
+   script.onload=()=>resolve(!!window.L);
+   script.onerror=()=>{script.remove();load(i+1);};
+   document.head.appendChild(script);
+  };
+  load(0);
+ });
+ return window.accountLeafletPromise;
+}
+async function initAccountRideMap(){
+ const el=document.getElementById("accountRideMap");if(!el)return;
+ if(!window.L){
+  const status=document.getElementById("accountMapStatus");
+  if(status)status.textContent="Loading map…";
+  const loaded=await loadPassengerLeaflet();
+  if(!loaded){if(status)status.textContent="Map could not load. Check internet connection and reopen this page.";return;}
+ }
  if(!accountMap){
-  accountMap=L.map(el).setView([22.9734,78.6569],5);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(accountMap);
+  accountMap=L.map(el,{preferCanvas:true}).setView([22.9734,78.6569],5);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap",crossOrigin:true}).addTo(accountMap);
   accountMap.on("click",e=>{
    const p={lat:e.latlng.lat,lng:e.latlng.lng};
    if(accountMapTarget==="pickup"){
@@ -934,11 +958,13 @@ function initAccountRideMap(){
     window.RideMitraPassengerMap.drop=p;
     if(accountDropMarker)accountMap.removeLayer(accountDropMarker);
     accountDropMarker=L.marker(e.latlng).addTo(accountMap).bindPopup("Search drop").openPopup();
-    const s=document.getElementById("accountMapStatus");if(s)s.textContent="Both points selected. Search matches rides within 15 km by road of each point.";
+    const status=document.getElementById("accountMapStatus");if(status)status.textContent="Both points selected. Search matches rides within 15 km by road of each point.";
    }
   });
  }
- setTimeout(()=>accountMap.invalidateSize(),180);
+ requestAnimationFrame(()=>{accountMap.invalidateSize(true);setTimeout(()=>accountMap.invalidateSize(true),350);});
+ const status=document.getElementById("accountMapStatus");
+ if(status&&!window.RideMitraPassengerMap.pickup&&!window.RideMitraPassengerMap.drop)status.textContent="Tap map to choose pickup location.";
 }
 
 let accountSelectedRide = null;
@@ -1226,6 +1252,6 @@ loadAccount().then(() => {
 }
 </style>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
 </body>
 </html>
