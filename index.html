@@ -7684,7 +7684,7 @@ body > header .logo-tag{
   search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchPlace();}});
   window.addEventListener("resize",()=>map.invalidateSize());
   const observer=new MutationObserver(()=>{if(mapEl.offsetWidth>0)map.invalidateSize();});
-  observer.observe(mapEl,{attributes:true,attributeFilter:["style"]});
+  observer.observe(document.getElementById("offerRideSection") || mapEl,{attributes:true,attributeFilter:["style"]});
 })();
 </script>
 </body>
