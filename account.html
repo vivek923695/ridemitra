@@ -377,7 +377,7 @@ body{padding-top:84px !important;}
 .account-map-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .account-map-actions button{flex:1 1 120px;padding:10px;border:1px solid #cde5db;border-radius:10px;background:#fff;color:#12334b;font-weight:800}
 .account-map-actions button.active{background:#087b58;color:#fff;border-color:#087b58}
-#accountRideMap{height:250px;width:100%;border-radius:12px;border:1px solid #d3e5df;z-index:1}
+#accountRideMap{display:block!important;position:relative!important;height:320px!important;min-height:320px!important;width:100%!important;overflow:hidden!important;border-radius:12px;border:1px solid #d3e5df;z-index:1;background:#e8f0ec}
 .account-map-status{display:block;margin-top:8px;font-size:12px;color:#176b53}
 .account-map-distance{display:inline-block;margin:4px 0 8px;padding:5px 9px;background:#e5f7ef;border-radius:20px;color:#087b58;font-size:12px;font-weight:800}
 </style>
@@ -915,6 +915,7 @@ function setAccountMapTarget(target){
  document.getElementById("accountMapDrop")?.classList.toggle("active",target==="drop");
  const status=document.getElementById("accountMapStatus");
  if(status)status.textContent=target==="drop"&&!window.RideMitraPassengerMap.pickup?"Choose pickup first, then choose drop.":"Tap map to choose "+target+" location.";
+ if(accountMap)requestAnimationFrame(()=>{accountMap.invalidateSize(true);accountMap.eachLayer(layer=>{if(layer.redraw)layer.redraw();});});
 }
 function clearAccountMapPoints(){
  window.RideMitraPassengerMap={pickup:null,drop:null};
@@ -973,7 +974,17 @@ async function initAccountRideMap(){
  }
  if(!accountMap){
   accountMap=L.map(el,{preferCanvas:true}).setView([22.9734,78.6569],5);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(accountMap);
+  let tileErrors=0;
+  let baseTiles=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap",crossOrigin:true});
+  baseTiles.on("tileerror",()=>{
+   tileErrors++;
+   if(tileErrors>=3&&accountMap.hasLayer(baseTiles)){
+    accountMap.removeLayer(baseTiles);
+    baseTiles=L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{maxZoom:20,attribution:"&copy; OpenStreetMap &copy; CARTO",crossOrigin:true}).addTo(accountMap);
+    const status=document.getElementById("accountMapStatus");if(status)status.textContent="Using backup map tiles…";
+   }
+  });
+  baseTiles.addTo(accountMap);
   accountMap.on("click",e=>{
    const p={lat:e.latlng.lat,lng:e.latlng.lng};
    if(accountMapTarget==="pickup"){
