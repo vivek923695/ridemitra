@@ -907,8 +907,6 @@ async function searchAccountRides() {
 return `
       <article class="account-ride-result">
         <h3>${accountEscapeHTML(r.from_city)} → ${accountEscapeHTML(r.to_city)}</h3>
-        ${pKm!==null?'<span class="account-map-distance">Pickup '+pKm.toFixed(1)+' km away</span> ':''}
-        ${dKm!==null?'<span class="account-map-distance">Drop '+dKm.toFixed(1)+' km away</span>':''}
         <p><b>Date:</b> ${accountFormatDate(r.ride_date)}</p>
         <p><b>Driver:</b> ${accountEscapeHTML(r.driver_name||"Not available")}</p>
         <p><b>Vehicle:</b> ${accountEscapeHTML(r.vehicle_details||"Not specified")}</p>
