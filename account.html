@@ -583,7 +583,6 @@ async function openMyBookingsModal(event) {
   const box = document.getElementById("accountBookingsContent");
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
-  if(type==="findRide")setTimeout(initAccountRideMap,120);
   box.innerHTML = "<p>Loading your bookings...</p>";
 
   try {
