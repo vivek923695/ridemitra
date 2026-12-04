@@ -878,6 +878,15 @@ async function openAccountPopup(type) {
   }
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
+  if (type === "findRide") {
+    const dateInput = document.getElementById("accountSearchDate");
+    if (dateInput) {
+      const now = new Date();
+      const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+      dateInput.min = today;
+      if (!dateInput.value || dateInput.value < today) dateInput.value = today;
+    }
+  }
 }
 
  
@@ -886,7 +895,15 @@ async function searchAccountRides() {
   const box = document.getElementById("accountRideResults");
   const from = document.getElementById("accountSearchFrom").value.trim();
   const to = document.getElementById("accountSearchTo").value.trim();
-  const date = document.getElementById("accountSearchDate").value;
+  const dateInput = document.getElementById("accountSearchDate");
+  const date = dateInput?.value || "";
+  const now = new Date();
+  const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+  if (date && date < today) {
+    box.innerHTML = "<p style='color:#b42318'>Please select today or a future journey date.</p>";
+    dateInput?.focus();
+    return;
+  }
   box.innerHTML = "<p>Searching rides...</p>";
   try {
     const { data: authData, error: authError } = await supabaseClient.auth.getUser();
