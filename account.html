@@ -975,15 +975,21 @@ async function searchAccountRides() {
       if(json.code!=="Ok"||!json.routes||!json.routes.length){roadDistanceCache[key]=null;return null;}
       const km=json.routes[0].distance/1000;roadDistanceCache[key]=km;return km;
     };
-    const withDistances=await Promise.all(rides.map(async r=>{
-      const pickupPoint=r.pickup_latitude!=null&&r.pickup_longitude!=null?{lat:Number(r.pickup_latitude),lng:Number(r.pickup_longitude)}:null;
-      const dropPoint=r.drop_latitude!=null&&r.drop_longitude!=null?{lat:Number(r.drop_latitude),lng:Number(r.drop_longitude)}:null;
-      const pKm=points.pickup&&pickupPoint?await roadDistanceKm(points.pickup,pickupPoint):null;
-      const dKm=points.drop&&dropPoint?await roadDistanceKm(points.drop,dropPoint):null;
-      return {...r,_pickupRoadKm:pKm,_dropRoadKm:dKm};
-    }));
-    if(points.pickup)rides=withDistances.filter(r=>r._pickupRoadKm!==null&&r._pickupRoadKm<=15);
-    else rides=withDistances;
+    const withDistances=[];
+    let roadIndex=0;
+    const roadWorkers=Array.from({length:Math.min(4,rides.length)},async()=>{
+      while(roadIndex<rides.length){
+        const current=rides[roadIndex++];
+        const pickupPoint=current.pickup_latitude!=null&&current.pickup_longitude!=null?{lat:Number(current.pickup_latitude),lng:Number(current.pickup_longitude)}:null;
+        const dropPoint=current.drop_latitude!=null&&current.drop_longitude!=null?{lat:Number(current.drop_latitude),lng:Number(current.drop_longitude)}:null;
+        const pKm=points.pickup&&pickupPoint?await roadDistanceKm(points.pickup,pickupPoint):null;
+        const dKm=points.drop&&dropPoint?await roadDistanceKm(points.drop,dropPoint):null;
+        withDistances.push({...current,_pickupRoadKm:pKm,_dropRoadKm:dKm});
+      }
+    });
+    await Promise.all(roadWorkers);
+    rides=withDistances;
+    if(points.pickup)rides=rides.filter(r=>r._pickupRoadKm!==null&&r._pickupRoadKm<=15);
     if(points.drop)rides=rides.filter(r=>r._dropRoadKm!==null&&r._dropRoadKm<=15);
     if(!rides.length){box.innerHTML="<p>No matching rides found within 15 km by road. Try another route/date or clear the map filter.</p>";return;}
     box.innerHTML=rides.map(r=>{
