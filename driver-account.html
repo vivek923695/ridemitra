@@ -1362,7 +1362,7 @@ async function openDriverPanel(type){
       const rows=(earningsData.items||[]).map(item=>`<article class="tile" style="text-align:left;margin:10px 0">
         <h3>Booking #${Number(item.booking_id)}</h3>
         <p><b>Passenger:</b> ${safeDriverPanel(item.passenger_name||"Passenger")}</p>
-        <p><b>Payment:</b> ${money(item.amount)} · <b>Commission:</b> ${money(item.commission)}</p>
+        <p><b>Passenger paid:</b> ${money(item.amount)} · <b>GST:</b> ${money(item.gst)} · <b>Commission:</b> ${money(item.commission)}</p>
         <p><b>Net:</b> <strong style="color:#087b4e">${money(item.net)}</strong></p>
         <p><b>Trip status:</b> ${safeDriverPanel(String(item.booking_status||"").toUpperCase())}</p>
         <p><b>Payout status:</b> <strong>${safeDriverPanel(payoutLabels[item.settlement_status]||item.settlement_status||"Awaiting trip completion")}</strong></p>
