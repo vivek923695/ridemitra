@@ -885,7 +885,7 @@ async function openAccountPopup(type) {
         <button type="button" class="action green" onclick="searchAccountRides()">Search Rides</button>
       </div>
       <div class="account-map-tools">
-        <p><b>Optional map filter:</b> Select pickup and drop to find rides within 15 km of both points.</p>
+        <p><b>Optional map filter:</b> Select pickup and drop to find rides within 15 km by road of both points.</p>
         <div class="account-map-actions">
           <button type="button" id="accountMapPickup" class="active" onclick="setAccountMapTarget('pickup')">Choose Pickup</button>
           <button type="button" id="accountMapDrop" onclick="setAccountMapTarget('drop')">Choose Drop</button>
@@ -934,7 +934,7 @@ function initAccountRideMap(){
     window.RideMitraPassengerMap.drop=p;
     if(accountDropMarker)accountMap.removeLayer(accountDropMarker);
     accountDropMarker=L.marker(e.latlng).addTo(accountMap).bindPopup("Search drop").openPopup();
-    const s=document.getElementById("accountMapStatus");if(s)s.textContent="Both points selected. Search matches rides within 15 km of each point.";
+    const s=document.getElementById("accountMapStatus");if(s)s.textContent="Both points selected. Search matches rides within 15 km by road of each point.";
    }
   });
  }
@@ -963,13 +963,32 @@ async function searchAccountRides() {
     if(error) throw error;
     let rides=(data||[]).filter(r=>r.owner_id!==user.id);
     const points=window.RideMitraPassengerMap||{};
-    const haversineKm=(a,b)=>{const rad=x=>x*Math.PI/180,dLat=rad(b.lat-a.lat),dLon=rad(b.lng-a.lng),q=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q));};
-    if(points.pickup)rides=rides.filter(r=>r.pickup_latitude!=null&&r.pickup_longitude!=null&&haversineKm(points.pickup,{lat:Number(r.pickup_latitude),lng:Number(r.pickup_longitude)})<=15);
-    if(points.drop)rides=rides.filter(r=>r.drop_latitude!=null&&r.drop_longitude!=null&&haversineKm(points.drop,{lat:Number(r.drop_latitude),lng:Number(r.drop_longitude)})<=15);
-    if(!rides.length){box.innerHTML="<p>No matching rides found. Try another route/date or clear the map filter.</p>";return;}
+    // Driving distance is calculated by OSRM (OpenStreetMap road network), not straight-line distance.
+    const roadDistanceCache=window.RideMitraRoadDistanceCache||(window.RideMitraRoadDistanceCache={});
+    const roadDistanceKm=async(a,b)=>{
+      const key=[a.lat,a.lng,b.lat,b.lng].map(v=>Number(v).toFixed(5)).join(",");
+      if(Object.prototype.hasOwnProperty.call(roadDistanceCache,key))return roadDistanceCache[key];
+      const url="https://router.project-osrm.org/route/v1/driving/"+a.lng+","+a.lat+";"+b.lng+","+b.lat+"?overview=false&alternatives=false&steps=false";
+      const response=await fetch(url);
+      if(!response.ok)throw new Error("Road-distance service is unavailable. Please try again.");
+      const json=await response.json();
+      if(json.code!=="Ok"||!json.routes||!json.routes.length){roadDistanceCache[key]=null;return null;}
+      const km=json.routes[0].distance/1000;roadDistanceCache[key]=km;return km;
+    };
+    const withDistances=await Promise.all(rides.map(async r=>{
+      const pickupPoint=r.pickup_latitude!=null&&r.pickup_longitude!=null?{lat:Number(r.pickup_latitude),lng:Number(r.pickup_longitude)}:null;
+      const dropPoint=r.drop_latitude!=null&&r.drop_longitude!=null?{lat:Number(r.drop_latitude),lng:Number(r.drop_longitude)}:null;
+      const pKm=points.pickup&&pickupPoint?await roadDistanceKm(points.pickup,pickupPoint):null;
+      const dKm=points.drop&&dropPoint?await roadDistanceKm(points.drop,dropPoint):null;
+      return {...r,_pickupRoadKm:pKm,_dropRoadKm:dKm};
+    }));
+    if(points.pickup)rides=withDistances.filter(r=>r._pickupRoadKm!==null&&r._pickupRoadKm<=15);
+    else rides=withDistances;
+    if(points.drop)rides=rides.filter(r=>r._dropRoadKm!==null&&r._dropRoadKm<=15);
+    if(!rides.length){box.innerHTML="<p>No matching rides found within 15 km by road. Try another route/date or clear the map filter.</p>";return;}
     box.innerHTML=rides.map(r=>{
-      const pKm=points.pickup&&r.pickup_latitude!=null?haversineKm(points.pickup,{lat:Number(r.pickup_latitude),lng:Number(r.pickup_longitude)}):null;
-      const dKm=points.drop&&r.drop_latitude!=null?haversineKm(points.drop,{lat:Number(r.drop_latitude),lng:Number(r.drop_longitude)}):null;
+      const pKm=points.pickup?r._pickupRoadKm:null;
+      const dKm=points.drop?r._dropRoadKm:null;
       return `
       <article class="account-ride-result">
         <h3>${accountEscapeHTML(r.from_city)} → ${accountEscapeHTML(r.to_city)}</h3>
