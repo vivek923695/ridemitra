@@ -1100,9 +1100,6 @@ async function publishDriverRide(event) {
     const date = document.getElementById("dPostDate").value;
     const time = document.getElementById("dPostTime").value;
     const seats = Number(document.getElementById("dPostSeats").value);
-    const fareCalculation = updateDriverOfferFare();
-    if (!fareCalculation) throw new Error("Please complete valid trip fare details.");
-    const price = fareCalculation.farePerSeat;
     const driver = document.getElementById("dPostDriver").value.trim();
     const phone = document.getElementById("dPostPhone").value.trim();
     const email = document.getElementById("dPostEmail").value.trim();
@@ -1116,6 +1113,12 @@ async function publishDriverRide(event) {
     const dropPoint=await geocodeRideMitraAddress(to);
     message.textContent="Checking driving route…";
     const drivingRoute=await getRideMitraDrivingRoute(pickupPoint,dropPoint);
+    // Use the actual road route distance for the fare calculation, not the driver's manual estimate.
+    document.getElementById("dTripDistance").value=String(Math.max(1,Math.ceil(drivingRoute.distanceKm)));
+    const fareCalculation=updateDriverOfferFare();
+    if(!fareCalculation)throw new Error("Please complete valid trip fare details.");
+    const price=fareCalculation.farePerSeat;
+    message.textContent="Road distance: "+drivingRoute.distanceKm+" km. Calculating fare…";
 
     let photoUrl = null;
     if (photo) {
