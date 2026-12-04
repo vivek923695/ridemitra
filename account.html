@@ -370,17 +370,6 @@ body{padding-top:84px !important;}
 .rm-rating-submitted{color:#087b58}.rm-rating-submitted p{margin:7px 0 0;color:#536875;white-space:pre-wrap;overflow-wrap:anywhere}
 
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<style>
-.account-map-tools{margin:12px 0;padding:12px;background:#f1faf6;border:1px solid #d6eee3;border-radius:14px}
-.account-map-tools p{margin:0 0 9px;font-size:13px;color:#526a75;line-height:1.45}
-.account-map-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.account-map-actions button{flex:1 1 120px;padding:10px;border:1px solid #cde5db;border-radius:10px;background:#fff;color:#12334b;font-weight:800}
-.account-map-actions button.active{background:#087b58;color:#fff;border-color:#087b58}
-#accountRideMap{display:block!important;position:relative!important;height:320px!important;min-height:320px!important;width:100%!important;overflow:hidden!important;border-radius:12px;border:1px solid #d3e5df;z-index:1;background:#e8f0ec}
-.account-map-status{display:block;margin-top:8px;font-size:12px;color:#176b53}
-.account-map-distance{display:inline-block;margin:4px 0 8px;padding:5px 9px;background:#e5f7ef;border-radius:20px;color:#087b58;font-size:12px;font-weight:800}
-</style>
 </head>
 
 <body>
@@ -806,18 +795,7 @@ async function startAccountRideMitraPayment(bookingId, button) {
 function closeAccountPopup() {
   const modal = document.getElementById("accountActionModal");
   if (modal) modal.classList.remove("open");
-  // The Find Ride modal rebuilds its innerHTML each time it opens.
-  // Destroy Leaflet before that map DOM node is discarded, otherwise the
-  // next opening reuses a map instance attached to a detached element.
-  if (typeof accountMap !== "undefined" && accountMap) {
-    try { accountMap.off(); accountMap.remove(); } catch (e) { console.warn("Map cleanup:",e); }
-    accountMap=null;
-    accountPickupMarker=null;
-    accountDropMarker=null;
-    accountRouteLine=null;
-    accountRouteRequest++;
-  }
-  document.body.style.overflow = "";
+document.body.style.overflow = "";
 }
 
 async function openAccountPopup(type) {
@@ -894,149 +872,15 @@ async function openAccountPopup(type) {
         <input id="accountSearchTo" placeholder="To city" aria-label="To city">
         <input id="accountSearchDate" type="date" aria-label="Journey date">
         <button type="button" class="action green" onclick="searchAccountRides()">Search Rides</button>
-      </div>
-      <div class="account-map-tools">
-        <p><b>Optional map filter:</b> Select pickup and drop to find rides within 15 km by road of both points.</p>
-        <div class="account-map-actions">
-          <button type="button" id="accountMapPickup" class="active" onclick="setAccountMapTarget('pickup')">Choose Pickup</button>
-          <button type="button" id="accountMapDrop" onclick="setAccountMapTarget('drop')">Choose Drop</button>
-          <button type="button" onclick="clearAccountMapPoints()">Clear Map</button>
-        </div>
-        <div id="accountRideMap" aria-label="Passenger pickup and drop map"></div>
-        <span class="account-map-status" id="accountMapStatus">Choose pickup, then tap the map. Next choose drop.</span>
-      </div>
-      <div id="accountRideResults"><p>Enter your journey details and search.</p></div>`;
+      </div><div id="accountRideResults"><p>Enter your journey details and search.</p></div>`;
   } else {
     box.innerHTML = `<p style="line-height:1.6;color:#536875">${item[1]}</p>`;
   }
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
-  if(type==="findRide"){
-    // Initialize only after the popup is visible so Leaflet gets real dimensions.
-    setTimeout(()=>initAccountRideMap(),250);
-  }
 }
 
  
-let accountMap=null,accountPickupMarker=null,accountDropMarker=null,accountRouteLine=null,accountMapTarget="pickup",accountRouteRequest=0;
-window.RideMitraPassengerMap={pickup:null,drop:null};
-function setAccountMapTarget(target){
- accountMapTarget=target;
- document.getElementById("accountMapPickup")?.classList.toggle("active",target==="pickup");
- document.getElementById("accountMapDrop")?.classList.toggle("active",target==="drop");
- const status=document.getElementById("accountMapStatus");
- if(status)status.textContent=target==="drop"&&!window.RideMitraPassengerMap.pickup?"Choose pickup first, then choose drop.":"Tap map to choose "+target+" location.";
- if(accountMap)requestAnimationFrame(()=>{accountMap.invalidateSize(true);accountMap.eachLayer(layer=>{if(layer.redraw)layer.redraw();});});
-}
-function clearAccountMapPoints(){
- window.RideMitraPassengerMap={pickup:null,drop:null};
- accountRouteRequest++;
- if(accountRouteLine&&accountMap){accountMap.removeLayer(accountRouteLine);accountRouteLine=null;}
- if(accountPickupMarker&&accountMap){accountMap.removeLayer(accountPickupMarker);accountPickupMarker=null;}
- if(accountDropMarker&&accountMap){accountMap.removeLayer(accountDropMarker);accountDropMarker=null;}
- const fromInput=document.getElementById("accountSearchFrom"),toInput=document.getElementById("accountSearchTo");
- if(fromInput)fromInput.value="";if(toInput)toInput.value="";
- const status=document.getElementById("accountMapStatus");if(status)status.textContent="Map points cleared. Choose pickup, then drop.";
- setAccountMapTarget("pickup");
-}
-async function drawPassengerRoadRoute(){
- const pickup=window.RideMitraPassengerMap.pickup,drop=window.RideMitraPassengerMap.drop;
- if(!pickup||!drop||!accountMap)return;
- const requestId=++accountRouteRequest;
- const status=document.getElementById("accountMapStatus");
- if(status)status.textContent="Finding driving route…";
- if(accountRouteLine){accountMap.removeLayer(accountRouteLine);accountRouteLine=null;}
- const url="https://router.project-osrm.org/route/v1/driving/"+pickup.lng+","+pickup.lat+";"+drop.lng+","+drop.lat+"?overview=full&geometries=geojson&steps=false";
- try{
-  const response=await fetch(url);
-  if(!response.ok)throw new Error("Road route service is unavailable.");
-  const data=await response.json();
-  if(requestId!==accountRouteRequest)return;
-  if(data.code!=="Ok"||!data.routes?.length)throw new Error("No drivable road route found between these points.");
-  const route=data.routes[0];
-  accountRouteLine=L.geoJSON(route.geometry,{style:{color:"#087b58",weight:6,opacity:.9,lineCap:"round",lineJoin:"round"}}).addTo(accountMap);
-  accountMap.fitBounds(accountRouteLine.getBounds(),{padding:[28,28],maxZoom:13});
-  if(status)status.textContent="Road route: "+(route.distance/1000).toFixed(1)+" km · approx. "+Math.round(route.duration/60)+" min. Tap Search Rides to find matches.";
- }catch(error){
-  if(requestId!==accountRouteRequest)return;
-  if(status)status.textContent=error.message+" Move either point and try again.";
- }
-}
-function loadPassengerLeaflet(){
- if(window.L)return Promise.resolve(true);
- if(window.accountLeafletPromise)return window.accountLeafletPromise;
- window.accountLeafletPromise=new Promise(resolve=>{
-  const urls=["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js","https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
-  const load=(i)=>{
-   if(i>=urls.length){resolve(false);return;}
-   const script=document.createElement("script");script.src=urls[i];script.async=true;
-   script.onload=()=>resolve(!!window.L);
-   script.onerror=()=>{script.remove();load(i+1);};
-   document.head.appendChild(script);
-  };
-  load(0);
- });
- return window.accountLeafletPromise;
-}
-async function initAccountRideMap(){
- const el=document.getElementById("accountRideMap");if(!el)return;
- if(!window.L){
-  const status=document.getElementById("accountMapStatus");if(status)status.textContent="Loading map…";
-  const loaded=await loadPassengerLeaflet();
-  if(!loaded){if(status)status.textContent="Map could not load. Check internet connection and reopen this page.";return;}
- }
- if(accountMap && accountMap.getContainer()!==el){
-  try{accountMap.off();accountMap.remove();}catch(e){}
-  accountMap=null;accountPickupMarker=null;accountDropMarker=null;accountRouteLine=null;
- }
- if(!accountMap){
-  accountMap=L.map(el,{preferCanvas:true}).setView([22.9734,78.6569],5);
-  let tileErrors=0;
-  let baseTiles=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap",crossOrigin:true});
-  baseTiles.on("tileerror",()=>{
-   tileErrors++;
-   if(tileErrors>=3&&accountMap.hasLayer(baseTiles)){
-    accountMap.removeLayer(baseTiles);
-    baseTiles=L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{maxZoom:20,attribution:"&copy; OpenStreetMap &copy; CARTO",crossOrigin:true}).addTo(accountMap);
-    const status=document.getElementById("accountMapStatus");if(status)status.textContent="Using backup map tiles…";
-   }
-  });
-  baseTiles.addTo(accountMap);
-  accountMap.on("click",async e=>{
-   const p={lat:e.latlng.lat,lng:e.latlng.lng};
-   const status=document.getElementById("accountMapStatus");
-   if(accountMapTarget==="pickup"){
-    window.RideMitraPassengerMap.pickup=p;window.RideMitraPassengerMap.drop=null;accountRouteRequest++;
-    if(accountRouteLine){accountMap.removeLayer(accountRouteLine);accountRouteLine=null;}
-    if(accountDropMarker){accountMap.removeLayer(accountDropMarker);accountDropMarker=null;}
-    if(accountPickupMarker)accountMap.removeLayer(accountPickupMarker);
-    accountPickupMarker=L.marker(e.latlng).addTo(accountMap).bindPopup("Pickup").openPopup();
-    if(status)status.textContent="Pickup selected. Looking up its address…";
-    try{
-     const res=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+p.lat+"&lon="+p.lng+"&zoom=14",{headers:{Accept:"application/json"}});
-     if(res.ok){const data=await res.json();const a=data.address||{};const label=data.name||a.suburb||a.town||a.city||a.village||data.display_name;const input=document.getElementById("accountSearchFrom");if(input&&label)input.value=label;}
-    }catch(err){console.warn("Pickup address lookup failed",err);}
-    setAccountMapTarget("drop");
-    if(status)status.textContent="Pickup selected. Now choose Drop and tap its location.";
-   }else{
-    if(!window.RideMitraPassengerMap.pickup){setAccountMapTarget("pickup");return;}
-    window.RideMitraPassengerMap.drop=p;
-    if(accountDropMarker)accountMap.removeLayer(accountDropMarker);
-    accountDropMarker=L.marker(e.latlng).addTo(accountMap).bindPopup("Drop").openPopup();
-    if(status)status.textContent="Drop selected. Looking up its address…";
-    try{
-     const res=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+p.lat+"&lon="+p.lng+"&zoom=14",{headers:{Accept:"application/json"}});
-     if(res.ok){const data=await res.json();const a=data.address||{};const label=data.name||a.suburb||a.town||a.city||a.village||data.display_name;const input=document.getElementById("accountSearchTo");if(input&&label)input.value=label;}
-    }catch(err){console.warn("Drop address lookup failed",err);}
-    await drawPassengerRoadRoute();
-   }
-  });
- }
- requestAnimationFrame(()=>{accountMap.invalidateSize(true);setTimeout(()=>accountMap.invalidateSize(true),350);});
- const status=document.getElementById("accountMapStatus");
- if(status&&!window.RideMitraPassengerMap.pickup&&!window.RideMitraPassengerMap.drop)status.textContent="Tap map to choose pickup location.";
-}
-
 let accountSelectedRide = null;
 async function searchAccountRides() {
   const box = document.getElementById("accountRideResults");
@@ -1050,49 +894,17 @@ async function searchAccountRides() {
     const role = user?.user_metadata?.role || user?.app_metadata?.role;
     if (authError || !user || role !== "passenger") throw new Error("Please login with your Passenger account.");
     let query = supabaseClient.from("rides")
-      .select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat,driver_name,vehicle_details,trip_toll_share_per_seat,trip_gst_per_seat,trip_commission_per_seat,pickup_latitude,pickup_longitude,drop_latitude,drop_longitude,trip_distance_km")
+      .select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat,driver_name,vehicle_details,trip_toll_share_per_seat,trip_gst_per_seat,trip_commission_per_seat")
       .gt("seats_available",0).gte("ride_date",new Date().toISOString()).order("ride_date",{ascending:true}).limit(50);
-    // Map-selected legs use road-distance matching, not a conflicting full-address text filter.
-    if (from && !window.RideMitraPassengerMap?.pickup) query = query.ilike("from_city","%"+from+"%");
-    if (to && !window.RideMitraPassengerMap?.drop) query = query.ilike("to_city","%"+to+"%");
+    if (from) query = query.ilike("from_city","%"+from+"%");
+    if (to) query = query.ilike("to_city","%"+to+"%");
     if (date) query = query.gte("ride_date",date+"T00:00:00").lte("ride_date",date+"T23:59:59");
     const {data,error}=await query;
     if(error) throw error;
-    let rides=(data||[]).filter(r=>r.owner_id!==user.id);
-    const points=window.RideMitraPassengerMap||{};
-    // Driving distance is calculated by OSRM (OpenStreetMap road network), not straight-line distance.
-    const roadDistanceCache=window.RideMitraRoadDistanceCache||(window.RideMitraRoadDistanceCache={});
-    const roadDistanceKm=async(a,b)=>{
-      const key=[a.lat,a.lng,b.lat,b.lng].map(v=>Number(v).toFixed(5)).join(",");
-      if(Object.prototype.hasOwnProperty.call(roadDistanceCache,key))return roadDistanceCache[key];
-      const url="https://router.project-osrm.org/route/v1/driving/"+a.lng+","+a.lat+";"+b.lng+","+b.lat+"?overview=false&alternatives=false&steps=false";
-      const response=await fetch(url);
-      if(!response.ok)throw new Error("Road-distance service is unavailable. Please try again.");
-      const json=await response.json();
-      if(json.code!=="Ok"||!json.routes||!json.routes.length){roadDistanceCache[key]=null;return null;}
-      const km=json.routes[0].distance/1000;roadDistanceCache[key]=km;return km;
-    };
-    const withDistances=[];
-    let roadIndex=0;
-    const roadWorkers=Array.from({length:Math.min(4,rides.length)},async()=>{
-      while(roadIndex<rides.length){
-        const current=rides[roadIndex++];
-        const pickupPoint=current.pickup_latitude!=null&&current.pickup_longitude!=null?{lat:Number(current.pickup_latitude),lng:Number(current.pickup_longitude)}:null;
-        const dropPoint=current.drop_latitude!=null&&current.drop_longitude!=null?{lat:Number(current.drop_latitude),lng:Number(current.drop_longitude)}:null;
-        const pKm=points.pickup&&pickupPoint?await roadDistanceKm(points.pickup,pickupPoint):null;
-        const dKm=points.drop&&dropPoint?await roadDistanceKm(points.drop,dropPoint):null;
-        withDistances.push({...current,_pickupRoadKm:pKm,_dropRoadKm:dKm});
-      }
-    });
-    await Promise.all(roadWorkers);
-    rides=withDistances;
-    if(points.pickup)rides=rides.filter(r=>r._pickupRoadKm!==null&&r._pickupRoadKm<=15);
-    if(points.drop)rides=rides.filter(r=>r._dropRoadKm!==null&&r._dropRoadKm<=15);
-    if(!rides.length){box.innerHTML="<p>No matching rides found within 15 km by road. Try another route/date or clear the map filter.</p>";return;}
+    const rides=(data||[]).filter(r=>r.owner_id!==user.id);
+    if(!rides.length){box.innerHTML="<p>No matching rides found. Try another route or date.</p>";return;}
     box.innerHTML=rides.map(r=>{
-      const pKm=points.pickup?r._pickupRoadKm:null;
-      const dKm=points.drop?r._dropRoadKm:null;
-      return `
+return `
       <article class="account-ride-result">
         <h3>${accountEscapeHTML(r.from_city)} → ${accountEscapeHTML(r.to_city)}</h3>
         ${pKm!==null?'<span class="account-map-distance">Pickup '+pKm.toFixed(1)+' km away</span> ':''}
