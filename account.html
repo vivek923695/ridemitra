@@ -907,22 +907,47 @@ async function openAccountPopup(type) {
 }
 
  
-let accountMap=null,accountPickupMarker=null,accountDropMarker=null,accountMapTarget="pickup";
+let accountMap=null,accountPickupMarker=null,accountDropMarker=null,accountRouteLine=null,accountMapTarget="pickup",accountRouteRequest=0;
 window.RideMitraPassengerMap={pickup:null,drop:null};
 function setAccountMapTarget(target){
  accountMapTarget=target;
  document.getElementById("accountMapPickup")?.classList.toggle("active",target==="pickup");
  document.getElementById("accountMapDrop")?.classList.toggle("active",target==="drop");
- const s=document.getElementById("accountMapStatus");if(s)s.textContent="Tap map to choose "+target+" location.";
+ const status=document.getElementById("accountMapStatus");
+ if(status)status.textContent=target==="drop"&&!window.RideMitraPassengerMap.pickup?"Choose pickup first, then choose drop.":"Tap map to choose "+target+" location.";
 }
 function clearAccountMapPoints(){
  window.RideMitraPassengerMap={pickup:null,drop:null};
+ accountRouteRequest++;
+ if(accountRouteLine&&accountMap){accountMap.removeLayer(accountRouteLine);accountRouteLine=null;}
  if(accountPickupMarker&&accountMap){accountMap.removeLayer(accountPickupMarker);accountPickupMarker=null;}
  if(accountDropMarker&&accountMap){accountMap.removeLayer(accountDropMarker);accountDropMarker=null;}
- const s=document.getElementById("accountMapStatus");if(s)s.textContent="Map points cleared. Choose pickup, then drop.";
+ const status=document.getElementById("accountMapStatus");if(status)status.textContent="Map points cleared. Choose pickup, then drop.";
  setAccountMapTarget("pickup");
 }
-let accountLeafletLoading=false;
+async function drawPassengerRoadRoute(){
+ const pickup=window.RideMitraPassengerMap.pickup,drop=window.RideMitraPassengerMap.drop;
+ if(!pickup||!drop||!accountMap)return;
+ const requestId=++accountRouteRequest;
+ const status=document.getElementById("accountMapStatus");
+ if(status)status.textContent="Finding driving route…";
+ if(accountRouteLine){accountMap.removeLayer(accountRouteLine);accountRouteLine=null;}
+ const url="https://router.project-osrm.org/route/v1/driving/"+pickup.lng+","+pickup.lat+";"+drop.lng+","+drop.lat+"?overview=full&geometries=geojson&steps=false";
+ try{
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Road route service is unavailable.");
+  const data=await response.json();
+  if(requestId!==accountRouteRequest)return;
+  if(data.code!=="Ok"||!data.routes?.length)throw new Error("No drivable road route found between these points.");
+  const route=data.routes[0];
+  accountRouteLine=L.geoJSON(route.geometry,{style:{color:"#087b58",weight:6,opacity:.9,lineCap:"round",lineJoin:"round"}}).addTo(accountMap);
+  accountMap.fitBounds(accountRouteLine.getBounds(),{padding:[28,28],maxZoom:13});
+  if(status)status.textContent="Road route: "+(route.distance/1000).toFixed(1)+" km · approx. "+Math.round(route.duration/60)+" min. Tap Search Rides to find matches.";
+ }catch(error){
+  if(requestId!==accountRouteRequest)return;
+  if(status)status.textContent=error.message+" Move either point and try again.";
+ }
+}
 function loadPassengerLeaflet(){
  if(window.L)return Promise.resolve(true);
  if(window.accountLeafletPromise)return window.accountLeafletPromise;
@@ -930,8 +955,7 @@ function loadPassengerLeaflet(){
   const urls=["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js","https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
   const load=(i)=>{
    if(i>=urls.length){resolve(false);return;}
-   const script=document.createElement("script");
-   script.src=urls[i];script.async=true;
+   const script=document.createElement("script");script.src=urls[i];script.async=true;
    script.onload=()=>resolve(!!window.L);
    script.onerror=()=>{script.remove();load(i+1);};
    document.head.appendChild(script);
@@ -943,26 +967,28 @@ function loadPassengerLeaflet(){
 async function initAccountRideMap(){
  const el=document.getElementById("accountRideMap");if(!el)return;
  if(!window.L){
-  const status=document.getElementById("accountMapStatus");
-  if(status)status.textContent="Loading map…";
+  const status=document.getElementById("accountMapStatus");if(status)status.textContent="Loading map…";
   const loaded=await loadPassengerLeaflet();
   if(!loaded){if(status)status.textContent="Map could not load. Check internet connection and reopen this page.";return;}
  }
  if(!accountMap){
   accountMap=L.map(el,{preferCanvas:true}).setView([22.9734,78.6569],5);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap",crossOrigin:true}).addTo(accountMap);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(accountMap);
   accountMap.on("click",e=>{
    const p={lat:e.latlng.lat,lng:e.latlng.lng};
    if(accountMapTarget==="pickup"){
-    window.RideMitraPassengerMap.pickup=p;
+    window.RideMitraPassengerMap.pickup=p;window.RideMitraPassengerMap.drop=null;accountRouteRequest++;
+    if(accountRouteLine){accountMap.removeLayer(accountRouteLine);accountRouteLine=null;}
+    if(accountDropMarker){accountMap.removeLayer(accountDropMarker);accountDropMarker=null;}
     if(accountPickupMarker)accountMap.removeLayer(accountPickupMarker);
-    accountPickupMarker=L.marker(e.latlng).addTo(accountMap).bindPopup("Search pickup").openPopup();
+    accountPickupMarker=L.marker(e.latlng).addTo(accountMap).bindPopup("Pickup").openPopup();
     setAccountMapTarget("drop");
    }else{
+    if(!window.RideMitraPassengerMap.pickup){setAccountMapTarget("pickup");return;}
     window.RideMitraPassengerMap.drop=p;
     if(accountDropMarker)accountMap.removeLayer(accountDropMarker);
-    accountDropMarker=L.marker(e.latlng).addTo(accountMap).bindPopup("Search drop").openPopup();
-    const status=document.getElementById("accountMapStatus");if(status)status.textContent="Both points selected. Search matches rides within 15 km by road of each point.";
+    accountDropMarker=L.marker(e.latlng).addTo(accountMap).bindPopup("Drop").openPopup();
+    drawPassengerRoadRoute();
    }
   });
  }
