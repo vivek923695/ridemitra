@@ -4587,9 +4587,10 @@ async function adminPayoutAction(action,payoutId){
  if(!currentUser||!isRideMitraAdmin){showToast("Admin access required.");return;}
  let payload={action,payout_id:payoutId};
  if(action==="mark_paid"){
-  const ref=prompt("Enter bank/UPI transaction reference (recommended):")||"";
+  const ref=prompt("Enter bank/UPI transaction reference (required):")||"";
+  if(!ref.trim()){showToast("Bank/UPI transaction reference is required before marking Paid.");return;}
   const note=prompt("Optional admin note:")||"";
-  payload.payout_reference=ref;payload.admin_note=note;
+  payload.payout_reference=ref.trim();payload.admin_note=note;
  }
  if(action==="mark_disputed"){
   const reason=prompt("Enter dispute/complaint reason:")||"";
