@@ -3696,6 +3696,33 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 <main>
 
 
+<!-- ALL AVAILABLE RIDES — TARGET FOR ACCOUNT BOTTOM-NAV RIDES BUTTON -->
+<section id="ridesSection" style="padding:36px 0;background:#f3f8fb;scroll-margin-top:100px">
+  <div class="container">
+    <div class="heading">
+      <span class="badge">🚘 RIDEMITRA</span>
+      <h2>All Available Rides</h2>
+      <p>Find upcoming rides with seats available.</p>
+    </div>
+    <form class="form-grid" onsubmit="searchRides(event)" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0">
+      <label>From
+        <input id="searchFrom" type="text" placeholder="Starting city">
+      </label>
+      <label>To
+        <input id="searchTo" type="text" placeholder="Destination city">
+      </label>
+      <label>Journey date
+        <input id="searchDate" type="date">
+      </label>
+      <button class="btn primary" type="submit" style="grid-column:1/-1">Search Rides</button>
+      <button class="btn" type="button" onclick="document.getElementById('searchFrom').value='';document.getElementById('searchTo').value='';document.getElementById('searchDate').value='';renderRides()" style="grid-column:1/-1">Show All Available Rides</button>
+    </form>
+    <div id="rides" class="rides" aria-live="polite">
+      <div class="empty">Loading available rides...</div>
+    </div>
+  </div>
+</section>
+
 <!-- DRIVER OFFER RIDE FORM -->
 <section id="offerRideSection" style="display:none;padding:36px 0;background:#eef7f4;scroll-margin-top:100px">
   <div class="container" style="max-width:760px">
