@@ -4864,64 +4864,65 @@ async function renderRides(options = {}) {
 
         ridesBox.innerHTML = data.map(ride => {
             const driverRating = driverRatingSummary.get(ride.owner_id);
-            const ratingMarkup = driverRating && driverRating.count
-                ? `<div class="rm-driver-rating" aria-label="Driver rating ${(driverRating.total / driverRating.count).toFixed(1)} out of 5 from ${driverRating.count} reviews"><span class="rm-driver-rating-stars">★</span><strong>${(driverRating.total / driverRating.count).toFixed(1)}/5</strong><span>(${driverRating.count} ${driverRating.count === 1 ? "review" : "reviews"})</span></div>${driverRating.reviews.length ? `<div class="rm-driver-review-snippets" style="margin:6px 0 10px;padding:10px 12px;background:#f7fbf9;border-radius:10px;color:#526875;font-size:13px">${driverRating.reviews.map(review => `<p style="margin:3px 0">“${escapeHTML(review)}”</p>`).join("")}</div>` : ""}`
-                : '<div class="rm-driver-rating rm-driver-rating-new"><span class="rm-driver-rating-stars">☆</span><span>New driver · No ratings yet</span></div>';
+            const averageRating = driverRating && driverRating.count
+                ? (driverRating.total / driverRating.count).toFixed(1)
+                : null;
+            const departure = new Date(ride.ride_date);
+            const departureTime = Number.isNaN(departure.getTime())
+                ? "Time not set"
+                : departure.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false });
+            const journeyDate = formatDate(ride.ride_date);
+            const avatarUrl = ride.driver_photo_url || ride.profile_photo_url || ride.avatar_url || "";
+            const initials = String(ride.driver_name || "Driver")
+                .trim().split(/\\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase();
+            const avatarMarkup = avatarUrl
+                ? `<img class="rm-result-avatar" src="${escapeHTML(avatarUrl)}" alt="" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="rm-result-avatar-fallback" hidden>${escapeHTML(initials)}</span>`
+                : `<span class="rm-result-avatar-fallback">${escapeHTML(initials)}</span>`;
+            const ratingMarkup = averageRating
+                ? `<span class="rm-result-rating"><span>★</span> ${averageRating} <small>(${driverRating.count})</small></span>`
+                : '<span class="rm-result-rating rm-no-rating">☆ New driver</span>';
+            const durationMinutes = Number(ride.duration_minutes || ride.estimated_duration_minutes || 0);
+            const durationMarkup = durationMinutes > 0
+                ? `<span class="rm-result-duration">${Math.floor(durationMinutes / 60)}h ${durationMinutes % 60 ? durationMinutes % 60 + "m" : ""}</span>`
+                : "";
             return `
-            <div class="ride-card" style="margin:15px 0;padding:20px">
-                <h3>
-                    ${escapeHTML(ride.from_city)}
-                    → ${escapeHTML(ride.to_city)}
-                </h3>
-${ride.vehicle_image_url ? `
-    <img
-        src="${escapeHTML(ride.vehicle_image_url)}"
-        alt="Vehicle Photo"
-        class="ride-photo"
-        onerror="this.style.display='none'">
-` : ""}
-                <p><b>Date:</b>
-                    ${formatDate(ride.ride_date)}
-                </p>
-
-                <p><b>Driver:</b>
-                    ${escapeHTML(ride.driver_name)}
-                </p>
-                ${ratingMarkup}
-
-                <p><b>Vehicle:</b>
-                    ${escapeHTML(ride.vehicle_details || "Not specified")}
-                </p>
-
-                <p><b>Available seats:</b>
-                    ${Number(ride.seats_available)}
-                </p>
-
-                <p><b>Price per seat:</b>
-                    ₹${Number(ride.price_per_seat)}
-                </p>
-                ${Number(ride.seats_available) <= 0
-                    ? '<p class="empty">No seats available.</p>'
-                    : `<button class="btn primary full" onclick="goToPassengerBooking()">Book from Passenger Account</button>`
-                }
-                ${currentUser &&
-                  currentRole === "driver" &&
-                  ride.owner_id === currentUser.id
-                    ? `
-                        <button class="btn primary full"
-                            onclick="editRide(${Number(ride.id)})">
-                            Edit Ride
-                        </button>
-
-                        <button class="btn outline full"
-                            onclick="deleteRide(${Number(ride.id)})">
-                            Delete Ride
-                        </button>
-                      `
-                    : ""
-                }
-            </div>
-        `;
+              <article class="ride-card rm-journey-card">
+                <div class="rm-journey-main">
+                  <div class="rm-journey-times">
+                    <strong>${departureTime}</strong>
+                    ${durationMarkup}
+                    <span class="rm-journey-line" aria-hidden="true"><i></i><i></i></span>
+                  </div>
+                  <div class="rm-journey-route">
+                    <div class="rm-route-stop"><strong>${escapeHTML(ride.from_city || "Pickup location")}</strong><small>Pickup</small></div>
+                    <div class="rm-route-stop rm-route-drop"><strong>${escapeHTML(ride.to_city || "Drop location")}</strong><small>Drop</small></div>
+                  </div>
+                  <div class="rm-journey-fare">
+                    <strong>₹${Number(ride.price_per_seat || 0).toLocaleString("en-IN")}</strong>
+                    <small>per seat</small>
+                  </div>
+                </div>
+                <div class="rm-journey-meta">
+                  <div class="rm-driver-identity">
+                    <span class="rm-result-car" aria-hidden="true">🚘</span>
+                    <span class="rm-result-avatar-wrap">${avatarMarkup}</span>
+                    <span class="rm-driver-copy"><strong>${escapeHTML(ride.driver_name || "RideMitra Driver")}</strong>${ratingMarkup}</span>
+                  </div>
+                  <div class="rm-ride-facts">
+                    <span>📅 ${escapeHTML(journeyDate)}</span>
+                    <span>💺 ${Number(ride.seats_available)} seat(s)</span>
+                    <span>🚗 ${escapeHTML(ride.vehicle_details || "Vehicle details not added")}</span>
+                  </div>
+                  ${ride.vehicle_image_url ? `<img class="rm-result-vehicle" src="${escapeHTML(ride.vehicle_image_url)}" alt="Vehicle photo" onerror="this.style.display='none'">` : ""}
+                </div>
+                <div class="rm-journey-actions">
+                  <button class="btn primary full" type="button" onclick="goToPassengerBooking()">Book Ride</button>
+                  ${currentUser && currentRole === "driver" && ride.owner_id === currentUser.id
+                    ? `<button class="btn outline full" type="button" onclick="editRide(${Number(ride.id)})">Edit Ride</button><button class="btn outline full" type="button" onclick="deleteRide(${Number(ride.id)})">Delete Ride</button>`
+                    : ""}
+                </div>
+              </article>
+            `;
         }).join("");
 
     } catch (error) {
@@ -7750,6 +7751,62 @@ body > header .logo-tag{
 }
 @media(min-width:701px) and (max-width:950px){
   #ridesSection #rides{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+
+
+<style id="rm-journey-results-cards">
+/* RideMitra search results — retain existing logo and navy/green brand palette */
+#ridesSection{background:#f4f7fb!important}
+#ridesSection .heading h2{color:#12334b!important}
+#ridesSection .heading p{color:#607783!important}
+#ridesSection #rides{display:grid!important;grid-template-columns:1fr!important;gap:16px!important;max-width:920px;margin:24px auto 0!important}
+#ridesSection #rides>.rm-journey-card{display:block!important;margin:0!important;padding:0!important;overflow:hidden;background:#fff!important;border:1px solid #dfe5eb!important;border-radius:22px!important;box-shadow:0 5px 18px rgba(18,51,75,.055)!important}
+.rm-journey-main{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:18px;align-items:center;padding:22px 24px}
+.rm-journey-times{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;color:#12334b}
+.rm-journey-times>strong{font-size:21px;font-weight:900}
+.rm-journey-duration{font-size:13px;color:#6b7d88}
+.rm-journey-line{position:absolute;left:91px;top:8px;bottom:8px;width:2px;background:#647789;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.rm-journey-line i{width:12px;height:12px;border:3px solid #526779;border-radius:50%;background:#fff}
+.rm-journey-route{display:flex;flex-direction:column;gap:22px;min-width:0}
+.rm-route-stop{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rm-route-stop strong{font-size:19px;line-height:1.25;color:#12334b;overflow-wrap:anywhere}
+.rm-route-stop small{font-size:11px;color:#84919b}
+.rm-journey-fare{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;color:#12334b}
+.rm-journey-fare strong{font-size:27px;font-weight:900}
+.rm-journey-fare small{font-size:11px;color:#7b8993}
+.rm-journey-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:15px 22px;border-top:1px solid #e7ebef;background:#fff}
+.rm-driver-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.rm-result-car{font-size:23px;color:#536a7b}
+.rm-result-avatar-wrap{width:48px;height:48px;flex:0 0 48px;overflow:hidden;border-radius:50%;background:#e6f5ee;display:grid;place-items:center}
+.rm-result-avatar{width:100%;height:100%;object-fit:cover}
+.rm-result-avatar-fallback{width:100%;height:100%;display:grid;place-items:center;background:#e2f4eb;color:#087b58;font-weight:900}
+.rm-driver-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rm-driver-copy>strong{font-size:16px;color:#607180;font-weight:750}
+.rm-result-rating{font-size:13px;color:#526879;font-weight:750}
+.rm-result-rating>span{color:#e3a400}
+.rm-result-rating small{color:#82909a;font-weight:500}
+.rm-no-rating{color:#7d8a93}
+.rm-ride-facts{display:flex;gap:12px;flex-wrap:wrap;color:#637582;font-size:12px}
+.rm-result-vehicle{width:70px;height:48px;object-fit:cover;border-radius:9px}
+.rm-journey-actions{display:flex;gap:9px;padding:0 22px 18px}
+.rm-journey-actions .btn{min-height:44px;border-radius:12px}
+@media(max-width:600px){
+ #ridesSection{padding:20px 0 36px!important}
+ #ridesSection #rides{gap:13px!important;margin-top:18px!important}
+ #ridesSection #rides>.rm-journey-card{border-radius:18px!important}
+ .rm-journey-main{grid-template-columns:82px minmax(0,1fr) auto;gap:13px;padding:19px 15px}
+ .rm-journey-times>strong{font-size:17px}
+ .rm-journey-line{left:70px}
+ .rm-route-stop strong{font-size:16px}
+ .rm-journey-route{gap:20px}
+ .rm-journey-fare strong{font-size:22px}
+ .rm-journey-meta{padding:13px 15px;align-items:flex-start}
+ .rm-result-avatar-wrap{width:42px;height:42px;flex-basis:42px}
+ .rm-driver-copy>strong{font-size:14px}
+ .rm-ride-facts{width:100%;gap:8px 12px;font-size:11px}
+ .rm-journey-actions{padding:0 15px 15px;flex-wrap:wrap}
+ .rm-journey-actions .btn{flex:1 1 100%}
 }
 </style>
 
