@@ -1065,7 +1065,7 @@ function updateDriverOfferFare(){
   return {distance,toll,seats,mileage,fuelPrice,rate,multiplier,gstRate,commissionRate,baseFarePerSeat,tollSharePerSeat,gstPerSeat,commissionPerSeat,fuelCost,farePerSeat};
 }
 
-async function geocodeRideMitraAddress(address,inputId){
+async function geocodeRideMitraAddress(address,inputId,nearPoint=null){
   const input=document.getElementById(inputId);
   const saved=input?.dataset?.rmLatLng;
   if(saved){
@@ -1074,12 +1074,24 @@ async function geocodeRideMitraAddress(address,inputId){
   }
   const query=String(address||"").trim();
   if(query.length<3)throw new Error("Please enter a complete pickup/drop address or select a nearby suggestion.");
-  const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=in&q="+encodeURIComponent(query);
-  const response=await fetch(url,{headers:{Accept:"application/json"}});
+  const params={format:"jsonv2",limit:"10",countrycodes:"in",q:query,addressdetails:"1"};
+  if(nearPoint){
+    const lat=Number(nearPoint.lat),lng=Number(nearPoint.lng);
+    const dy=30/111,dx=30/(111*Math.max(.2,Math.cos(lat*Math.PI/180)));
+    params.viewbox=[lng-dx,lat+dy,lng+dx,lat-dy].join(",");
+    params.bounded="1";
+  }
+  const url="https://nominatim.openstreetmap.org/search?"+new URLSearchParams(params);
+  const response=await fetch(url,{headers:{Accept:"application/json","Accept-Language":"en"}});
   if(!response.ok)throw new Error("Could not locate \""+query+"\". Check your internet connection and try again.");
   const results=await response.json();
-  if(!results.length)throw new Error("Location not found: "+query+". Add city/area name, e.g. Valsad Railway Station, Valsad.");
-  const best=results.find(x=>String(x.display_name||"").toLowerCase().includes(query.toLowerCase()))||results[0];
+  if(!results.length){
+    if(nearPoint)throw new Error("Could not find \""+query+"\" near the pickup point. Please enter the full place name with city/area, e.g. Valsad Railway Station.");
+    throw new Error("Location not found: "+query+". Please enter a more specific address with city/area.");
+  }
+  const ranked=results.map(x=>({...x,_distance:nearPoint?Math.hypot((Number(x.lat)-nearPoint.lat)*111,(Number(x.lon)-nearPoint.lng)*111*Math.cos(nearPoint.lat*Math.PI/180)):0}))
+    .sort((a,b)=>a._distance-b._distance);
+  const best=ranked[0];
   return {lat:Number(best.lat),lng:Number(best.lon)};
 }
 async function getRideMitraDrivingRoute(pickup,drop){
@@ -1126,7 +1138,7 @@ async function publishDriverRide(event) {
     message.textContent="Finding pickup and drop coordinates…";
     const pickupPoint=await geocodeRideMitraAddress(from,"dPostFrom");
     await new Promise(resolve=>setTimeout(resolve,1100));
-    const dropPoint=await geocodeRideMitraAddress(to,"dPostTo");
+    const dropPoint=await geocodeRideMitraAddress(to,"dPostTo",pickupPoint);
     message.textContent="Checking driving route…";
     const drivingRoute=await getRideMitraDrivingRoute(pickupPoint,dropPoint);
     // Use the actual road route distance for the fare calculation, not the driver's manual estimate.
