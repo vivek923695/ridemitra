@@ -7595,29 +7595,72 @@ body > header .logo-tag{
 (function(){
  const ids=['searchFrom','searchTo','postFrom','postTo','dPostFrom','dPostTo','accountSearchFrom','accountSearchTo'];
  let gpsCenter=null;
- const categories=['Railway Station','Bus Stand','D-Mart','PVR / Cinema','Pizza / Restaurant','High Court'];
+ const categories={
+  'Railway Station':'rail','Bus Stand':'bus','D-Mart':'market','Supermarket':'market','PVR / Cinema':'cinema','Pizza / Restaurant':'food','High Court':'court'
+ };
  const rad=n=>n*Math.PI/180;
  function km(a,b){const d1=rad(b.lat-a.lat),d2=rad(b.lon-a.lon),v=Math.sin(d1/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(v));}
  async function reverse(lat,lon){const r=await fetch('https://nominatim.openstreetmap.org/reverse?'+new URLSearchParams({format:'jsonv2',lat,lon,zoom:16}),{headers:{'Accept-Language':'en'}});if(!r.ok)throw Error();return (await r.json()).display_name||'Current Location';}
  function showMenu(menu,html){menu.innerHTML=html;menu.classList.add('open');}
  function choose(input,menu,value,coords){input.value=value;if(coords)input.dataset.rmLatLng=coords.lat+','+coords.lon;else delete input.dataset.rmLatLng;menu.classList.remove('open');input.dispatchEvent(new Event('change',{bubbles:true}));}
- function gps(input,menu){if(!navigator.geolocation){showMenu(menu,'<div class="rm-location-hint">GPS not supported. You can enter a location manually.</div>');return;}showMenu(menu,'<div class="rm-location-hint">Getting current location…</div>');navigator.geolocation.getCurrentPosition(async p=>{try{gpsCenter={lat:p.coords.latitude,lon:p.coords.longitude};const label=await reverse(gpsCenter.lat,gpsCenter.lon);choose(input,menu,label,gpsCenter);}catch(e){showMenu(menu,'<div class="rm-location-hint">Could not identify location. Enter it manually.</div>');}},()=>showMenu(menu,'<div class="rm-location-hint">Allow location permission or enter a location manually.</div>'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}
+ function gps(input,menu){if(!navigator.geolocation){showMenu(menu,'<div class="rm-location-hint">GPS not supported. You can enter a location manually.</div>');return;}showMenu(menu,'<div class="rm-location-hint">Getting current location…</div>');navigator.geolocation.getCurrentPosition(async p=>{try{gpsCenter={lat:p.coords.latitude,lon:p.coords.longitude};const label=await reverse(gpsCenter.lat,gpsCenter.lon);choose(input,menu,label,gpsCenter);}catch(e){showMenu(menu,'<div class="rm-location-hint">Could not identify location. Enter it manually.</div>');}},()=>showMenu(menu,'<div class="rm-location-hint">Allow location permission or enter it manually.</div>'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}
+ async function getCenter(input){
+  const pickupId=({'dPostTo':'dPostFrom','searchTo':'searchFrom','postTo':'postFrom','accountSearchTo':'accountSearchFrom'})[input.id];
+  const pickup=pickupId&&document.getElementById(pickupId);
+  const saved=pickup?.dataset?.rmLatLng||input.dataset.rmLatLng;
+  if(saved){const [lat,lon]=saved.split(',').map(Number);if(Number.isFinite(lat)&&Number.isFinite(lon))return {lat,lon};}
+  if(pickup?.value?.trim()){
+   const u='https://nominatim.openstreetmap.org/search?'+new URLSearchParams({format:'jsonv2',limit:'1',countrycodes:'in',q:pickup.value});
+   const r=await fetch(u);if(r.ok){const d=await r.json();if(d[0])return {lat:+d[0].lat,lon:+d[0].lon};}
+  }
+  if(gpsCenter)return gpsCenter;
+  if(navigator.geolocation)return await new Promise(resolve=>navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude}),()=>resolve(null),{timeout:4000,maximumAge:120000}));
+  return null;
+ }
+ function overpassQuery(type,lat,lon){
+  const around='(around:20000,'+lat+','+lon+')';
+  const filters={
+   rail:'node'+around+'[railway~"station|halt"];way'+around+'[railway~"station|halt"];relation'+around+'[railway~"station|halt"];',
+   bus:'node'+around+'[amenity=bus_station];way'+around+'[amenity=bus_station];relation'+around+'[amenity=bus_station];node'+around+'[highway=bus_stop];',
+   market:'node'+around+'[shop=supermarket];way'+around+'[shop=supermarket];relation'+around+'[shop=supermarket];node'+around+'[brand~"DMart|D-Mart",i];way'+around+'[brand~"DMart|D-Mart",i];',
+   cinema:'node'+around+'[amenity=cinema];way'+around+'[amenity=cinema];relation'+around+'[amenity=cinema];',
+   food:'node'+around+'[cuisine~"pizza",i];way'+around+'[cuisine~"pizza",i];node'+around+'[amenity=restaurant];way'+around+'[amenity=restaurant];',
+   court:'node'+around+'[amenity=courthouse];way'+around+'[amenity=courthouse];relation'+around+'[amenity=courthouse];'
+  };
+  return '[out:json][timeout:15];('+filters[type]+');out center tags;';
+ }
+ async function nearbyPOI(input,menu,type,label){
+  showMenu(menu,'<div class="rm-location-hint">Finding '+label+' within 20 km of pickup…</div>');
+  try{
+   const center=await getCenter(input);
+   if(!center){showMenu(menu,'<div class="rm-location-hint">Select or enter Pickup Location first, or allow GPS, to find nearby '+label+'.</div>');return;}
+   const q=overpassQuery(type,center.lat,center.lon);
+   const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+   let data=null;
+   for(const endpoint of endpoints){try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(r.ok){data=await r.json();break;}}catch(e){}}
+   if(!data)throw Error('Nearby place search temporarily unavailable.');
+   const rows=(data.elements||[]).map(x=>{const lat=x.lat??x.center?.lat,lon=x.lon??x.center?.lon,t=x.tags||{};return {lat:+lat,lon:+lon,name:t.name||t.brand||t.operator||label,kind:t.amenity||t.railway||t.shop||'',dist:km(center,{lat:+lat,lon:+lon})};}).filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lon)&&x.dist<=20).sort((a,b)=>a.dist-b.dist);
+   menu.innerHTML='';
+   if(!rows.length){const h=document.createElement('div');h.className='rm-location-hint';h.textContent='No mapped '+label+' found within 20 km. Use manual entry or try another category.';menu.appendChild(h);}
+   rows.slice(0,20).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='rm-location-option';b.textContent=x.name+' · '+x.dist.toFixed(1)+' km';b.onclick=()=>choose(input,menu,x.name+', '+label,{lat:x.lat,lon:x.lon});menu.appendChild(b);});
+   const manual=document.createElement('button');manual.type='button';manual.className='rm-location-option';manual.textContent='✎ Enter '+label+' manually';manual.onclick=()=>{input.focus();menu.classList.remove('open');};menu.appendChild(manual);
+   menu.classList.add('open');
+  }catch(e){showMenu(menu,'<div class="rm-location-hint">'+e.message+' You can still type the full location manually.</div>');}
+ }
  async function search(input,menu,q){showMenu(menu,'<div class="rm-location-hint">Searching places within 20 km…</div>');try{
-   let center=gpsCenter;
-   if(!center&&navigator.geolocation)center=await new Promise(resolve=>navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude}),()=>resolve(null),{timeout:4000,maximumAge:120000}));
-   if(center)gpsCenter=center;
-   const p={format:'jsonv2',addressdetails:'1',limit:'15',dedupe:'1',q};
+   const center=await getCenter(input);
+   const p={format:'jsonv2',addressdetails:'1',limit:'15',dedupe:'1',countrycodes:'in',q};
    if(center){const dy=20/111,dx=20/(111*Math.max(.2,Math.cos(rad(center.lat))));p.viewbox=[center.lon-dx,center.lat+dy,center.lon+dx,center.lat-dy].join(',');p.bounded='1';}
    const r=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams(p),{headers:{'Accept-Language':'en'}});if(!r.ok)throw Error();const data=await r.json();
    menu.innerHTML='';
    const current=document.createElement('button');current.type='button';current.className='rm-location-option rm-location-current';current.textContent='◎ Use Current Location';current.onclick=()=>gps(input,menu);menu.appendChild(current);
-   const rows=data.map(x=>({...x,dist:center?km(center,{lat:+x.lat,lon:+x.lon}):null})).filter(x=>x.dist===null||x.dist<=20.5);
-   if(!rows.length){const h=document.createElement('div');h.className='rm-location-hint';h.textContent=center?'No matching places found within 20 km. You can use manual entry below.':'No matching places found. You can use manual entry below.';menu.appendChild(h);}
+   const rows=data.map(x=>({...x,dist:center?km(center,{lat:+x.lat,lon:+x.lon}):null})).filter(x=>x.dist===null||x.dist<=20);
+   if(!rows.length){const h=document.createElement('div');h.className='rm-location-hint';h.textContent='No matching places found within 20 km. Use a category or manual entry.';menu.appendChild(h);}
    rows.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='rm-location-option';b.textContent=x.display_name+(x.dist===null?'':' · '+x.dist.toFixed(1)+' km');b.onclick=()=>choose(input,menu,x.display_name,{lat:+x.lat,lon:+x.lon});menu.appendChild(b);});
    const manual=document.createElement('button');manual.type='button';manual.className='rm-location-option';manual.textContent='✎ Use manual entry: '+q;manual.onclick=()=>choose(input,menu,q,null);menu.appendChild(manual);
  }catch(e){showMenu(menu,'<div class="rm-location-hint">Nearby search unavailable. You can still enter the location manually.</div>');}}
- function menuStart(input,menu){const chips=categories.map(x=>'<button type="button" class="rm-location-chip" data-category="'+x+'">'+x+'</button>').join('');showMenu(menu,'<button type="button" class="rm-location-option rm-location-current">◎ Use Current Location</button><div class="rm-location-hint">Popular nearby points · search within 20 km</div><div>'+chips+'</div><div class="rm-location-hint">Or type any place, landmark, address or custom pickup/drop point.</div>');menu.querySelector('.rm-location-current').onclick=()=>gps(input,menu);menu.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{input.value=b.dataset.category;search(input,menu,b.dataset.category);});}
- function attach(input){if(input.dataset.rmPoiReady)return;input.dataset.rmPoiReady='1';const wrap=document.createElement('div');wrap.className='rm-location-wrap';input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);const menu=document.createElement('div');menu.className='rm-location-menu';wrap.appendChild(menu);let timer;input.autocomplete='off';input.placeholder=input.placeholder||'Search station, bus stand, D-Mart, PVR, pizza, High Court or enter manually';input.addEventListener('input',()=>{clearTimeout(timer);const q=input.value.trim();delete input.dataset.rmLatLng;if(q.length<2){menuStart(input,menu);return;}timer=setTimeout(()=>search(input,menu,q),450);});input.addEventListener('focus',()=>{if(!input.value.trim())menuStart(input,menu);});document.addEventListener('click',e=>{if(!wrap.contains(e.target))menu.classList.remove('open');});}
+ function menuStart(input,menu){const chips=Object.keys(categories).map(x=>'<button type="button" class="rm-location-chip" data-category="'+x+'">'+x+'</button>').join('');showMenu(menu,'<button type="button" class="rm-location-option rm-location-current">◎ Use Current Location</button><div class="rm-location-hint">Popular nearby points · 20 km from Pickup Location</div><div>'+chips+'</div><div class="rm-location-hint">Type any place, landmark, address or custom pickup/drop point.</div>');menu.querySelector('.rm-location-current').onclick=()=>gps(input,menu);menu.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>nearbyPOI(input,menu,categories[b.dataset.category],b.dataset.category));}
+ function attach(input){if(input.dataset.rmPoiReady)return;input.dataset.rmPoiReady='1';const wrap=document.createElement('div');wrap.className='rm-location-wrap';input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);const menu=document.createElement('div');menu.className='rm-location-menu';wrap.appendChild(menu);let timer;input.autocomplete='off';input.placeholder=input.placeholder||'Search nearby station, bus stand, D-Mart, PVR, pizza, High Court or enter manually';input.addEventListener('input',()=>{clearTimeout(timer);delete input.dataset.rmLatLng;const q=input.value.trim();if(q.length<2){menuStart(input,menu);return;}const category=Object.keys(categories).find(k=>k.toLowerCase()===q.toLowerCase());if(category){nearbyPOI(input,menu,categories[category],category);return;}timer=setTimeout(()=>search(input,menu,q),450);});input.addEventListener('focus',()=>{if(!input.value.trim())menuStart(input,menu);});document.addEventListener('click',e=>{if(!wrap.contains(e.target))menu.classList.remove('open');});}
  function init(){ids.forEach(id=>{const el=document.getElementById(id);if(el)attach(el);});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
 })();
