@@ -4170,7 +4170,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
     <p class="rm-welcome-copy">Find people going your way. Share your ride, save money<br class="desktop-break"> and make every journey easier with RideMitra.</p>
 
     <div class="rm-login-actions">
-      <button type="button" class="rm-3d-login passenger" onclick="showLoginPage('passengerWelcome')">
+      <button type="button" class="rm-3d-login passenger" onclick="openPassengerLoginPage()">
         <span class="rm-login-icon">♟</span><span class="rm-login-label">Passenger Login</span><span class="rm-login-arrow">➜</span>
       </button>
       <button type="button" class="rm-3d-login driver" onclick="location.href='driver.html'">
@@ -6808,6 +6808,21 @@ function openRoleLoginPage() {
 
   welcomePage.classList.add("active");
   welcomePage.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function openPassengerLoginPage() {
+  const passengerPage = document.getElementById("passengerWelcome");
+  if (!passengerPage) {
+    console.error("RideMitra Passenger Login page not found.");
+    return;
+  }
+
+  document.querySelectorAll(
+    ".passenger-welcome, .role-login-page, .driver-login-page"
+  ).forEach(page => page.classList.remove("active"));
+
+  passengerPage.classList.add("active");
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
