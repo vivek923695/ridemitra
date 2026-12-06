@@ -4783,6 +4783,7 @@ async function renderRides(options = {}) {
                   </div>
                   <div class="rm-home-fare"><strong>₹ ${price}</strong></div>
                 </div>
+                <div class="rm-road-estimate" data-from="${escapeHTML(ride.from_city || "")}" data-to="${escapeHTML(ride.to_city || "")}">Calculating road distance and travel time…</div>
                 <div class="rm-home-driver-row">
                   <span class="rm-home-car" aria-hidden="true">🚘</span>
                   <span class="rm-home-avatar">${avatarMarkup}</span>
@@ -4802,7 +4803,8 @@ async function renderRides(options = {}) {
                 </div>
               </article>
             `;
-        }).join("");;
+        }).join("");
+        if (window.rmLoadRoadEstimates) window.rmLoadRoadEstimates();;
 
     } catch (error) {
         console.error("Load rides error:", error);
