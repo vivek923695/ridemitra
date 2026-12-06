@@ -4170,7 +4170,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
     <p class="rm-welcome-copy">Find people going your way. Share your ride, save money<br class="desktop-break"> and make every journey easier with RideMitra.</p>
 
     <div class="rm-login-actions">
-      <button type="button" class="rm-3d-login passenger" onclick="openPassengerLoginPage()">
+      <button type="button" id="passengerRoleLoginButton" class="rm-3d-login passenger" aria-label="Open Passenger Login">
         <span class="rm-login-icon">♟</span><span class="rm-login-label">Passenger Login</span><span class="rm-login-arrow">➜</span>
       </button>
       <button type="button" class="rm-3d-login driver" onclick="location.href='driver.html'">
@@ -8097,6 +8097,46 @@ body > header .logo-tag{
  .passenger-welcome .passenger-login-card input{min-height:56px!important}
 }
 </style>
+
+<script id="rm-passenger-role-login-navigation">
+(function () {
+  function bindPassengerRoleLogin() {
+    const button = document.getElementById("passengerRoleLoginButton");
+    if (!button || button.dataset.navigationBound === "true") return;
+    button.dataset.navigationBound = "true";
+
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const passengerPage = document.getElementById("passengerWelcome");
+      const roleChooser = document.getElementById("roleLoginChooser");
+      if (!passengerPage) {
+        console.error("Passenger Login section #passengerWelcome is missing.");
+        return;
+      }
+
+      document.querySelectorAll(".passenger-welcome, .role-login-page, .driver-login-page").forEach(function (page) {
+        page.classList.remove("active");
+        page.style.removeProperty("display");
+      });
+
+      if (roleChooser) roleChooser.setAttribute("aria-hidden", "true");
+      passengerPage.classList.add("active");
+      passengerPage.setAttribute("aria-hidden", "false");
+      passengerPage.style.setProperty("display", "block", "important");
+      passengerPage.scrollTop = 0;
+      window.scrollTo(0, 0);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindPassengerRoleLogin, { once: true });
+  } else {
+    bindPassengerRoleLogin();
+  }
+})();
+</script>
 
 </body>
 </html>
