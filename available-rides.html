@@ -3618,6 +3618,47 @@ main>*:not(#ridesSection){display:none!important}
 @media(max-width:600px){#ridesSection{padding:22px 0 40px!important}#ridesSection form{grid-template-columns:1fr!important;padding:15px!important}#ridesSection form label{grid-column:1/-1}#ridesSection .heading{margin-bottom:20px}}
 </style>
 <style id="rm-available-header-back-style">.rm-available-header-back{min-width:112px!important;padding:0 18px!important;font-size:15px!important;font-weight:850!important;cursor:pointer!important}@media(max-width:600px){.rm-available-header-back{min-width:96px!important;padding:0 12px!important;font-size:13px!important}}</style>
+<style id="rm-find-ride-improved-v1">
+#ridesSection{padding:30px 0 56px!important;background:linear-gradient(180deg,#f2f8fb 0%,#f5faf8 100%)!important}
+#ridesSection>.container{max-width:1100px!important}
+#ridesSection .heading{margin-bottom:20px!important}
+#ridesSection .heading h2{font-size:clamp(30px,5vw,44px)!important;color:#12334b!important}
+.rm-find-panel{max-width:920px;margin:22px auto 18px;padding:22px;border:1px solid #deebe6;border-radius:24px;background:#fff;box-shadow:0 14px 38px rgba(18,51,75,.07)}
+.rm-find-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.rm-find-kicker{color:#11966c;font-size:11px;font-weight:950;letter-spacing:.14em}
+.rm-find-panel-head h3{margin:5px 0 4px;color:#12334b;font-size:24px}
+.rm-find-panel-head p{margin:0;color:#71828a;font-size:14px}
+.rm-find-head-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;background:#e4f7ee;font-size:25px}
+.rm-find-route{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:end;gap:10px}
+.rm-find-options{display:grid;grid-template-columns:1.2fr 1fr 1.25fr;gap:12px;margin-top:14px}
+.rm-find-field{display:grid;gap:7px;min-width:0;color:#17364b;font-size:13px;font-weight:850}
+.rm-find-field>span{display:block}
+.rm-find-field input,.rm-find-field select{width:100%;height:52px;min-width:0;padding:0 14px;border:1px solid #dce7e4;border-radius:13px;background:#f9fcfb;color:#203b4b;font:inherit;font-size:15px;box-sizing:border-box;outline:none}
+.rm-find-field input:focus,.rm-find-field select:focus{border-color:#18a879;box-shadow:0 0 0 3px rgba(24,168,121,.12)}
+.rm-route-swap{height:46px;width:44px;border:1px solid #dcebe4;border-radius:13px;background:#eff9f4;color:#07865f;font-size:25px;font-weight:900;cursor:pointer}
+.rm-find-quickdates{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rm-find-quickdates button{padding:8px 13px;border:1px solid #dcebe4;border-radius:999px;background:#f5fbf8;color:#18785c;font-size:12px;font-weight:850;cursor:pointer}
+.rm-find-actions{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-top:18px}
+.rm-find-actions .btn{min-height:52px;border-radius:14px;font-size:15px;font-weight:900}
+.rm-find-reset{border:1px solid #dce8e3!important;background:#f6faf8!important;color:#315a50!important}
+.rm-find-summary{max-width:920px;margin:0 auto 14px;padding:0 4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#16374b;font-size:14px}
+.rm-find-summary strong{font-weight:950}.rm-find-summary span{color:#71828a;font-size:12px}
+#rides.rides{display:grid;grid-template-columns:1fr;gap:16px}
+#rides .rm-journey-card{width:100%;box-sizing:border-box;border:1px solid #e0e9e6;border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(18,51,75,.06);overflow:hidden}
+.rm-no-rides{max-width:620px;margin:20px auto;padding:36px 22px;text-align:center;border:1px solid #e0ebe6;border-radius:22px;background:#fff}
+.rm-no-rides>span{font-size:40px}.rm-no-rides h3{margin:12px 0 6px;color:#12334b}.rm-no-rides p{color:#71828a;line-height:1.55}.rm-no-rides .btn{margin-top:10px}
+@media(max-width:700px){
+ #ridesSection{padding:24px 0 42px!important}#ridesSection>.container{padding-left:14px!important;padding-right:14px!important}
+ .rm-find-panel{padding:17px 14px;margin:18px auto 14px;border-radius:20px}
+ .rm-find-panel-head h3{font-size:21px}.rm-find-head-icon{width:44px;height:44px;flex:0 0 44px}
+ .rm-find-route{grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:7px}.rm-route-swap{width:38px;height:44px;font-size:22px}
+ .rm-find-field{font-size:12px}.rm-find-field input,.rm-find-field select{height:48px;padding:0 10px;font-size:14px}
+ .rm-find-options{grid-template-columns:1fr 1fr;gap:10px}.rm-find-options .rm-find-field:last-child{grid-column:1/-1}
+ .rm-find-actions{grid-template-columns:1fr}.rm-find-actions .btn{min-height:49px}
+ .rm-find-summary{font-size:13px}#rides .rm-journey-card{border-radius:18px}
+}
+@media(max-width:370px){.rm-find-route{grid-template-columns:1fr 36px 1fr}.rm-find-field input{font-size:12px;padding:0 7px}}
+</style>
 </head>
 
 <body>
@@ -3746,22 +3787,28 @@ function returnToPassengerAccount(){window.location.href='account.html';}
       <h2>All Available Rides</h2>
       <p>Find upcoming rides with seats available.</p>
     </div>
-    <form class="form-grid" onsubmit="searchRides(event)" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0">
-      <label>From
-        <input id="searchFrom" type="text" placeholder="Starting city">
-      </label>
-      <label>To
-        <input id="searchTo" type="text" placeholder="Destination city">
-      </label>
-      <label>Journey date
-        <input id="searchDate" type="date">
-      </label>
-      <button class="btn primary" type="submit" style="grid-column:1/-1">Search Rides</button>
-      <button class="btn" type="button" onclick="document.getElementById('searchFrom').value='';document.getElementById('searchTo').value='';document.getElementById('searchDate').value='';renderRides()" style="grid-column:1/-1">Show All Available Rides</button>
-    </form>
-    <div id="rides" class="rides" aria-live="polite">
-      <div class="empty">Loading available rides...</div>
+    <div class="rm-find-panel">
+      <div class="rm-find-panel-head">
+        <div><span class="rm-find-kicker">PLAN YOUR JOURNEY</span><h3>Find your next ride</h3><p>Search upcoming rides by route, date and available seats.</p></div>
+        <span class="rm-find-head-icon" aria-hidden="true">🔎</span>
+      </div>
+      <form id="findRideForm" class="rm-find-form" onsubmit="searchRides(event)">
+        <div class="rm-find-route">
+          <label class="rm-find-field"><span>📍 From</span><input id="searchFrom" type="text" placeholder="Pickup city, area or landmark" autocomplete="off"></label>
+          <button class="rm-route-swap" type="button" onclick="swapFindRoute()" aria-label="Swap pickup and drop locations" title="Swap locations">⇅</button>
+          <label class="rm-find-field"><span>🏁 To</span><input id="searchTo" type="text" placeholder="Destination city or landmark" autocomplete="off"></label>
+        </div>
+        <div class="rm-find-options">
+          <label class="rm-find-field"><span>📅 Journey date</span><input id="searchDate" type="date"></label>
+          <label class="rm-find-field"><span>💺 Minimum seats</span><select id="searchSeats"><option value="">Any seats</option><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="4">4 or more</option></select></label>
+          <label class="rm-find-field"><span>↕ Sort results</span><select id="searchSort"><option value="soonest">Soonest departure</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="seats">Most seats available</option></select></label>
+        </div>
+        <div class="rm-find-quickdates"><button type="button" onclick="setFindDate(0)">Today</button><button type="button" onclick="setFindDate(1)">Tomorrow</button><button type="button" onclick="setFindDate(7)">Next 7 days</button></div>
+        <div class="rm-find-actions"><button class="btn primary" type="submit">🔎 Search Rides</button><button class="btn rm-find-reset" type="button" onclick="clearFindRideSearch()">Reset filters</button></div>
+      </form>
     </div>
+    <div id="findRideSummary" class="rm-find-summary" aria-live="polite">Loading upcoming rides…</div>
+    <div id="rides" class="rides" aria-live="polite"><div class="empty">Loading available rides...</div></div>
   </div>
 </section>
 
@@ -4844,6 +4891,8 @@ supabaseClient.auth.onAuthStateChange((event,session) => {
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
+    const dateInput=document.getElementById("searchDate");
+    if(dateInput){const d=new Date();dateInput.min=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
     const params = new URLSearchParams(window.location.search);
     const isOfferEmbed = params.get("embed") === "account";
 
@@ -4924,14 +4973,21 @@ async function renderRides(options = {}) {
     ridesBox.innerHTML = '<div class="empty">Loading rides...</div>';
 
     try {
-        // Public ride discovery only shows rides whose exact departure time is still in the future.
-        const nowIso = new Date().toISOString();
+        // ride_date is timestamp without time zone; compare local wall time, not UTC ISO.
+        const now = new Date();
+        const localNowValue = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-")
+            + "T" + [String(now.getHours()).padStart(2,"0"),String(now.getMinutes()).padStart(2,"0"),String(now.getSeconds()).padStart(2,"0")].join(":");
+        const requestId = (window.rmFindRideRequestId || 0) + 1;
+        window.rmFindRideRequestId = requestId;
+        const summaryBox = document.getElementById("findRideSummary");
+        if (summaryBox) summaryBox.textContent = "Searching available rides…";
         let query = supabaseClient
             .from("rides")
             .select("*")
             .gt("seats_available", 0)
-            .gt("ride_date", nowIso)
-            .order("ride_date", { ascending: true });
+            .gt("ride_date", localNowValue)
+            .order("ride_date", { ascending: true })
+            .limit(100);
 
         // Show only logged-in user's rides
         if (options.myOnly) {
@@ -4944,7 +5000,7 @@ async function renderRides(options = {}) {
             query = query.eq("owner_id", currentUser.id);
         }
 
-        if (options.from) {
+        const safeLike = value => String(value || "").trim().replace(/[\\%_]/g, "\\        if (options.from) {
             query = query.ilike("from_city", `%${options.from}%`);
         }
 
@@ -4976,6 +5032,39 @@ async function renderRides(options = {}) {
         if (!data || data.length === 0) {
             ridesBox.innerHTML =
                 '<div class="empty">No rides found.</div>';
+            return;
+        }");
+        if (options.from) query = query.ilike("from_city", `%${safeLike(options.from)}%`);
+        if (options.to) query = query.ilike("to_city", `%${safeLike(options.to)}%`);
+        if (options.date) {
+            const [year, month, day] = options.date.split("-").map(Number);
+            const next = new Date(year, month - 1, day + 1);
+            const nextDay = [next.getFullYear(),String(next.getMonth()+1).padStart(2,"0"),String(next.getDate()).padStart(2,"0")].join("-");
+            query = query.gte("ride_date", options.date + "T00:00:00").lt("ride_date", nextDay + "T00:00:00");
+        }
+        if (options.seats) query = query.gte("seats_available", Number(options.seats));
+
+        const { data, error } = await query;
+        if (error) throw error;
+        if (window.rmFindRideRequestId !== requestId) return;
+
+        let ridesData = Array.isArray(data) ? [...data] : [];
+        const sortMode = options.sort || "soonest";
+        if (sortMode === "price_low") ridesData.sort((a,b) => Number(a.price_per_seat||0)-Number(b.price_per_seat||0));
+        else if (sortMode === "price_high") ridesData.sort((a,b) => Number(b.price_per_seat||0)-Number(a.price_per_seat||0));
+        else if (sortMode === "seats") ridesData.sort((a,b) => Number(b.seats_available||0)-Number(a.seats_available||0));
+        else ridesData.sort((a,b) => new Date(a.ride_date)-new Date(b.ride_date));
+
+        if (summaryBox) {
+            const filters = [];
+            if (options.from) filters.push("From: " + options.from);
+            if (options.to) filters.push("To: " + options.to);
+            if (options.date) filters.push("Date: " + options.date);
+            if (options.seats) filters.push(options.seats + "+ seats");
+            summaryBox.innerHTML = `<strong>${ridesData.length} ride(s) found</strong><span>${filters.length ? filters.map(x=>escapeHTML(x)).join(" · ") : "All upcoming rides with seats available"}</span>`;
+        }
+        if (ridesData.length === 0) {
+            ridesBox.innerHTML = '<div class="rm-no-rides"><span>🚘</span><h3>No matching rides found</h3><p>Try another date, nearby pickup/drop location, or fewer required seats.</p><button type="button" class="btn primary" onclick="clearFindRideSearch()">Show all upcoming rides</button></div>';
             return;
         }
 
@@ -5009,7 +5098,7 @@ async function renderRides(options = {}) {
             }
         }
 
-        ridesBox.innerHTML = data.map(ride => {
+        ridesBox.innerHTML = ridesData.map(ride => {
             const driverRating = driverRatingSummary.get(ride.owner_id);
             const averageRating = driverRating && driverRating.count
                 ? (driverRating.total / driverRating.count).toFixed(1)
@@ -5236,24 +5325,37 @@ async function deleteRide(rideId) {
     }
 }
 
-// SEARCH RIDES FUNCTION
+// FIND RIDE SEARCH CONTROLS
 function searchRides(event) {
     if (event) event.preventDefault();
-
-    const from =
-        document.getElementById("searchFrom")?.value.trim() ||
-        document.getElementById("filterFrom")?.value.trim() || "";
-
-    const to =
-        document.getElementById("searchTo")?.value.trim() ||
-        document.getElementById("filterTo")?.value.trim() || "";
-
-    const date =
-        document.getElementById("searchDate")?.value ||
-        document.getElementById("filterDate")?.value || "";
-
-    renderRides({ from, to, date });
-     }
+    const from = document.getElementById("searchFrom")?.value.trim() || "";
+    const to = document.getElementById("searchTo")?.value.trim() || "";
+    const date = document.getElementById("searchDate")?.value || "";
+    const seats = document.getElementById("searchSeats")?.value || "";
+    const sort = document.getElementById("searchSort")?.value || "soonest";
+    if (date) {
+        const chosen = new Date(date + "T00:00:00");
+        const today = new Date(); today.setHours(0,0,0,0);
+        if (chosen < today) { showToast("Please choose today or a future journey date."); return; }
+    }
+    renderRides({ from, to, date, seats, sort });
+}
+function swapFindRoute() {
+    const from=document.getElementById("searchFrom"), to=document.getElementById("searchTo");
+    if(!from||!to)return;
+    const value=from.value; from.value=to.value; to.value=value;
+}
+function setFindDate(offsetDays) {
+    const input=document.getElementById("searchDate"); if(!input)return;
+    const date=new Date(); date.setHours(0,0,0,0); date.setDate(date.getDate()+Number(offsetDays||0));
+    input.value=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+    searchRides();
+}
+function clearFindRideSearch() {
+    ["searchFrom","searchTo","searchDate","searchSeats"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+    const sort=document.getElementById("searchSort"); if(sort)sort.value="soonest";
+    renderRides({sort:"soonest"});
+}
 
 // =====================================
 // OFFER RIDE TRIP COST CALCULATOR
