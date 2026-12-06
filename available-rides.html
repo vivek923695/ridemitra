@@ -8702,16 +8702,23 @@ body.rm-offer-embed .toast{z-index:1000005!important}
   }catch(err){status.textContent=err.message||"Unable to calculate route.";if(btn)btn.textContent="Try Route Again";}
   finally{if(btn)btn.disabled=false;}
  };
- document.addEventListener("input",e=>{
+ function locationChanged(input){
   const ids=["searchFrom","searchTo","postFrom","postTo"];
-  if(ids.includes(e.target?.id)){
-   const kind=e.target.id.startsWith("search")?"find":"offer";
-   const c=cfg[kind];const status=document.getElementById(c.status),result=document.getElementById(c.result);
-   if(status)status.textContent="Location changed. Recalculate the route to update the map.";
-   if(result)result.textContent="";
-   if(kind==="offer"){const d=document.getElementById("tripDistanceKm");if(d){d.value="";if(typeof calculateTripEstimate==="function")calculateTripEstimate();}}
+  if(!ids.includes(input?.id))return;
+  const kind=input.id.startsWith("search")?"find":"offer",c=cfg[kind];
+  const status=document.getElementById(c.status),result=document.getElementById(c.result);
+  if(status)status.textContent="Location selected. Calculating road distance automatically…";
+  if(result)result.textContent="";
+  if(kind==="offer"){const d=document.getElementById("tripDistanceKm");if(d){d.value="";if(typeof calculateTripEstimate==="function")calculateTripEstimate();}}
+  const from=document.getElementById(c.from),to=document.getElementById(c.to);
+  if(from?.dataset.rmLat&&from?.dataset.rmLon&&to?.dataset.rmLat&&to?.dataset.rmLon){
+   clearTimeout(autoTimers[kind]);
+   autoTimers[kind]=setTimeout(()=>window.calculateRideMitraMapRoute(kind),250);
   }
- });
+ }
+ const autoTimers={find:null,offer:null};
+ document.addEventListener("input",e=>locationChanged(e.target));
+ document.addEventListener("change",e=>locationChanged(e.target));
  document.addEventListener("click",e=>{
   for(const kind of ["find","offer"]){const el=document.getElementById(kind==="find"?"rmFindMapBox":"rmOfferMapBox");if(el&&el.contains(e.target)&&maps[kind])setTimeout(()=>maps[kind].invalidateSize(),120);}
  });
