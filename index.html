@@ -4795,7 +4795,6 @@ ${ride.vehicle_image_url ? `
                     : `<button class="btn primary full" onclick="goToPassengerBooking()">Book from Passenger Account</button>`
                 }
                 ${currentUser &&
-                  currentRole === "driver" &&
                   ride.owner_id === currentUser.id
                     ? `
                         <button class="btn primary full"
@@ -5212,7 +5211,7 @@ async function requirePassengerForBooking() {
         alert(!user
             ? "Please login first to book this ride."
             : "Please login to book this ride.");
-        showLoginPage("passengerWelcome");
+        openLogin();
         return null;
     }
     currentUser = user;
@@ -5230,11 +5229,10 @@ function goToPassengerBooking() {
             location.href = "account.html?section=find-ride";
             return;
         }
-        showLoginPage("passengerWelcome");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        showToast("Please login as a Passenger to search and book rides.");
+        openLogin();
+        showToast("Please login to search and book rides.");
     };
-    go().catch(() => showLoginPage("passengerWelcome"));
+    go().catch(() => openLogin());
 }
 
 async function startRideBooking(rideId) {
@@ -5495,19 +5493,14 @@ async function openDashboard() {
 
     try {
 
-        if (currentRole === "driver") {
+        if (currentUser && !isRideMitraAdmin) {
             driverBox.style.display = "block";
-
+            passengerBox.style.display = "block";
             await loadDriverBookings();
             await loadDriverVerificationStatus();
-
-        } else if (currentRole === "passenger") {
-            passengerBox.style.display = "block";
-
             await loadPassengerBookings();
-
         } else {
-            showToast("Invalid account role.");
+            showToast("Please login with your RideMitra account.");
         }
 
     } catch (error) {
@@ -5581,8 +5574,9 @@ async function submitDriverRating(bookingId, driverId) {
     const rating = Number(ratingEl?.value);
     const review = String(reviewEl?.value || "").trim();
 
-    if (!currentUser || currentRole !== "passenger") {
-        showToast("Please login with your passenger account.");
+    if (!currentUser) {
+        showToast("Please login first.");
+        openLogin();
         return;
     }
     if (!driverId || !Number.isInteger(rating) || rating < 1 || rating > 5) {
@@ -6612,12 +6606,7 @@ async function passengerEmailLogin() {
     currentUser = data.user;
     currentRole = currentUser.user_metadata?.role || null;
 
-    if (currentRole !== "passenger") {
-      await supabaseClient.auth.signOut();
-      currentUser = null;
-      currentRole = null;
-      throw new Error("Please use a Passenger account.");
-    }
+    // Existing accounts of either type use the same RideMitra sign-in.
 
     await checkAdminAccess();
     updateLoginUI();
@@ -6744,10 +6733,7 @@ async function verifyPassengerPhoneOtp() {
 
     currentUser = data.user;
     currentRole = currentUser?.user_metadata?.role || "passenger";
-    if (currentRole !== "passenger") {
-      await supabaseClient.auth.signOut();
-      throw new Error("Please use a Passenger account.");
-    }
+    // One account can search/book rides and request driver verification.
 
     await checkAdminAccess();
     updateLoginUI();
