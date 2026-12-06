@@ -474,7 +474,7 @@ body{padding-top:84px !important;}
         <h3 style="margin:0 0 5px;color:#087b4e">🧮 Trip Fare Calculator</h3>
         <p style="margin:0 0 13px;color:#647782;font-size:12px">Set your trip distance and running costs. RideMitra will calculate the suggested per-seat fare automatically.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px">
-          <label style="font-size:12px;font-weight:750">Trip Distance (KM)<input id="dTripDistance" type="number" min="1" max="2000" step="1" value="50" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
+          <label style="font-size:12px;font-weight:750">Actual Road Distance (KM)<input id="dTripDistance" type="number" min="0.1" max="2000" step="0.1" value="0.1" required readonly style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px;background:#edf7f1;font-weight:800"></label>
           <label style="font-size:12px;font-weight:750">Total Route Toll (₹)<input id="dTripToll" type="number" min="0" max="50000" step="1" value="0" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
           <label style="font-size:12px;font-weight:750">Fuel Type<select id="dTripFuelType" onchange="updateDriverFuelDefaults()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></label>
           <label style="font-size:12px;font-weight:750">Mileage / Efficiency<input id="dTripMileage" type="number" min="0.1" max="1000" step="0.1" value="18" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
@@ -790,6 +790,7 @@ async function loadDriverRides(userId) {
         ${isHistory ? '<p style="color:#718096;font-weight:700">📁 RIDE HISTORY · Booking closed</p>' : (new Date(ride.ride_date).getTime() <= Date.now() ? '<p style="color:#a35b16;font-weight:700">⏱ Departure passed · New bookings closed</p>' : '<p style="color:#087b4e;font-weight:700">● Active ride</p>')}
         <h3 style="margin:0 0 10px;color:#102b59">${safe(ride.from_city)} → ${safe(ride.to_city)}</h3>
         <p>📅 ${safe(date)}</p>
+        <p>📍 Road distance: <b>${Number.isFinite(Number(ride.trip_distance_km)) && Number(ride.trip_distance_km)>0 ? safe(Number(ride.trip_distance_km).toFixed(1))+" km" : "Not available for this older ride"}</b></p>
         <p>💺 Available seats: <b>${safe(ride.seats_available)}</b></p>
         <p>₹ Fare per seat: <b>${safe(ride.price_per_seat)}</b></p>
         <p>🚗 Vehicle: ${safe(ride.vehicle_details || "Not provided")}</p>
@@ -1078,7 +1079,9 @@ async function getRideMitraDrivingRoute(pickup,drop){
   if(!response.ok)throw new Error("Road route service is unavailable. Please try publishing again.");
   const data=await response.json();
   if(data.code!=="Ok"||!data.routes?.length)throw new Error("No drivable road route found between these locations.");
-  return {distanceKm:Number((data.routes[0].distance/1000).toFixed(1)),durationMinutes:Math.round(data.routes[0].duration/60)};
+  const distanceKm=data.routes[0].distance/1000;
+  if(!Number.isFinite(distanceKm)||distanceKm<0.1)throw new Error("The selected pickup and drop are too close or could not be routed. Please choose more precise locations.");
+  return {distanceKm:Number(distanceKm.toFixed(1)),durationMinutes:Math.round(data.routes[0].duration/60)};
 }
 
 async function publishDriverRide(event) {
@@ -1118,7 +1121,7 @@ async function publishDriverRide(event) {
     message.textContent="Checking driving route…";
     const drivingRoute=await getRideMitraDrivingRoute(pickupPoint,dropPoint);
     // Use the actual road route distance for the fare calculation, not the driver's manual estimate.
-    document.getElementById("dTripDistance").value=String(Math.max(1,Math.ceil(drivingRoute.distanceKm)));
+    document.getElementById("dTripDistance").value=drivingRoute.distanceKm.toFixed(1);
     const fareCalculation=updateDriverOfferFare();
     if(!fareCalculation)throw new Error("Please complete valid trip fare details.");
     const price=fareCalculation.farePerSeat;
