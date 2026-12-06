@@ -7781,5 +7781,166 @@ body > header .logo-tag{
  #ridesSection .rm-journey-actions,.rm-home-actions{padding:0 15px 15px!important}
 }
 </style>
+
+<style id="rm-premium-passenger-login">
+/* PREMIUM PASSENGER LOGIN — visual-only styling; auth actions unchanged */
+.passenger-welcome{
+  min-height:calc(100vh - 92px)!important;
+  padding:0 18px 44px!important;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(25,168,117,.16),transparent 34%),
+    radial-gradient(ellipse at 92% 72%,rgba(18,51,75,.10),transparent 34%),
+    linear-gradient(145deg,#e8f8f1 0%,#f8fcfa 48%,#eaf2f8 100%)!important;
+  position:relative!important;
+  overflow:hidden!important;
+}
+.passenger-welcome .auth-page-shell{
+  width:min(100%,520px)!important;
+  max-width:520px!important;
+  margin:34px auto 0!important;
+  position:relative!important;
+  z-index:1!important;
+}
+.passenger-welcome .auth-page-kicker{
+  padding:10px 18px!important;
+  border:1px solid rgba(25,168,117,.18)!important;
+  border-radius:999px!important;
+  background:rgba(215,242,231,.82)!important;
+  color:#087b58!important;
+  font-size:11px!important;
+  letter-spacing:.10em!important;
+  box-shadow:0 6px 20px rgba(18,51,75,.04)!important;
+}
+.passenger-welcome h1{
+  margin:0 0 12px!important;
+  color:#12334b!important;
+  font-size:clamp(38px,8vw,54px)!important;
+  font-weight:900!important;
+  line-height:1.08!important;
+  letter-spacing:-.045em!important;
+  text-align:center!important;
+}
+.passenger-welcome h1 span{
+  background:linear-gradient(100deg,#087b58,#20b982)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+}
+.passenger-welcome .subtitle{
+  margin:0 0 26px!important;
+  color:#607783!important;
+  font-size:16px!important;
+  text-align:center!important;
+}
+.passenger-welcome .passenger-login-card{
+  padding:28px 26px 26px!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:28px!important;
+  background:rgba(255,255,255,.92)!important;
+  box-shadow:0 22px 65px rgba(18,51,75,.13),0 3px 12px rgba(18,51,75,.04)!important;
+  backdrop-filter:blur(14px)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+}
+.passenger-welcome #passengerLoginTab,
+.passenger-welcome #passengerSignupTab{
+  min-height:54px!important;
+  border-radius:14px!important;
+  font-size:15px!important;
+  font-weight:850!important;
+  transition:background .18s ease,box-shadow .18s ease!important;
+}
+.passenger-welcome #passengerLoginTab{
+  background:linear-gradient(110deg,#12334b,#1d526b)!important;
+  color:#fff!important;
+  box-shadow:0 7px 18px rgba(18,51,75,.16)!important;
+}
+.passenger-welcome #passengerSignupTab{
+  background:#f1faf6!important;
+  color:#087b58!important;
+  border:1px solid #cce8dc!important;
+}
+.passenger-welcome .passenger-login-card label{
+  display:block!important;
+  margin:18px 0 8px!important;
+  color:#183d50!important;
+  font-size:14px!important;
+  font-weight:800!important;
+}
+.passenger-welcome .passenger-login-card input{
+  min-height:58px!important;
+  padding:15px 17px!important;
+  border:1.5px solid #dce9e5!important;
+  border-radius:15px!important;
+  background:#fbfdfc!important;
+  color:#12334b!important;
+  font-size:16px!important;
+  box-sizing:border-box!important;
+  box-shadow:inset 0 1px 2px rgba(18,51,75,.025)!important;
+  transition:border-color .18s ease,box-shadow .18s ease!important;
+}
+.passenger-welcome .passenger-login-card input:focus{
+  outline:none!important;
+  border-color:#19a875!important;
+  box-shadow:0 0 0 4px rgba(25,168,117,.12)!important;
+}
+.passenger-welcome .passenger-login-card input::placeholder{color:#8a9aa2!important}
+.passenger-welcome #passengerPasswordToggle,
+.passenger-welcome #passengerForgotPassword{
+  color:#087b58!important;
+  font-weight:800!important;
+}
+.passenger-welcome .passenger-continue{
+  width:100%!important;
+  min-height:62px!important;
+  margin-top:20px!important;
+  border:0!important;
+  border-radius:16px!important;
+  background:linear-gradient(105deg,#12334b 0%,#17627a 100%)!important;
+  color:#fff!important;
+  font-size:18px!important;
+  font-weight:900!important;
+  letter-spacing:.01em!important;
+  box-shadow:0 12px 25px rgba(18,51,75,.20)!important;
+  cursor:pointer!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+.passenger-welcome .passenger-continue:active{
+  transform:translateY(1px)!important;
+  box-shadow:0 6px 14px rgba(18,51,75,.16)!important;
+}
+.passenger-welcome .verified-network{
+  display:table!important;
+  margin:18px auto 0!important;
+  padding:9px 16px!important;
+  border:1px solid #d7eee4!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.72)!important;
+  color:#087b58!important;
+  font-size:12px!important;
+  font-weight:800!important;
+}
+.passenger-welcome .auth-policy-links{
+  margin-top:14px!important;
+  color:#71838b!important;
+  font-size:11px!important;
+  text-align:center!important;
+}
+@media(max-width:600px){
+  .passenger-welcome{padding:0 14px 34px!important}
+  .passenger-welcome .auth-page-shell{margin:28px auto 0!important}
+  .passenger-welcome .passenger-login-card{
+    padding:22px 18px 22px!important;
+    border-radius:24px!important;
+  }
+  .passenger-welcome h1{font-size:42px!important}
+  .passenger-welcome .subtitle{margin-bottom:22px!important;font-size:15px!important}
+  .passenger-welcome .passenger-login-card input{min-height:56px!important;font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .passenger-welcome .passenger-login-card input,
+  .passenger-welcome .passenger-continue{transition:none!important}
+}
+</style>
+
 </body>
 </html>
