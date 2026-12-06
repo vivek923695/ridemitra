@@ -5000,47 +5000,15 @@ async function renderRides(options = {}) {
             query = query.eq("owner_id", currentUser.id);
         }
 
-        const safeLike = value => String(value || "").trim().replace(/[\\%_]/g, "\\        if (options.from) {
-            query = query.ilike("from_city", `%${options.from}%`);
-        }
-
-        if (options.to) {
-            query = query.ilike("to_city", `%${options.to}%`);
-        }
-
-        if (options.date) {
-
-    const nextDate = new Date(options.date + "T00:00:00");
-
-    nextDate.setDate(nextDate.getDate() + 1);
-
-    const year = nextDate.getFullYear();
-    const month = String(nextDate.getMonth() + 1).padStart(2, "0");
-    const day = String(nextDate.getDate()).padStart(2, "0");
-
-    const nextDateString = `${year}-${month}-${day}`;
-
-    query = query
-        .gte("ride_date", options.date)
-        .lt("ride_date", nextDateString);
-}
-
-        const { data, error } = await query;
-
-        if (error) throw error;
-
-        if (!data || data.length === 0) {
-            ridesBox.innerHTML =
-                '<div class="empty">No rides found.</div>';
-            return;
-        }");
+        const safeLike = value => String(value || "").trim().replace(/[%_]/g, "");
         if (options.from) query = query.ilike("from_city", `%${safeLike(options.from)}%`);
         if (options.to) query = query.ilike("to_city", `%${safeLike(options.to)}%`);
         if (options.date) {
             const [year, month, day] = options.date.split("-").map(Number);
             const next = new Date(year, month - 1, day + 1);
-            const nextDay = [next.getFullYear(),String(next.getMonth()+1).padStart(2,"0"),String(next.getDate()).padStart(2,"0")].join("-");
-            query = query.gte("ride_date", options.date + "T00:00:00").lt("ride_date", nextDay + "T00:00:00");
+            const nextDay = [next.getFullYear(), String(next.getMonth() + 1).padStart(2, "0"), String(next.getDate()).padStart(2, "0")].join("-");
+            query = query.gte("ride_date", options.date + "T00:00:00")
+                         .lt("ride_date", nextDay + "T00:00:00");
         }
         if (options.seats) query = query.gte("seats_available", Number(options.seats));
 
