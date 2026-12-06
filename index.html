@@ -4552,12 +4552,12 @@ try {
     updateLoginUI();
     closeLogin();
 
-    showToast("Login successful!");
-    await renderRides();
-
-    if (!currentRole) {
-        showToast("Account role is missing. Please contact admin.");
-    }
+    showToast("Login successful! Opening your account...");
+    // After a successful member login, always open the shared account dashboard.
+    // Admins continue to use the separate admin.html login flow.
+    setTimeout(() => {
+        window.location.replace("account.html");
+    }, 200);
 
 } catch (error) {
     console.error("Login error:", error);
