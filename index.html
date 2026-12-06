@@ -3676,7 +3676,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 <button class="nav-link" type="button" onclick="goToSection('supportCenter')">SUPPORT CENTER</button>
 <button class="nav-link" type="button" onclick="goToSection('faqHub')">FAQ HUB</button>
 <button class="btn outline" id="loginNavButton" onclick="openLogin()">Login / Signup</button>
-<button class="btn primary" id="offerRideNavButton" onclick="location.href='driver.html'" style="display:none">+ Offer a ride</button>
+<button class="btn primary" id="offerRideNavButton" onclick="handleOfferRideClick()" style="display:none">+ Offer a ride</button>
 
 </nav>
     
@@ -3702,7 +3702,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 
       <div class="hero-actions rm-home-hero-actions">
         <a class="rm-home-primary-cta" href="available-rides.html"><span aria-hidden="true">⌕</span> Find a ride</a>
-        <a class="rm-home-secondary-cta" href="driver.html"><span aria-hidden="true">＋</span> Offer a ride</a>
+        <a class="rm-home-secondary-cta" href="#offerRideSection" onclick="event.preventDefault();handleOfferRideClick()"><span aria-hidden="true">＋</span> Offer a ride</a>
       </div>
       <div class="rm-home-quick-note"><span>✓ Verified profiles</span><span>•</span><span>Shared travel costs</span><span>•</span><span>Easy online booking</span></div>
 
@@ -4382,9 +4382,9 @@ function bookRideAction() {
     }, 500);
 }
 function handleOfferRideClick() {
-    // Guests sign in as drivers; signed-in users stay in their own account.
+    // Use the shared RideMitra sign-in; no separate Driver Login page.
     if (!currentUser) {
-        showLoginPage("driverLoginPage");
+        openLogin();
         return;
     }
     if (currentRole === "driver") {
