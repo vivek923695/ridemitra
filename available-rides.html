@@ -7846,5 +7846,50 @@ body > header .logo-tag{
 }
 </style>
 
+
+<script id="rm-road-route-estimator">
+(function(){
+ const cacheKey="rm_route_estimates_v1";
+ const readCache=()=>{try{return JSON.parse(localStorage.getItem(cacheKey)||"{}")}catch(_){return {}}};
+ const writeCache=o=>{try{localStorage.setItem(cacheKey,JSON.stringify(o))}catch(_){}};
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ async function geocode(place){
+   const url="https://nominatim.openstreetmap.org/search?"+new URLSearchParams({format:"jsonv2",limit:"1",q:place});
+   const res=await fetch(url,{headers:{"Accept-Language":"en"}});
+   if(!res.ok)throw Error("Location lookup failed");
+   const rows=await res.json();
+   if(!rows.length)throw Error("Location not found");
+   return {lat:Number(rows[0].lat),lon:Number(rows[0].lon)};
+ }
+ async function estimate(from,to){
+   const cache=readCache(),key=(from+"|"+to).toLowerCase();
+   if(cache[key]&&Date.now()-cache[key].savedAt<7*86400000)return cache[key];
+   const a=await geocode(from);await wait(1100);
+   const b=await geocode(to);
+   const url="https://router.project-osrm.org/route/v1/driving/"+a.lon+","+a.lat+";"+b.lon+","+b.lat+"?overview=false";
+   const res=await fetch(url);if(!res.ok)throw Error("Route lookup failed");
+   const json=await res.json();if(json.code!=="Ok"||!json.routes?.length)throw Error("Road route unavailable");
+   const route=json.routes[0],value={distanceKm:route.distance/1000,durationMin:route.duration/60,savedAt:Date.now()};
+   cache[key]=value;writeCache(cache);return value;
+ }
+ async function fill(el){
+   if(el.dataset.routeLoaded==="1")return;el.dataset.routeLoaded="1";
+   const from=el.dataset.from||"",to=el.dataset.to||"";
+   try{
+     const v=await estimate(from,to);
+     const km=v.distanceKm<10?v.distanceKm.toFixed(1):Math.round(v.distanceKm).toString();
+     const mins=Math.round(v.durationMin),time=mins>=60?Math.floor(mins/60)+"h "+(mins%60?mins%60+"m":""):mins+" min";
+     el.textContent="🛣️ "+km+" km  ·  ⏱️ "+time+" by road";
+     el.classList.add("rm-route-estimate-ready");
+   }catch(e){el.textContent="🛣️ Road distance/time unavailable";el.title="Could not calculate this route automatically";}
+ }
+ window.rmLoadRoadEstimates=function(){
+   const nodes=[...document.querySelectorAll(".rm-road-estimate")];
+   nodes.forEach((el,i)=>setTimeout(()=>fill(el),i*1300));
+ };
+})();
+</script>
+<style>.rm-road-estimate{display:block;padding:0 22px 13px;color:#617582;font-size:13px;font-weight:700}.rm-road-estimate-ready{color:#087b58}@media(max-width:600px){.rm-road-estimate{padding:0 15px 13px;font-size:12px}}</style>
+
 </body>
 </html>
