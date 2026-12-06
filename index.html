@@ -4377,12 +4377,20 @@ function bookRideAction() {
     }, 500);
 }
 function handleOfferRideClick() {
-    // Use the shared RideMitra sign-in; no separate Driver Login page.
+    // Passenger and Driver share one account. Open the ride offer form directly.
     if (!currentUser) {
         openLogin();
         return;
     }
-    window.location.href = "driver-account.html";
+    const section = document.getElementById("offerRideSection");
+    const form = document.getElementById("postForm");
+    if (!section || !form) {
+        showToast("Offer Ride form is unavailable. Please refresh the page.");
+        return;
+    }
+    setMode("post", null);
+    section.scrollIntoView({behavior:"smooth", block:"start"});
+    setTimeout(() => document.getElementById("postFrom")?.focus(), 450);
 }
 
 function openPost() {
