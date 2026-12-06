@@ -3802,6 +3802,7 @@ function returnToPassengerAccount(){window.location.href='account.html';}
           <label class="rm-find-field"><span>📅 Journey date</span><input id="searchDate" type="date"></label>
           <label class="rm-find-field"><span>💺 Minimum seats</span><select id="searchSeats"><option value="">Any seats</option><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="4">4 or more</option></select></label>
           <label class="rm-find-field"><span>↕ Sort results</span><select id="searchSort"><option value="soonest">Soonest departure</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="seats">Most seats available</option></select></label>
+          <label class="rm-find-field"><span>📍 Nearby match radius</span><select id="searchRadius"><option value="5">Within 5 km</option><option value="10" selected>Within 10 km</option><option value="20">Within 20 km</option></select></label>
         </div>
         <div class="rm-find-quickdates"><button type="button" onclick="setFindDate(0)">Today</button><button type="button" onclick="setFindDate(1)">Tomorrow</button><button type="button" onclick="setFindDate(7)">Next 7 days</button></div>
         <div class="rm-find-actions"><button class="btn primary" type="submit">🔎 Search Rides</button><button class="btn rm-find-reset" type="button" onclick="clearFindRideSearch()">Reset filters</button></div>
@@ -5000,9 +5001,8 @@ async function renderRides(options = {}) {
             query = query.eq("owner_id", currentUser.id);
         }
 
-        const safeLike = value => String(value || "").trim().replace(/[%_]/g, "");
-        if (options.from) query = query.ilike("from_city", `%${safeLike(options.from)}%`);
-        if (options.to) query = query.ilike("to_city", `%${safeLike(options.to)}%`);
+        // Route text and proximity matching are applied client-side so coordinate matches
+        // are not discarded by an overly strict city-name SQL filter.
         if (options.date) {
             const [year, month, day] = options.date.split("-").map(Number);
             const next = new Date(year, month - 1, day + 1);
@@ -5017,6 +5017,68 @@ async function renderRides(options = {}) {
         if (window.rmFindRideRequestId !== requestId) return;
 
         let ridesData = Array.isArray(data) ? [...data] : [];
+
+        // Smart route matching: prefer real ride coordinates, with safe text fallback.
+        // Geocode only the locations the passenger typed; no background GPS permission request.
+        const radiusKm = Math.min(20, Math.max(1, Number(options.radius || 10)));
+        const normalizePlace = value => String(value || "").toLocaleLowerCase("en-IN")
+            .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ")
+            .replace(/\\s+/g, " ").trim();
+        const geocodePlace = async value => {
+            if (!value) return null;
+            try {
+                const url = "https://nominatim.openstreetmap.org/search?" + new URLSearchParams({
+                    format: "jsonv2", q: value, limit: "1", addressdetails: "0"
+                });
+                const response = await fetch(url, {headers: {"Accept-Language": "en"}});
+                if (!response.ok) return null;
+                const rows = await response.json();
+                if (!rows.length) return null;
+                const lat = Number(rows[0].lat), lon = Number(rows[0].lon);
+                return Number.isFinite(lat) && Number.isFinite(lon) ? {lat, lon} : null;
+            } catch (e) {
+                console.warn("Location matching geocode unavailable:", e);
+                return null;
+            }
+        };
+        const haversineKm = (a, b) => {
+            if (!a || !b) return Infinity;
+            const rad = n => n * Math.PI / 180;
+            const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+            const h = Math.sin(dLat/2)**2 + Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
+            return 12742 * Math.asin(Math.sqrt(Math.min(1, h)));
+        };
+        const [fromPoint, toPoint] = await Promise.all([
+            options.from ? geocodePlace(options.from) : Promise.resolve(null),
+            options.to ? geocodePlace(options.to) : Promise.resolve(null)
+        ]);
+        if (window.rmFindRideRequestId !== requestId) return;
+        const placeMatches = (ride, side, typed, point) => {
+            if (!typed) return {match:true, distance:null, method:""};
+            const label = side === "pickup" ? ride.from_city : ride.to_city;
+            const lat = Number(side === "pickup" ? ride.pickup_latitude : ride.drop_latitude);
+            const lon = Number(side === "pickup" ? ride.pickup_longitude : ride.drop_longitude);
+            const hasCoords = Number.isFinite(lat) && Number.isFinite(lon) &&
+                Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && (lat !== 0 || lon !== 0);
+            const text = normalizePlace(label), wanted = normalizePlace(typed);
+            const textMatch = !!wanted && (text.includes(wanted) || wanted.includes(text));
+            if (point && hasCoords) {
+                const distance = haversineKm(point, {lat, lon});
+                return {match: distance <= radiusKm, distance, method:"nearby"};
+            }
+            return {match:textMatch, distance:null, method:textMatch ? "name" : ""};
+        };
+        if (options.from || options.to) {
+            ridesData = ridesData.map(ride => {
+                const pickup = placeMatches(ride, "pickup", options.from, fromPoint);
+                const drop = placeMatches(ride, "drop", options.to, toPoint);
+                const valid = pickup.match && drop.match;
+                const distances = [pickup.distance, drop.distance].filter(Number.isFinite);
+                return {...ride, _rmRouteMatch:valid, _rmPickupKm:pickup.distance,
+                    _rmDropKm:drop.distance, _rmMatchScore:distances.length ? distances.reduce((a,b)=>a+b,0) : (valid ? 0 : Infinity)};
+            }).filter(ride => ride._rmRouteMatch);
+            ridesData.sort((a,b) => a._rmMatchScore - b._rmMatchScore);
+        }
         const sortMode = options.sort || "soonest";
         if (sortMode === "price_low") ridesData.sort((a,b) => Number(a.price_per_seat||0)-Number(b.price_per_seat||0));
         else if (sortMode === "price_high") ridesData.sort((a,b) => Number(b.price_per_seat||0)-Number(a.price_per_seat||0));
@@ -5029,6 +5091,7 @@ async function renderRides(options = {}) {
             if (options.to) filters.push("To: " + options.to);
             if (options.date) filters.push("Date: " + options.date);
             if (options.seats) filters.push(options.seats + "+ seats");
+            if ((options.from || options.to) && (fromPoint || toPoint)) filters.push("Nearby within " + radiusKm + " km");
             summaryBox.innerHTML = `<strong>${ridesData.length} ride(s) found</strong><span>${filters.length ? filters.map(x=>escapeHTML(x)).join(" · ") : "All upcoming rides with seats available"}</span>`;
         }
         if (ridesData.length === 0) {
@@ -5301,12 +5364,13 @@ function searchRides(event) {
     const date = document.getElementById("searchDate")?.value || "";
     const seats = document.getElementById("searchSeats")?.value || "";
     const sort = document.getElementById("searchSort")?.value || "soonest";
+    const radius = document.getElementById("searchRadius")?.value || "10";
     if (date) {
         const chosen = new Date(date + "T00:00:00");
         const today = new Date(); today.setHours(0,0,0,0);
         if (chosen < today) { showToast("Please choose today or a future journey date."); return; }
     }
-    renderRides({ from, to, date, seats, sort });
+    renderRides({ from, to, date, seats, sort, radius });
 }
 function swapFindRoute() {
     const from=document.getElementById("searchFrom"), to=document.getElementById("searchTo");
@@ -5322,7 +5386,8 @@ function setFindDate(offsetDays) {
 function clearFindRideSearch() {
     ["searchFrom","searchTo","searchDate","searchSeats"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
     const sort=document.getElementById("searchSort"); if(sort)sort.value="soonest";
-    renderRides({sort:"soonest"});
+    const radius=document.getElementById("searchRadius"); if(radius)radius.value="10";
+    renderRides({sort:"soonest",radius:"10"});
 }
 
 // =====================================
