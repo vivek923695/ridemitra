@@ -4877,12 +4877,22 @@ try {
     updateLoginUI();
     closeLogin();
 
-    showToast("Login successful!");
-    await renderRides();
-
+    if (currentRole === "passenger") {
+        showToast("Login successful! Opening Passenger Account...");
+        window.location.replace("account.html");
+        return;
+    }
+    if (currentRole === "driver") {
+        showToast("Login successful! Opening Driver Account...");
+        window.location.replace("driver-account.html");
+        return;
+    }
     if (!currentRole) {
         showToast("Account role is missing. Please contact admin.");
+        return;
     }
+    showToast("Login successful!");
+    await renderRides();
 
 } catch (error) {
     console.error("Login error:", error);
@@ -7385,8 +7395,8 @@ async function driverEmailLogin() {
     if (window.rmOfferRideLaunchRequested) {
         await openPost();
     } else {
-        showLoginPage("roleLoginChooser");
-        await renderRides();
+        message.textContent = "Driver login successful. Opening Driver Account...";
+        window.location.replace("driver-account.html");
     }
 
   } catch (error) {
