@@ -4561,22 +4561,50 @@ async function populateOfferRideProfile() {
 }
 
 async function openPost() {
+    window.rmOfferRideLaunchRequested = true;
+
     if (!currentUser) {
-        showToast("Please login with a Driver account first.");
         showLoginPage("driverLoginPage");
+        const message = document.getElementById("driverLoginMessage");
+        if (message) message.textContent = "Login with your verified Driver account to publish a ride.";
         return;
     }
+
     if (currentRole !== "driver") {
-        showToast("Only Driver accounts can offer rides.");
+        showLoginPage("driverLoginPage");
+        const message = document.getElementById("driverLoginMessage");
+        if (message) message.textContent = "Please login with a Driver account to offer a ride.";
         return;
     }
+
     try {
+        const { data: verification, error } = await supabaseClient
+            .from("driver_verifications")
+            .select("status,admin_note")
+            .eq("user_id", currentUser.id)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!verification || String(verification.status || "").toLowerCase() !== "verified") {
+            const status = String(verification?.status || "not_submitted").toLowerCase();
+            const note = verification?.admin_note ? " Admin note: " + verification.admin_note : "";
+            const message = status === "pending"
+                ? "Driver verification is pending. You can publish a ride after Admin approval."
+                : status === "rejected"
+                    ? "Driver verification was rejected. Please check Account → KYC and resubmit documents." + note
+                    : "Driver verification is required. Please submit your Driving Licence and Vehicle RC from Account → KYC.";
+            showToast(message);
+            return;
+        }
+
         await populateOfferRideProfile();
         setMode("post", null);
         document.body.style.overflow = "hidden";
         document.getElementById("postFrom")?.focus({ preventScroll: true });
     } catch (error) {
-        showToast(error.message || "Unable to load your account details.");
+        console.error("Offer Ride workflow check:", error);
+        showToast(error.message || "Unable to verify your Driver account. Please try again.");
     }
 }
 
@@ -4587,6 +4615,10 @@ function closePost() {
         modal.setAttribute("aria-hidden", "true");
     }
     document.body.style.overflow = "";
+
+    if (document.body.classList.contains("rm-offer-embed") && window.parent !== window) {
+        window.parent.postMessage({ type: "ridemitra:offerRide:close" }, window.location.origin);
+    }
 }
 
 function handleHeaderAccountAction() {
@@ -4812,19 +4844,27 @@ supabaseClient.auth.onAuthStateChange((event,session) => {
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
-    await loadCurrentUser();
-    await renderRides();
-
     const params = new URLSearchParams(window.location.search);
+    const isOfferEmbed = params.get("embed") === "account";
+
+    if (isOfferEmbed) {
+        document.body.classList.add("rm-offer-embed");
+        window.rmOfferRideLaunchRequested = true;
+    }
+
+    await loadCurrentUser();
+    if (!isOfferEmbed) await renderRides();
 
     if (params.get("welcome") === "1") {
         openRoleLoginPage();
-        window.history.replaceState({}, document.title, "index.html");
+        window.history.replaceState({}, document.title, window.location.pathname);
     }
 
     if (params.get("openPost") === "1") {
-        openPost();
-        window.history.replaceState({}, document.title, "index.html");
+        window.rmOfferRideLaunchRequested = true;
+        await openPost();
+        const cleanUrl = window.location.pathname + (isOfferEmbed ? "?embed=account" : "");
+        window.history.replaceState({}, document.title, cleanUrl);
     }
 });
 // =====================================
@@ -5361,11 +5401,17 @@ async function postRide(event) {
         if (error) throw error;
 
         document.getElementById("postForm").reset();
-        closePost();
 
-        showToast("Ride published successfully!");
-
-        await renderRides();
+        if (document.body.classList.contains("rm-offer-embed") && window.parent !== window) {
+            showToast("Ride published successfully!");
+            setTimeout(() => {
+                window.parent.postMessage({ type: "ridemitra:offerRide:close" }, window.location.origin);
+            }, 1400);
+        } else {
+            closePost();
+            showToast("Ride published successfully!");
+            await renderRides();
+        }
 
     } catch (error) {
         console.error("Post ride error:", error);
@@ -7126,10 +7172,14 @@ async function driverEmailLogin() {
     await checkAdminAccess();
     updateLoginUI();
 
-    showLoginPage("roleLoginChooser");
-    await renderRides();
-
     message.textContent = "Driver login successful.";
+
+    if (window.rmOfferRideLaunchRequested) {
+        await openPost();
+    } else {
+        showLoginPage("roleLoginChooser");
+        await renderRides();
+    }
 
   } catch (error) {
     message.textContent = error.message;
@@ -7163,9 +7213,19 @@ async function driverEmailSignup() {
 
     if (error) throw error;
 
-    message.textContent = data.session
-      ? "Driver account created successfully."
-      : "Account created. Verify your email before login.";
+    if (data.session && data.user) {
+      currentUser = data.user;
+      currentRole = data.user.user_metadata?.role || "driver";
+      await checkAdminAccess();
+      updateLoginUI();
+      message.textContent = "Driver account created successfully.";
+
+      if (window.rmOfferRideLaunchRequested) {
+        await openPost();
+      }
+    } else {
+      message.textContent = "Account created. Verify your email before login.";
+    }
 
   } catch (error) {
     message.textContent = error.message;
@@ -8333,6 +8393,45 @@ document.addEventListener("keydown",event=>{
   #offerRideSection .rm-form-card-grid label,
   #offerRideSection .rm-form-card-grid .rm-field-full{grid-column:1/-1!important}
   #offerRideSection .rm-trip-calculator{padding:14px!important;border-radius:16px!important}
+}
+</style>
+
+<style id="rm-offer-embed-workflow-v2">
+body.rm-offer-embed{
+  min-height:100vh!important;margin:0!important;padding:0!important;
+  background:#f3f8f6!important;overflow:hidden!important
+}
+body.rm-offer-embed>header,
+body.rm-offer-embed>.premium-hero,
+body.rm-offer-embed>.rm-available-backbar,
+body.rm-offer-embed>#ridesSection,
+body.rm-offer-embed>footer,
+body.rm-offer-embed>.rm-site-header,
+body.rm-offer-embed>.rm-passenger-home-header,
+body.rm-offer-embed>.rm-welcome-home-header,
+body.rm-offer-embed>.rm-available-header-back-style{display:none!important}
+body.rm-offer-embed #offerRideSection.rm-offer-modal{
+  position:fixed!important;inset:0!important;z-index:999999!important;
+  width:100%!important;height:100%!important;max-height:100%!important;
+  margin:0!important;padding:12px!important;overflow-y:auto!important;
+  display:none;align-items:flex-start!important;justify-content:center!important;
+  background:rgba(12,35,48,.28)!important;backdrop-filter:blur(5px)!important
+}
+body.rm-offer-embed #offerRideSection .rm-offer-modal-card{
+  width:min(900px,100%)!important;max-width:900px!important;
+  max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;
+  margin:0 auto!important;border-radius:20px!important
+}
+body.rm-offer-embed #offerRideSection .rm-offer-modal-close{position:sticky!important;top:8px!important;float:right!important;z-index:5!important}
+body.rm-offer-embed .rm-toast,
+body.rm-offer-embed #toast,
+body.rm-offer-embed .toast{z-index:1000005!important}
+@media(max-width:600px){
+ body.rm-offer-embed #offerRideSection.rm-offer-modal{padding:0!important}
+ body.rm-offer-embed #offerRideSection .rm-offer-modal-card{
+   width:100%!important;max-height:100dvh!important;height:100dvh!important;
+   border-radius:0!important
+ }
 }
 </style>
 
