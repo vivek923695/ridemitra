@@ -7810,5 +7810,41 @@ body > header .logo-tag{
 }
 </style>
 
+
+<style id="rm-journey-reference-final-override">
+/* Force the reference-style journey card layout on Available Rides */
+#ridesSection #rides{display:grid!important;grid-template-columns:1fr!important;gap:16px!important;max-width:920px!important;margin:22px auto!important}
+#ridesSection #rides>.rm-journey-card{display:block!important;padding:0!important;margin:0!important;overflow:hidden!important;background:#fff!important;border:1px solid #dfe5eb!important;border-radius:22px!important;box-shadow:0 5px 18px rgba(18,51,75,.055)!important}
+#ridesSection .rm-journey-main{display:grid!important;grid-template-columns:104px minmax(0,1fr) auto!important;gap:18px!important;align-items:center!important;padding:22px 24px!important}
+#ridesSection .rm-journey-times{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;color:#12334b!important}
+#ridesSection .rm-journey-times>strong{font-size:21px!important;font-weight:900!important}
+#ridesSection .rm-journey-line{position:absolute!important;left:91px!important;top:8px!important;bottom:8px!important;width:2px!important;background:#647789!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important}
+#ridesSection .rm-journey-line i{width:12px!important;height:12px!important;border:3px solid #526779!important;border-radius:50%!important;background:#fff!important}
+#ridesSection .rm-journey-route{display:flex!important;flex-direction:column!important;gap:22px!important;min-width:0!important}
+#ridesSection .rm-route-stop strong{font-size:19px!important;line-height:1.25!important;color:#12334b!important;overflow-wrap:anywhere!important}
+#ridesSection .rm-journey-fare{display:flex!important;flex-direction:column!important;align-items:flex-end!important;white-space:nowrap!important;color:#12334b!important}
+#ridesSection .rm-journey-fare strong{font-size:27px!important;font-weight:900!important}
+#ridesSection .rm-journey-meta{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;padding:15px 22px!important;border-top:1px solid #e7ebef!important;background:#fff!important}
+#ridesSection .rm-driver-identity{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important}
+#ridesSection .rm-result-avatar-wrap{width:48px!important;height:48px!important;flex:0 0 48px!important;overflow:hidden!important;border-radius:50%!important;background:#e6f5ee!important;display:grid!important;place-items:center!important}
+#ridesSection .rm-result-avatar{width:100%!important;height:100%!important;object-fit:cover!important}
+#ridesSection .rm-ride-facts{display:flex!important;gap:12px!important;flex-wrap:wrap!important;color:#637582!important;font-size:12px!important}
+#ridesSection .rm-journey-actions{display:flex!important;gap:9px!important;padding:0 22px 18px!important}
+#ridesSection .rm-journey-actions .btn{min-height:46px!important;border-radius:12px!important}
+@media(max-width:600px){
+ #ridesSection .rm-journey-main{grid-template-columns:82px minmax(0,1fr) auto!important;gap:13px!important;padding:19px 15px!important}
+ #ridesSection .rm-journey-times>strong{font-size:17px!important}
+ #ridesSection .rm-journey-line{left:70px!important}
+ #ridesSection .rm-route-stop strong{font-size:16px!important}
+ #ridesSection .rm-journey-route{gap:20px!important}
+ #ridesSection .rm-journey-fare strong{font-size:22px!important}
+ #ridesSection .rm-journey-meta{padding:13px 15px!important;align-items:flex-start!important}
+ #ridesSection .rm-result-avatar-wrap{width:42px!important;height:42px!important;flex-basis:42px!important}
+ #ridesSection .rm-ride-facts{width:100%!important;gap:8px 12px!important;font-size:11px!important}
+ #ridesSection .rm-journey-actions{padding:0 15px 15px!important;flex-wrap:wrap!important}
+ #ridesSection .rm-journey-actions .btn{flex:1 1 100%!important}
+}
+</style>
+
 </body>
 </html>
