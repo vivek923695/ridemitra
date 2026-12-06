@@ -7664,5 +7664,94 @@ body > header .logo-tag{
 })();
 </script>
 <!-- RIDEMITRA 20KM LOCATION DROPDOWN -->
+
+<style id="rm-available-rides-premium-v2">
+/* Available rides — refreshed discovery experience */
+#ridesSection{background:linear-gradient(180deg,#f4faf7 0%,#f5f8fc 100%)!important}
+#ridesSection>.container{max-width:1120px!important}
+#ridesSection .heading{padding:10px 0 4px}
+#ridesSection .heading .badge{background:#dcf7e9;color:#087b55;letter-spacing:.08em}
+#ridesSection .heading h2{font-weight:900;letter-spacing:-1.2px}
+#ridesSection .heading p{max-width:560px;margin:0 auto;line-height:1.65}
+#ridesSection form{
+  position:relative;gap:13px!important;padding:22px!important;
+  border:1px solid #dcebe4!important;border-radius:22px!important;
+  box-shadow:0 16px 42px rgba(18,51,75,.08)!important;
+}
+#ridesSection form:before{
+  content:"PLAN YOUR JOURNEY";grid-column:1/-1;color:#16845d;
+  font-size:11px;font-weight:900;letter-spacing:1.3px;margin-bottom:1px
+}
+#ridesSection form label{font-size:13px!important;font-weight:800!important}
+#ridesSection form input{
+  min-height:52px!important;padding:13px 14px!important;
+  border:1px solid #dbe8e2!important;border-radius:13px!important;
+  background:#f9fcfa!important;color:#17384c!important;
+  font-size:15px!important;transition:border-color .18s,box-shadow .18s
+}
+#ridesSection form input:focus{
+  outline:none;border-color:#18a77f!important;
+  box-shadow:0 0 0 3px rgba(24,167,127,.13)!important;background:#fff!important
+}
+#ridesSection form button{min-height:50px!important;font-size:15px!important}
+#ridesSection form button[type=submit]{
+  background:linear-gradient(100deg,#07865f,#18b783)!important;
+  box-shadow:0 7px 16px rgba(8,139,97,.2)
+}
+#ridesSection form button[type=button]{
+  grid-column:1/-1!important;background:#f0f7f4!important;
+  border:1px solid #d9e9e1!important;color:#147454!important
+}
+#ridesSection #rides{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch;gap:16px!important;margin-top:24px!important
+}
+#ridesSection #rides>.ride-card{
+  display:flex;flex-direction:column;gap:4px;min-width:0;
+  margin:0!important;padding:20px!important;overflow:hidden;
+  border:1px solid #e0ece6!important;border-radius:20px!important;
+  box-shadow:0 9px 26px rgba(18,51,75,.065)!important;
+  transition:transform .18s ease,box-shadow .18s ease
+}
+#ridesSection #rides>.ride-card:hover{
+  transform:translateY(-3px);box-shadow:0 15px 32px rgba(18,51,75,.11)!important
+}
+#ridesSection #rides>.ride-card h3{
+  margin:0 0 12px!important;padding:0 0 13px;
+  border-bottom:1px solid #eaf1ed;color:#12334b;
+  font-size:19px;line-height:1.4;font-weight:900;overflow-wrap:anywhere
+}
+#ridesSection #rides>.ride-card p{margin:5px 0;color:#5b707c;font-size:14px;line-height:1.5}
+#ridesSection #rides>.ride-card p b{color:#24485a}
+#ridesSection #rides>.ride-card .ride-photo{
+  width:100%;height:170px;max-height:170px;object-fit:cover;
+  margin:4px 0 12px;border-radius:14px;background:#edf4f0
+}
+#ridesSection #rides>.ride-card .rm-driver-rating{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  margin:5px 0 9px;color:#657983;font-size:12px
+}
+#ridesSection #rides>.ride-card .rm-driver-rating-stars{color:#e5a400;font-size:16px}
+#ridesSection #rides>.ride-card .btn{min-height:46px;border-radius:12px}
+#ridesSection #rides>.ride-card .btn.primary{margin-top:auto}
+#ridesSection #rides>.empty{
+  grid-column:1/-1;padding:34px 20px!important;border:1px dashed #bcd9ca!important;
+  border-radius:18px!important;background:#fff!important;color:#58716b!important
+}
+@media(max-width:700px){
+  #ridesSection{padding:18px 0 38px!important}
+  #ridesSection .heading h2{font-size:31px!important}
+  #ridesSection .heading p{font-size:14px!important}
+  #ridesSection form{padding:16px!important;gap:11px!important}
+  #ridesSection #rides{grid-template-columns:1fr!important;gap:13px!important}
+  #ridesSection #rides>.ride-card{padding:17px!important}
+  #ridesSection #rides>.ride-card h3{font-size:18px}
+  #ridesSection #rides>.ride-card .ride-photo{height:190px;max-height:190px}
+}
+@media(min-width:701px) and (max-width:950px){
+  #ridesSection #rides{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+
 </body>
 </html>
