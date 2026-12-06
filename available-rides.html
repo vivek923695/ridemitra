@@ -3776,9 +3776,31 @@ function returnToPassengerAccount(){window.location.href='account.html';}
       <label>Email Address<input id="postEmail" required type="email" autocomplete="email" placeholder="Email address"></label>
       <label>Pickup Location<input id="postFrom" required type="text" placeholder="Pickup city / location"></label>
       <label>Drop Location<input id="postTo" required type="text" placeholder="Drop city / location"></label>
+
+      <div class="rm-trip-calculator" id="rmTripCalculator">
+        <div class="rm-trip-calc-heading">
+          <span aria-hidden="true">🧮</span>
+          <div><strong>Trip Calculator</strong><small>Enter route distance manually to estimate trip expenses.</small></div>
+        </div>
+        <div class="rm-trip-calc-grid">
+          <label>Trip Distance (km)<input id="tripDistanceKm" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="e.g. 250" oninput="calculateTripEstimate()"></label>
+          <label>Vehicle Mileage (km/L)<input id="tripMileage" type="number" min="0.1" max="100" step="0.1" inputmode="decimal" placeholder="e.g. 15" oninput="calculateTripEstimate()"></label>
+          <label>Fuel Price (₹/L)<input id="tripFuelPrice" type="number" min="0" max="1000" step="0.01" inputmode="decimal" placeholder="e.g. 100" oninput="calculateTripEstimate()"></label>
+          <label>Toll / Other Charges (₹)<input id="tripExtraCost" type="number" min="0" max="1000000" step="1" inputmode="decimal" value="0" oninput="calculateTripEstimate()"></label>
+        </div>
+        <div class="rm-trip-calc-results" aria-live="polite">
+          <div><small>Estimated fuel required</small><strong id="tripFuelLitres">—</strong></div>
+          <div><small>Estimated fuel cost</small><strong id="tripFuelCost">—</strong></div>
+          <div><small>Total trip estimate</small><strong id="tripTotalCost">—</strong></div>
+          <div><small>Suggested fare / seat</small><strong id="tripFarePerSeat">—</strong></div>
+        </div>
+        <p id="tripCalculatorMessage" class="rm-trip-calc-note">Enter distance, mileage and fuel price. The estimate is a guide; you can set your own fare.</p>
+        <button type="button" class="rm-trip-use-fare" id="useTripSuggestedFare" onclick="useSuggestedTripFare()" disabled>Use Suggested Fare</button>
+      </div>
+
       <label>Journey Date<input id="postDate" required type="date"></label>
       <label>Journey Time<input id="postTime" required type="time"></label>
-      <label>Available Seats<input id="postSeats" required type="number" min="1" max="20" value="1"></label>
+      <label>Available Seats<input id="postSeats" required type="number" min="1" max="20" value="1" oninput="calculateTripEstimate()"></label>
       <label>Fare per Seat (₹)<input id="postPrice" required type="number" min="0" step="1" placeholder="Set your fare"></label>
       <label style="grid-column:1/-1">Vehicle Details<input id="postVehicle" type="text" placeholder="Vehicle model / registration (optional)"></label>
       <label style="grid-column:1/-1">Vehicle Photo (optional)<input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -5173,6 +5195,76 @@ function searchRides(event) {
 
     renderRides({ from, to, date });
      }
+
+// =====================================
+// OFFER RIDE TRIP COST CALCULATOR
+// Uses manually entered route distance; it does not guess map distance.
+// =====================================
+let latestTripEstimate = null;
+
+function calculateTripEstimate() {
+    const distance = Number(document.getElementById("tripDistanceKm")?.value);
+    const mileage = Number(document.getElementById("tripMileage")?.value);
+    const fuelPrice = Number(document.getElementById("tripFuelPrice")?.value);
+    const extras = Number(document.getElementById("tripExtraCost")?.value || 0);
+    const seats = Number(document.getElementById("postSeats")?.value);
+    const message = document.getElementById("tripCalculatorMessage");
+    const useButton = document.getElementById("useTripSuggestedFare");
+
+    const outputs = {
+        litres: document.getElementById("tripFuelLitres"),
+        fuel: document.getElementById("tripFuelCost"),
+        total: document.getElementById("tripTotalCost"),
+        fare: document.getElementById("tripFarePerSeat")
+    };
+    const money = value => "₹" + value.toLocaleString("en-IN", {maximumFractionDigits: 2});
+
+    latestTripEstimate = null;
+    Object.values(outputs).forEach(node => { if (node) node.textContent = "—"; });
+    if (useButton) useButton.disabled = true;
+
+    if (!distance && !mileage && !fuelPrice) {
+        if (message) message.textContent = "Enter distance, mileage and fuel price. The estimate is a guide; you can set your own fare.";
+        return;
+    }
+    if (!Number.isFinite(distance) || distance <= 0 || distance > 10000 ||
+        !Number.isFinite(mileage) || mileage <= 0 || mileage > 100 ||
+        !Number.isFinite(fuelPrice) || fuelPrice < 0 || fuelPrice > 1000 ||
+        !Number.isFinite(extras) || extras < 0 || extras > 1000000 ||
+        !Number.isFinite(seats) || seats < 1) {
+        if (message) message.textContent = "Please enter valid distance, mileage, fuel price, charges and available seats.";
+        return;
+    }
+
+    const litres = distance / mileage;
+    const fuelCost = litres * fuelPrice;
+    const total = fuelCost + extras;
+    const fare = total / seats;
+    if (![litres, fuelCost, total, fare].every(Number.isFinite)) {
+        if (message) message.textContent = "Unable to calculate. Please check the entered values.";
+        return;
+    }
+
+    latestTripEstimate = {distance, mileage, fuelPrice, extras, litres, fuelCost, total, fare, seats};
+    outputs.litres.textContent = litres.toFixed(2) + " L";
+    outputs.fuel.textContent = money(fuelCost);
+    outputs.total.textContent = money(total);
+    outputs.fare.textContent = money(fare);
+    if (message) message.textContent = "Estimate based on your manual inputs. Parking, maintenance and driver profit are not included unless added under Toll / Other Charges.";
+    if (useButton) useButton.disabled = false;
+}
+
+function useSuggestedTripFare() {
+    if (!latestTripEstimate) {
+        calculateTripEstimate();
+        if (!latestTripEstimate) return;
+    }
+    const fareInput = document.getElementById("postPrice");
+    if (!fareInput) return;
+    fareInput.value = Math.ceil(latestTripEstimate.fare);
+    fareInput.dispatchEvent(new Event("input", {bubbles:true}));
+    showToast("Suggested fare added. You can edit it before publishing.");
+}
 
 // =====================================
 // 12. POST NEW RIDE
@@ -8113,6 +8205,35 @@ document.addEventListener("keydown",event=>{
   }
 });
 </script>
+
+<style id="rm-trip-calculator-style">
+.rm-trip-calculator{
+  grid-column:1/-1!important;min-width:0!important;padding:17px!important;
+  border:1px solid #cfe8dc!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#f4fbf7,#fff)!important;
+  box-sizing:border-box!important
+}
+.rm-trip-calc-heading{display:flex;align-items:center;gap:11px;margin-bottom:14px;color:#123b30}
+.rm-trip-calc-heading>span{font-size:27px}
+.rm-trip-calc-heading strong{display:block;font-size:17px}
+.rm-trip-calc-heading small{display:block;margin-top:3px;color:#62766d;font-size:12px;line-height:1.4}
+.rm-trip-calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.rm-trip-calc-grid label{display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important;font-size:13px!important;font-weight:700!important}
+.rm-trip-calc-grid input{width:100%!important;min-width:0!important;min-height:44px!important;padding:10px!important;border:1px solid #d4e3dc!important;border-radius:10px!important;box-sizing:border-box!important;background:#fff!important;font-size:16px!important}
+.rm-trip-calc-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.rm-trip-calc-results>div{min-width:0;padding:11px;border-radius:11px;background:#fff;border:1px solid #e4eee8}
+.rm-trip-calc-results small{display:block;color:#697b73;font-size:11px;line-height:1.35}
+.rm-trip-calc-results strong{display:block;margin-top:5px;color:#123b30;font-size:17px;overflow-wrap:anywhere}
+.rm-trip-calc-note{margin:11px 0 0;color:#66776e;font-size:12px;line-height:1.45}
+.rm-trip-use-fare{width:100%;min-height:44px;margin-top:11px;border:0;border-radius:11px;background:#087b58;color:#fff;font-weight:800;cursor:pointer}
+.rm-trip-use-fare:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){
+ .rm-trip-calculator{padding:13px!important}
+ .rm-trip-calc-grid{grid-template-columns:minmax(0,1fr)}
+ .rm-trip-calc-results>div{padding:9px}
+ .rm-trip-calc-results strong{font-size:15px}
+}
+</style>
 
 </body>
 </html>
