@@ -1248,6 +1248,46 @@ function closeDriverPanel(){
 function safeDriverPanel(value){
   return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
+async function submitDriverVerificationDocs(event) {
+  event.preventDefault();
+  const button = document.getElementById("rmDriverVerificationSubmit");
+  const message = document.getElementById("rmDriverVerificationMessage");
+  const license = document.getElementById("rmDriverDlFile")?.files?.[0];
+  const rc = document.getElementById("rmDriverRcFile")?.files?.[0];
+  const allowed = ["image/jpeg", "image/png", "application/pdf"];
+  if (!license || !rc) { message.textContent = "Please select both documents."; return; }
+  if (![license, rc].every(file => allowed.includes(file.type) && file.size <= 10 * 1024 * 1024)) {
+    message.textContent = "Use JPG, PNG or PDF files up to 10 MB each."; return;
+  }
+  button.disabled = true; button.textContent = "Uploading..."; message.textContent = "";
+  try {
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError || !sessionData.session) throw new Error("Please login again.");
+    const user = sessionData.session.user;
+    const upload = async (file, label) => {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = user.id + "/" + Date.now() + "_" + label + "_" + safeName;
+      const { error } = await supabaseClient.storage.from("driver-verification-docs").upload(path, file, { upsert: false });
+      if (error) throw error;
+      return path;
+    };
+    const licensePath = await upload(license, "license");
+    const rcPath = await upload(rc, "vehicle_rc");
+    const { error } = await supabaseClient.from("driver_verifications").upsert({
+      user_id: user.id, driver_license_path: licensePath, vehicle_rc_path: rcPath,
+      status: "pending", admin_note: null, reviewed_by: null, reviewed_at: null,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "user_id" });
+    if (error) throw error;
+    alert("Documents submitted successfully. Waiting for admin approval.");
+    await openDriverPanel("verification");
+  } catch (error) {
+    console.error("Driver verification submission:", error);
+    message.textContent = error.message || "Unable to submit documents.";
+    button.disabled = false; button.textContent = "Submit for Verification";
+  }
+}
+
 async function openDriverPanel(type){
   const modal=document.getElementById("driverPanelModal");
   const title=document.getElementById("driverPanelTitle");
@@ -1388,6 +1428,13 @@ async function openDriverPanel(type){
           </div>
         </article>
       </div>`;
+      if (!isVerified) {
+        box.innerHTML += (!data || verificationStatus === "REJECTED")
+          ? '<form id="rmDriverVerificationUploadForm" onsubmit="submitDriverVerificationDocs(event)" style="margin-top:18px;padding:18px;border:1px solid #d9e9e2;border-radius:16px;background:#f7fcf9;display:grid;gap:12px"><strong>Submit documents for approval</strong><label>Driving Licence (JPG, PNG or PDF)<input id="rmDriverDlFile" type="file" accept="image/jpeg,image/png,application/pdf" required></label><label>Vehicle RC (JPG, PNG or PDF)<input id="rmDriverRcFile" type="file" accept="image/jpeg,image/png,application/pdf" required></label><small>Maximum 10 MB per document. Ride publishing unlocks only after admin approval.</small><p id="rmDriverVerificationMessage" role="status"></p><button id="rmDriverVerificationSubmit" type="submit" class="action green">Submit for Verification</button></form>'
+          : '<p style="margin-top:16px;padding:12px;border-radius:12px;background:#fff8e7;color:#815b12">Your documents are under review. You can offer a ride after approval.</p>';
+      } else {
+        box.innerHTML += '<p style="margin-top:16px;padding:12px;border-radius:12px;background:#eaf8f0;color:#087b4e;font-weight:800">✓ You are verified. Offer a Ride is now available.</p>';
+      }
     }else if(type==="earnings"){
       box.innerHTML="<article class='tile' style='text-align:left'><p>Loading your captured payments...</p></article>";
       const {data:earningsData,error:earningsError}=await supabaseClient.functions.invoke("driver-earnings",{body:{}});
