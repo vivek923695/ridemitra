@@ -4532,16 +4532,8 @@ function bookRideAction() {
     }, 500);
 }
 function handleOfferRideClick() {
-    // Open the Offer a Ride form on this Available Rides page for drivers.
-    if (!currentUser) {
-        showLoginPage("driverLoginPage");
-        return;
-    }
-    if (currentRole === "driver") {
-        openPost();
-        return;
-    }
-    showToast("Offer a Ride is available only to Driver accounts. Your current account remains signed in.");
+    // Dedicated page handles Driver login and verified-driver access.
+    window.location.href = "offer-ride.html";
 }
 
 async function populateOfferRideProfile() {
@@ -4568,24 +4560,8 @@ async function populateOfferRideProfile() {
     });
 }
 
-async function openPost() {
-    if (!currentUser) {
-        showToast("Please login as a driver first.");
-        openLogin();
-        return;
-    }
-    if (currentRole !== "driver") {
-        showToast("Only driver accounts can offer rides.");
-        return;
-    }
-    try {
-        await populateOfferRideProfile();
-        setMode("post",document.querySelectorAll(".tab")[1]);
-        document.body.style.overflow = "hidden";
-        document.getElementById("postFrom")?.focus({ preventScroll: true });
-    } catch (error) {
-        showToast(error.message || "Unable to load your account details.");
-    }
+function openPost() {
+    window.location.href = "offer-ride.html";
 }
 
 function closePost() {
