@@ -213,9 +213,6 @@ async function adminLogin(event){
       );
     }
 
-    // Explicit login-button authorization for this browser tab.
-    sessionStorage.setItem("ridemitra_admin_login_confirmed","1");
-
     message.style.color="#078b4b";
     message.textContent=
       "Admin login successful. Opening Admin Panel...";
