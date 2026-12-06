@@ -3613,6 +3613,9 @@ body{padding-top:84px !important;}
 .rm-home-secondary-cta{background:#19a875;color:#fff;box-shadow:0 9px 22px rgba(25,168,117,.18)}
 .rm-home-primary-cta span,.rm-home-secondary-cta span{font-size:22px;line-height:1}
 .rm-home-primary-cta:hover,.rm-home-secondary-cta:hover{transform:translateY(-2px);box-shadow:0 13px 26px rgba(18,51,75,.2)}
+@media(max-width:700px){.rm-home-hero-actions{display:grid!important;grid-template-columns:1fr!important;width:100%!important;gap:12px!important}.rm-home-primary-cta,.rm-home-secondary-cta{width:100%!important;min-height:58px!important;box-sizing:border-box!important;font-size:16px!important;border:0!important;cursor:pointer!important}.rm-home-secondary-cta{font-family:inherit!important}}
+#loginNavButton{background:linear-gradient(110deg,#08a84d,#16b96c)!important;color:#fff!important;border:2px solid #fff!important;border-radius:999px!important;min-height:48px!important;padding:10px 25px!important;font-size:15px!important;font-weight:850!important;letter-spacing:.08em!important;box-shadow:0 5px 14px rgba(8,110,78,.18)!important;cursor:pointer!important;flex:0 0 auto!important;order:3!important}
+@media(max-width:700px){#loginNavButton{min-height:48px!important;padding:9px 20px!important;font-size:14px!important;margin-left:auto!important}}
 .rm-home-quick-note{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;color:#607783;font-size:12px;font-weight:700;margin:16px auto 0}
 .premium-hero .feature-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:690px;margin:30px auto 0}
 .premium-hero .feature-card{min-height:88px;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:16px;background:rgba(255,255,255,.88);box-shadow:0 8px 24px rgba(18,51,75,.06)}
@@ -3676,8 +3679,9 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 <button class="nav-link" type="button" onclick="goToSection('faqHub')">FAQ HUB</button>
 
 
-<button class="btn outline" id="loginNavButton" type="button" onclick="openRoleLoginPage()">Login / Signup</button>
 </nav>
+
+    <button class="get-started-btn" id="loginNavButton" type="button" onclick="openRoleLoginPage()">LOGIN</button>
 
     
     </div>
@@ -3701,6 +3705,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 
       <div class="hero-actions rm-home-hero-actions">
         <a class="rm-home-primary-cta" href="available-rides.html"><span aria-hidden="true">⌕</span> Find a ride</a>
+        <button class="rm-home-secondary-cta" id="offerRideHeroButton" type="button" onclick="handleOfferRideClick()"><span aria-hidden="true">＋</span> Offer a ride</button>
 
       </div>
       <div class="rm-home-quick-note"><span>✓ Verified profiles</span><span>•</span><span>Shared travel costs</span><span>•</span><span>Easy online booking</span></div>
