@@ -3673,6 +3673,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 <button class="nav-link" type="button" onclick="goHome()">HOME</button>
 <button class="nav-link" type="button" onclick="goToSection('earningsCalculator')">FARE CALCULATOR</button>
 <a class="nav-link" href="available-rides.html" style="text-decoration:none;display:inline-flex;align-items:center">AVAILABLE RIDES</a>
+<a class="nav-link" href="offer-ride.html" style="text-decoration:none;display:inline-flex;align-items:center">OFFER A RIDE</a>
 <button class="nav-link" type="button" onclick="goToSection('supportCenter')">SUPPORT CENTER</button>
 <button class="nav-link" type="button" onclick="goToSection('faqHub')">FAQ HUB</button>
 <a class="nav-link" id="adminLoginNavButton" href="admin.html" style="text-decoration:none;display:inline-flex;align-items:center">ADMIN LOGIN</a>
@@ -4358,8 +4359,8 @@ function bookRideAction() {
     }, 500);
 }
 function handleOfferRideClick() {
-    // Offer a Ride form is maintained on the Available Rides page only.
-    window.location.href = "available-rides.html?openPost=1";
+    // Dedicated page handles Driver login and verification.
+    window.location.href = "offer-ride.html";
 }
 
 function openPost() {
