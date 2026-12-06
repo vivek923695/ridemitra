@@ -647,17 +647,13 @@ async function loadDriverAccount() {
     await supabaseClient.auth.getSession();
 
   if(error || !data.session) {
-    location.replace("driver.html");
+    location.replace("index.html");
     return;
   }
 
+  // Any signed-in RideMitra member may request driver verification.
+  // Ride publishing is still protected by verified status and database RLS.
   const user = data.session.user;
-
-  if(user.user_metadata?.role !== "driver") {
-    await supabaseClient.auth.signOut();
-    location.replace("driver.html");
-    return;
-  }
 
   const meta = user.user_metadata || {};
 
@@ -1005,14 +1001,29 @@ async function rejectDriverBooking(bookingId) {
   }
 }
 
-function offerRide() {
-  document.getElementById("dPostDriver").value =
-    document.getElementById("userName").textContent.trim();
-  document.getElementById("dPostEmail").value =
-    document.getElementById("userEmail").textContent.trim();
-  document.getElementById("offerRideModal").style.display = "block";
-  document.body.style.overflow = "hidden";
-  updateDriverOfferFare();
+async function offerRide() {
+  try {
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError || !sessionData.session) throw new Error("Please login to continue.");
+    const user = sessionData.session.user;
+    const { data: verification, error } = await supabaseClient
+      .from("driver_verifications").select("status").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+    if (!verification || verification.status !== "verified") {
+      await openDriverPanel("verification");
+      alert("Driver verification approval is required before you can publish a ride. Please submit your Driving Licence and Vehicle RC.");
+      return;
+    }
+    document.getElementById("dPostDriver").value =
+      document.getElementById("userName").textContent.trim();
+    document.getElementById("dPostEmail").value =
+      document.getElementById("userEmail").textContent.trim();
+    document.getElementById("offerRideModal").style.display = "block";
+    document.body.style.overflow = "hidden";
+    updateDriverOfferFare();
+  } catch (error) {
+    alert(error.message || "Unable to open Offer a Ride.");
+  }
 }
 
 function closeOfferRideModal() {
@@ -1127,7 +1138,6 @@ async function publishDriverRide(event) {
     const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
     if (sessionError || !sessionData.session) throw new Error("Please login again as Driver.");
     const user = sessionData.session.user;
-    if (user.user_metadata?.role !== "driver") throw new Error("Only Driver accounts can publish rides.");
 
     const { data: verification, error: verificationError } = await supabaseClient
       .from("driver_verifications").select("status").eq("user_id", user.id).maybeSingle();
