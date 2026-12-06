@@ -3769,13 +3769,20 @@ function returnToPassengerAccount(){window.location.href='account.html';}
 <section id="offerRideSection" class="rm-offer-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="offerRideTitle" onclick="if(event.target===this)closePost()">
   <div class="container rm-offer-modal-card">
     <button class="rm-offer-modal-close" type="button" onclick="closePost()" aria-label="Close Offer a Ride form">×</button>
-    <div class="heading"><span class="badge">🚗 DRIVER</span><h2 id="offerRideTitle">Offer a Ride</h2><p>Enter your trip details and publish your ride.</p></div>
+    <div class="rm-offer-intro">
+      <span class="rm-offer-eyebrow">🚘 DRIVER PORTAL</span>
+      <h2 id="offerRideTitle">Offer a Ride</h2>
+      <p>Share your journey, choose your seats and publish your ride.</p>
+      <div class="rm-offer-progress"><span>1. Driver</span><i></i><span>2. Journey</span><i></i><span>3. Publish</span></div>
+    </div>
     <form id="postForm" onsubmit="postRide(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;background:#fff;padding:22px;border-radius:18px">
-      <label>Driver Name<input id="postDriver" required type="text" autocomplete="name" placeholder="Full name"></label>
-      <label>Mobile Number<input id="postPhone" required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,18}" placeholder="Mobile number"></label>
-      <label>Email Address<input id="postEmail" required type="email" autocomplete="email" placeholder="Email address"></label>
-      <label>Pickup Location<input id="postFrom" required type="text" placeholder="Pickup city / location"></label>
-      <label>Drop Location<input id="postTo" required type="text" placeholder="Drop city / location"></label>
+      <div class="rm-form-section-title"><span>01</span><div><strong>Driver details</strong><small>Your signed-in account information</small></div></div>
+      <label>Full name<input id="postDriver" required type="text" autocomplete="name" placeholder="Your full name"></label>
+      <label>Mobile number<input id="postPhone" required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,18}" placeholder="Your contact number"></label>
+      <label class="rm-field-full">Email address<input id="postEmail" required type="email" autocomplete="email" placeholder="Your email address"></label>
+      <div class="rm-form-section-title"><span>02</span><div><strong>Journey details</strong><small>Where are you travelling?</small></div></div>
+      <label>Pickup location<input id="postFrom" required type="text" placeholder="Search pickup city or landmark"></label>
+      <label>Drop location<input id="postTo" required type="text" placeholder="Search destination city or landmark"></label>
 
       <div class="rm-trip-calculator" id="rmTripCalculator">
         <div class="rm-trip-calc-heading">
@@ -3798,13 +3805,15 @@ function returnToPassengerAccount(){window.location.href='account.html';}
         <button type="button" class="rm-trip-use-fare" id="useTripSuggestedFare" onclick="useSuggestedTripFare()" disabled>Use Suggested Fare</button>
       </div>
 
-      <label>Journey Date<input id="postDate" required type="date"></label>
-      <label>Journey Time<input id="postTime" required type="time"></label>
-      <label>Available Seats<input id="postSeats" required type="number" min="1" max="20" value="1" oninput="calculateTripEstimate()"></label>
-      <label>Fare per Seat (₹)<input id="postPrice" required type="number" min="0" step="1" placeholder="Set your fare"></label>
-      <label style="grid-column:1/-1">Vehicle Details<input id="postVehicle" type="text" placeholder="Vehicle model / registration (optional)"></label>
-      <label style="grid-column:1/-1">Vehicle Photo (optional)<input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <button class="btn primary" type="submit" style="grid-column:1/-1">Publish Ride</button>
+      <div class="rm-form-section-title"><span>03</span><div><strong>Departure & fare</strong><small>Set your date, seats and price</small></div></div>
+      <label>Journey date<input id="postDate" required type="date"></label>
+      <label>Departure time<input id="postTime" required type="time"></label>
+      <label>Available seats<input id="postSeats" required type="number" min="1" max="20" value="1" oninput="calculateTripEstimate()"></label>
+      <label>Fare per seat (₹)<input id="postPrice" required type="number" min="0" step="1" placeholder="Enter fare per passenger"></label>
+      <div class="rm-form-section-title"><span>04</span><div><strong>Vehicle information</strong><small>Help passengers recognise your vehicle</small></div></div>
+      <label class="rm-field-full">Vehicle model / registration<input id="postVehicle" type="text" placeholder="e.g. Swift, Hyundai i20 (optional)"></label>
+      <label class="rm-field-full rm-upload-field">Vehicle photo <small>JPG, PNG or WEBP · Max 5 MB</small><input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <div class="rm-offer-submit-wrap"><button class="btn primary" type="submit">Publish my ride <span aria-hidden="true">→</span></button><small>By publishing, you confirm that the journey details are correct.</small></div>
     </form>
   </div>
 </section>
@@ -8232,6 +8241,49 @@ document.addEventListener("keydown",event=>{
  .rm-trip-calc-grid{grid-template-columns:minmax(0,1fr)}
  .rm-trip-calc-results>div{padding:9px}
  .rm-trip-calc-results strong{font-size:15px}
+}
+</style>
+
+
+<style id="rm-offer-form-premium-v2">
+#offerRideSection.rm-offer-modal{padding:14px!important;background:rgba(6,25,42,.76)!important;backdrop-filter:blur(9px)!important}
+#offerRideSection .rm-offer-modal-card{width:min(790px,100%)!important;max-width:790px!important;padding:0!important;overflow:hidden!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:26px!important;background:#f4faf7!important;box-shadow:0 28px 90px rgba(0,0,0,.32)!important}
+#offerRideSection .rm-offer-modal-close{position:absolute!important;top:16px!important;right:16px!important;float:none!important;width:42px!important;height:42px!important;margin:0!important;background:rgba(255,255,255,.18)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;font-size:28px!important}
+#offerRideSection .rm-offer-intro{position:relative;padding:27px 32px 22px!important;background:linear-gradient(120deg,#10364d,#087b61)!important;color:#fff!important}
+#offerRideSection .rm-offer-eyebrow{display:inline-flex;padding:7px 11px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.12);font-size:11px;font-weight:900;letter-spacing:.1em}
+#offerRideSection .rm-offer-intro h2{margin:12px 0 5px!important;color:#fff!important;font-size:clamp(27px,5vw,36px)!important;line-height:1.1!important;font-weight:900!important}
+#offerRideSection .rm-offer-intro p{margin:0!important;color:#d8eee7!important;font-size:14px!important}
+#offerRideSection .rm-offer-progress{display:flex;align-items:center;gap:9px;margin-top:20px;color:#e4f7ef;font-size:11px;font-weight:800}
+#offerRideSection .rm-offer-progress i{height:1px;flex:1;background:rgba(255,255,255,.3)}
+#offerRideSection #postForm{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px!important;margin:0!important;padding:24px 30px 28px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#f4faf7!important;box-sizing:border-box!important}
+#offerRideSection .rm-form-section-title{grid-column:1/-1;display:flex;align-items:center;gap:11px;margin:5px 0 0;padding:0 0 10px;border-bottom:1px solid #dcebe4}
+#offerRideSection .rm-form-section-title>span{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#d9f2e6;color:#087b58;font-size:12px;font-weight:950}
+#offerRideSection .rm-form-section-title strong{display:block;color:#12334b;font-size:15px;font-weight:900}
+#offerRideSection .rm-form-section-title small{display:block;margin-top:2px;color:#74858d;font-size:11px;font-weight:500}
+#offerRideSection #postForm label{display:flex!important;flex-direction:column!important;gap:7px!important;min-width:0!important;color:#244255!important;font-size:12px!important;font-weight:850!important;letter-spacing:.02em!important}
+#offerRideSection #postForm input:not([type=file]){width:100%!important;min-width:0!important;min-height:49px!important;padding:12px 14px!important;border:1px solid #d8e5df!important;border-radius:13px!important;background:#fff!important;color:#17384b!important;font-size:15px!important;box-sizing:border-box!important;box-shadow:0 2px 5px rgba(18,51,75,.025)!important}
+#offerRideSection #postForm input::placeholder{color:#9aa9a8!important;font-weight:450!important}
+#offerRideSection #postForm input:focus{border-color:#12a477!important;outline:0!important;box-shadow:0 0 0 3px rgba(18,164,119,.13)!important}
+#offerRideSection .rm-field-full{grid-column:1/-1!important}
+#offerRideSection .rm-upload-field small{color:#7b8e8a;font-size:11px;font-weight:500}
+#offerRideSection #postForm input[type=file]{width:100%!important;max-width:100%!important;padding:12px!important;border:1px dashed #a9cfc0!important;border-radius:13px!important;background:#fff!important;color:#456!important;font-size:12px!important;box-sizing:border-box!important}
+#offerRideSection .rm-offer-submit-wrap{grid-column:1/-1;display:grid;gap:8px;margin-top:4px}
+#offerRideSection .rm-offer-submit-wrap button{width:100%!important;min-height:56px!important;display:flex!important;justify-content:center;align-items:center;gap:12px;border:0!important;border-radius:15px!important;background:linear-gradient(100deg,#07865f,#19b987)!important;color:#fff!important;font-size:17px!important;font-weight:900!important;box-shadow:0 9px 22px rgba(8,137,96,.2)!important}
+#offerRideSection .rm-offer-submit-wrap button:active{transform:translateY(1px)}
+#offerRideSection .rm-offer-submit-wrap small{text-align:center;color:#7b8d8b;font-size:10px}
+#offerRideSection .rm-trip-calculator{grid-column:1/-1!important;border:1px solid #cde7da!important;border-radius:17px!important;background:linear-gradient(145deg,#eaf8f1,#fff)!important;padding:17px!important}
+@media(max-width:600px){
+ #offerRideSection.rm-offer-modal{padding:7px!important;align-items:flex-start!important}
+ #offerRideSection .rm-offer-modal-card{width:100%!important;max-height:calc(100dvh - 14px)!important;border-radius:19px!important}
+ #offerRideSection .rm-offer-intro{padding:23px 18px 18px!important}
+ #offerRideSection .rm-offer-intro h2{font-size:28px!important}
+ #offerRideSection .rm-offer-progress{gap:6px;font-size:9px}
+ #offerRideSection .rm-offer-modal-close{top:12px!important;right:12px!important;width:37px!important;height:37px!important}
+ #offerRideSection #postForm{grid-template-columns:minmax(0,1fr)!important;gap:13px!important;padding:17px 15px 20px!important}
+ #offerRideSection #postForm label,#offerRideSection .rm-form-section-title,#offerRideSection .rm-field-full,#offerRideSection .rm-trip-calculator,#offerRideSection .rm-offer-submit-wrap{grid-column:1/-1!important}
+ #offerRideSection #postForm input:not([type=file]){min-height:48px!important;font-size:16px!important}
+ #offerRideSection .rm-form-section-title{margin-top:5px}
+ #offerRideSection .rm-trip-calculator{padding:13px!important}
 }
 </style>
 
