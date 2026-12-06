@@ -870,13 +870,14 @@ async function openAccountPopup(type) {
       </form>`;
   } else if (type === "findRide") {
     box.innerHTML = `
-      <p style="color:#536875;line-height:1.5">Search available rides and send a booking request from your Passenger account.</p>
+      <p style="color:#536875;line-height:1.5">Browse all upcoming rides and book directly from your Passenger account.</p>
       <div class="account-ride-search">
         <input id="accountSearchFrom" placeholder="From city" aria-label="From city">
         <input id="accountSearchTo" placeholder="To city" aria-label="To city">
         <input id="accountSearchDate" type="date" aria-label="Journey date">
         <button type="button" class="action green" onclick="searchAccountRides()">Search Rides</button>
-      </div><div id="accountRideResults"><p>Enter your journey details and search.</p></div>`;
+        <button type="button" class="action" onclick="document.getElementById('accountSearchFrom').value='';document.getElementById('accountSearchTo').value='';document.getElementById('accountSearchDate').value='';searchAccountRides()">Show All Available Rides</button>
+      </div><div id="accountRideResults"><p>Loading all available rides...</p></div>`;
   } else {
     box.innerHTML = `<p style="line-height:1.6;color:#536875">${item[1]}</p>`;
   }
@@ -888,8 +889,9 @@ async function openAccountPopup(type) {
       const now = new Date();
       const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
       dateInput.min = today;
-      if (!dateInput.value || dateInput.value < today) dateInput.value = today;
+      if (dateInput.value && dateInput.value < today) dateInput.value = "";
     }
+    setTimeout(() => searchAccountRides(), 80);
   }
 }
 
