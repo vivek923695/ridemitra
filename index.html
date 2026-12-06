@@ -4761,7 +4761,7 @@ async function renderRides(options = {}) {
                 ? `<small class="rm-home-duration">${Math.floor(durationMinutes / 60)}h ${durationMinutes % 60 ? durationMinutes % 60 + "m" : ""}</small>`
                 : "";
             const avatarUrl = ride.driver_photo_url || ride.profile_photo_url || ride.avatar_url || "";
-            const initials = String(ride.driver_name || "Driver").trim().split(/\\s+/).slice(0,2).map(x => x[0] || "").join("").toUpperCase();
+            const initials = String(ride.driver_name || "Driver").trim().split(/\s+/).slice(0,2).map(x => x[0] || "").join("").toUpperCase();
             const avatarMarkup = avatarUrl
                 ? `<img class="rm-home-driver-avatar" src="${escapeHTML(avatarUrl)}" alt="" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="rm-home-avatar-fallback" hidden>${escapeHTML(initials)}</span>`
                 : `<span class="rm-home-avatar-fallback">${escapeHTML(initials)}</span>`;
