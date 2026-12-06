@@ -5465,92 +5465,142 @@ function useSuggestedTripFare() {
 // =====================================
 
 async function postRide(event) {
-
     event.preventDefault();
-
+    const form = document.getElementById("postForm");
+    const submitButton = form?.querySelector('button[type="submit"]');
+    if (window.rmRidePublishBusy) return;
     if (!currentUser) {
         showToast("Please login first.");
         openLogin();
         return;
     }
-
     if (currentRole !== "driver") {
         showToast("Please login with a Driver account.");
         return;
     }
-    // CHECK DRIVER VERIFICATION
-    const { data: verification, error: verificationError } =
-        await supabaseClient
+
+    const fromInput = document.getElementById("postFrom");
+    const toInput = document.getElementById("postTo");
+    const from = fromInput?.value.trim() || "";
+    const to = toInput?.value.trim() || "";
+    const rideDate = document.getElementById("postDate")?.value || "";
+    const rideTime = document.getElementById("postTime")?.value || "";
+    const driverPhone = document.getElementById("postPhone")?.value.trim() || "";
+    const driverEmail = document.getElementById("postEmail")?.value.trim() || "";
+    const seats = Number(document.getElementById("postSeats")?.value);
+    const price = Number(document.getElementById("postPrice")?.value);
+    const driver = document.getElementById("postDriver")?.value.trim() || "";
+    const vehicle = document.getElementById("postVehicle")?.value.trim() || "";
+    const photoFile = document.getElementById("postPhoto")?.files?.[0] || null;
+    const distance = Number(document.getElementById("tripDistanceKm")?.value);
+    const mileage = Number(document.getElementById("tripMileage")?.value);
+    const fuelPrice = Number(document.getElementById("tripFuelPrice")?.value);
+    const extraCost = Number(document.getElementById("tripExtraCost")?.value || 0);
+
+    if (!from || !to || !rideDate || !rideTime || !driver || !driverPhone || !driverEmail ||
+        !Number.isInteger(seats) || seats < 1 || seats > 20 ||
+        !Number.isFinite(price) || price < 0 || !Number.isFinite(extraCost) || extraCost < 0) {
+        showToast("Please complete all required fields with valid values.");
+        return;
+    }
+    const normalize = value => String(value).toLocaleLowerCase("en-IN").replace(/\\s+/g," ").trim();
+    if (normalize(from) === normalize(to)) {
+        showToast("Pickup and drop locations must be different.");
+        return;
+    }
+    const departure = new Date(rideDate + "T" + rideTime);
+    if (!Number.isFinite(departure.getTime()) || departure <= new Date()) {
+        showToast("Choose a future date and departure time.");
+        return;
+    }
+    if (photoFile && (!["image/jpeg","image/png","image/webp"].includes(photoFile.type) || photoFile.size > 5 * 1024 * 1024)) {
+        showToast("Vehicle photo must be JPG, PNG or WEBP and up to 5 MB.");
+        return;
+    }
+    const hasAnyTripInput = ["tripDistanceKm","tripMileage","tripFuelPrice"].some(id => {
+        const value = document.getElementById(id)?.value;
+        return value !== undefined && value !== "";
+    });
+    if (hasAnyTripInput && (!Number.isFinite(distance) || distance <= 0 || distance > 10000 ||
+        !Number.isFinite(mileage) || mileage <= 0 || mileage > 100 ||
+        !Number.isFinite(fuelPrice) || fuelPrice < 0 || fuelPrice > 1000)) {
+        showToast("Enter valid distance, mileage and fuel price, or clear all three calculator fields.");
+        return;
+    }
+
+    window.rmRidePublishBusy = true;
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.dataset.originalText = submitButton.innerHTML;
+        submitButton.innerHTML = "Publishing ride…";
+    }
+    try {
+        const { data: verification, error: verificationError } = await supabaseClient
             .from("driver_verifications")
             .select("status")
             .eq("user_id", currentUser.id)
             .maybeSingle();
+        if (verificationError) throw verificationError;
+        if (!verification || String(verification.status || "").toLowerCase() !== "verified") {
+            throw new Error("Driver verification is not approved yet. Submit your documents and wait for Admin approval.");
+        }
 
-    if (verificationError) {
-        showToast("Unable to check Driver verification.");
-        return;
-    }
+        let photoUrl = null;
+        if (photoFile) photoUrl = await uploadVehiclePhoto(photoFile);
 
-    if (!verification || verification.status !== "verified") {
-        showToast("Your Driver account is not verified. Please submit documents and wait for approval.");
-        return;
-    }
-        const from = document.getElementById("postFrom").value.trim();
-    const to = document.getElementById("postTo").value.trim();
-    const rideDate = document.getElementById("postDate").value;
-    const rideTime = document.getElementById("postTime").value;
-    const driverPhone = document.getElementById("postPhone").value.trim();
-    const driverEmail = document.getElementById("postEmail").value.trim();
-    const seats = parseInt(document.getElementById("postSeats").value, 10);
-    const price = parseFloat(document.getElementById("postPrice").value);
-    const driver = document.getElementById("postDriver").value.trim();
-    const vehicle = document.getElementById("postVehicle").value.trim();
-    const photoFile = document.getElementById("postPhoto").files[0];
-    let photoUrl = null;
+        const ridePayload = {
+            owner_id: currentUser.id,
+            from_city: from,
+            to_city: to,
+            ride_date: rideDate + "T" + rideTime + ":00",
+            driver_phone: driverPhone,
+            driver_email: driverEmail,
+            seats_available: seats,
+            price_per_seat: price,
+            driver_name: driver,
+            vehicle_details: vehicle || null,
+            vehicle_image_url: photoUrl,
+            pickup_latitude: fromInput?.dataset.rmLat ? Number(fromInput.dataset.rmLat) : null,
+            pickup_longitude: fromInput?.dataset.rmLon ? Number(fromInput.dataset.rmLon) : null,
+            drop_latitude: toInput?.dataset.rmLat ? Number(toInput.dataset.rmLat) : null,
+            drop_longitude: toInput?.dataset.rmLon ? Number(toInput.dataset.rmLon) : null
+        };
+        if (hasAnyTripInput) {
+            ridePayload.trip_distance_km = distance;
+            ridePayload.trip_mileage = mileage;
+            ridePayload.trip_fuel_price = fuelPrice;
+            ridePayload.trip_toll_total = extraCost;
+        }
 
-    if (!from || !to || !rideDate || !rideTime || !driver || !driverPhone || !driverEmail || seats < 1 || price < 0) {
-        showToast("Please fill all required fields correctly.");
-        return;
-    }
-
-    try {if (photoFile) {
-    photoUrl = await uploadVehiclePhoto(photoFile);
-    }
-        const { data, error } = await supabaseClient
-            .from("rides")
-            .insert([{
-                owner_id: currentUser.id,
-                from_city: from,
-                to_city: to,
-                ride_date: `${rideDate}T${rideTime}:00`,
-                driver_phone: driverPhone,
-                driver_email: driverEmail,
-                seats_available: seats,
-                price_per_seat: price,
-                driver_name: driver,
-                vehicle_details: vehicle,
-                vehicle_image_url: photoUrl,
-            }])
-            .select();
-
+        const { error } = await supabaseClient.from("rides").insert([ridePayload]);
         if (error) throw error;
 
-        document.getElementById("postForm").reset();
+        form.reset();
+        ["postFrom","postTo"].forEach(id => {
+            const input = document.getElementById(id);
+            if (input) { delete input.dataset.rmLat; delete input.dataset.rmLon; }
+        });
+        latestTripEstimate = null;
+        calculateTripEstimate();
 
         if (document.body.classList.contains("rm-offer-embed") && window.parent !== window) {
             showToast("Ride published successfully!");
-            setTimeout(() => {
-                window.parent.postMessage({ type: "ridemitra:offerRide:close" }, window.location.origin);
-            }, 1400);
+            setTimeout(() => window.parent.postMessage({ type: "ridemitra:offerRide:close" }, window.location.origin), 1000);
         } else {
             closePost();
             showToast("Ride published successfully!");
             await renderRides();
         }
-
     } catch (error) {
         console.error("Post ride error:", error);
-        showToast(error.message || "Unable to publish ride.");
+        showToast(error.message || "Unable to publish ride. Please try again.");
+    } finally {
+        window.rmRidePublishBusy = false;
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.innerHTML = submitButton.dataset.originalText || 'Publish my ride <span aria-hidden="true">→</span>';
+            delete submitButton.dataset.originalText;
+        }
     }
 }
 // DRIVER DOCUMENT VERIFICATION
@@ -8033,9 +8083,9 @@ body > header .logo-tag{
  const rad=n=>n*Math.PI/180;
  function km(a,b){const d1=rad(b.lat-a.lat),d2=rad(b.lon-a.lon),v=Math.sin(d1/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(v));}
  async function reverse(lat,lon){const u='https://nominatim.openstreetmap.org/reverse?'+new URLSearchParams({format:'jsonv2',lat,lon,zoom:16});const r=await fetch(u);if(!r.ok)throw Error();return (await r.json()).display_name||'Current Location';}
- function gps(input,menu){if(!navigator.geolocation){menu.innerHTML='<div class="rm-location-hint">GPS not supported. Type a location.</div>';return;}menu.innerHTML='<div class="rm-location-hint">Getting current location…</div>';navigator.geolocation.getCurrentPosition(async p=>{try{center={lat:p.coords.latitude,lon:p.coords.longitude};input.value=await reverse(center.lat,center.lon);menu.classList.remove('open');input.dispatchEvent(new Event('change',{bubbles:true}));}catch(e){menu.innerHTML='<div class="rm-location-hint">Could not identify location. Type manually.</div>';menu.classList.add('open');}},()=>{menu.innerHTML='<div class="rm-location-hint">Allow location permission or type manually.</div>';menu.classList.add('open');},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}
- async function search(input,menu,q){menu.innerHTML='<div class="rm-location-hint">Searching nearby places…</div>';menu.classList.add('open');try{if(!center&&navigator.geolocation)center=await new Promise(resolve=>navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude}),()=>resolve(null),{timeout:4000,maximumAge:120000}));const p={format:'jsonv2',addressdetails:'1',limit:'12',q};if(center){const dy=20/111,dx=20/(111*Math.max(.2,Math.cos(rad(center.lat))));p.viewbox=[center.lon-dx,center.lat+dy,center.lon+dx,center.lat-dy].join(',');p.bounded='1';}const r=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams(p),{headers:{'Accept-Language':'en'}});if(!r.ok)throw Error();const data=await r.json();menu.innerHTML='';const cur=document.createElement('button');cur.type='button';cur.className='rm-location-option rm-location-current';cur.textContent='◎ Use Current Location';cur.onclick=()=>gps(input,menu);menu.appendChild(cur);const rows=data.map(x=>({...x,dist:center?km(center,{lat:+x.lat,lon:+x.lon}):null})).filter(x=>x.dist===null||x.dist<=20.5);if(!rows.length){const h=document.createElement('div');h.className='rm-location-hint';h.textContent=center?'No matching place within 20 km. Try another nearby landmark.':'No places found. Try a more specific name.';menu.appendChild(h);}rows.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='rm-location-option';b.textContent=x.display_name+(x.dist===null?'':' · '+x.dist.toFixed(1)+' km');b.onclick=()=>{input.value=x.display_name;center={lat:+x.lat,lon:+x.lon};menu.classList.remove('open');input.dispatchEvent(new Event('change',{bubbles:true}));};menu.appendChild(b);});}catch(e){menu.innerHTML='<div class="rm-location-hint">Search unavailable. Check internet and try again.</div>';}}
- function attach(input){if(input.dataset.rmLoc)return;input.dataset.rmLoc='1';const wrap=document.createElement('div');wrap.className='rm-location-wrap';input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);const menu=document.createElement('div');menu.className='rm-location-menu';wrap.appendChild(menu);let t;input.autocomplete='off';input.addEventListener('input',()=>{clearTimeout(t);const q=input.value.trim();if(q.length<2){menu.innerHTML='<button type="button" class="rm-location-option rm-location-current">◎ Use Current Location</button><div class="rm-location-hint">Type 2+ characters to find places within 20 km.</div>';menu.classList.add('open');menu.querySelector('button').onclick=()=>gps(input,menu);return;}t=setTimeout(()=>search(input,menu,q),450);});input.addEventListener('focus',()=>{if(!input.value.trim()){menu.innerHTML='<button type="button" class="rm-location-option rm-location-current">◎ Use Current Location</button><div class="rm-location-hint">Search nearby cities, areas and landmarks.</div>';menu.classList.add('open');menu.querySelector('button').onclick=()=>gps(input,menu);}});document.addEventListener('click',e=>{if(!wrap.contains(e.target))menu.classList.remove('open');});}
+ function gps(input,menu){if(!navigator.geolocation){menu.innerHTML='<div class="rm-location-hint">GPS not supported. Type a location.</div>';return;}menu.innerHTML='<div class="rm-location-hint">Getting current location…</div>';navigator.geolocation.getCurrentPosition(async p=>{try{center={lat:p.coords.latitude,lon:p.coords.longitude};input.value=await reverse(center.lat,center.lon);input.dataset.rmLat=String(center.lat);input.dataset.rmLon=String(center.lon);menu.classList.remove('open');input.dispatchEvent(new Event('change',{bubbles:true}));}catch(e){menu.innerHTML='<div class="rm-location-hint">Could not identify location. Type manually.</div>';menu.classList.add('open');}},()=>{menu.innerHTML='<div class="rm-location-hint">Allow location permission or type manually.</div>';menu.classList.add('open');},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}
+ async function search(input,menu,q){menu.innerHTML='<div class="rm-location-hint">Searching nearby places…</div>';menu.classList.add('open');try{if(!center&&navigator.geolocation)center=await new Promise(resolve=>navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude}),()=>resolve(null),{timeout:4000,maximumAge:120000}));const p={format:'jsonv2',addressdetails:'1',limit:'12',q};if(center){const dy=20/111,dx=20/(111*Math.max(.2,Math.cos(rad(center.lat))));p.viewbox=[center.lon-dx,center.lat+dy,center.lon+dx,center.lat-dy].join(',');p.bounded='1';}const r=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams(p),{headers:{'Accept-Language':'en'}});if(!r.ok)throw Error();const data=await r.json();menu.innerHTML='';const cur=document.createElement('button');cur.type='button';cur.className='rm-location-option rm-location-current';cur.textContent='◎ Use Current Location';cur.onclick=()=>gps(input,menu);menu.appendChild(cur);const rows=data.map(x=>({...x,dist:center?km(center,{lat:+x.lat,lon:+x.lon}):null})).filter(x=>x.dist===null||x.dist<=20.5);if(!rows.length){const h=document.createElement('div');h.className='rm-location-hint';h.textContent=center?'No matching place within 20 km. Try another nearby landmark.':'No places found. Try a more specific name.';menu.appendChild(h);}rows.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='rm-location-option';b.textContent=x.display_name+(x.dist===null?'':' · '+x.dist.toFixed(1)+' km');b.onclick=()=>{input.value=x.display_name;center={lat:+x.lat,lon:+x.lon};input.dataset.rmLat=String(center.lat);input.dataset.rmLon=String(center.lon);menu.classList.remove('open');input.dispatchEvent(new Event('change',{bubbles:true}));};menu.appendChild(b);});}catch(e){menu.innerHTML='<div class="rm-location-hint">Search unavailable. Check internet and try again.</div>';}}
+ function attach(input){if(input.dataset.rmLoc)return;input.dataset.rmLoc='1';const wrap=document.createElement('div');wrap.className='rm-location-wrap';input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);const menu=document.createElement('div');menu.className='rm-location-menu';wrap.appendChild(menu);let t;input.autocomplete='off';input.addEventListener('input',()=>{delete input.dataset.rmLat;delete input.dataset.rmLon;clearTimeout(t);const q=input.value.trim();if(q.length<2){menu.innerHTML='<button type="button" class="rm-location-option rm-location-current">◎ Use Current Location</button><div class="rm-location-hint">Type 2+ characters to find places within 20 km.</div>';menu.classList.add('open');menu.querySelector('button').onclick=()=>gps(input,menu);return;}t=setTimeout(()=>search(input,menu,q),450);});input.addEventListener('focus',()=>{if(!input.value.trim()){menu.innerHTML='<button type="button" class="rm-location-option rm-location-current">◎ Use Current Location</button><div class="rm-location-hint">Search nearby cities, areas and landmarks.</div>';menu.classList.add('open');menu.querySelector('button').onclick=()=>gps(input,menu);}});document.addEventListener('click',e=>{if(!wrap.contains(e.target))menu.classList.remove('open');});}
  function init(){ids.forEach(id=>{const el=document.getElementById(id);if(el)attach(el);});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
 })();
