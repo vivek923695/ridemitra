@@ -7472,6 +7472,18 @@ body > header .container.nav > .get-started-btn.rm-home-login-btn:focus-visible{
 @media(prefers-reduced-motion:reduce){
   body > header .container.nav > .get-started-btn.rm-home-login-btn{animation:none!important}
 }
+/* FIX: STOP UNWANTED LOGIN BUTTON BLINKING */
+body > header #loginNavButton,
+#loginNavButton.rm-home-login-btn{
+  animation:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transition:background-color .18s ease,transform .18s ease!important;
+}
+#loginNavButton.rm-home-login-btn:hover{opacity:1!important}
+@media(prefers-reduced-motion:reduce){
+  body > header #loginNavButton{animation:none!important;transition:none!important}
+}
 </style>
 
 
