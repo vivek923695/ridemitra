@@ -878,9 +878,11 @@ function openOfferRidePopup() {
     alert("Offer a Ride form is not available right now. Please refresh the page.");
     return;
   }
-  if (!frame.src || frame.src === "about:blank" || !frame.src.endsWith("/available-rides.html?openPost=1&embed=account")) {
-    frame.src = "available-rides.html?openPost=1&embed=account";
-  }
+
+  // Reload the embedded Available Rides workflow every time the popup opens.
+  const refreshKey = Date.now();
+  frame.src = "available-rides.html?openPost=1&embed=account&refresh=" + refreshKey;
+
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -888,6 +890,13 @@ function closeOfferRidePopup() {
   document.getElementById("offerRidePopup")?.classList.remove("open");
   document.body.style.overflow = "";
 }
+window.addEventListener("message", function(event) {
+  if (event.origin !== window.location.origin) return;
+  if (event.data && event.data.type === "ridemitra:offerRide:close") {
+    closeOfferRidePopup();
+  }
+});
+
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") closeOfferRidePopup();
 });
