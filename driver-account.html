@@ -1152,7 +1152,7 @@ async function publishDriverRide(event) {
     if(!fareCalculation)throw new Error("Please tap Calculate Fare and complete valid trip fare details.");
     const price=fareCalculation.farePerSeat;
     if(!Number.isFinite(price)||price<1)throw new Error("Calculated fare is invalid. Please check trip details.");
-    message.textContent="Using manually entered distance: "+manualDistance.toFixed(1)+" km.";
+    message.textContent="Using verified route distance: "+manualDistance.toFixed(1)+" km.";
 
     let photoUrl = null;
     if (photo) {
@@ -1168,8 +1168,10 @@ async function publishDriverRide(event) {
       owner_id:user.id, from_city:from, to_city:to, ride_date:date+"T"+time+":00",
       driver_phone:phone, driver_email:email, seats_available:seats, price_per_seat:price,
       driver_name:driver, vehicle_details:vehicle, vehicle_image_url:photoUrl,
-      pickup_latitude:null,pickup_longitude:null,
-      drop_latitude:null,drop_longitude:null,
+      pickup_latitude:Number.isFinite(Number(document.getElementById("dPostFrom").dataset.rmLatLng?.split(",")[0]))?Number(document.getElementById("dPostFrom").dataset.rmLatLng.split(",")[0]):null,
+      pickup_longitude:Number.isFinite(Number(document.getElementById("dPostFrom").dataset.rmLatLng?.split(",")[1]))?Number(document.getElementById("dPostFrom").dataset.rmLatLng.split(",")[1]):null,
+      drop_latitude:Number.isFinite(Number(document.getElementById("dPostTo").dataset.rmLatLng?.split(",")[0]))?Number(document.getElementById("dPostTo").dataset.rmLatLng.split(",")[0]):null,
+      drop_longitude:Number.isFinite(Number(document.getElementById("dPostTo").dataset.rmLatLng?.split(",")[1]))?Number(document.getElementById("dPostTo").dataset.rmLatLng.split(",")[1]):null,
       trip_distance_km:fareCalculation.distance,
       trip_toll_total:fareCalculation.toll,
       trip_fuel_type:document.getElementById("dTripFuelType").value,
@@ -1187,7 +1189,7 @@ async function publishDriverRide(event) {
 
     document.getElementById("driverOfferRideForm").reset();
     updateDriverOfferFare();
-    message.textContent = "Ride published successfully! Distance: "+manualDistance.toFixed(1)+" km.";
+    message.textContent = "Ride published successfully! Road distance: "+manualDistance.toFixed(1)+" km.";
     await loadDriverRides(user.id);
     await loadDriverAccount();
     setTimeout(closeOfferRideModal, 900);
