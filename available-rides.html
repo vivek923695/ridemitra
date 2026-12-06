@@ -3670,6 +3670,12 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
     </div>
 </header>
 
+<div class="rm-account-shortcut-wrap">
+  <button type="button" id="headerAccountShortcut" class="rm-account-shortcut" onclick="handleHeaderAccountAction()">
+    <span aria-hidden="true">👤</span> LOGIN / SIGN UP
+  </button>
+</div>
+
 <!-- RIDEMITRA PREMIUM HOMEPAGE HERO -->
 
 <section class="hero premium-hero">
@@ -4501,6 +4507,14 @@ function openPost() {
     document.getElementById("postForm").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
+function handleHeaderAccountAction() {
+    if (currentUser) {
+        window.location.href = "account.html";
+        return;
+    }
+    openLogin();
+}
+
 function openLogin() {
     document.getElementById("authModal").classList.add("show");
 }
@@ -4513,6 +4527,16 @@ function updateLoginUI() {
 
     const loginButton =
         document.getElementById("loginNavButton");
+
+    const headerAccountShortcut =
+        document.getElementById("headerAccountShortcut");
+
+    if (headerAccountShortcut) {
+        headerAccountShortcut.innerHTML = currentUser
+            ? '<span aria-hidden="true">👤</span> MY ACCOUNT'
+            : '<span aria-hidden="true">👤</span> LOGIN / SIGN UP';
+        headerAccountShortcut.setAttribute("aria-label", currentUser ? "Open My Account" : "Login or sign up");
+    }
 
     const accountButton =
         document.getElementById("accountNavButton");
@@ -7969,6 +7993,37 @@ body > header .logo-tag{
   #offerRideSection #postForm{padding:14px!important;gap:12px!important}
   #offerRideSection #postForm input[type=file]{font-size:12px!important}
   #ridesSection .form-grid{padding:12px!important}
+}
+</style>
+
+<style id="rm-available-account-shortcut">
+.rm-account-shortcut-wrap{
+  width:min(1120px,calc(100% - 32px));
+  margin:12px auto 0;
+  display:flex;
+  justify-content:flex-end;
+}
+.rm-account-shortcut{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:10px 20px;
+  border:1px solid #cce9dc;
+  border-radius:999px;
+  background:linear-gradient(110deg,#087b58,#19a875);
+  color:#fff;
+  font-size:14px;
+  font-weight:850;
+  letter-spacing:.035em;
+  box-shadow:0 7px 18px rgba(8,123,88,.16);
+  cursor:pointer;
+}
+.rm-account-shortcut:focus-visible{outline:3px solid rgba(25,168,117,.28);outline-offset:3px}
+@media(max-width:600px){
+  .rm-account-shortcut-wrap{width:calc(100% - 28px);margin:10px auto 0}
+  .rm-account-shortcut{min-height:42px;padding:9px 17px;font-size:13px}
 }
 </style>
 
