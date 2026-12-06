@@ -4694,7 +4694,16 @@ function closePost() {
 
 function handleHeaderAccountAction() {
     if (currentUser) {
-        window.location.href = "account.html";
+        const role = currentUser.user_metadata?.role || currentRole;
+        if (role === "driver") {
+            window.location.href = "driver-account.html";
+            return;
+        }
+        if (role === "passenger") {
+            window.location.href = "account.html";
+            return;
+        }
+        showToast("Account role is missing. Please contact admin.");
         return;
     }
     openLogin();
