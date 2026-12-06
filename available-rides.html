@@ -3617,6 +3617,7 @@ main>*:not(#ridesSection){display:none!important}
 #ridesSection .ride-card{background:#fff;border:1px solid #e1eee8;border-radius:18px;box-shadow:0 10px 28px rgba(18,51,75,.06)}
 @media(max-width:600px){#ridesSection{padding:22px 0 40px!important}#ridesSection form{grid-template-columns:1fr!important;padding:15px!important}#ridesSection form label{grid-column:1/-1}#ridesSection .heading{margin-bottom:20px}}
 </style>
+<style id="rm-available-header-back-style">.rm-available-header-back{min-width:112px!important;padding:0 18px!important;font-size:15px!important;font-weight:850!important;cursor:pointer!important}@media(max-width:600px){.rm-available-header-back{min-width:96px!important;padding:0 12px!important;font-size:13px!important}}</style>
 </head>
 
 <body>
@@ -3665,7 +3666,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 
 </nav>
     
-    <button class="get-started-btn rm-home-login-btn" type="button" aria-label="Login" title="Login" onclick="openRoleLoginPage()">LOGIN</button>
+    <button class="get-started-btn rm-home-login-btn rm-available-header-back" type="button" aria-label="Back to Passenger Account" title="Back to Passenger Account" onclick="returnToPassengerAccount()">← BACK</button>
     </div>
 </header>
 
