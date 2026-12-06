@@ -5073,6 +5073,11 @@ async function postRide(event) {
 
         await renderRides();
 
+        // Open the account's My Rides panel so the driver can verify the new listing.
+        setTimeout(() => {
+            window.location.href = "account.html?showMyRides=1";
+        }, 700);
+
     } catch (error) {
         console.error("Post ride error:", error);
         showToast(error.message || "Unable to publish ride.");
