@@ -421,7 +421,7 @@ body{padding-top:84px !important;}
   <button type="button" class="action green" style="width:100%;margin-top:14px" onclick="openAccountPopup('profile')">✏️ Edit Profile</button>
 
 <div class="actions">
-  <button class="action" type="button" onclick="location.href='available-rides.html'">Find a Ride</button>
+  <button class="action" type="button" onclick="openAvailableRidesPopup()">Find a Ride</button>
   <button class="action green" type="button" onclick="openAccountPopup('logout')">Logout</button>
 </div>
 
@@ -512,9 +512,27 @@ body{padding-top:84px !important;}
   </div>
 </div>
 
+
+<div class="booking-modal" id="availableRidesModal" role="dialog" aria-modal="true" aria-labelledby="availableRidesTitle" onclick="if(event.target===this)closeAvailableRidesPopup()">
+ <div class="booking-modal-card rm-available-rides-modal">
+  <div class="booking-modal-head">
+   <h2 id="availableRidesTitle">🚘 Available Rides</h2>
+   <button type="button" class="booking-modal-close" onclick="closeAvailableRidesPopup()" aria-label="Close Available Rides">×</button>
+  </div>
+  <iframe id="availableRidesFrame" title="RideMitra Available Rides" src="about:blank" loading="lazy"></iframe>
+ </div>
+</div>
+<style>
+.rm-available-rides-modal{width:min(1100px,100%)!important;max-width:1100px!important;height:min(90vh,900px)!important;max-height:90vh!important;display:flex;flex-direction:column;overflow:hidden!important;padding:14px!important}
+.rm-available-rides-modal .booking-modal-head{flex:0 0 auto}
+#availableRidesFrame{width:100%;flex:1 1 auto;min-height:0;border:0;border-radius:14px;background:#f3f8fb}
+.rm-bottom-rides{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+@media(max-width:480px){.rm-available-rides-modal{height:92vh!important;max-height:92vh!important;padding:10px!important}.rm-available-rides-modal .booking-modal-head h2{font-size:18px}}
+</style>
+
 <nav class="bottom">
   <a href="index.html"><span>⌂</span>Home</a>
-  <a href="available-rides.html"><span>🚘</span>Available Rides</a>
+  <button type="button" onclick="openAvailableRidesPopup()" class="rm-bottom-rides"><span>🚘</span>Available Rides</button>
   <button type="button" onclick="openMyBookingsModal(event)" aria-label="Open my bookings"><span>▤</span>My Bookings</button>
   <a href="#wallet"><span>▣</span>Wallet</a>
   <a href="account.html"><span>♙</span>Account</a>
@@ -793,6 +811,19 @@ async function startAccountRideMitraPayment(bookingId, button) {
   }
 }
 
+function openAvailableRidesPopup(){
+ const modal=document.getElementById("availableRidesModal");
+ const frame=document.getElementById("availableRidesFrame");
+ if(!modal||!frame)return;
+ if(frame.src==="about:blank"||!frame.src.endsWith("/available-rides.html")) frame.src="available-rides.html?popup=1";
+ modal.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+function closeAvailableRidesPopup(){
+ const modal=document.getElementById("availableRidesModal");
+ if(modal)modal.classList.remove("open");
+ document.body.style.overflow="";
+}
 function closeAccountPopup() {
   const modal = document.getElementById("accountActionModal");
   if (modal) modal.classList.remove("open");
