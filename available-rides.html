@@ -3766,13 +3766,14 @@ function returnToPassengerAccount(){window.location.href='account.html';}
 </section>
 
 <!-- DRIVER OFFER RIDE FORM -->
-<section id="offerRideSection" style="display:none;padding:36px 0;background:#eef7f4;scroll-margin-top:100px">
-  <div class="container" style="max-width:760px">
-    <div class="heading"><span class="badge">🚗 DRIVER</span><h2>Offer a Ride</h2><p>Enter your trip details and publish your ride.</p></div>
+<section id="offerRideSection" class="rm-offer-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="offerRideTitle" onclick="if(event.target===this)closePost()">
+  <div class="container rm-offer-modal-card">
+    <button class="rm-offer-modal-close" type="button" onclick="closePost()" aria-label="Close Offer a Ride form">×</button>
+    <div class="heading"><span class="badge">🚗 DRIVER</span><h2 id="offerRideTitle">Offer a Ride</h2><p>Enter your trip details and publish your ride.</p></div>
     <form id="postForm" onsubmit="postRide(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;background:#fff;padding:22px;border-radius:18px">
-      <label>Driver Name<input id="postDriver" required type="text" placeholder="Full name"></label>
-      <label>Mobile Number<input id="postPhone" required type="tel" inputmode="tel" pattern="[0-9+() -]{8,18}" placeholder="Mobile number"></label>
-      <label>Email Address<input id="postEmail" required type="email" placeholder="Email address"></label>
+      <label>Driver Name<input id="postDriver" required type="text" autocomplete="name" placeholder="Full name"></label>
+      <label>Mobile Number<input id="postPhone" required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,18}" placeholder="Mobile number"></label>
+      <label>Email Address<input id="postEmail" required type="email" autocomplete="email" placeholder="Email address"></label>
       <label>Pickup Location<input id="postFrom" required type="text" placeholder="Pickup city / location"></label>
       <label>Drop Location<input id="postTo" required type="text" placeholder="Drop city / location"></label>
       <label>Journey Date<input id="postDate" required type="date"></label>
@@ -4448,7 +4449,8 @@ function setMode(mode, button) {
     const offerRideSection = document.getElementById("offerRideSection");
 
     if (offerRideSection) {
-        offerRideSection.style.display = mode === "post" ? "block" : "none";
+        offerRideSection.style.display = mode === "post" ? "flex" : "none";
+        offerRideSection.setAttribute("aria-hidden", mode === "post" ? "false" : "true");
     }
 
     if (searchForm) {
@@ -4493,7 +4495,31 @@ function handleOfferRideClick() {
     showToast("Offer a Ride is available only to Driver accounts. Your current account remains signed in.");
 }
 
-function openPost() {
+async function populateOfferRideProfile() {
+    const { data, error } = await supabaseClient.auth.getUser();
+    if (error) throw error;
+    const user = data?.user || currentUser;
+    if (!user) throw new Error("Please login again.");
+
+    currentUser = user;
+    const meta = user.user_metadata || {};
+    const values = {
+        postDriver: meta.full_name || meta.name || meta.display_name || "",
+        postPhone: meta.mobile || meta.phone || user.phone || "",
+        postEmail: user.email || meta.email || ""
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+        const input = document.getElementById(id);
+        if (!input) return;
+        // Refresh from the signed-in account on every open. Keep known account
+        // details editable in case the user needs to correct their contact info.
+        input.value = value;
+        input.dataset.accountPrefilled = value ? "true" : "false";
+    });
+}
+
+async function openPost() {
     if (!currentUser) {
         showToast("Please login as a driver first.");
         openLogin();
@@ -4503,8 +4529,23 @@ function openPost() {
         showToast("Only driver accounts can offer rides.");
         return;
     }
-    setMode("post",document.querySelectorAll(".tab")[1]);
-    document.getElementById("postForm").scrollIntoView({behavior:"smooth",block:"center"});
+    try {
+        await populateOfferRideProfile();
+        setMode("post",document.querySelectorAll(".tab")[1]);
+        document.body.style.overflow = "hidden";
+        document.getElementById("postFrom")?.focus({ preventScroll: true });
+    } catch (error) {
+        showToast(error.message || "Unable to load your account details.");
+    }
+}
+
+function closePost() {
+    const modal = document.getElementById("offerRideSection");
+    if (modal) {
+        modal.style.display = "none";
+        modal.setAttribute("aria-hidden", "true");
+    }
+    document.body.style.overflow = "";
 }
 
 function handleHeaderAccountAction() {
@@ -5209,6 +5250,7 @@ async function postRide(event) {
         if (error) throw error;
 
         document.getElementById("postForm").reset();
+        closePost();
 
         showToast("Ride published successfully!");
 
@@ -8026,6 +8068,51 @@ body > header .logo-tag{
   .rm-account-shortcut{min-height:42px;padding:9px 17px;font-size:13px}
 }
 </style>
+
+<style id="rm-offer-popup-and-account-autofill">
+#offerRideSection.rm-offer-modal{
+  position:fixed!important;inset:0!important;z-index:10050!important;
+  width:100%!important;height:100%!important;max-height:100%!important;
+  box-sizing:border-box!important;padding:18px!important;margin:0!important;
+  background:rgba(7,27,43,.68)!important;backdrop-filter:blur(5px);
+  align-items:center!important;justify-content:center!important;overflow-y:auto!important;
+}
+#offerRideSection.rm-offer-modal .rm-offer-modal-card{
+  position:relative!important;width:min(760px,100%)!important;max-width:760px!important;
+  max-height:calc(100dvh - 36px)!important;overflow-y:auto!important;
+  margin:auto!important;padding:26px!important;box-sizing:border-box!important;
+  border-radius:24px!important;background:#f3faf6!important;
+  box-shadow:0 24px 80px rgba(0,0,0,.28)!important;
+}
+.rm-offer-modal-close{
+  position:sticky!important;top:0!important;float:right!important;z-index:2!important;
+  width:42px!important;height:42px!important;margin:-10px -10px 0 10px!important;
+  border:0!important;border-radius:50%!important;background:#e2f4eb!important;
+  color:#12334b!important;font-size:30px!important;line-height:1!important;cursor:pointer!important;
+}
+#offerRideSection .heading{clear:none!important;padding-top:8px!important}
+#offerRideSection #postForm{clear:both!important}
+#offerRideSection #postForm input[readonly]{background:#f0f6f3!important;color:#456!important}
+@media(max-width:600px){
+  #offerRideSection.rm-offer-modal{padding:10px!important;align-items:center!important}
+  #offerRideSection.rm-offer-modal .rm-offer-modal-card{
+    width:100%!important;max-height:calc(100dvh - 20px)!important;
+    padding:17px!important;border-radius:19px!important
+  }
+  #offerRideSection .heading h2{font-size:27px!important}
+  #offerRideSection #postForm{grid-template-columns:minmax(0,1fr)!important;padding:15px!important;gap:12px!important}
+  #offerRideSection #postForm label{grid-column:1/-1!important}
+  #offerRideSection #postForm button[type=submit]{grid-column:1/-1!important}
+}
+</style>
+<script id="rm-offer-popup-escape">
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    const modal=document.getElementById("offerRideSection");
+    if(modal && modal.style.display!=="none") closePost();
+  }
+});
+</script>
 
 </body>
 </html>
