@@ -3714,6 +3714,22 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 <main>
 
 
+<style>
+.rm-available-backbar{max-width:1050px;margin:18px auto 0;padding:0 18px;box-sizing:border-box}
+.rm-available-backbtn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border:1px solid #d7e8e0;border-radius:999px;background:#fff;color:#12334b;font-weight:850;font-size:14px;box-shadow:0 5px 16px rgba(18,51,75,.07);cursor:pointer}
+.rm-available-backbtn:active{transform:scale(.98)}
+</style>
+<script>
+function returnToPassengerAccount(){window.location.href='account.html';}
+(function(){
+  if(!window.__rmAvailableBackGuard){
+    window.__rmAvailableBackGuard=true;
+    history.pushState({rmAvailableRides:true},'',location.href);
+    window.addEventListener('popstate',function(){returnToPassengerAccount();});
+  }
+})();
+</script>
+<div class="rm-available-backbar"><button type="button" class="rm-available-backbtn" onclick="returnToPassengerAccount()">← Back to Passenger Account</button></div>
 <!-- ALL AVAILABLE RIDES — TARGET FOR ACCOUNT BOTTOM-NAV RIDES BUTTON -->
 <section id="ridesSection" style="padding:36px 0;background:#f3f8fb;scroll-margin-top:100px">
   <div class="container">
