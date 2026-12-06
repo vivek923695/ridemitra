@@ -878,8 +878,8 @@ function openOfferRidePopup() {
     alert("Offer a Ride form is not available right now. Please refresh the page.");
     return;
   }
-  if (!frame.src || frame.src === "about:blank" || !frame.src.endsWith("/offer-ride.html?embed=account")) {
-    frame.src = "offer-ride.html?embed=account";
+  if (!frame.src || frame.src === "about:blank" || !frame.src.endsWith("/available-rides.html?openPost=1&embed=account")) {
+    frame.src = "available-rides.html?openPost=1&embed=account";
   }
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
