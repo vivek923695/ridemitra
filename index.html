@@ -4170,7 +4170,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
     <p class="rm-welcome-copy">Find people going your way. Share your ride, save money<br class="desktop-break"> and make every journey easier with RideMitra.</p>
 
     <div class="rm-login-actions">
-      <button type="button" id="passengerRoleLoginButton" class="rm-3d-login passenger" aria-label="Open Passenger Login" onclick="window.location.href='index.html?view=passenger-login'">
+      <button type="button" id="passengerRoleLoginButton" class="rm-3d-login passenger" aria-label="Open Passenger Login" onclick="showLoginPage(\'passengerWelcome\')">
         <span class="rm-login-icon">♟</span><span class="rm-login-label">Passenger Login</span><span class="rm-login-arrow">➜</span>
       </button>
       <button type="button" class="rm-3d-login driver" onclick="location.href='driver.html'">
@@ -8100,36 +8100,7 @@ body > header .logo-tag{
 
 
 
-<script id="rm-passenger-login-route">
-(function () {
-  function openPassengerLoginFromRoute() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("view") !== "passenger-login") return;
 
-    const passengerPage = document.getElementById("passengerWelcome");
-    if (!passengerPage) {
-      console.error("Passenger Login page #passengerWelcome not found.");
-      return;
-    }
-
-    document.querySelectorAll(".passenger-welcome.active, .role-login-page.active, .driver-login-page.active").forEach(function(page) {
-      page.classList.remove("active");
-    });
-
-    passengerPage.classList.add("active");
-    passengerPage.style.setProperty("display", "block", "important");
-    passengerPage.setAttribute("aria-hidden", "false");
-    passengerPage.scrollTop = 0;
-    window.scrollTo(0, 0);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", openPassengerLoginFromRoute, { once: true });
-  } else {
-    openPassengerLoginFromRoute();
-  }
-})();
-</script>
 
 </body>
 </html>
