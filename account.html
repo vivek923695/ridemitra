@@ -422,6 +422,13 @@ body{padding-top:84px !important;}
 .rm-rating-submitted{color:#087b58}.rm-rating-submitted p{margin:7px 0 0;color:#536875;white-space:pre-wrap;overflow-wrap:anywhere}
 
 </style>
+<style id="rm-account-offer-popup-style">
+.rm-offer-ride-popup{z-index:1000020!important;padding:10px!important}
+.rm-offer-ride-popup-card{width:min(1040px,100%)!important;max-width:1040px!important;height:min(94dvh,900px)!important;max-height:94dvh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border-radius:22px!important;background:#f4f8f7!important}
+.rm-offer-ride-popup-card .booking-modal-head{flex:0 0 auto!important;min-height:54px!important}
+.rm-offer-ride-popup-card iframe{display:block;width:100%;flex:1 1 auto;min-height:0;border:0;background:#f4f8f7}
+@media(max-width:600px){.rm-offer-ride-popup{padding:0!important;align-items:stretch!important}.rm-offer-ride-popup-card{width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}.rm-offer-ride-popup-card .booking-modal-head{padding:12px 15px!important;min-height:54px!important}}
+</style>
 </head>
 
 <body>
@@ -475,7 +482,7 @@ body{padding-top:84px !important;}
   </div>
 <div class="actions">
   <button class="action" type="button" onclick="openAccountPopup('findRide')">Find a Ride</button>
-  <button class="action green" type="button" onclick="location.href='index.html?openPost=1'">Offer a Ride</button>
+  <button class="action green" type="button" onclick="openOfferRidePopup()">Offer a Ride</button>
 </div>
 
 </section>
@@ -568,6 +575,15 @@ body{padding-top:84px !important;}
       <button type="button" class="booking-modal-close" onclick="closeAccountPopup()" aria-label="Close">×</button>
     </div>
     <div id="accountActionContent"></div>
+  </div>
+</div>
+<div class="booking-modal rm-offer-ride-popup" id="offerRidePopup" role="dialog" aria-modal="true" aria-labelledby="offerRidePopupTitle" onclick="if(event.target===this)closeOfferRidePopup()">
+  <div class="booking-modal-card rm-offer-ride-popup-card">
+    <div class="booking-modal-head">
+      <h2 id="offerRidePopupTitle">🚗 Offer a Ride</h2>
+      <button type="button" class="booking-modal-close" onclick="closeOfferRidePopup()" aria-label="Close Offer a Ride">×</button>
+    </div>
+    <iframe id="offerRidePopupFrame" title="RideMitra Offer a Ride form" src="about:blank" loading="lazy"></iframe>
   </div>
 </div>
 
@@ -854,6 +870,27 @@ async function startAccountRideMitraPayment(bookingId, button) {
     button.disabled = false; button.textContent = "💳 Retry Payment";
   }
 }
+
+function openOfferRidePopup() {
+  const modal = document.getElementById("offerRidePopup");
+  const frame = document.getElementById("offerRidePopupFrame");
+  if (!modal || !frame) {
+    alert("Offer a Ride form is not available right now. Please refresh the page.");
+    return;
+  }
+  if (!frame.src || frame.src === "about:blank" || !frame.src.endsWith("/offer-ride.html?embed=account")) {
+    frame.src = "offer-ride.html?embed=account";
+  }
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeOfferRidePopup() {
+  document.getElementById("offerRidePopup")?.classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeOfferRidePopup();
+});
 
 function closeAccountPopup() {
   const modal = document.getElementById("accountActionModal");
