@@ -3599,6 +3599,38 @@ body{padding-top:84px !important;}
 </style>
 
 
+<style id="rm-homepage-refresh">
+/* Homepage conversion and responsive polish */
+.premium-hero{position:relative;overflow:hidden;padding:clamp(54px,8vw,88px) 0 clamp(42px,6vw,68px);background:radial-gradient(ellipse at 12% 12%,rgba(25,168,117,.13),transparent 38%),radial-gradient(ellipse at 88% 70%,rgba(18,51,75,.09),transparent 36%),linear-gradient(135deg,#effaf5 0%,#fbfdfc 55%,#edf5fa 100%)}
+.premium-hero:after{content:"";position:absolute;width:290px;height:290px;border:1px solid rgba(25,168,117,.13);border-radius:50%;right:-115px;top:-135px;pointer-events:none}
+.premium-hero .hero-content{position:relative;z-index:1}
+.premium-hero .badge{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border:1px solid #ccebdd;border-radius:999px;font-size:11px;letter-spacing:.09em;font-weight:850}
+.premium-hero h1{margin:22px 0 15px;letter-spacing:-.045em}
+.premium-hero .intro{font-size:clamp(15px,2vw,18px);line-height:1.75}
+.rm-home-hero-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:13px;margin:30px auto 15px}
+.rm-home-primary-cta,.rm-home-secondary-cta{min-height:52px;min-width:176px;padding:0 25px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;text-decoration:none;font-size:15px;font-weight:850;transition:transform .18s ease,box-shadow .18s ease}
+.rm-home-primary-cta{background:#12334b;color:#fff;box-shadow:0 9px 22px rgba(18,51,75,.18)}
+.rm-home-secondary-cta{background:#19a875;color:#fff;box-shadow:0 9px 22px rgba(25,168,117,.18)}
+.rm-home-primary-cta span,.rm-home-secondary-cta span{font-size:22px;line-height:1}
+.rm-home-primary-cta:hover,.rm-home-secondary-cta:hover{transform:translateY(-2px);box-shadow:0 13px 26px rgba(18,51,75,.2)}
+.rm-home-quick-note{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;color:#607783;font-size:12px;font-weight:700;margin:16px auto 0}
+.premium-hero .feature-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:690px;margin:30px auto 0}
+.premium-hero .feature-card{min-height:88px;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:16px;background:rgba(255,255,255,.88);box-shadow:0 8px 24px rgba(18,51,75,.06)}
+.premium-hero .feature-card h3{margin:0;font-size:13px;line-height:1.35}
+.premium-hero .feature-icon{font-size:23px}
+@media(max-width:600px){
+ .premium-hero{padding:43px 0 38px}
+ .premium-hero h1{font-size:clamp(38px,11vw,52px);margin:18px 0 12px}
+ .premium-hero .intro{max-width:390px;padding:0 8px;font-size:15px;line-height:1.65}
+ .rm-home-hero-actions{display:grid;grid-template-columns:1fr;gap:10px;margin:23px auto 13px;padding:0 8px;max-width:380px}
+ .rm-home-primary-cta,.rm-home-secondary-cta{width:100%;min-height:54px}
+ .rm-home-quick-note{gap:6px;padding:0 10px;font-size:10px}
+ .premium-hero .feature-cards{grid-template-columns:1fr;gap:9px;margin:22px auto 0;max-width:380px}
+ .premium-hero .feature-card{min-height:62px;justify-content:flex-start;padding:12px 16px}
+ .premium-hero .feature-icon{width:34px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.rm-home-primary-cta,.rm-home-secondary-cta{transition:none}}
+</style>
 </head>
 
 <body>
@@ -3668,8 +3700,11 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
         and make every journey easier with RideMitra.
       </p>
 
-      <div class="hero-actions">
+      <div class="hero-actions rm-home-hero-actions">
+        <a class="rm-home-primary-cta" href="available-rides.html"><span aria-hidden="true">⌕</span> Find a ride</a>
+        <a class="rm-home-secondary-cta" href="driver.html"><span aria-hidden="true">＋</span> Offer a ride</a>
       </div>
+      <div class="rm-home-quick-note"><span>✓ Verified profiles</span><span>•</span><span>Shared travel costs</span><span>•</span><span>Easy online booking</span></div>
 
       <div class="feature-cards">
 
