@@ -3733,27 +3733,8 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 <main>
 
 
-<!-- Available rides are shown only on available-rides.html -->
-<!-- DRIVER OFFER RIDE FORM -->
-<section id="offerRideSection" style="display:none;padding:36px 0;background:#eef7f4;scroll-margin-top:100px">
-  <div class="container" style="max-width:760px">
-    <div class="heading"><span class="badge">🚗 DRIVER</span><h2>Offer a Ride</h2><p>Enter your trip details and publish your ride.</p></div>
-    <form id="postForm" onsubmit="postRide(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;background:#fff;padding:22px;border-radius:18px">
-      <label>Driver Name<input id="postDriver" required type="text" placeholder="Full name"></label>
-      <label>Mobile Number<input id="postPhone" required type="tel" inputmode="tel" pattern="[0-9+() -]{8,18}" placeholder="Mobile number"></label>
-      <label>Email Address<input id="postEmail" required type="email" placeholder="Email address"></label>
-      <label>Pickup Location<input id="postFrom" required type="text" placeholder="Pickup city / location"></label>
-      <label>Drop Location<input id="postTo" required type="text" placeholder="Drop city / location"></label>
-      <label>Journey Date<input id="postDate" required type="date"></label>
-      <label>Journey Time<input id="postTime" required type="time"></label>
-      <label>Available Seats<input id="postSeats" required type="number" min="1" max="20" value="1"></label>
-      <label>Fare per Seat (₹)<input id="postPrice" required type="number" min="0" step="1" placeholder="Set your fare"></label>
-      <label style="grid-column:1/-1">Vehicle Details<input id="postVehicle" type="text" placeholder="Vehicle model / registration (optional)"></label>
-      <label style="grid-column:1/-1">Vehicle Photo (optional)<input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <button class="btn primary" type="submit" style="grid-column:1/-1">Publish Ride</button>
-    </form>
-  </div>
-</section>
+<!-- Offer a Ride form is hosted only on available-rides.html. -->
+
 
 
 <section style="background:#eef7f4">
@@ -4377,20 +4358,8 @@ function bookRideAction() {
     }, 500);
 }
 function handleOfferRideClick() {
-    // Passenger and Driver share one account. Open the ride offer form directly.
-    if (!currentUser) {
-        openLogin();
-        return;
-    }
-    const section = document.getElementById("offerRideSection");
-    const form = document.getElementById("postForm");
-    if (!section || !form) {
-        showToast("Offer Ride form is unavailable. Please refresh the page.");
-        return;
-    }
-    setMode("post", null);
-    section.scrollIntoView({behavior:"smooth", block:"start"});
-    setTimeout(() => document.getElementById("postFrom")?.focus(), 450);
+    // Offer a Ride form is maintained on the Available Rides page only.
+    window.location.href = "available-rides.html?openPost=1";
 }
 
 function openPost() {
@@ -4609,8 +4578,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     if (params.get("openPost") === "1") {
-        openPost();
-        window.history.replaceState({}, document.title, "index.html");
+        window.location.replace("available-rides.html?openPost=1");
+        return;
     }
 });
 // =====================================
