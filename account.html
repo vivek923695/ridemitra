@@ -1150,6 +1150,10 @@ loadAccount().then(() => {
   if (params.get("section") === "find-ride") {
     setTimeout(() => openAccountPopup("findRide"), 250);
   }
+  if (params.get("showMyRides") === "1") {
+    setTimeout(() => openAccountPopup("rides"), 250);
+    window.history.replaceState({}, document.title, "account.html");
+  }
 });
 
 
