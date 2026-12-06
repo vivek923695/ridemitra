@@ -4749,64 +4749,60 @@ async function renderRides(options = {}) {
 
         ridesBox.innerHTML = data.map(ride => {
             const driverRating = driverRatingSummary.get(ride.owner_id);
-            const ratingMarkup = driverRating && driverRating.count
-                ? `<div class="rm-driver-rating" aria-label="Driver rating ${(driverRating.total / driverRating.count).toFixed(1)} out of 5 from ${driverRating.count} reviews"><span class="rm-driver-rating-stars">★</span><strong>${(driverRating.total / driverRating.count).toFixed(1)}/5</strong><span>(${driverRating.count} ${driverRating.count === 1 ? "review" : "reviews"})</span></div>${driverRating.reviews.length ? `<div class="rm-driver-review-snippets" style="margin:6px 0 10px;padding:10px 12px;background:#f7fbf9;border-radius:10px;color:#526875;font-size:13px">${driverRating.reviews.map(review => `<p style="margin:3px 0">“${escapeHTML(review)}”</p>`).join("")}</div>` : ""}`
-                : '<div class="rm-driver-rating rm-driver-rating-new"><span class="rm-driver-rating-stars">☆</span><span>New driver · No ratings yet</span></div>';
+            const averageRating = driverRating && driverRating.count
+                ? (driverRating.total / driverRating.count).toFixed(1)
+                : null;
+            const departure = new Date(ride.ride_date);
+            const departureTime = Number.isNaN(departure.getTime())
+                ? "—"
+                : departure.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false });
+            const durationMinutes = Number(ride.duration_minutes || ride.estimated_duration_minutes || 0);
+            const durationMarkup = durationMinutes > 0
+                ? `<small class="rm-home-duration">${Math.floor(durationMinutes / 60)}h ${durationMinutes % 60 ? durationMinutes % 60 + "m" : ""}</small>`
+                : "";
+            const avatarUrl = ride.driver_photo_url || ride.profile_photo_url || ride.avatar_url || "";
+            const initials = String(ride.driver_name || "Driver").trim().split(/\\s+/).slice(0,2).map(x => x[0] || "").join("").toUpperCase();
+            const avatarMarkup = avatarUrl
+                ? `<img class="rm-home-driver-avatar" src="${escapeHTML(avatarUrl)}" alt="" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="rm-home-avatar-fallback" hidden>${escapeHTML(initials)}</span>`
+                : `<span class="rm-home-avatar-fallback">${escapeHTML(initials)}</span>`;
+            const ratingMarkup = averageRating
+                ? `<span class="rm-home-rating">★ ${averageRating} <small>(${driverRating.count})</small></span>`
+                : '<span class="rm-home-rating rm-home-no-rating">☆ New driver</span>';
+            const price = Number(ride.price_per_seat || 0).toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2});
             return `
-            <div class="ride-card" style="margin:15px 0;padding:20px">
-                <h3>
-                    ${escapeHTML(ride.from_city)}
-                    → ${escapeHTML(ride.to_city)}
-                </h3>
-${ride.vehicle_image_url ? `
-    <img
-        src="${escapeHTML(ride.vehicle_image_url)}"
-        alt="Vehicle Photo"
-        class="ride-photo"
-        onerror="this.style.display='none'">
-` : ""}
-                <p><b>Date:</b>
-                    ${formatDate(ride.ride_date)}
-                </p>
-
-                <p><b>Driver:</b>
-                    ${escapeHTML(ride.driver_name)}
-                </p>
-                ${ratingMarkup}
-
-                <p><b>Vehicle:</b>
-                    ${escapeHTML(ride.vehicle_details || "Not specified")}
-                </p>
-
-                <p><b>Available seats:</b>
-                    ${Number(ride.seats_available)}
-                </p>
-
-                <p><b>Price per seat:</b>
-                    ₹${Number(ride.price_per_seat)}
-                </p>
-                ${Number(ride.seats_available) <= 0
-                    ? '<p class="empty">No seats available.</p>'
-                    : `<button class="btn primary full" onclick="goToPassengerBooking()">Book from Passenger Account</button>`
-                }
-                ${currentUser &&
-                  ride.owner_id === currentUser.id
-                    ? `
-                        <button class="btn primary full"
-                            onclick="editRide(${Number(ride.id)})">
-                            Edit Ride
-                        </button>
-
-                        <button class="btn outline full"
-                            onclick="deleteRide(${Number(ride.id)})">
-                            Delete Ride
-                        </button>
-                      `
-                    : ""
-                }
-            </div>
-        `;
-        }).join("");
+              <article class="ride-card rm-home-journey-card">
+                <div class="rm-home-journey-main">
+                  <div class="rm-home-times">
+                    <strong>${departureTime}</strong>
+                    ${durationMarkup}
+                    <span class="rm-home-route-line" aria-hidden="true"><i></i><i></i></span>
+                  </div>
+                  <div class="rm-home-route">
+                    <div class="rm-home-stop"><strong>${escapeHTML(ride.from_city || "Pickup location")}</strong></div>
+                    <div class="rm-home-stop"><strong>${escapeHTML(ride.to_city || "Drop location")}</strong></div>
+                  </div>
+                  <div class="rm-home-fare"><strong>₹ ${price}</strong></div>
+                </div>
+                <div class="rm-home-driver-row">
+                  <span class="rm-home-car" aria-hidden="true">🚘</span>
+                  <span class="rm-home-avatar">${avatarMarkup}</span>
+                  <span class="rm-home-driver-copy"><strong>${escapeHTML(ride.driver_name || "RideMitra Driver")}</strong>${ratingMarkup}</span>
+                  ${ride.vehicle_image_url ? `<img class="rm-home-vehicle-photo" src="${escapeHTML(ride.vehicle_image_url)}" alt="Vehicle photo" onerror="this.style.display='none'">` : ""}
+                </div>
+                <div class="rm-home-facts">
+                  <span>📅 ${escapeHTML(formatDate(ride.ride_date))}</span>
+                  <span>💺 ${Number(ride.seats_available)} seat(s)</span>
+                  <span>🚗 ${escapeHTML(ride.vehicle_details || "Car")}</span>
+                </div>
+                <div class="rm-home-actions">
+                  <button class="btn primary full" type="button" onclick="goToPassengerBooking()">Book Ride</button>
+                  ${currentUser && ride.owner_id === currentUser.id
+                    ? `<button class="btn outline full" type="button" onclick="editRide(${Number(ride.id)})">Edit Ride</button><button class="btn outline full" type="button" onclick="deleteRide(${Number(ride.id)})">Delete Ride</button>`
+                    : ""}
+                </div>
+              </article>
+            `;
+        }).join("");;
 
     } catch (error) {
         console.error("Load rides error:", error);
@@ -7571,5 +7567,52 @@ body > header .logo-tag{
 })();
 </script>
 <!-- RIDEMITRA POI + MANUAL LOCATION PICKER -->
+
+<style id="rm-home-journey-card-style">
+/* Homepage ride cards: clean timetable layout inspired by the reference */
+#rides{display:grid!important;grid-template-columns:1fr!important;gap:16px!important;max-width:920px;margin:22px auto!important}
+#rides>.rm-home-journey-card{display:block!important;margin:0!important;padding:0!important;overflow:hidden;background:#fff!important;border:1px solid #dfe5eb!important;border-radius:22px!important;box-shadow:0 5px 18px rgba(18,51,75,.055)!important}
+.rm-home-journey-main{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;padding:22px 24px}
+.rm-home-times{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;color:#12334b}
+.rm-home-times>strong{font-size:21px;font-weight:900}
+.rm-home-duration{font-size:13px;color:#71808b}
+.rm-home-route-line{position:absolute;left:82px;top:8px;bottom:8px;width:2px;background:#647789;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.rm-home-route-line i{width:12px;height:12px;border:3px solid #526779;border-radius:50%;background:#fff}
+.rm-home-route{display:flex;flex-direction:column;gap:27px;min-width:0}
+.rm-home-stop strong{font-size:19px;line-height:1.25;color:#12334b;overflow-wrap:anywhere}
+.rm-home-fare{align-self:start;white-space:nowrap;color:#12334b;font-size:25px;font-weight:900}
+.rm-home-driver-row{display:flex;align-items:center;gap:11px;padding:14px 22px;border-top:1px solid #e7ebef}
+.rm-home-car{font-size:23px;color:#536a7b}
+.rm-home-avatar{width:48px;height:48px;flex:0 0 48px;overflow:hidden;border-radius:50%;background:#e6f5ee;display:grid;place-items:center}
+.rm-home-driver-avatar{width:100%;height:100%;object-fit:cover}
+.rm-home-avatar-fallback{width:100%;height:100%;display:grid;place-items:center;background:#e2f4eb;color:#087b58;font-weight:900}
+.rm-home-driver-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rm-home-driver-copy>strong{font-size:16px;color:#607180;font-weight:750}
+.rm-home-rating{font-size:14px;color:#526879;font-weight:750}
+.rm-home-rating:first-letter{color:#e3a400}
+.rm-home-rating small{color:#82909a;font-weight:500}
+.rm-home-no-rating{color:#7d8a93}
+.rm-home-vehicle-photo{margin-left:auto;width:70px;height:48px;object-fit:cover;border-radius:9px}
+.rm-home-facts{display:flex;gap:12px;flex-wrap:wrap;padding:0 22px 14px;color:#637582;font-size:12px}
+.rm-home-actions{display:flex;gap:9px;padding:0 22px 18px}
+.rm-home-actions .btn{min-height:46px;border-radius:12px}
+@media(max-width:600px){
+ #rides{gap:13px!important;margin:18px auto!important}
+ #rides>.rm-home-journey-card{border-radius:18px!important}
+ .rm-home-journey-main{grid-template-columns:82px minmax(0,1fr) auto;gap:13px;padding:19px 15px}
+ .rm-home-times>strong{font-size:17px}
+ .rm-home-route-line{left:70px}
+ .rm-home-route{gap:22px}
+ .rm-home-stop strong{font-size:16px}
+ .rm-home-fare{font-size:22px}
+ .rm-home-driver-row{padding:13px 15px}
+ .rm-home-avatar{width:42px;height:42px;flex-basis:42px}
+ .rm-home-driver-copy>strong{font-size:14px}
+ .rm-home-facts{gap:8px 12px;padding:0 15px 14px;font-size:11px}
+ .rm-home-actions{padding:0 15px 15px;flex-wrap:wrap}
+ .rm-home-actions .btn{flex:1 1 100%}
+}
+</style>
+
 </body>
 </html>
