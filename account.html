@@ -93,12 +93,36 @@ h1 {
   font-size:42px;
 }
 
+.user-name-row {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin:0 0 12px;
+}
 .user-name {
   text-align:center;
   font-size:24px;
   font-weight:700;
-  margin:0 0 12px;
+  margin:0;
+  overflow-wrap:anywhere;
 }
+.edit-profile-icon {
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  display:inline-grid;
+  place-items:center;
+  border:1px solid #dce5e8;
+  border-radius:50%;
+  background:#fff;
+  color:#087b58;
+  cursor:pointer;
+  padding:7px;
+  box-shadow:0 2px 7px #0b2e5912;
+}
+.edit-profile-icon svg {width:18px;height:18px;display:block}
+.edit-profile-icon:active {transform:scale(.94)}
 
 .contact {
   font-size:14px;
@@ -400,9 +424,12 @@ body{padding-top:84px !important;}
 
   <div class="avatar">👤</div>
 
-  <p class="user-name" id="userName">
-    RideMitra Member ✓
-  </p>
+  <div class="user-name-row">
+    <p class="user-name" id="userName">RideMitra Member ✓</p>
+    <button type="button" class="edit-profile-icon" onclick="openAccountPopup('profile')" aria-label="Edit profile" title="Edit profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.8V20h3.2L18.7 8.5l-3.2-3.2L4 16.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m13.9 6.1 3.2 3.2M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 
   <p class="contact">
     ✉ <span id="userEmail">Loading account...</span>
@@ -418,8 +445,6 @@ body{padding-top:84px !important;}
     <button type="button" onclick="openAccountPopup('rides')"><b>🚘</b>My Rides</button>
     <button type="button" onclick="openAccountPopup('earnings')"><b>₹</b>Earnings</button>
   </div>
-  <button type="button" class="action green" style="width:100%;margin-top:14px" onclick="openAccountPopup('profile')">✏️ Edit Profile</button>
-
 <div class="actions">
   <button class="action" type="button" onclick="openAccountPopup('findRide')">Find a Ride</button>
   <button class="action green" type="button" onclick="location.href='driver-account.html'">Offer a Ride</button>
