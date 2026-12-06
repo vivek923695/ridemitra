@@ -4902,6 +4902,7 @@ async function renderRides(options = {}) {
                     <small>per seat</small>
                   </div>
                 </div>
+                <div class="rm-road-estimate" data-from="${escapeHTML(ride.from_city || "")}" data-to="${escapeHTML(ride.to_city || "")}">Calculating road distance and travel time…</div>
                 <div class="rm-journey-meta">
                   <div class="rm-driver-identity">
                     <span class="rm-result-car" aria-hidden="true">🚘</span>
@@ -4924,6 +4925,7 @@ async function renderRides(options = {}) {
               </article>
             `;
         }).join("");
+        if (window.rmLoadRoadEstimates) window.rmLoadRoadEstimates();
 
     } catch (error) {
         console.error("Load rides error:", error);
