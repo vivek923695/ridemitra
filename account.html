@@ -356,7 +356,7 @@ body{padding-top:84px !important;}
   box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.25);
 }
 .booking-modal-head{
-  position:sticky;top:-18px;z-index:2;
+  position:relative;z-index:1;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   margin:-18px -18px 14px;padding:14px 18px;
   background:#f8fffb;border-bottom:1px solid #e1eee7;
@@ -380,7 +380,7 @@ body{padding-top:84px !important;}
 @media(max-width:480px){
  .booking-modal{padding:10px}
  .booking-modal-card{padding:16px;border-radius:18px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
- .booking-modal-head{top:-16px;margin:-16px -16px 12px;padding:13px 16px}
+ .booking-modal-head{margin:-16px -16px 12px;padding:13px 16px}
 }
 
 .account-pay-now{display:block;width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:12px;background:#087b58;color:#fff;font-weight:700;font-size:16px;cursor:pointer}.account-pay-now:disabled{opacity:.65}.account-payment-paid{color:#087b58;font-weight:700;margin-top:14px}
@@ -395,7 +395,7 @@ body{padding-top:84px !important;}
 .account-ride-route{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:104px;min-width:0}
 .account-ride-stop{font-size:17px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
 .account-ride-fare{font-size:22px;font-weight:900;white-space:nowrap;color:#102b45}.account-ride-fare small{display:block;text-align:right;font-size:12px;font-weight:500;color:#71808c}
-.account-ride-driver{display:flex;align-items:center;gap:12px;padding:13px 15px;border-top:1px solid #e4e8ec;color:#687582}
+.account-ride-driver{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:13px 15px;border-top:1px solid #e4e8ec;color:#687582}.account-ride-driver>div{flex:1;min-width:0;text-align:left}
 .account-ride-driver .avatar{width:48px;height:48px;border-radius:50%;background:#e4f4ed;color:#087b58;display:grid;place-items:center;font-size:20px;font-weight:800;flex:0 0 48px}
 .account-ride-driver strong{display:block;font-size:16px;color:#64717e;font-weight:700}.account-ride-driver small{display:block;margin-top:4px;font-size:14px}
 .account-ride-facts{display:flex;flex-wrap:wrap;gap:8px 14px;padding:0 15px 13px;color:#657583;font-size:13px}
