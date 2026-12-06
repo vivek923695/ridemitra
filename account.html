@@ -386,10 +386,21 @@ body{padding-top:84px !important;}
 .account-pay-now{display:block;width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:12px;background:#087b58;color:#fff;font-weight:700;font-size:16px;cursor:pointer}.account-pay-now:disabled{opacity:.65}.account-payment-paid{color:#087b58;font-weight:700;margin-top:14px}
 .account-ride-search{display:grid;gap:10px;margin:16px 0}
 .account-ride-search input{width:100%;padding:13px 14px;border:1px solid #d5e5dd;border-radius:12px;font:inherit;box-sizing:border-box}
-.account-ride-result{background:#f7fbf9;border:1px solid #dcebe4;border-radius:16px;padding:15px;margin:12px 0}
-.account-ride-result h3{margin:0 0 10px;font-size:18px}
-.account-ride-result p{margin:7px 0;color:#536875}
-.account-ride-result button{width:100%;margin-top:10px}
+.account-ride-result{background:#fff;border:1px solid #dfe4e9;border-radius:20px;overflow:hidden;margin:14px 0;box-shadow:0 3px 14px rgba(18,51,75,.06);color:#102b45}
+.account-ride-top{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:12px;align-items:center;padding:18px 15px 16px}
+.account-ride-times{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:104px;padding:2px 0;color:#102b45}
+.account-ride-times strong{font-size:17px;font-weight:850;line-height:1.15}.account-ride-times small{font-size:13px;color:#657583}
+.account-ride-line{position:absolute;left:69px;top:8px;bottom:8px;width:3px;background:#526779;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.account-ride-line i{width:13px;height:13px;border:3px solid #526779;border-radius:50%;background:#fff}
+.account-ride-route{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:104px;min-width:0}
+.account-ride-stop{font-size:17px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.account-ride-fare{font-size:22px;font-weight:900;white-space:nowrap;color:#102b45}.account-ride-fare small{display:block;text-align:right;font-size:12px;font-weight:500;color:#71808c}
+.account-ride-driver{display:flex;align-items:center;gap:12px;padding:13px 15px;border-top:1px solid #e4e8ec;color:#687582}
+.account-ride-driver .avatar{width:48px;height:48px;border-radius:50%;background:#e4f4ed;color:#087b58;display:grid;place-items:center;font-size:20px;font-weight:800;flex:0 0 48px}
+.account-ride-driver strong{display:block;font-size:16px;color:#64717e;font-weight:700}.account-ride-driver small{display:block;margin-top:4px;font-size:14px}
+.account-ride-facts{display:flex;flex-wrap:wrap;gap:8px 14px;padding:0 15px 13px;color:#657583;font-size:13px}
+.account-ride-result .account-book-now{display:block;width:calc(100% - 30px);margin:0 15px 15px;padding:15px;border:0;border-radius:14px;background:linear-gradient(110deg,#08b987,#008b68);color:#fff;font-size:16px;font-weight:800}
+@media(max-width:390px){.account-ride-top{grid-template-columns:70px minmax(0,1fr) auto;gap:9px;padding:16px 12px}.account-ride-times strong{font-size:15px}.account-ride-line{left:62px}.account-ride-stop{font-size:15px}.account-ride-fare{font-size:19px}.account-ride-facts{padding-left:12px;padding-right:12px}.account-ride-result .account-book-now{width:calc(100% - 24px);margin-left:12px;margin-right:12px}}
 .account-booking-form{display:grid;gap:10px;margin-top:14px}
 .account-booking-form input{width:100%;padding:13px;border:1px solid #d5e5dd;border-radius:12px;font:inherit;box-sizing:border-box}
 .account-booking-form label{display:grid;gap:7px;color:#12334b;font-weight:700;font-size:14px}
@@ -959,8 +970,7 @@ async function searchAccountRides() {
     const user = authData?.user;
     const role = user?.user_metadata?.role || user?.app_metadata?.role;
     if (authError || !user) throw new Error("Please login to your RideMitra account.");
-    let query = supabaseClient.from("rides")
-      .select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat,driver_name,vehicle_details,trip_toll_share_per_seat,trip_gst_per_seat,trip_commission_per_seat")
+    let query = supabaseClient.from("rides").select("*")
       .gt("seats_available",0).gte("ride_date",new Date().toISOString()).order("ride_date",{ascending:true}).limit(50);
     if (from) query = query.ilike("from_city","%"+from+"%");
     if (to) query = query.ilike("to_city","%"+to+"%");
@@ -970,15 +980,27 @@ async function searchAccountRides() {
     const rides=(data||[]).filter(r=>r.owner_id!==user.id);
     if(!rides.length){box.innerHTML="<p>No matching rides found. Try another route or date.</p>";return;}
     box.innerHTML=rides.map(r=>{
-return `
+      const departure=new Date(r.ride_date);
+      const time=Number.isNaN(departure.getTime())?"—":departure.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false});
+      const duration=Number(r.duration_minutes||r.estimated_duration_minutes||0);
+      const durationText=duration>0?(Math.floor(duration/60)+"h "+(duration%60?duration%60+"m":"")):"—";
+      const arrival=duration>0?new Date(departure.getTime()+duration*60000).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false}):"—";
+      const fare=Number(r.price_per_seat||0).toLocaleString("en-IN",{minimumFractionDigits:0,maximumFractionDigits:2});
+      const driver=String(r.driver_name||"RideMitra Driver");
+      const initial=accountEscapeHTML(driver.trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase());
+      const rating=Number(r.driver_rating||r.rating||0);
+      const distance=Number(r.distance_km||r.route_distance_km||0);
+      const distanceMarkup=distance>0?'<span>📍 '+distance.toFixed(1)+' km</span>':'';
+      return `
       <article class="account-ride-result">
-        <h3>${accountEscapeHTML(r.from_city)} → ${accountEscapeHTML(r.to_city)}</h3>
-        <p><b>Date:</b> ${accountFormatDate(r.ride_date)}</p>
-        <p><b>Driver:</b> ${accountEscapeHTML(r.driver_name||"Not available")}</p>
-        <p><b>Vehicle:</b> ${accountEscapeHTML(r.vehicle_details||"Not specified")}</p>
-        <p><b>Seats:</b> ${Number(r.seats_available)}</p>
-        <p><b>Fare per seat:</b> ₹${Number(r.price_per_seat).toFixed(2)}</p>
-        <button type="button" class="action green" onclick="showAccountBookingForm(${Number(r.id)})">Book Now</button>
+        <div class="account-ride-top">
+          <div class="account-ride-times"><strong>${time}</strong><small>${durationText}</small><strong>${arrival}</strong><span class="account-ride-line" aria-hidden="true"><i></i><i></i></span></div>
+          <div class="account-ride-route"><div class="account-ride-stop">${accountEscapeHTML(r.from_city||"Pickup")}</div><div class="account-ride-stop">${accountEscapeHTML(r.to_city||"Drop")}</div></div>
+          <div class="account-ride-fare">₹ ${fare}<small>per seat</small></div>
+        </div>
+        <div class="account-ride-driver"><span class="avatar">${initial}</span><div><strong>${accountEscapeHTML(driver)}</strong><small>${rating>0?"★ "+rating.toFixed(1):"☆ New driver"}</small></div></div>
+        <div class="account-ride-facts"><span>📅 ${accountEscapeHTML(accountFormatDate(r.ride_date))}</span><span>💺 ${Number(r.seats_available)} seat(s)</span><span>🚘 ${accountEscapeHTML(r.vehicle_details||"Car")}</span>${distanceMarkup}</div>
+        <button type="button" class="account-book-now" onclick="showAccountBookingForm(${Number(r.id)})">Book Ride</button>
       </article>`;}).join("");
   } catch(e){box.innerHTML="<p>Unable to search: "+accountEscapeHTML(e.message)+"</p>";}
 }
