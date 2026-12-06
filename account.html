@@ -341,17 +341,27 @@ body{padding-top:84px !important;}
 
 /* MY BOOKINGS MODAL — STAY ON ACCOUNT PAGE */
 .booking-modal{
-  display:none;position:fixed;inset:0;z-index:1000001;
-  background:rgba(8,24,48,.58);padding:18px;
-  align-items:center;justify-content:center;
+  display:none;position:fixed;inset:0;z-index:1000005;
+  background:rgba(8,24,48,.68);padding:12px;
+  align-items:center;justify-content:center;box-sizing:border-box;
+  overscroll-behavior:contain;
 }
 .booking-modal.open{display:flex}
 .booking-modal-card{
-  width:100%;max-width:620px;max-height:82vh;overflow:auto;
-  background:#f8fffb;border-radius:22px;padding:20px;
-  box-shadow:0 20px 60px rgba(0,0,0,.25);
+  width:100%;max-width:620px;max-height:calc(100vh - 24px);
+  max-height:calc(100dvh - 24px);overflow-y:auto;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:#f8fffb;border-radius:22px;padding:18px;
+  padding-bottom:calc(22px + env(safe-area-inset-bottom));
+  box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.25);
 }
-.booking-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.booking-modal-head{
+  position:sticky;top:-18px;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:-18px -18px 14px;padding:14px 18px;
+  background:#f8fffb;border-bottom:1px solid #e1eee7;
+}
+#accountActionContent{padding-bottom:8px}
 .booking-modal-head h2{margin:0;color:#12334b;font-size:22px}
 .booking-modal-close{
   border:0;border-radius:50%;width:38px;height:38px;
@@ -367,7 +377,11 @@ body{padding-top:84px !important;}
   display:inline-block;padding:5px 10px;border-radius:999px;
   background:#d7f2e7;color:#087b58;font-size:12px;font-weight:800;
 }
-@media(max-width:480px){.booking-modal{padding:10px}.booking-modal-card{padding:16px;border-radius:18px;max-height:86vh}}
+@media(max-width:480px){
+ .booking-modal{padding:10px}
+ .booking-modal-card{padding:16px;border-radius:18px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+ .booking-modal-head{top:-16px;margin:-16px -16px 12px;padding:13px 16px}
+}
 
 .account-pay-now{display:block;width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:12px;background:#087b58;color:#fff;font-weight:700;font-size:16px;cursor:pointer}.account-pay-now:disabled{opacity:.65}.account-payment-paid{color:#087b58;font-weight:700;margin-top:14px}
 .account-ride-search{display:grid;gap:10px;margin:16px 0}
@@ -908,6 +922,10 @@ async function openAccountPopup(type) {
   }
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
+  // Reset scroll so every popup opens with its title and search fields visible.
+  const popupCard = modal.querySelector(".booking-modal-card");
+  if (popupCard) popupCard.scrollTop = 0;
+  modal.scrollTop = 0;
   if (type === "findRide") {
     const dateInput = document.getElementById("accountSearchDate");
     if (dateInput) {
