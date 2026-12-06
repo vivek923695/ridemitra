@@ -1733,7 +1733,7 @@ async function useDriverLiveGps(){
       driverOfferMarkers.forEach(marker=>map.removeLayer(marker));driverOfferMarkers=[];
       if(driverOfferRouteLayer){map.removeLayer(driverOfferRouteLayer);driverOfferRouteLayer=null;}
       map.setView([point.lat,point.lng],16);
-      driverOfferMarkers.push(L.marker([point.lat,point.lng]).addTo(map).bindPopup("Your current GPS pickup location").openPopup());
+      driverOfferMarkers.push(L.marker([point.lat,point.lng],{icon:L.divIcon({className:"rm-map-marker",html:'<div style="width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#16a34a;border:3px solid #fff;box-shadow:0 2px 7px #0006;display:flex;align-items:center;justify-content:center"><span style="transform:rotate(45deg);color:#fff;font-size:16px;font-weight:900">P</span></div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-32]})}).addTo(map).bindPopup("Pickup: Your current GPS location").openPopup());
       const accuracy=Number(position.coords.accuracy);
       if(Number.isFinite(accuracy)&&accuracy>0)driverOfferMarkers.push(L.circle([point.lat,point.lng],{radius:accuracy,color:"#168b4b",fillColor:"#22c55e",fillOpacity:.10,weight:1}).addTo(map));
       document.getElementById("dTripDistance").value="";
@@ -1768,8 +1768,8 @@ async function previewDriverOfferRoute(){
     if(driverOfferRouteLayer)map.removeLayer(driverOfferRouteLayer);
     driverOfferMarkers.forEach(marker=>map.removeLayer(marker));driverOfferMarkers=[];
     driverOfferRouteLayer=L.geoJSON(route.geometry,{style:{color:"#16a34a",weight:6,opacity:.95,lineCap:"round",lineJoin:"round"}}).addTo(map);
-    driverOfferMarkers.push(L.marker([pickup.lat,pickup.lng]).addTo(map).bindPopup("Pickup: "+fromInput.value.trim()));
-    driverOfferMarkers.push(L.marker([drop.lat,drop.lng]).addTo(map).bindPopup("Drop: "+toInput.value.trim()));
+    driverOfferMarkers.push(L.marker([pickup.lat,pickup.lng],{icon:L.divIcon({className:"rm-map-marker",html:'<div style="width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#16a34a;border:3px solid #fff;box-shadow:0 2px 7px #0006;display:flex;align-items:center;justify-content:center"><span style="transform:rotate(45deg);color:#fff;font-size:16px;font-weight:900">P</span></div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-32]})}).addTo(map).bindPopup("Pickup: "+fromInput.value.trim()));
+    driverOfferMarkers.push(L.marker([drop.lat,drop.lng],{icon:L.divIcon({className:"rm-map-marker",html:'<div style="width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#dc2626;border:3px solid #fff;box-shadow:0 2px 7px #0006;display:flex;align-items:center;justify-content:center"><span style="transform:rotate(45deg);color:#fff;font-size:16px;font-weight:900">D</span></div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-32]})}).addTo(map).bindPopup("Drop: "+toInput.value.trim()));
     map.fitBounds(driverOfferRouteLayer.getBounds(),{padding:[28,28]});
     distanceInput.value=route.distanceKm.toFixed(1);
     updateDriverOfferFare();
