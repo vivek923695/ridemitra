@@ -1,5 +1,15 @@
 <!DOCTYPE html><html lang="en">
 <head>
+<style id="admin-auth-guard">
+/* Never flash admin data before the server-verified allow-list check completes. */
+html:not(.admin-authorized) body { visibility:hidden !important; }
+html:not(.admin-authorized) body::before {
+ content:"Verifying secure administrator access…";
+ visibility:visible; position:fixed; inset:0; z-index:2147483647;
+ display:grid; place-items:center; padding:24px; background:#f3f7fa;
+ color:#12334b; font:700 16px Arial,sans-serif; text-align:center;
+}
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#061b35">
@@ -4497,14 +4507,8 @@ function startAdminRealtimeMonitoring(){
 function stopAdminRealtimeMonitoring(){if(rideMitraAdminRealtimeRefreshTimer)clearTimeout(rideMitraAdminRealtimeRefreshTimer);if(rideMitraAdminRealtimeChannel){supabaseClient.removeChannel(rideMitraAdminRealtimeChannel);rideMitraAdminRealtimeChannel=null;}setAdminRealtimeStatus("error","Disconnected");}
 
 async function initializeRideMitraAdmin(){
- const adminLoginTicket=sessionStorage.getItem("ridemitra_admin_login_confirmed")==="1";
- // Consume the ticket immediately so refresh, revisit, or direct URL entry cannot reuse it.
- sessionStorage.removeItem("ridemitra_admin_login_confirmed");
- if(!adminLoginTicket){
-  await supabaseClient.auth.signOut();
-  window.location.replace("admin.html");
-  return;
- }
+ // The dashboard is a separate, protected route. A valid Supabase session AND
+ // an admin_users allow-list record are required on every page load/refresh.
  const message=document.getElementById("adminEmail");
  const status=document.getElementById("adminStatusMessage");
  try{
@@ -4524,7 +4528,8 @@ async function initializeRideMitraAdmin(){
    window.location.replace("admin.html");
    return;
   }
-  currentUser=user;currentRole=user.user_metadata?.role||"admin";isRideMitraAdmin=true;
+  currentUser=user;currentRole="admin";isRideMitraAdmin=true;
+  document.documentElement.classList.add("admin-authorized");
   if(message)message.textContent="Signed in as "+(user.email||"Administrator");
   if(status){
    status.style.display="flex";
@@ -4552,7 +4557,9 @@ async function initializeRideMitraAdmin(){
   if(first)first.classList.add("active");
  }catch(error){
   console.error("Admin initialization:",error);
-  if(status){status.style.display="block";status.textContent="Unable to verify admin access: "+error.message;status.classList.add("error");}
+  document.documentElement.classList.remove("admin-authorized");
+  try { await supabaseClient.auth.signOut(); } catch (signOutError) { console.warn("Admin session cleanup:",signOutError); }
+  window.location.replace("admin.html");
  }
 }
 window.addEventListener("pageshow",event=>{
