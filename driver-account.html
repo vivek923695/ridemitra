@@ -1264,6 +1264,32 @@ async function submitDriverVerificationDocs(event) {
     const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
     if (sessionError || !sessionData.session) throw new Error("Please login again.");
     const user = sessionData.session.user;
+
+    // One-time verification: never upload or submit documents again after approval.
+    const { data: existingVerification, error: existingVerificationError } = await supabaseClient
+      .from("driver_verifications")
+      .select("status")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (existingVerificationError) throw existingVerificationError;
+
+    const existingStatus = String(existingVerification?.status || "").toLowerCase();
+    if (existingStatus === "verified") {
+      message.textContent = "Your driver account is already verified. No re-verification is required.";
+      button.disabled = false;
+      button.textContent = "Already Verified";
+      return;
+    }
+    if (existingStatus === "pending") {
+      message.textContent = "Your documents are already submitted and under review. Please wait for admin approval.";
+      button.disabled = false;
+      button.textContent = "Already Submitted";
+      return;
+    }
+    if (existingStatus && existingStatus !== "rejected") {
+      throw new Error("Your verification cannot be resubmitted in its current status. Please contact RideMitra support.");
+    }
+
     const upload = async (file, label) => {
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
       const path = user.id + "/" + Date.now() + "_" + label + "_" + safeName;
