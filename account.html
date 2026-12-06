@@ -448,7 +448,6 @@ body{padding-top:84px !important;}
 <div class="actions">
   <button class="action" type="button" onclick="openAccountPopup('findRide')">Find a Ride</button>
   <button class="action green" type="button" onclick="location.href='driver-account.html'">Offer a Ride</button>
-  <button class="action" type="button" onclick="openAccountPopup('logout')">Logout</button>
 </div>
 
 </section>
@@ -545,8 +544,8 @@ body{padding-top:84px !important;}
   <a href="index.html"><span>⌂</span>Home</a>
   <button type="button" onclick="openAccountPopup('findRide')" class="rm-bottom-rides"><span>🚘</span>Available Rides</button>
   <button type="button" onclick="openMyBookingsModal(event)" aria-label="Open my bookings"><span>▤</span>My Bookings</button>
-  <a href="#wallet"><span>▣</span>Wallet</a>
   <a href="account.html"><span>♙</span>Account</a>
+  <button type="button" onclick="logout()" aria-label="Logout"><span>⇥</span>Logout</button>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
