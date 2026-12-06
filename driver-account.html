@@ -474,7 +474,7 @@ body{padding-top:84px !important;}
         <h3 style="margin:0 0 5px;color:#087b4e">🧮 Trip Fare Calculator</h3>
         <p style="margin:0 0 13px;color:#647782;font-size:12px">Set your trip distance and running costs. RideMitra will calculate the suggested per-seat fare automatically.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px">
-          <label style="font-size:12px;font-weight:750">Actual Road Distance (KM)<input id="dTripDistance" type="number" min="0" max="2000" step="0.1" value="0" required readonly style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px;background:#edf7f1;font-weight:800"></label>
+          <label style="font-size:12px;font-weight:750">Trip Distance (KM) — Manual Entry<input id="dTripDistance" type="number" min="0.1" max="2000" step="0.1" value="" placeholder="Enter distance in KM" required style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px;background:#edf7f1;font-weight:800"></label>
           <label style="font-size:12px;font-weight:750">Total Route Toll (₹)<input id="dTripToll" type="number" min="0" max="50000" step="1" value="0" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
           <label style="font-size:12px;font-weight:750">Fuel Type<select id="dTripFuelType" onchange="updateDriverFuelDefaults()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></label>
           <label style="font-size:12px;font-weight:750">Mileage / Efficiency<input id="dTripMileage" type="number" min="0.1" max="1000" step="0.1" value="18" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
@@ -484,6 +484,7 @@ body{padding-top:84px !important;}
           <label style="font-size:12px;font-weight:750">GST (%)<input id="dTripGst" type="number" min="0" max="28" step="0.5" value="0" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
           <label style="font-size:12px;font-weight:750">Platform Commission (%)<input id="dTripCommission" type="number" min="0" max="50" step="0.5" value="0" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
         </div>
+        <button type="button" onclick="updateDriverOfferFare()" style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:#087b4e;color:#fff;font-weight:800">Calculate Fare</button>
         <div id="dFarePreview" aria-live="polite" style="margin-top:13px;padding:12px;border-radius:12px;background:#fff;color:#244b3b;font-size:13px;line-height:1.6">Enter trip details to calculate fare.</div>
       </div>
       <label>Calculated Fare per Seat (₹)<input id="dPostPrice" required type="number" min="1" step="1" readonly style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px;background:#edf7f1;font-weight:850;color:#087b4e"></label>
@@ -1135,19 +1136,14 @@ async function publishDriverRide(event) {
     const photo = document.getElementById("dPostPhoto").files[0];
     if (!from || !to || !date || !time || !driver || !phone || !email || !Number.isInteger(seats) || seats < 1) throw new Error("Please complete all required fields.");
 
-    message.textContent="Finding pickup and drop coordinates…";
-    const pickupPoint=await geocodeRideMitraAddress(from,"dPostFrom");
-    await new Promise(resolve=>setTimeout(resolve,1100));
-    const dropPoint=await geocodeRideMitraAddress(to,"dPostTo",pickupPoint);
-    message.textContent="Checking driving route…";
-    const drivingRoute=await getRideMitraDrivingRoute(pickupPoint,dropPoint);
-    // Use the actual road route distance for the fare calculation, not the driver's manual estimate.
-    document.getElementById("dTripDistance").value=drivingRoute.distanceKm.toFixed(1);
+    const distanceInput=document.getElementById("dTripDistance");
+    const manualDistance=Number(distanceInput.value);
+    if(!Number.isFinite(manualDistance)||manualDistance<0.1||manualDistance>2000)throw new Error("Please manually enter a valid trip distance between 0.1 and 2000 KM.");
     const fareCalculation=updateDriverOfferFare();
-    if(!fareCalculation)throw new Error("Please complete valid trip fare details.");
+    if(!fareCalculation)throw new Error("Please tap Calculate Fare and complete valid trip fare details.");
     const price=fareCalculation.farePerSeat;
-     if (!Number.isFinite(price) || price < 1) throw new Error("Calculated fare is invalid. Please check trip details.");
-    message.textContent="Road distance: "+drivingRoute.distanceKm+" km. Calculating fare…";
+    if(!Number.isFinite(price)||price<1)throw new Error("Calculated fare is invalid. Please check trip details.");
+    message.textContent="Using manually entered distance: "+manualDistance.toFixed(1)+" km.";
 
     let photoUrl = null;
     if (photo) {
@@ -1163,8 +1159,8 @@ async function publishDriverRide(event) {
       owner_id:user.id, from_city:from, to_city:to, ride_date:date+"T"+time+":00",
       driver_phone:phone, driver_email:email, seats_available:seats, price_per_seat:price,
       driver_name:driver, vehicle_details:vehicle, vehicle_image_url:photoUrl,
-      pickup_latitude:pickupPoint.lat,pickup_longitude:pickupPoint.lng,
-      drop_latitude:dropPoint.lat,drop_longitude:dropPoint.lng,
+      pickup_latitude:null,pickup_longitude:null,
+      drop_latitude:null,drop_longitude:null,
       trip_distance_km:fareCalculation.distance,
       trip_toll_total:fareCalculation.toll,
       trip_fuel_type:document.getElementById("dTripFuelType").value,
@@ -1182,7 +1178,7 @@ async function publishDriverRide(event) {
 
     document.getElementById("driverOfferRideForm").reset();
     updateDriverOfferFare();
-    message.textContent = "Ride published successfully! Road distance: "+drivingRoute.distanceKm+" km.";
+    message.textContent = "Ride published successfully! Distance: "+manualDistance.toFixed(1)+" km.";
     await loadDriverRides(user.id);
     await loadDriverAccount();
     setTimeout(closeOfferRideModal, 900);
@@ -1679,45 +1675,6 @@ body{padding-top:92px!important;}
 })();
 </script>
 <!-- RIDEMITRA POI + MANUAL LOCATION PICKER -->
-<script>
-(function(){
- let timer=null,requestId=0;
- async function refreshActualRouteDistance(){
-  const id=++requestId;
-  const from=document.getElementById('dPostFrom')?.value.trim();
-  const to=document.getElementById('dPostTo')?.value.trim();
-  const distance=document.getElementById('dTripDistance');
-  const message=document.getElementById('dPostMessage');
-  if(!distance||!from||!to){if(distance){distance.value='0';updateDriverOfferFare();}return;}
-  distance.value='0';
-  updateDriverOfferFare();
-  if(message)message.textContent='Calculating actual road distance…';
-  try{
-   const pickup=await geocodeRideMitraAddress(from,'dPostFrom');
-   const drop=await geocodeRideMitraAddress(to,'dPostTo',pickup);
-   const route=await getRideMitraDrivingRoute(pickup,drop);
-   if(id!==requestId)return;
-   distance.value=route.distanceKm.toFixed(1);
-   updateDriverOfferFare();
-   if(message)message.textContent='Actual road distance: '+route.distanceKm.toFixed(1)+' km. Fare recalculated.';
-  }catch(e){
-   if(id!==requestId)return;
-   distance.value='0';
-   updateDriverOfferFare();
-   if(message)message.textContent=e.message||'Could not calculate road distance. Check selected pickup and drop.';
-  }
- }
- function bind(){
-  ['dPostFrom','dPostTo'].forEach(id=>{
-   const el=document.getElementById(id);if(!el||el.dataset.rmRouteBound)return;
-   el.dataset.rmRouteBound='1';
-   el.addEventListener('change',()=>{clearTimeout(timer);timer=setTimeout(refreshActualRouteDistance,150);});
-   el.addEventListener('input',()=>{clearTimeout(timer);requestId++;const d=document.getElementById('dTripDistance');if(d){d.value='0';updateDriverOfferFare();}timer=setTimeout(refreshActualRouteDistance,1000);});
-  });
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
- new MutationObserver(bind).observe(document.documentElement,{childList:true,subtree:true});
-})();
-</script>
+
 </body>
 </html>
