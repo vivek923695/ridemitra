@@ -474,7 +474,7 @@ body{padding-top:84px !important;}
         <h3 style="margin:0 0 5px;color:#087b4e">🧮 Trip Fare Calculator</h3>
         <p style="margin:0 0 13px;color:#647782;font-size:12px">Set your trip distance and running costs. RideMitra will calculate the suggested per-seat fare automatically.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px">
-          <label style="font-size:12px;font-weight:750">Actual Road Distance (KM)<input id="dTripDistance" type="number" min="0.1" max="2000" step="0.1" value="0.1" required readonly style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px;background:#edf7f1;font-weight:800"></label>
+          <label style="font-size:12px;font-weight:750">Actual Road Distance (KM)<input id="dTripDistance" type="number" min="0" max="2000" step="0.1" value="0" required readonly style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px;background:#edf7f1;font-weight:800"></label>
           <label style="font-size:12px;font-weight:750">Total Route Toll (₹)<input id="dTripToll" type="number" min="0" max="50000" step="1" value="0" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
           <label style="font-size:12px;font-weight:750">Fuel Type<select id="dTripFuelType" onchange="updateDriverFuelDefaults()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></label>
           <label style="font-size:12px;font-weight:750">Mileage / Efficiency<input id="dTripMileage" type="number" min="0.1" max="1000" step="0.1" value="18" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
@@ -1679,5 +1679,45 @@ body{padding-top:92px!important;}
 })();
 </script>
 <!-- RIDEMITRA POI + MANUAL LOCATION PICKER -->
+<script>
+(function(){
+ let timer=null,requestId=0;
+ async function refreshActualRouteDistance(){
+  const id=++requestId;
+  const from=document.getElementById('dPostFrom')?.value.trim();
+  const to=document.getElementById('dPostTo')?.value.trim();
+  const distance=document.getElementById('dTripDistance');
+  const message=document.getElementById('dPostMessage');
+  if(!distance||!from||!to){if(distance){distance.value='0';updateDriverOfferFare();}return;}
+  distance.value='0';
+  updateDriverOfferFare();
+  if(message)message.textContent='Calculating actual road distance…';
+  try{
+   const pickup=await geocodeRideMitraAddress(from,'dPostFrom');
+   const drop=await geocodeRideMitraAddress(to,'dPostTo',pickup);
+   const route=await getRideMitraDrivingRoute(pickup,drop);
+   if(id!==requestId)return;
+   distance.value=route.distanceKm.toFixed(1);
+   updateDriverOfferFare();
+   if(message)message.textContent='Actual road distance: '+route.distanceKm.toFixed(1)+' km. Fare recalculated.';
+  }catch(e){
+   if(id!==requestId)return;
+   distance.value='0';
+   updateDriverOfferFare();
+   if(message)message.textContent=e.message||'Could not calculate road distance. Check selected pickup and drop.';
+  }
+ }
+ function bind(){
+  ['dPostFrom','dPostTo'].forEach(id=>{
+   const el=document.getElementById(id);if(!el||el.dataset.rmRouteBound)return;
+   el.dataset.rmRouteBound='1';
+   el.addEventListener('change',()=>{clearTimeout(timer);timer=setTimeout(refreshActualRouteDistance,150);});
+   el.addEventListener('input',()=>{clearTimeout(timer);requestId++;const d=document.getElementById('dTripDistance');if(d){d.value='0';updateDriverOfferFare();}timer=setTimeout(refreshActualRouteDistance,1000);});
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+ new MutationObserver(bind).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
