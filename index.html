@@ -4259,13 +4259,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 <div class="modal-box">
 <h2 id="authTitle">Login / Signup</h2>
 <p class="intro">Login to manage your RideMitra account.</p>
-<div class="field">
-<label>ACCOUNT TYPE</label>
-<select id="authRole">
-<option value="passenger">Passenger</option>
-<option value="driver">Driver</option>
-</select>
-</div>
+<input type="hidden" id="authRole" value="passenger">
 <div class="field" style="margin-top:12px">
 <label>EMAIL</label>
 <input id="authEmail" type="email" placeholder="Enter email">
@@ -4387,21 +4381,13 @@ function handleOfferRideClick() {
         openLogin();
         return;
     }
-    if (currentRole === "driver") {
-        window.location.href = "driver-account.html";
-        return;
-    }
-    showToast("Offer a Ride is available only to Driver accounts. Your current account remains signed in.");
+    window.location.href = "driver-account.html";
 }
 
 function openPost() {
     if (!currentUser) {
         showToast("Please login as a driver first.");
         openLogin();
-        return;
-    }
-    if (currentRole !== "driver") {
-        showToast("Only driver accounts can offer rides.");
         return;
     }
     setMode("post",document.querySelectorAll(".tab")[1]);
@@ -4459,17 +4445,13 @@ function updateLoginUI() {
 
     if (offerButton) {
         offerButton.style.display =
-            (currentUser &&
-             currentRole === "driver" &&
-             !isRideMitraAdmin)
+            (currentUser && !isRideMitraAdmin)
             ? "inline-block" : "none";
     }
 
     if (offerHeroButton) {
         offerHeroButton.style.display =
-            (currentUser &&
-             currentRole === "driver" &&
-             !isRideMitraAdmin)
+            (currentUser && !isRideMitraAdmin)
             ? "inline-flex" : "none";
     }
 }
@@ -4845,8 +4827,9 @@ ${ride.vehicle_image_url ? `
 // EDIT RIDE FUNCTION
 async function editRide(rideId) {
 alert("Edit Ride button working! ID: " + rideId);
-    if (!currentUser || currentRole !== "driver") {
-        showToast("Please login as Driver.");
+    if (!currentUser) {
+        showToast("Please login first.");
+        openLogin();
         return;
     }
 
@@ -5026,10 +5009,6 @@ async function postRide(event) {
         return;
     }
 
-    if (currentRole !== "driver") {
-        showToast("Please login with a Driver account.");
-        return;
-    }
     // CHECK DRIVER VERIFICATION
     const { data: verification, error: verificationError } =
         await supabaseClient
@@ -5102,8 +5081,9 @@ async function postRide(event) {
 async function submitDriverVerification(event) {
     event.preventDefault();
 
-    if (!currentUser || currentRole !== "driver") {
-        showToast("Please login as Driver.");
+    if (!currentUser) {
+        showToast("Please login first.");
+        openLogin();
         return;
     }
 
@@ -5176,7 +5156,7 @@ async function loadDriverVerificationStatus() {
     const statusBox = document.getElementById("driverVerificationStatus");
     const form = document.getElementById("driverVerificationForm");
 
-    if (!currentUser || currentRole !== "driver") return;
+    if (!currentUser) return;
 
     statusBox.textContent = "Verification Status: Loading...";
 
@@ -5224,14 +5204,14 @@ async function getVerifiedPassengerUser() {
 
 async function requirePassengerForBooking() {
     const { user, role } = await getVerifiedPassengerUser();
-    if (!user || role !== "passenger") {
+    if (!user) {
         currentUser = user;
         currentRole = role;
         const modal = document.getElementById("bookingModal");
         if (modal) modal.style.display = "none";
         alert(!user
             ? "Please login first to book this ride."
-            : "Please login with a Passenger account to book this ride.");
+            : "Please login to book this ride.");
         showLoginPage("passengerWelcome");
         return null;
     }
@@ -5246,7 +5226,7 @@ function goToPassengerBooking() {
         const { data, error } = await supabaseClient.auth.getUser();
         const user = data?.user;
         const role = user?.user_metadata?.role || user?.app_metadata?.role;
-        if (!error && user && role === "passenger") {
+        if (!error && user) {
             location.href = "account.html?section=find-ride";
             return;
         }
@@ -5667,8 +5647,8 @@ async function loadDriverBookings() {
 
     const box = document.getElementById("driverBookings");
 
-    if (!currentUser || currentRole !== "driver") {
-        box.innerHTML = "<p>Login with a driver account.</p>";
+    if (!currentUser) {
+        box.innerHTML = "<p>Please login to view your ride requests.</p>";
         return;
     }
 
