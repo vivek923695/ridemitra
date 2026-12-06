@@ -7928,5 +7928,49 @@ body > header .logo-tag{
  #ridesSection .rm-journey-actions,.rm-home-actions{padding:0 15px 15px!important}
 }
 </style>
+
+<style id="rm-mobile-polish-v1">
+/* Mobile-first spacing and form layout for Available Rides and Offer a Ride */
+#offerRideSection{padding:26px 0!important;scroll-margin-top:18px!important}
+#offerRideSection>.container{width:min(100% - 32px,760px)!important;max-width:760px!important;margin:0 auto!important}
+#offerRideSection .heading{padding:0 4px!important}
+#offerRideSection .heading h2{font-size:clamp(27px,6vw,38px)!important;line-height:1.15!important;margin:10px 0!important;color:#12334b!important}
+#offerRideSection .heading p{font-size:15px!important;line-height:1.5!important;color:#667986!important}
+#offerRideSection #postForm{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px!important;padding:22px!important;border:1px solid #e5eee9!important;border-radius:22px!important;box-shadow:0 10px 28px rgba(18,51,75,.07)!important;box-sizing:border-box!important}
+#offerRideSection #postForm label{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;min-width:0!important;color:#203b50!important;font-size:14px!important;font-weight:750!important;line-height:1.35!important}
+#offerRideSection #postForm input:not([type=file]),#offerRideSection #postForm select,#offerRideSection #postForm textarea{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:48px!important;padding:11px 13px!important;border:1px solid #d5e0e6!important;border-radius:12px!important;background:#fbfdfd!important;color:#183449!important;font:inherit!important;font-size:16px!important;box-sizing:border-box!important;outline:none!important}
+#offerRideSection #postForm input:focus,#offerRideSection #postForm select:focus,#offerRideSection #postForm textarea:focus{border-color:#0b9b68!important;box-shadow:0 0 0 3px rgba(11,155,104,.12)!important}
+#offerRideSection #postForm input[type=file]{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:10px!important;border:1px dashed #b8cec5!important;border-radius:12px!important;background:#f7fbf9!important;font-size:13px!important;box-sizing:border-box!important}
+#offerRideSection #postForm button[type=submit]{width:100%!important;min-height:54px!important;border:0!important;border-radius:15px!important;font-size:17px!important;font-weight:850!important;box-shadow:0 8px 18px rgba(0,145,98,.18)!important}
+#ridesSection{padding-left:0!important;padding-right:0!important}
+#ridesSection>.container{width:min(100% - 32px,1120px)!important}
+#ridesSection .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#ridesSection .form-grid label{min-width:0!important;font-size:13px!important}
+#ridesSection .form-grid input{width:100%!important;min-width:0!important;min-height:46px!important;box-sizing:border-box!important}
+@media(max-width:700px){
+  #offerRideSection{padding:22px 0 30px!important}
+  #offerRideSection>.container,#ridesSection>.container{width:calc(100% - 28px)!important}
+  #offerRideSection .heading{margin-bottom:16px!important;text-align:left!important}
+  #offerRideSection .heading h2{font-size:29px!important}
+  #offerRideSection .heading p{font-size:14px!important;margin:0!important}
+  #offerRideSection #postForm{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:17px!important;border-radius:18px!important}
+  #offerRideSection #postForm label{grid-column:1/-1!important;font-size:14px!important}
+  #offerRideSection #postForm input:not([type=file]),#offerRideSection #postForm select{min-height:49px!important}
+  #offerRideSection #postForm button[type=submit]{grid-column:1/-1!important;margin-top:4px!important}
+  #ridesSection .heading h2{font-size:27px!important}
+  #ridesSection .form-grid{grid-template-columns:minmax(0,1fr)!important;padding:15px!important;background:#fff!important;border:1px solid #e5edf0!important;border-radius:17px!important}
+  #ridesSection .form-grid label{grid-column:1/-1!important}
+  #ridesSection .form-grid button{grid-column:1/-1!important;min-height:48px!important;border-radius:12px!important}
+  .rm-available-backbar{width:calc(100% - 28px)!important;padding:0!important;margin:12px auto!important}
+  .rm-available-backbtn{min-height:44px!important;padding:10px 15px!important}
+}
+@media(max-width:390px){
+  #offerRideSection>.container,#ridesSection>.container{width:calc(100% - 22px)!important}
+  #offerRideSection #postForm{padding:14px!important;gap:12px!important}
+  #offerRideSection #postForm input[type=file]{font-size:12px!important}
+  #ridesSection .form-grid{padding:12px!important}
+}
+</style>
+
 </body>
 </html>
