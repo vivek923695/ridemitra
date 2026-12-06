@@ -3662,7 +3662,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
 
 
 <button class="btn outline" id="loginNavButton" onclick="openLogin()">Login / Signup</button>
-<button class="btn primary" id="offerRideNavButton" onclick="location.href='driver.html'" style="display:none">+ Offer a ride</button>
+<button class="btn primary" id="offerRideNavButton" onclick="openPost()" style="display:none">+ Offer a ride</button>
 
 </nav>
     
@@ -3687,6 +3687,7 @@ onclick="const m=this.nextElementSibling;m.classList.toggle('active');this.setAt
       </p>
 
       <div class="hero-actions">
+        <button class="btn primary" id="offerRideHeroButton" type="button" onclick="openPost()" style="display:none">🚗 Offer a Ride</button>
       </div>
 
       <div class="feature-cards">
@@ -4040,7 +4041,7 @@ function returnToPassengerAccount(){window.location.href='account.html';}
 <button class="nav-link" type="button" onclick="goToSection('supportCenter')">SUPPORT CENTER</button>
 <button class="nav-link" type="button" onclick="goToSection('faqHub')">FAQ HUB</button>
 <button class="btn outline" id="loginNavButton" onclick="openLogin()">Login / Signup</button>
-<button class="btn primary" id="offerRideNavButton" onclick="location.href='driver.html'" style="display:none">+ Offer a ride</button>
+<button class="btn primary" id="offerRideNavButton" onclick="openPost()" style="display:none">+ Offer a ride</button>
 
 </nav>
     
@@ -4195,7 +4196,7 @@ function returnToPassengerAccount(){window.location.href='account.html';}
 <button class="nav-link" type="button" onclick="goToSection('supportCenter')">SUPPORT CENTER</button>
 <button class="nav-link" type="button" onclick="goToSection('faqHub')">FAQ HUB</button>
 <button class="btn outline" id="loginNavButton" onclick="openLogin()">Login / Signup</button>
-<button class="btn primary" id="offerRideNavButton" onclick="location.href='driver.html'" style="display:none">+ Offer a ride</button>
+<button class="btn primary" id="offerRideNavButton" onclick="openPost()" style="display:none">+ Offer a ride</button>
 
 </nav>
     
@@ -4474,13 +4475,13 @@ function bookRideAction() {
     }, 500);
 }
 function handleOfferRideClick() {
-    // Guests sign in as drivers; signed-in users stay in their own account.
+    // Open the Offer a Ride form on this Available Rides page for drivers.
     if (!currentUser) {
         showLoginPage("driverLoginPage");
         return;
     }
     if (currentRole === "driver") {
-        window.location.href = "driver-account.html";
+        openPost();
         return;
     }
     showToast("Offer a Ride is available only to Driver accounts. Your current account remains signed in.");
