@@ -514,6 +514,12 @@ body{padding-top:84px !important;}
     <small>Membership</small>
   </div>
 
+  <button class="tile account-tile" type="button" onclick="openAccountPopup('driverVerification')">
+    <div class="ico">🛡️</div>
+    <strong>Driver Verification</strong>
+    <small>Submit licence & vehicle RC</small>
+  </button>
+
 </section>
 
 <h2 class="section-title">Manage your account</h2>
@@ -855,6 +861,102 @@ function closeAccountPopup() {
 document.body.style.overflow = "";
 }
 
+async function loadAccountDriverVerification(user, box) {
+  if (!user) {
+    box.innerHTML = "<p>Please log in again to view driver verification.</p>";
+    return;
+  }
+  try {
+    const { data, error } = await supabaseClient
+      .from("driver_verifications")
+      .select("status, admin_note")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (error) throw error;
+
+    const status = String(data?.status || "not_submitted").toLowerCase();
+    const labels = {
+      not_submitted: "NOT SUBMITTED",
+      pending: "PENDING",
+      verified: "VERIFIED",
+      rejected: "REJECTED"
+    };
+    const label = labels[status] || status.toUpperCase();
+    const note = data?.admin_note
+      ? "<p style='margin:10px 0;color:#a33'><b>Admin note:</b> " + accountEscapeHTML(data.admin_note) + "</p>"
+      : "";
+    const canSubmit = !data || status === "rejected";
+    box.innerHTML = `
+      <div style="padding:14px;border-radius:14px;background:#f1f7f5;margin-bottom:14px">
+        <b>Verification status: ${accountEscapeHTML(label)}</b>
+        ${note}
+      </div>
+      ${status === "verified" ? "<p>Your driver documents are verified. You can now offer rides.</p>" : ""}
+      ${status === "pending" ? "<p>Your documents are under review. You can offer rides after approval.</p>" : ""}
+      ${canSubmit ? `
+        <p style="color:#536875;line-height:1.5">Upload a clear photo or PDF of your driving licence and vehicle Registration Certificate (RC). JPG, PNG or PDF; maximum 10 MB each.</p>
+        <form class="account-booking-form" onsubmit="submitAccountDriverVerification(event)">
+          <label>Driving Licence<input id="accountDriverLicense" type="file" accept="image/jpeg,image/png,application/pdf" required></label>
+          <label>Vehicle RC<input id="accountVehicleRc" type="file" accept="image/jpeg,image/png,application/pdf" required></label>
+          <div id="accountDriverVerificationMessage" role="status" style="font-size:13px"></div>
+          <button type="submit" class="action green" id="accountDriverVerificationSubmit">Submit for Verification</button>
+        </form>` : ""}
+    `;
+  } catch (error) {
+    box.innerHTML = "<p>Unable to load verification status: " + accountEscapeHTML(error.message) + "</p>";
+  }
+}
+
+async function submitAccountDriverVerification(event) {
+  event.preventDefault();
+  const button = document.getElementById("accountDriverVerificationSubmit");
+  const message = document.getElementById("accountDriverVerificationMessage");
+  const license = document.getElementById("accountDriverLicense")?.files?.[0];
+  const rc = document.getElementById("accountVehicleRc")?.files?.[0];
+  const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+  const user = authData?.user;
+  if (authError || !user) {
+    message.textContent = "Please log in again.";
+    return;
+  }
+  const allowed = ["image/jpeg", "image/png", "application/pdf"];
+  if (!license || !rc || ![license, rc].every(file => allowed.includes(file.type) && file.size <= 10 * 1024 * 1024)) {
+    message.textContent = "Choose both documents in JPG, PNG or PDF format (maximum 10 MB each).";
+    return;
+  }
+  button.disabled = true;
+  button.textContent = "Uploading...";
+  try {
+    const uploadDocument = async (file, name) => {
+      const extension = file.name.split(".").pop().toLowerCase();
+      const path = `${user.id}/${Date.now()}_${name}.${extension}`;
+      const { error } = await supabaseClient.storage
+        .from("driver-verification-docs")
+        .upload(path, file, { upsert: false });
+      if (error) throw error;
+      return path;
+    };
+    const licensePath = await uploadDocument(license, "license");
+    const rcPath = await uploadDocument(rc, "vehicle_rc");
+    const { error } = await supabaseClient.from("driver_verifications").upsert({
+      user_id: user.id,
+      driver_license_path: licensePath,
+      vehicle_rc_path: rcPath,
+      status: "pending",
+      admin_note: null,
+      reviewed_by: null,
+      reviewed_at: null,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "user_id" });
+    if (error) throw error;
+    await loadAccountDriverVerification(user, document.getElementById("accountActionContent"));
+  } catch (error) {
+    message.textContent = "Submission failed: " + error.message;
+    button.disabled = false;
+    button.textContent = "Submit for Verification";
+  }
+}
+
 async function openAccountPopup(type) {
   const modal = document.getElementById("accountActionModal");
   const title = document.getElementById("accountActionTitle");
@@ -870,6 +972,15 @@ async function openAccountPopup(type) {
     logout: ["Logout", "Are you sure you want to log out of your RideMitra account?"],
     profile: ["Edit Passenger Profile", "Update your passenger details."]
   };
+
+  if (type === "driverVerification") {
+    title.textContent = "Driver Verification";
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    box.innerHTML = "<p>Checking your verification status...</p>";
+    await loadAccountDriverVerification(user, box);
+    return;
+  }
 
   if (type === "rides") {
     title.textContent = "My Rides";
