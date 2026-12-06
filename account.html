@@ -422,7 +422,8 @@ body{padding-top:84px !important;}
 
 <div class="actions">
   <button class="action" type="button" onclick="openAccountPopup('findRide')">Find a Ride</button>
-  <button class="action green" type="button" onclick="openAccountPopup('logout')">Logout</button>
+  <button class="action green" type="button" onclick="location.href='driver-account.html'">Offer a Ride</button>
+  <button class="action" type="button" onclick="openAccountPopup('logout')">Logout</button>
 </div>
 
 </section>
@@ -915,7 +916,7 @@ async function searchAccountRides() {
     const { data: authData, error: authError } = await supabaseClient.auth.getUser();
     const user = authData?.user;
     const role = user?.user_metadata?.role || user?.app_metadata?.role;
-    if (authError || !user || role !== "passenger") throw new Error("Please login with your Passenger account.");
+    if (authError || !user) throw new Error("Please login to your RideMitra account.");
     let query = supabaseClient.from("rides")
       .select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat,driver_name,vehicle_details,trip_toll_share_per_seat,trip_gst_per_seat,trip_commission_per_seat")
       .gt("seats_available",0).gte("ride_date",new Date().toISOString()).order("ride_date",{ascending:true}).limit(50);
@@ -945,7 +946,7 @@ async function showAccountBookingForm(rideId) {
     const {data:auth,error:authError}=await supabaseClient.auth.getUser();
     const user=auth?.user;
     const role=user?.user_metadata?.role||user?.app_metadata?.role;
-    if(authError||!user||role!=="passenger") throw new Error("Please login with your Passenger account.");
+    if(authError||!user) throw new Error("Please login to your RideMitra account.");
     const {data:ride,error}=await supabaseClient.from("rides")
       .select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat,trip_toll_share_per_seat,trip_gst_per_seat,trip_commission_per_seat")
       .eq("id",rideId).single();
@@ -987,7 +988,7 @@ async function submitAccountRideBooking() {
     const {data:auth,error:authError}=await supabaseClient.auth.getUser();
     const user=auth?.user;
     const role=user?.user_metadata?.role||user?.app_metadata?.role;
-    if(authError||!user||role!=="passenger") throw new Error("Please login with your Passenger account.");
+    if(authError||!user) throw new Error("Please login to your RideMitra account.");
     const profile = user.user_metadata || {};
     const name = (document.getElementById("accountBookName")?.value || profile.full_name || profile.name || "").trim();
     const rawPhone = (document.getElementById("accountBookPhone")?.value || profile.mobile || profile.phone || user.phone || "").trim();
