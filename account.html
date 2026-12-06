@@ -1152,7 +1152,7 @@ async function searchAccountRides() {
       const distance=Number(r.distance_km||r.route_distance_km||0);
       const distanceMarkup=distance>0?'<span>📍 '+distance.toFixed(1)+' km</span>':'';
       return `
-      <article class="account-ride-result account-ride-clickable" role="button" tabindex="0" aria-label="Select ride ${accountEscapeHTML(r.from_city||"")} to ${accountEscapeHTML(r.to_city||"")}" onclick="showAccountBookingForm(${Number(r.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showAccountBookingForm(${Number(r.id)})}" data-route-from="${accountEscapeHTML(r.from_city||"")}" data-route-to="${accountEscapeHTML(r.to_city||"")}" data-route-departure="${accountEscapeHTML(r.ride_date||"")}">
+      <article class="account-ride-result" data-route-from="${accountEscapeHTML(r.from_city||"")}" data-route-to="${accountEscapeHTML(r.to_city||"")}" data-route-departure="${accountEscapeHTML(r.ride_date||"")}">
         <div class="account-ride-top">
           <div class="account-ride-times"><strong>${time}</strong><small class="account-route-duration">${durationText}</small><strong class="account-route-arrival">${arrival}</strong><span class="account-ride-line" aria-hidden="true"><i></i><i></i></span></div>
           <div class="account-ride-route"><div class="account-ride-stop">${accountEscapeHTML(r.from_city||"Pickup")}</div><div class="account-ride-stop">${accountEscapeHTML(r.to_city||"Drop")}</div></div>
@@ -1160,6 +1160,7 @@ async function searchAccountRides() {
         </div>
         <div class="account-ride-driver"><span class="avatar">${initial}</span><div><strong>${accountEscapeHTML(driver)}</strong><small>${rating>0?"★ "+rating.toFixed(1):"☆ New driver"}</small></div></div>
         <div class="account-ride-facts"><span>📅 ${accountEscapeHTML(accountFormatDate(r.ride_date))}</span><span>💺 ${Number(r.seats_available)} seat(s)</span><span>🚘 ${accountEscapeHTML(r.vehicle_details||"Car")}</span>${distanceMarkup}</div>
+        <button type="button" class="account-book-now" onclick="showAccountBookingForm(${Number(r.id)})">Book Ride</button>
       </article>`;}).join("");
     loadAccountRoadEstimates(box);
   } catch(e){box.innerHTML="<p>Unable to search: "+accountEscapeHTML(e.message)+"</p>";}

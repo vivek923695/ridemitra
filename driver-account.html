@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Driver Account | RideMitra</title>
+
+<style>
+:root {
+  --navy:#102b59;
+  --green:#078b4b;
+  --ink:#172b4d;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fa;
+  color:var(--ink);
+}
+
+.topbar {
+  background:linear-gradient(110deg,#092b61,#123d9e);
+  color:white;
+  padding:16px;
+  border-radius:0 0 22px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand img {
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  background:white;
+  border-radius:50%;
+  padding:3px;
+}
+
+.brand strong {font-size:21px}
+.brand span {color:#31c878}
+
+.brand small {
+  display:block;
+  font-size:11px;
+  color:#dbe7f5;
+  margin-top:3px;
+}
+
+.topbar button {
+  border:1px solid #ffffff80;
+  background:transparent;
+  color:white;
+  border-radius:20px;
+  padding:9px 13px;
+}
+
+.wrap {
+  max-width:720px;
+  margin:auto;
+  padding:0 16px 100px;
+}
+
+h1 {
+  font-size:25px;
+  margin:22px 18px 14px;
+}
+
+.profile {
+  background:linear-gradient(120deg,#fff8ef,#f0f1fb);
+  border-radius:25px;
+  padding:24px 20px 16px;
+  box-shadow:0 8px 28px #0b2e5910;
+}
+
+.avatar {
+  width:86px;
+  height:86px;
+  border-radius:50%;
+  margin:0 auto 18px;
+  background:#e4e9ed;
+  border:7px solid #d2d8dc;
+  display:grid;
+  place-items:center;
+  font-size:42px;
+}
+
+.user-name {
+  text-align:center;
+  font-size:24px;
+  font-weight:700;
+  margin:0 0 12px;
+}
+
+.contact {
+  font-size:14px;
+  color:#6c625a;
+  margin:8px 0;
+}
+
+.quick {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:20px;
+}
+.driver-edit-profile-btn{display:block;width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:13px;background:linear-gradient(110deg,#19b95a,#08783e);color:#fff;font:700 15px Arial,sans-serif;cursor:pointer;box-shadow:0 5px 14px #08783e22}
+.driver-profile-form{display:grid;gap:12px}
+.driver-profile-form label{display:grid;gap:7px;color:#12334b;font-weight:700;font-size:14px}
+.driver-profile-form input{width:100%;padding:13px;border:1px solid #d5e5dd;border-radius:12px;font:inherit;box-sizing:border-box}
+.driver-profile-form input:focus{outline:2px solid #9ad9bd;border-color:#087b58}
+.driver-profile-save{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(110deg,#19b95a,#08783e);color:#fff;font-weight:800;font-size:15px}
+
+
+.quick a {
+  background:#f4f6fa;
+  border-radius:15px;
+  padding:14px 4px;
+  text-align:center;
+  text-decoration:none;
+  color:#10245e;
+  font-size:13px;
+  font-weight:700;
+}
+
+.quick b {
+  display:block;
+  font-size:23px;
+  margin-bottom:7px;
+}
+
+.section-title {
+  font-size:20px;
+  margin:28px 0 12px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.tile {
+  background:white;
+  border-radius:20px;
+  padding:18px 12px;
+  text-align:center;
+  box-shadow:0 5px 18px #142d5010;
+  min-height:105px;
+  text-decoration:none;
+  color:inherit;
+}
+
+.tile .ico {font-size:24px}
+
+.tile strong {
+  display:block;
+  font-size:20px;
+  color:#10245e;
+  margin:7px 0 3px;
+}
+
+.tile small {color:#7c8794}
+
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+
+.action {
+  border:0;
+  border-radius:14px;
+  padding:15px 12px;
+  font-weight:700;
+  font-size:14px;
+  color:white;
+  background:linear-gradient(110deg,#0c3e9c,#10245e);
+  cursor:pointer;
+}
+
+.action.green {
+  background:linear-gradient(110deg,#19b95a,#08783e);
+}
+
+.bottom {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  box-shadow:0 -5px 25px #152e5015;
+  display:flex;
+  justify-content:space-around;
+  padding:12px 5px calc(12px + env(safe-area-inset-bottom));
+  z-index:5;
+}
+
+.bottom a {
+  color:#243a78;
+  text-decoration:none;
+  font-size:12px;
+  text-align:center;
+  font-weight:700;
+}
+
+.bottom span {
+  display:block;
+  font-size:21px;
+  margin-bottom:3px;
+}
+
+#statusMessage {
+  font-size:13px;
+  text-align:center;
+  color:#087b49;
+  margin-top:12px;
+}
+
+@media(max-width:380px) {
+  .quick {grid-template-columns:repeat(2,1fr)}
+  .brand strong {font-size:18px}
+}
+
+/* HOMEPAGE HEADER — SHARED ACROSS ALL RIDEMITRA PAGES */
+.rm-site-header{position:relative;z-index:9999;width:100%;box-sizing:border-box;padding:2px 0;background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%);border-bottom:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(17,55,83,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.rm-site-nav{max-width:1240px;min-height:84px;height:84px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box}
+.rm-site-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;text-decoration:none;color:#082b48}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:51px!important;height:58px!important;flex:0 0 51px}
+.rm-site-brand-copy{min-width:0;display:block}.rm-site-brand-name{display:block;font-size:34px;line-height:1.05;letter-spacing:-1px;font-weight:900;white-space:nowrap;color:#082b48}.rm-site-brand-name b{color:#19a875}.rm-site-brand-tag{display:block;font-size:11px;line-height:1.2;color:#617783;white-space:nowrap;font-weight:700}
+.rm-site-menu-toggle{flex:0 0 58px;width:58px;height:48px;border:2px solid #fff;border-radius:999px;background:linear-gradient(135deg,#073f91,#092e55);color:#fff;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(8,48,91,.16)}
+.rm-site-links{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;padding:14px 18px 18px;background:linear-gradient(105deg,#eaf6ff,#effff7);box-shadow:0 12px 22px rgba(17,55,83,.12);flex-direction:column;gap:8px}.rm-site-links.open{display:flex}.rm-site-links a,.rm-site-links button{display:block;width:100%;padding:12px 15px;border:1px solid #d7e9e5;border-radius:12px;background:#fff;color:#12334b;text-align:left;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer}
+.rm-site-get-started{flex:0 0 auto;min-height:48px;padding:10px 20px;border:2px solid #fff;border-radius:999px;background:linear-gradient(110deg,#08a84d,#16b96c);color:#fff;font-weight:900;font-size:15px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px rgba(8,48,91,.16)}
+@media(max-width:700px){.rm-site-nav{min-height:80px;height:80px;padding:0 10px;gap:7px}.rm-site-brand{gap:5px}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:50px!important;height:58px!important;flex-basis:50px}.rm-site-brand-name{font-size:clamp(21px,5.8vw,25px);letter-spacing:-.7px}.rm-site-brand-tag{font-size:clamp(8px,2.25vw,9.5px)}.rm-site-menu-toggle{flex-basis:56px;width:56px;height:48px;font-size:32px}.rm-site-get-started{padding:8px 12px;font-size:12px;min-height:48px}}
+@media(max-width:380px){.rm-site-nav{min-height:76px;height:76px;padding:0 7px;gap:5px}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:40px!important;height:49px!important;flex-basis:40px}.rm-site-brand-name{font-size:19px}.rm-site-brand-tag{font-size:7px}.rm-site-menu-toggle{flex-basis:52px;width:52px;font-size:29px}.rm-site-get-started{padding:8px 9px;font-size:10px}}
+
+/* KEEP THE SAME HEADER FIXED AT THE TOP WHILE SCROLLING — ALL PAGES */
+.rm-site-header{
+  position:fixed !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  width:100% !important;
+  margin:0 !important;
+  z-index:999999 !important;
+  transform:none !important;
+  box-sizing:border-box !important;
+}
+html{scroll-padding-top:92px !important;}
+body{padding-top:84px !important;}
+@media(max-width:700px){body{padding-top:80px !important;}}
+@media(max-width:380px){body{padding-top:76px !important;}}
+
+/* WELCOME PAGE HOME BUTTON — SHARED ACROSS ALL NON-HOMEPAGE PAGES */
+.rm-site-home-btn{
+  box-sizing:border-box!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;gap:8px!important;
+  flex:0 0 112px!important;width:112px!important;min-width:112px!important;max-width:112px!important;
+  height:54px!important;min-height:54px!important;padding:0 14px!important;
+  border:2px solid rgba(255,255,255,.98)!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#08a84d 0%,#16b96c 100%)!important;
+  color:#fff!important;text-decoration:none!important;
+  box-shadow:0 5px 0 #087b42,0 9px 18px rgba(8,85,55,.22),inset 0 1px 2px rgba(255,255,255,.35)!important;
+  font-size:16px!important;font-weight:800!important;line-height:1!important;
+  white-space:nowrap!important;cursor:pointer!important;
+}
+.rm-site-home-btn svg{display:block!important;width:25px!important;height:25px!important;flex:0 0 25px!important;}
+.rm-site-home-btn span{display:inline-block!important;}
+@media(max-width:700px){
+  .rm-site-home-btn{flex-basis:104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;height:50px!important;min-height:50px!important;padding:0 12px!important;gap:7px!important;font-size:15px!important;}
+  .rm-site-home-btn svg{width:23px!important;height:23px!important;flex-basis:23px!important;}
+}
+@media(max-width:390px){
+  .rm-site-home-btn{flex-basis:94px!important;width:94px!important;min-width:94px!important;max-width:94px!important;height:46px!important;min-height:46px!important;padding:0 9px!important;gap:6px!important;font-size:14px!important;}
+  .rm-site-home-btn svg{width:21px!important;height:21px!important;flex-basis:21px!important;}
+}
+
+
+/* MATCH THE HOMEPAGE HEADER: MENU LEFT, BRAND CENTER, ARROW RIGHT */
+.rm-site-header{padding:2px 0!important;background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%)!important;border-bottom:1px solid rgba(255,255,255,.95)!important;box-shadow:0 8px 24px rgba(17,55,83,.10)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.rm-site-nav{width:100%!important;max-width:1240px!important;min-height:80px!important;height:80px!important;margin:0 auto!important;padding:0 14px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;box-sizing:border-box!important}
+.rm-site-brand{order:2!important;flex:0 1 auto!important;min-width:0!important;max-width:calc(100% - 184px)!important;justify-content:center!important;gap:8px!important}
+.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{display:block!important;width:48px!important;height:58px!important;flex:0 0 48px!important}
+.rm-site-brand-copy{min-width:0!important;display:block!important}
+.rm-site-brand-name{font-size:clamp(20px,4.2vw,30px)!important;line-height:1.05!important;letter-spacing:-1px!important;white-space:nowrap!important;font-weight:900!important}
+.rm-site-brand-tag{font-size:clamp(7px,1.55vw,11px)!important;line-height:1.2!important;white-space:nowrap!important;font-weight:700!important}
+.rm-site-menu-toggle{order:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 84px!important;width:84px!important;height:52px!important;min-height:52px!important;padding:0!important;border:2px solid rgba(255,255,255,.98)!important;border-radius:999px!important;background:linear-gradient(145deg,#20c987 0%,#0aa76a 52%,#078653 100%)!important;color:#fff!important;font-size:34px!important;line-height:1!important;box-shadow:0 4px 0 #086b50,0 7px 15px rgba(8,76,72,.20),inset 0 2px 2px rgba(255,255,255,.35)!important}
+.rm-site-links{top:calc(100% - 1px)!important;left:0!important;right:0!important;z-index:1000000!important}
+.rm-site-home-btn{order:3!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;height:52px!important;min-height:52px!important;padding:0!important;border:2px solid rgba(255,255,255,.98)!important;border-radius:999px!important;background:linear-gradient(145deg,#20c987 0%,#0aa76a 52%,#078653 100%)!important;color:#12334b!important;text-decoration:none!important;box-shadow:0 4px 0 #086b50,0 7px 15px rgba(8,76,72,.20),inset 0 2px 2px rgba(255,255,255,.35)!important}
+.rm-site-home-btn svg{display:block!important;width:39px!important;height:39px!important;flex:0 0 39px!important}
+@media(max-width:390px){.rm-site-nav{padding:0 12px!important;gap:6px!important}.rm-site-brand{max-width:calc(100% - 160px)!important;gap:5px!important}.rm-site-brand .ridemitra-logo-icon,.rm-site-brand .ridemitra-logo-icon svg{width:42px!important;height:54px!important;flex-basis:42px!important}.rm-site-menu-toggle,.rm-site-home-btn{flex-basis:74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;height:48px!important;min-height:48px!important}.rm-site-menu-toggle{font-size:30px!important}.rm-site-home-btn svg{width:35px!important;height:35px!important;flex-basis:35px!important}}
+
+
+
+/* DRIVER ACCOUNT HEADER: remove both side buttons and align branding to the left */
+.rm-site-header .rm-site-nav{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  position:relative!important;
+  width:100%!important;
+  min-height:84px!important;
+  height:84px!important;
+  padding:0 18px!important;
+  gap:0!important;
+  box-sizing:border-box!important;
+}
+.rm-site-header .rm-site-nav > .rm-site-menu-toggle,
+.rm-site-header .rm-site-nav > .rm-site-home-btn{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+.rm-site-header .rm-site-nav > .rm-site-brand{
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  transform:none!important;
+  order:0!important;
+  display:flex!important;
+  flex:0 1 auto!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  z-index:1!important;
+}
+.rm-site-header .rm-site-nav > .rm-site-links{
+  display:none!important;
+}
+@media(max-width:700px){
+  .rm-site-header .rm-site-nav{
+    min-height:84px!important;
+    height:84px!important;
+    padding:0 18px!important;
+  }
+  .rm-site-header .rm-site-nav > .rm-site-brand{
+    gap:7px!important;
+    max-width:100%!important;
+  }
+}
+@media(max-width:390px){
+  .rm-site-header .rm-site-nav{
+    min-height:78px!important;
+    height:78px!important;
+    padding:0 14px!important;
+  }
+  .rm-site-header .rm-site-nav .rm-site-brand-name{font-size:20px!important;}
+  .rm-site-header .rm-site-nav .rm-site-brand-tag{font-size:8px!important;}
+}
+
+.quick a,.quick button{background:#f4f6fa;border:0;border-radius:15px;padding:14px 4px;text-align:center;text-decoration:none;color:#102b59;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.quick button b{display:block;font-size:23px;margin-bottom:7px}
+.driver-panel-tile{width:100%;border:0;font-family:inherit;cursor:pointer;color:inherit}
+.bottom a,.bottom button{flex:1;color:#243a78;text-decoration:none;font-size:12px;text-align:center;font-weight:700;border:0;background:transparent;font-family:inherit;cursor:pointer;padding:0 2px}
+.bottom button span{display:block;font-size:21px;margin-bottom:3px}
+.driver-panel-modal{display:none;position:fixed;inset:0;z-index:1000002;background:rgba(8,24,48,.58);padding:14px;align-items:center;justify-content:center}
+.driver-panel-modal.open{display:flex}
+.driver-panel-card{width:100%;max-width:650px;max-height:84vh;overflow:auto;background:#f8fffb;border-radius:22px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.driver-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.driver-panel-head h2{margin:0;color:#12334b;font-size:22px}
+.driver-panel-close{border:0;border-radius:50%;width:38px;height:38px;background:#e2f4eb;color:#087b58;font-size:24px;cursor:pointer}
+.driver-panel-content .tile{margin:10px 0}
+.driver-panel-content p{overflow-wrap:anywhere}
+.verification-showcase{background:linear-gradient(145deg,#f2fff8,#e5f8ef);border:1px solid #d7eee1;border-radius:26px;padding:14px;box-shadow:0 10px 28px rgba(18,51,75,.07)}
+.verification-main{background:#fff;border:1px solid #e7f0eb;border-radius:25px;padding:22px;position:relative;overflow:hidden}
+.verification-topline{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:12px}
+.verification-title{display:flex;align-items:center;gap:13px;font-size:clamp(18px,3.2vw,25px);font-weight:950;color:#102b50}
+.verification-shield{width:58px;height:64px;flex:0 0 58px;display:grid;place-items:center;color:#fff;font-size:34px;font-weight:950;background:linear-gradient(145deg,#27bd70,#07823d);clip-path:polygon(50% 0,94% 17%,88% 66%,50% 100%,12% 66%,6% 17%);filter:drop-shadow(0 5px 7px rgba(0,120,62,.2))}
+.verification-stamp{width:174px;height:174px;flex:0 0 174px;border:9px double #078b36;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#078b36;transform:rotate(-11deg);position:relative;margin:0 auto;background:radial-gradient(circle,#fff 57%,#effff4 58%);box-shadow:0 3px 0 #d3f2dc}
+.verification-stamp:before,.verification-stamp:after{content:"";position:absolute;inset:6px;border:3px solid #078b36;border-radius:50%}
+.verification-stamp:after{inset:-8px;border:0;border-radius:0;background:repeating-conic-gradient(#078b36 0deg 5deg,transparent 5deg 10deg);clip-path:polygon(50% 0,56% 5%,63% 1%,68% 7%,76% 5%,80% 13%,88% 13%,90% 21%,97% 25%,94% 33%,100% 40%,95% 47%,100% 55%,94% 62%,97% 70%,89% 75%,89% 83%,80% 85%,76% 93%,68% 91%,62% 98%,55% 94%,48% 100%,41% 94%,33% 98%,28% 90%,20% 91%,17% 83%,9% 79%,12% 70%,4% 64%,9% 56%,2% 49%,8% 42%,4% 34%,12% 28%,12% 20%,21% 18%,25% 10%,33% 13%,40% 5%)}
+.verification-stamp strong{font-size:22px;letter-spacing:1px;font-weight:1000;background:#078b36;color:#fff;padding:7px 12px;transform:rotate(-1deg);z-index:1}
+.verification-stamp span{font-size:37px;line-height:1;font-weight:1000;z-index:1}
+.verification-stamp small{font-size:10px;letter-spacing:2px;font-weight:950;margin-top:8px;z-index:1}
+.verification-status-pill{display:inline-flex;align-items:center;gap:7px;background:#078b3e;color:#fff;border-radius:10px;padding:9px 14px;font-size:16px;font-weight:950}
+.verification-description{color:#425568;line-height:1.5;margin:14px 0 18px;font-size:15px}
+.verification-docs{background:#eaf9f1;border:1px solid #d7eee1;border-radius:19px;padding:7px 17px;margin-top:17px}
+.verification-doc-row{display:flex;align-items:center;gap:13px;padding:16px 0}
+.verification-doc-row+.verification-doc-row{border-top:1px solid #d5e9de}
+.verification-doc-icon{font-size:34px;width:48px;flex:0 0 48px;text-align:center;color:#14536a}
+.verification-doc-info{flex:1;min-width:0}
+.verification-doc-info strong{display:block;color:#102b50;font-size:15px;font-weight:900}
+.verification-doc-info small{display:block;margin-top:5px;color:#07843b;font-weight:900;font-size:14px}
+.verification-view{border:0;border-radius:12px;background:#d4f1df;color:#087b39;padding:10px 15px;font-weight:900;cursor:pointer;text-decoration:none;white-space:nowrap}
+.verification-rating{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;background:#fff8e5;border:1px solid #f4e7bd;border-radius:18px;padding:17px 18px;margin-top:17px}
+.verification-rating-label{font-weight:950;color:#102b50;font-size:17px}
+.verification-rating-value{font-size:27px;font-weight:1000;color:#102b50;text-align:center;white-space:nowrap}
+.verification-stars{color:#e9a400;font-size:25px;letter-spacing:1px;white-space:nowrap;text-align:right}
+.verification-rating-count{font-size:13px;color:#536875;margin-top:4px;text-align:right}
+.verification-date{display:flex;align-items:center;gap:13px;background:#eaf8f0;border-radius:17px;padding:16px 18px;margin-top:17px;color:#285b4b;line-height:1.4;font-size:14px}
+.verification-date b{color:#102b50}
+@media(max-width:520px){
+.verification-showcase{padding:9px;border-radius:20px}
+.verification-main{padding:14px;border-radius:20px}
+.verification-topline{grid-template-columns:minmax(0,1fr) 112px;gap:7px}
+.verification-title{font-size:17px;gap:8px}
+.verification-shield{width:42px;height:48px;flex-basis:42px;font-size:25px}
+.verification-stamp{width:108px;height:108px;flex-basis:108px;border-width:6px}
+.verification-stamp strong{font-size:13px;padding:5px 7px}
+.verification-stamp span{font-size:25px}
+.verification-stamp small{font-size:7px;margin-top:5px}
+.verification-status-pill{font-size:13px;padding:8px 10px}
+.verification-description{font-size:13px}
+.verification-docs{padding:5px 10px}
+.verification-doc-row{gap:8px;padding:13px 0}
+.verification-doc-icon{width:34px;flex-basis:34px;font-size:26px}
+.verification-doc-info strong{font-size:12px}
+.verification-doc-info small{font-size:12px}
+.verification-view{padding:8px 9px;font-size:12px}
+.verification-rating{grid-template-columns:1fr auto;gap:8px;padding:12px}
+.verification-rating-label{font-size:13px}
+.verification-rating-value{font-size:20px;grid-column:1;grid-row:2}
+.verification-rating>div:last-child{grid-column:2;grid-row:1 / span 2}
+.verification-stars{font-size:18px;text-align:right}
+.verification-rating-count{font-size:11px;text-align:right}
+.verification-date{padding:12px;font-size:12px}
+}
+@media(max-width:420px){.verification-showcase{padding:11px}.verification-main{padding:13px}.verification-stamp{width:105px;height:105px;flex-basis:105px}.verification-docs{padding:6px 10px}.verification-doc-row{gap:8px}.verification-doc-info strong{font-size:12px}.verification-view{padding:8px;font-size:12px}.verification-rating{padding:12px}}
+
+@media(max-width:480px){.driver-panel-modal{padding:9px}.driver-panel-card{padding:15px;border-radius:18px;max-height:87vh}}
+
+</style>
+<!-- Leaflet map for pickup-to-drop road route -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+
+<body>
+
+<header class="rm-site-header"><div class="rm-site-nav"><button class="rm-site-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleSharedRideMitraMenu(this)">☰</button><a class="rm-site-brand" href="index.html"><span class="ridemitra-logo-icon">
+    <svg viewBox="0 0 64 88" width="58" height="68" aria-label="RideMitra logo">
+      <path d="M27 57 L37 57 L60 85 L4 85 Z" fill="#082b48"/>
+      <path d="M30 72 L34 72 L34 81 L30 81 Z" fill="white"/>
+      <path d="M32 2 C15 2 4 15 4 30 C4 47 22 62 32 72 C42 62 60 47 60 30 C60 15 49 2 32 2Z" fill="#18a77f"/>
+      <circle cx="32" cy="29" r="18" fill="white"/>
+      <path d="M19 29 L23 21 Q24 19 27 19 H38 Q41 19 43 22 L47 29 Z" fill="#082b48"/>
+      <path d="M25 22 H31 V28 H22 Z" fill="#8bd7e9"/>
+      <path d="M34 22 H39 Q41 22 42 25 L44 28 H34 Z" fill="#8bd7e9"/>
+      <path d="M14 29 Q14 27 17 27 H47 Q50 27 50 30 L51 36 Q51 39 48 39 H16 Q13 39 13 36 Z" fill="#082b48"/>
+      <rect x="14" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
+      <rect x="46" y="30" width="4" height="4" rx="1.5" fill="#00c995"/>
+      <path d="M18 37 H46" stroke="#8bd7e9" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="22" cy="39" r="4.5" fill="#061b35"/><circle cx="22" cy="39" r="2" fill="#8bd7e9"/>
+      <circle cx="42" cy="39" r="4.5" fill="#061b35"/><circle cx="42" cy="39" r="2" fill="#8bd7e9"/>
+    </svg>
+  </span><span class="rm-site-brand-copy"><span class="rm-site-brand-name">Ride<b>Mitra</b></span><span class="rm-site-brand-tag">Travel Together, Save Together.</span></span></a><nav class="rm-site-links" id="rmSiteLinks"><a href="index.html">HOME</a><a href="index.html#earningsCalculator">FARE CALCULATOR</a><a href="index.html#supportCenter">SUPPORT CENTER</a><a href="index.html#faqHub">FAQ HUB</a><button type="button" onclick="logout()">Logout ↗</button></nav><a class="rm-site-home-btn" href="index.html" aria-label="Go to RideMitra home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>
+
+
+<div id="offerRideModal" style="display:none;position:fixed;inset:0;background:#071b35b8;z-index:1000000;padding:18px;overflow-y:auto">
+  <div style="max-width:680px;margin:25px auto;background:#fff;border-radius:20px;padding:22px;position:relative">
+    <button type="button" onclick="closeOfferRideModal()" style="position:absolute;right:14px;top:12px;border:0;background:#edf2f5;border-radius:50%;width:38px;height:38px;font-size:22px">×</button>
+    <h2 style="margin:4px 42px 18px 0">🚗 Offer a Ride</h2>
+    <form id="driverOfferRideForm" onsubmit="publishDriverRide(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+      <label>Driver Name<input id="dPostDriver" required type="text" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Mobile Number<input id="dPostPhone" required type="tel" inputmode="tel" pattern="[0-9+() -]{8,18}" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Email Address<input id="dPostEmail" required type="email" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Pickup Location<input id="dPostFrom" required type="text" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Drop Location<input id="dPostTo" required type="text" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <div style="grid-column:1/-1;padding:12px;border:1px solid #cfe8d8;border-radius:14px;background:#f4fff7">
+        <button id="dUseLiveGpsBtn" type="button" onclick="useDriverLiveGps()" style="width:100%;padding:13px;margin-bottom:9px;border:1px solid #0b8a4b;border-radius:10px;background:#fff;color:#08783e;font-weight:850;font-size:14px">📍 Use Live GPS as Pickup</button>
+        <button id="dShowRouteBtn" type="button" onclick="previewDriverOfferRoute()" style="width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(110deg,#16a34a,#08783e);color:#fff;font-weight:850;font-size:14px">🗺️ Show Green Route & Calculate Road Distance</button>
+        <div id="dRouteMapStatus" role="status" style="margin:9px 0;color:#45645a;font-size:12px">Enter pickup and drop locations, then tap the button to draw the road route.</div>
+        <div id="dDriverRouteMap" style="width:100%;height:280px;border-radius:12px;overflow:hidden;background:#eaf2ee;border:1px solid #cfe2d6"></div>
+        <div id="dRouteDistanceSummary" style="margin-top:9px;font-weight:850;color:#087b4e;font-size:14px"></div>
+      </div>
+      <label>Journey Date<input id="dPostDate" required type="date" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Journey Time<input id="dPostTime" required type="time" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label>Available Seats<input id="dPostSeats" required type="number" min="1" max="20" value="1" oninput="updateDriverOfferFare()" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <div style="grid-column:1/-1;padding:15px;border:1px solid #d9eee3;border-radius:15px;background:#f1fbf5">
+        <h3 style="margin:0 0 5px;color:#087b4e">🧮 Trip Fare Calculator</h3>
+        <p style="margin:0 0 13px;color:#647782;font-size:12px">Set your trip distance and running costs. RideMitra will calculate the suggested per-seat fare automatically.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px">
+          <label style="font-size:12px;font-weight:750">Pickup-to-Drop Road Distance (KM)<input id="dTripDistance" type="number" inputmode="decimal" min="0.1" max="2000" step="0.1" value="" placeholder="Enter verified road distance in KM" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px;background:#edf7f1;font-weight:800"><small style="display:block;color:#647782;font-weight:500;margin-top:5px">Enter the actual road distance between the selected pickup and drop points. Fare updates automatically.</small></label>
+          <label style="font-size:12px;font-weight:750">Total Route Toll (₹)<input id="dTripToll" type="number" min="0" max="50000" step="1" value="0" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
+          <label style="font-size:12px;font-weight:750">Fuel Type<select id="dTripFuelType" onchange="updateDriverFuelDefaults()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></label>
+          <label style="font-size:12px;font-weight:750">Mileage / Efficiency<input id="dTripMileage" type="number" min="0.1" max="1000" step="0.1" value="18" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
+          <label style="font-size:12px;font-weight:750">Fuel Price (₹)<input id="dTripFuelPrice" type="number" min="0.1" max="10000" step="0.1" value="105" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
+          <label style="font-size:12px;font-weight:750">Base Fare / KM (₹)<input id="dTripRate" type="number" min="0.1" max="500" step="0.5" value="9" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
+          <label style="font-size:12px;font-weight:750">Fare Multiplier<select id="dTripMultiplier" onchange="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"><option value="0.8">0.8× Saver</option><option value="0.9">0.9× Budget</option><option value="1" selected>1.0× Standard</option><option value="1.2">1.2× Comfort</option><option value="1.5">1.5× Peak</option><option value="2">2.0× Premium</option></select></label>
+          <label style="font-size:12px;font-weight:750">GST (%)<input id="dTripGst" type="number" min="0" max="28" step="0.5" value="0" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
+          <label style="font-size:12px;font-weight:750">Platform Commission (%)<input id="dTripCommission" type="number" min="0" max="50" step="0.5" value="0" required oninput="updateDriverOfferFare()" style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:9px"></label>
+        </div>
+        <button type="button" onclick="updateDriverOfferFare()" style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:#087b4e;color:#fff;font-weight:800">Calculate Fare</button>
+        <div id="dFarePreview" aria-live="polite" style="margin-top:13px;padding:12px;border-radius:12px;background:#fff;color:#244b3b;font-size:13px;line-height:1.6">Enter trip details to calculate fare.</div>
+      </div>
+      <label>Calculated Fare per Seat (₹)<input id="dPostPrice" required type="number" min="1" step="1" readonly style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px;background:#edf7f1;font-weight:850;color:#087b4e"></label>
+      <label style="grid-column:1/-1">Vehicle Details<input id="dPostVehicle" type="text" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+      <label style="grid-column:1/-1">Vehicle Photo (optional)<input id="dPostPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button id="dPublishRideBtn" class="action green" type="submit" style="grid-column:1/-1">Publish Ride</button>
+    </form>
+    <p id="dPostMessage" role="status" style="margin-top:12px"></p>
+  </div>
+</div>
+
+<main class="wrap">
+
+<h1>Driver Account</h1>
+
+<section class="profile">
+
+  <div class="avatar">🚗</div>
+
+  <p class="user-name" id="userName">
+    RideMitra Driver ✓
+  </p>
+
+  <p class="contact">
+    ✉ <span id="userEmail">Loading account...</span>
+  </p>
+
+  <p class="contact" id="userPhone" hidden>
+    ☎ <span></span>
+  </p>
+
+  <div class="quick">
+    <button type="button" onclick="openDriverPanel('rides')"><b>🚘</b>My Rides</button>
+    <button type="button" onclick="openDriverPanel('bookings')"><b>▤</b>Bookings</button>
+    <button type="button" onclick="openDriverPanel('verification')"><b>♢</b>Verification</button>
+    <button type="button" onclick="openDriverPanel('earnings')"><b>₹</b>Earnings</button>
+  </div>
+  <button type="button" class="driver-edit-profile-btn" onclick="openDriverPanel('profile')">✏️ Edit Profile</button>
+
+  <p id="statusMessage"></p>
+
+</section>
+
+<h2 class="section-title">Your Driver Activity</h2>
+
+<section class="grid">
+
+  <div class="tile">
+    <div class="ico">🚘</div>
+    <strong id="rideCount">—</strong>
+    <small>Rides posted</small>
+  </div>
+
+  <div class="tile">
+    <div class="ico">📩</div>
+    <strong id="bookingCount">—</strong>
+    <small>Booking requests</small>
+  </div>
+
+  <div class="tile">
+    <div class="ico">⏳</div>
+    <strong id="pendingCount">—</strong>
+    <small>Pending requests</small>
+  </div>
+
+  <div class="tile">
+    <div class="ico">🛡️</div>
+    <strong id="verificationStatus">—</strong>
+    <small>Driver verification</small>
+  </div>
+
+</section>
+
+<section id="myRidesSection" style="margin-top:30px;scroll-margin-top:100px">
+  <h2 class="section-title">My Rides</h2>
+  <div id="driverRidesList" class="grid" style="grid-template-columns:1fr">
+    <div class="tile">Your rides will appear here.</div>
+  </div>
+</section>
+
+<h2 class="section-title">Manage your account</h2>
+
+<section class="grid">
+
+  <button class="tile driver-panel-tile" type="button" onclick="openDriverPanel('rides')">
+    <div class="ico">🚗</div><strong>My Rides</strong><small>View and manage posted rides</small>
+  </button>
+  <button class="tile driver-panel-tile" type="button" onclick="openDriverPanel('bookings')">
+    <div class="ico">📋</div><strong>Booking Requests</strong><small>Manage passenger requests</small>
+  </button>
+  <button class="tile driver-panel-tile" type="button" onclick="openDriverPanel('verification')">
+    <div class="ico">🛡️</div><strong>Driver Verification</strong><small>Driving licence and vehicle RC</small>
+  </button>
+  <button class="tile driver-panel-tile" type="button" onclick="openDriverPanel('earnings')">
+    <div class="ico">₹</div><strong>Earnings</strong><small>Payment summary</small>
+  </button>
+
+</section>
+
+<div class="actions">
+
+  <button class="action green" onclick="offerRide()">
+    ＋ Offer a Ride
+  </button>
+
+  <button class="action" type="button" onclick="openDriverPanel('logout')">
+    Logout
+  </button>
+
+</div>
+
+</main>
+
+<nav class="bottom">
+  <a href="index.html"><span>⌂</span>Home</a>
+  <button type="button" onclick="openDriverPanel('rides')"><span>🚘</span>My Rides</button>
+  <button type="button" onclick="openDriverPanel('bookings')"><span>▤</span>Bookings</button>
+  <button type="button" onclick="offerRide()"><span>＋</span>Offer Ride</button>
+  <button type="button" onclick="openDriverPanel('account')"><span>♙</span>Account</button>
+</nav>
+
+<div class="driver-panel-modal" id="driverPanelModal" role="dialog" aria-modal="true" aria-labelledby="driverPanelTitle" onclick="if(event.target===this)closeDriverPanel()">
+  <div class="driver-panel-card">
+    <div class="driver-panel-head">
+      <h2 id="driverPanelTitle">Driver Account</h2>
+      <button type="button" class="driver-panel-close" onclick="closeDriverPanel()" aria-label="Close">×</button>
+    </div>
+    <div class="driver-panel-content" id="driverPanelContent"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+"https://kokxrkrwdsogdtookepb.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_KraLjOOY3GBGeNJwbo-vFQ_njFkMSTS";
+
+const supabaseClient =
+window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function loadDriverAccount() {
+
+  const {data,error} =
+    await supabaseClient.auth.getSession();
+
+  if(error || !data.session) {
+    location.replace("index.html");
+    return;
+  }
+
+  // Any signed-in RideMitra member may request driver verification.
+  // Ride publishing is still protected by verified status and database RLS.
+  const user = data.session.user;
+
+  const meta = user.user_metadata || {};
+
+  document.getElementById("userName").textContent =
+    meta.full_name ||
+    meta.name ||
+    user.email?.split("@")[0] ||
+    "RideMitra Driver";
+
+  document.getElementById("userEmail").textContent =
+    user.email || "Email not available";
+
+  await loadDriverRides(user.id);
+
+  if(user.phone) {
+    const row = document.getElementById("userPhone");
+    row.hidden = false;
+    row.querySelector("span").textContent = user.phone;
+  }
+
+  try {
+
+    const {data:rides,error:rideError} =
+      await supabaseClient
+        .from("rides")
+        .select("id")
+        .eq("owner_id",user.id);
+
+    if(rideError) throw rideError;
+
+    const rideIds = (rides || []).map(r => r.id);
+
+    document.getElementById("rideCount").textContent =
+      rideIds.length;
+
+    if(!rideIds.length) {
+
+      document.getElementById("bookingCount").textContent = "0";
+      document.getElementById("pendingCount").textContent = "0";
+
+    } else {
+
+      const {data:bookings,error:bookingError} =
+        await supabaseClient
+          .from("booking_requests")
+          .select("id,status")
+          .in("ride_id",rideIds);
+
+      if(bookingError) throw bookingError;
+
+      const requests = bookings || [];
+
+      document.getElementById("bookingCount").textContent =
+        requests.length;
+
+      document.getElementById("pendingCount").textContent =
+        requests.filter(b => (b.status || "pending") === "pending").length;
+    }
+
+    const {data:verification,error:verificationError} =
+      await supabaseClient
+        .from("driver_verifications")
+        .select("status")
+        .eq("user_id",user.id)
+        .maybeSingle();
+
+    if(verificationError) throw verificationError;
+
+    document.getElementById("verificationStatus").textContent =
+      verification?.status
+        ? verification.status.toUpperCase()
+        : "PENDING";
+
+  } catch(err) {
+
+    console.error("Driver account data:",err);
+
+    document.getElementById("statusMessage").textContent =
+      "Some account statistics could not be loaded: " + err.message;
+
+  }
+}
+
+async function loadDriverRides(userId) {
+  const box = document.getElementById("driverRidesList");
+  if (!box) return;
+  box.innerHTML = '<div class="tile">Loading your rides...</div>';
+
+  try {
+    let id = userId;
+    if (!id) {
+      const { data } = await supabaseClient.auth.getUser();
+      id = data?.user?.id;
+    }
+    if (!id) {
+      box.innerHTML = '<div class="tile">Please login as Driver to view your rides.</div>';
+      return;
+    }
+
+    const { data: rides, error } = await supabaseClient
+      .from("rides")
+      .select("*")
+      .eq("owner_id", id)
+      .order("ride_date", { ascending: true });
+
+    if (error) throw error;
+    if (!rides || rides.length === 0) {
+      box.innerHTML = '<div class="tile">You have not posted any rides yet.</div>';
+      return;
+    }
+
+    const now = Date.now();
+    const activeRides = rides.filter(ride => new Date(ride.ride_date).getTime() + 86400000 > now);
+    const historyRides = rides.filter(ride => new Date(ride.ride_date).getTime() + 86400000 <= now);
+    const rideIds = rides.map(ride => ride.id);
+    const { data: bookings, error: bookingError } = await supabaseClient
+      .from("booking_requests")
+      .select("id,ride_id,passenger_name,passenger_phone,seats_requested,status,created_at,fare_per_seat,toll_share_per_seat,gst_amount,total_fare,platform_commission")
+      .in("ride_id", rideIds)
+      .order("created_at", { ascending: false });
+    if (bookingError) throw bookingError;
+    const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    const renderRideCard = (ride, isHistory = false) => {
+      const date = ride.ride_date ? new Date(ride.ride_date).toLocaleString("en-IN", {dateStyle:"medium",timeStyle:"short"}) : "Date not set";
+      const rideBookings = (bookings || []).filter(b => String(b.ride_id) === String(ride.id));
+      const bookingHtml = rideBookings.length ? rideBookings.map(booking => {
+        const status = String(booking.status || "pending").toLowerCase();
+        return `<div style="background:#f3f7fa;border-radius:12px;padding:12px;margin-top:10px">
+          <b>Passenger Booking</b>
+          <p>Passenger: ${safe(booking.passenger_name || "Passenger")}</p>
+          <p>Phone: ${safe(booking.passenger_phone || "Not provided")}</p>
+          <p>Seats requested: <b>${safe(booking.seats_requested || 1)}</b></p>
+          <p>Status: <b>${safe(status.toUpperCase())}</b></p>
+          ${status === "pending" ? `<button class="action green" type="button" onclick="acceptDriverBooking(${Number(booking.id)})">Accept</button>
+          <button class="action" type="button" style="background:#a83232;margin-left:6px" onclick="rejectDriverBooking(${Number(booking.id)})">Reject</button>` : ""}
+        </div>`;
+      }).join("") : '<p>No passenger bookings yet.</p>';
+      return `<article class="tile" style="text-align:left;opacity:${isHistory?0.88:1}">
+        ${isHistory ? '<p style="color:#718096;font-weight:700">📁 RIDE HISTORY · Booking closed</p>' : (new Date(ride.ride_date).getTime() <= Date.now() ? '<p style="color:#a35b16;font-weight:700">⏱ Departure passed · New bookings closed</p>' : '<p style="color:#087b4e;font-weight:700">● Active ride</p>')}
+        <h3 style="margin:0 0 10px;color:#102b59">${safe(ride.from_city)} → ${safe(ride.to_city)}</h3>
+        <p>📅 ${safe(date)}</p>
+        <p>📍 Road distance: <b>${Number.isFinite(Number(ride.trip_distance_km)) && Number(ride.trip_distance_km)>0 ? safe(Number(ride.trip_distance_km).toFixed(1))+" km" : "Not available for this older ride"}</b></p>
+        <p>💺 Available seats: <b>${safe(ride.seats_available)}</b></p>
+        <p>₹ Fare per seat: <b>${safe(ride.price_per_seat)}</b></p>
+        <p>🚗 Vehicle: ${safe(ride.vehicle_details || "Not provided")}</p>
+        ${ride.vehicle_image_url ? `<img src="${safe(ride.vehicle_image_url)}" alt="Vehicle" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px">` : ""}
+        ${!isHistory && new Date(ride.ride_date).getTime() > Date.now() && !rideBookings.some(b => String(b.status || "").toLowerCase() === "accepted") ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="action green" type="button" onclick="editDriverRide(${Number(ride.id)})">✏️ Edit Ride / Extend Time</button>
+          ${rideBookings.length === 0 ? `<button class="action" type="button" style="background:#a83232" onclick="deleteDriverRide(${Number(ride.id)})">🗑️ Delete Ride</button>` : ""}
+        </div><small style="display:block;color:#607080;margin-top:8px">${rideBookings.length ? "You can edit this ride while requests are still pending. Passengers will see the updated departure time." : "Edit or delete this ride before departure."}</small>` : rideBookings.some(b => String(b.status || "").toLowerCase() === "accepted") ? `<p style="margin-top:14px;color:#8a5b12;font-weight:650">Ride locked: a passenger booking has already been accepted.</p>` : isHistory ? "" : `<p style="margin-top:14px;color:#8a5b12;font-weight:650">Departure time has passed. This ride is read-only.</p>`}
+        <h4 style="margin:18px 0 6px">Passenger Requests (${rideBookings.length})</h4>
+        ${bookingHtml}
+      </article>`;
+    };
+    const activeHtml = activeRides.map(ride => renderRideCard(ride, false)).join("");
+    const historyHtml = historyRides.map(ride => renderRideCard(ride, true)).join("");
+    box.innerHTML = `
+      <h3 style="margin:8px 0">Active & Upcoming Rides</h3>
+      ${activeHtml || '<div class="tile">No active or upcoming rides.</div>'}
+      <h3 style="margin:22px 0 8px">Ride History</h3>
+      <p style="color:#718096;font-size:13px">Rides move here 24 hours after departure. Booking records remain saved.</p>
+      ${historyHtml || '<div class="tile">No past rides in history yet.</div>'}
+    `;
+  } catch (err) {
+    console.error("Load driver rides:", err);
+    box.innerHTML = '<div class="tile">Unable to load your rides: ' + String(err.message || err) + '</div>';
+  }
+}
+
+function pickRideDepartureDateTime(initialValue) {
+  return new Promise(resolve => {
+    const overlay = document.createElement("div");
+    overlay.style.cssText = "position:fixed;inset:0;background:#102b5980;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px";
+    const panel = document.createElement("div");
+    panel.style.cssText = "width:100%;max-width:420px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003";
+    const now = new Date();
+    const pad = n => String(n).padStart(2,"0");
+    const today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+    const [initialDate, initialTime] = initialValue.split("T");
+    panel.innerHTML = `
+      <h3 style="margin:0 0 8px;color:#102b59">📅 Departure Date & Time</h3>
+      <p style="margin:0 0 16px;color:#64748b;font-size:14px">Choose departure date and time below.</p>
+      <label for="rmEditDate" style="display:block;font-weight:700;margin-bottom:7px">Departure Date</label>
+      <input id="rmEditDate" type="date" min="${today}" value="${initialDate || today}"
+        style="width:100%;padding:13px;border:1px solid #b8c7d8;border-radius:12px;font:16px Arial;min-height:50px;margin-bottom:15px">
+      <label for="rmEditTime" style="display:block;font-weight:700;margin-bottom:7px">Departure Time</label>
+      <input id="rmEditTime" type="time" value="${initialTime || "09:00"}"
+        style="width:100%;padding:13px;border:1px solid #b8c7d8;border-radius:12px;font:16px Arial;min-height:50px">
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+        <button type="button" id="rmDateCancel" style="padding:11px 18px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-weight:700">Cancel</button>
+        <button type="button" id="rmDateSave" style="padding:11px 20px;border:0;background:#078b4b;color:#fff;border-radius:10px;font-weight:700">Continue</button>
+      </div>`;
+    overlay.appendChild(panel);
+    document.body.appendChild(overlay);
+    const dateInput = panel.querySelector("#rmEditDate");
+    const timeInput = panel.querySelector("#rmEditTime");
+    const close = value => { overlay.remove(); resolve(value); };
+    panel.querySelector("#rmDateCancel").addEventListener("click",()=>close(null));
+    panel.querySelector("#rmDateSave").addEventListener("click",()=>{
+      if (!dateInput.value || !timeInput.value) { alert("Please select both departure date and time."); return; }
+      const value = dateInput.value + "T" + timeInput.value;
+      if (new Date(value).getTime() <= Date.now()) { alert("Departure must be in the future."); return; }
+      close(value);
+    });
+    overlay.addEventListener("click",event=>{ if(event.target===overlay) close(null); });
+  });
+}
+
+async function editDriverRide(rideId) {
+  try {
+    const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+    if(userError||!userData.user) throw new Error("Please login again.");
+    // Edit Ride intentionally reads and updates only the five permitted fields. Vehicle details (model, registration number, photo, etc.) are never editable here.
+    const {data:ride,error:rideError}=await supabaseClient.from("rides").select("id,owner_id,from_city,to_city,ride_date,seats_available,price_per_seat").eq("id",rideId).eq("owner_id",userData.user.id).single();
+    if(rideError) throw rideError;
+    if(new Date(ride.ride_date).getTime() <= Date.now()) throw new Error("Departure time has passed. This ride is read-only in history.");
+    const {data:requests,error:requestError}=await supabaseClient.from("booking_requests").select("id,status").eq("ride_id",rideId);
+    if(requestError) throw requestError;
+    if((requests||[]).some(r=>String(r.status||"").toLowerCase()==="accepted")) throw new Error("A passenger booking has already been accepted. Editing is locked to protect the confirmed booking.");
+    const from=prompt("From city:",ride.from_city); if(from===null)return;
+    const to=prompt("To city:",ride.to_city); if(to===null)return;
+    const currentDate=new Date(ride.ride_date);
+    const pad=n=>String(n).padStart(2,"0");
+    const localValue=`${currentDate.getFullYear()}-${pad(currentDate.getMonth()+1)}-${pad(currentDate.getDate())}T${pad(currentDate.getHours())}:${pad(currentDate.getMinutes())}`;
+    const dateTime=await pickRideDepartureDateTime(localValue); if(dateTime===null)return;
+    if(Number.isNaN(new Date(dateTime).getTime())) throw new Error("Please select a valid departure date and time.");
+    if(new Date(dateTime)<=new Date()) throw new Error("Departure must be in the future.");
+    const seatsText=prompt("Available seats:",String(ride.seats_available)); if(seatsText===null)return;
+    const seats=Number(seatsText);
+    const priceText=prompt("Fare per seat (₹):",String(ride.price_per_seat)); if(priceText===null)return;
+    const price=Number(priceText);
+    if(!from.trim()||!to.trim()||!Number.isInteger(seats)||seats<1||!Number.isFinite(price)||price<1) throw new Error("Please enter valid route, seats and fare (minimum ₹1).");
+
+    const newFare = Math.round(price);
+    const {data:allBookings,error:bookingReadError}=await supabaseClient
+      .from("booking_requests")
+      .select("id,seats_requested,status")
+      .eq("ride_id",rideId);
+    if(bookingReadError) throw bookingReadError;
+
+    // Seats in active bookings are reserved and cannot be removed by editing the ride.
+    const closedStatuses = ["cancelled","canceled","rejected","declined"];
+    const reservedSeats = (allBookings||[])
+      .filter(b => !closedStatuses.includes(String(b.status||"pending").toLowerCase()))
+      .reduce((sum,b) => sum + Math.max(1,Number(b.seats_requested||1)),0);
+    if(seats < reservedSeats) {
+      throw new Error(`Already-booked seats are ${reservedSeats}. Available seats cannot be set below ${reservedSeats}.`);
+    }
+
+    const rideUpdate = {
+      from_city:from.trim(),to_city:to.trim(),ride_date:dateTime.replace("T"," ")+":00",
+      seats_available:seats,price_per_seat:newFare
+    };
+    const {error:updateError}=await supabaseClient.from("rides").update(rideUpdate)
+      .eq("id",rideId).eq("owner_id",userData.user.id);
+    if(updateError) throw updateError;
+
+    // Existing booking snapshots (fare, toll, GST, commission and booked seats)
+    // are intentionally untouched. New ride values apply only to future bookings.
+    alert("Ride updated successfully. Existing bookings and their booked seats/fare remain unchanged; new fare applies to new bookings.");
+    await loadDriverRides(userData.user.id);
+    await loadDriverAccount();
+    const modal=document.getElementById("driverPanelModal");
+    if(modal?.classList.contains("open")) await openDriverPanel("rides");
+  } catch(err) { alert("Edit ride failed: "+(err.message||err)); }
+}
+
+async function deleteDriverRide(rideId) {
+  if(!confirm("Delete this ride permanently? This is allowed only when no passenger requests exist.")) return;
+  try {
+    const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+    if(userError||!userData.user) throw new Error("Please login again.");
+    const {data:ride,error:rideError}=await supabaseClient.from("rides").select("ride_date").eq("id",rideId).eq("owner_id",userData.user.id).single();
+    if(rideError) throw rideError;
+    if(new Date(ride.ride_date).getTime() <= Date.now()) throw new Error("Departure time has passed. Historical rides cannot be deleted here.");
+    const {data:requests,error:requestError}=await supabaseClient.from("booking_requests").select("id").eq("ride_id",rideId).limit(1);
+    if(requestError) throw requestError;
+    if(requests?.length) throw new Error("This ride has passenger requests and cannot be deleted.");
+    const {error:deleteError}=await supabaseClient.from("rides").delete().eq("id",rideId).eq("owner_id",userData.user.id);
+    if(deleteError) throw deleteError;
+    alert("Ride deleted successfully.");
+    await loadDriverRides(userData.user.id);
+    await loadDriverAccount();
+    const modal=document.getElementById("driverPanelModal");
+    if(modal?.classList.contains("open")) await openDriverPanel("rides");
+  } catch(err) { alert("Delete ride failed: "+(err.message||err)); }
+}
+
+async function markDriverTripCompleted(bookingId) {
+  if (!Number.isInteger(Number(bookingId)) || Number(bookingId) <= 0) {
+    alert("Invalid booking ID.");
+    return;
+  }
+  if (!confirm("Confirm that this journey has been completed? The passenger will be asked to confirm it too.")) return;
+  try {
+    const { data, error } = await supabaseClient.rpc("driver_mark_trip_completed", {
+      p_booking_id: Number(bookingId)
+    });
+    if (error) throw error;
+    alert(data || "Journey completion recorded. Waiting for passenger confirmation.");
+    await openDriverPanel("bookings");
+    await loadDriverAccount();
+  } catch (err) {
+    console.error("Mark journey completed:", err);
+    alert("Unable to mark journey completed: " + (err.message || err));
+  }
+}
+async function acceptDriverBooking(bookingId) {
+  if (!confirm("Accept this passenger booking?")) return;
+  try {
+    const { data, error } = await supabaseClient.rpc("accept_booking", { p_booking_id: bookingId });
+    if (error) throw error;
+    alert(data || "Booking accepted successfully.");
+    await loadDriverRides();
+    await loadDriverAccount();
+  } catch (err) {
+    console.error("Accept booking:", err);
+    alert("Accept failed: " + (err.message || err));
+  }
+}
+
+async function rejectDriverBooking(bookingId) {
+  if (!confirm("Reject this passenger booking request?")) return;
+  try {
+    const { data: booking, error: readError } = await supabaseClient
+      .from("booking_requests").select("id,ride_id,status").eq("id", bookingId).single();
+    if (readError) throw readError;
+    if (String(booking.status || "pending").toLowerCase() !== "pending") throw new Error("Booking already processed.");
+    const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+    if (userError) throw userError;
+    const { data: ride, error: rideError } = await supabaseClient
+      .from("rides").select("owner_id").eq("id", booking.ride_id).single();
+    if (rideError) throw rideError;
+    if (ride.owner_id !== userData.user.id) throw new Error("Unauthorized.");
+    const { error } = await supabaseClient.from("booking_requests")
+      .update({status:"rejected"}).eq("id", bookingId).eq("status","pending");
+    if (error) throw error;
+    alert("Booking rejected.");
+    await loadDriverRides();
+    await loadDriverAccount();
+  } catch (err) {
+    console.error("Reject booking:", err);
+    alert("Reject failed: " + (err.message || err));
+  }
+}
+
+async function offerRide() {
+  try {
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError || !sessionData.session) throw new Error("Please login to continue.");
+    const user = sessionData.session.user;
+    const { data: verification, error } = await supabaseClient
+      .from("driver_verifications").select("status").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+    if (!verification || verification.status !== "verified") {
+      await openDriverPanel("verification");
+      alert("Driver verification approval is required before you can publish a ride. Please submit your Driving Licence and Vehicle RC.");
+      return;
+    }
+    document.getElementById("dPostDriver").value =
+      document.getElementById("userName").textContent.trim();
+    document.getElementById("dPostEmail").value =
+      document.getElementById("userEmail").textContent.trim();
+    document.getElementById("offerRideModal").style.display = "block";
+    document.body.style.overflow = "hidden";
+    updateDriverOfferFare();
+  } catch (error) {
+    alert(error.message || "Unable to open Offer a Ride.");
+  }
+}
+
+function closeOfferRideModal() {
+  document.getElementById("offerRideModal").style.display = "none";
+  document.body.style.overflow = "";
+}
+
+const DRIVER_FUEL_DEFAULTS={
+  Petrol:{mileage:18,price:105,unit:"km/L"},
+  Diesel:{mileage:22,price:92,unit:"km/L"},
+  CNG:{mileage:24,price:80,unit:"km/kg"},
+  Electric:{mileage:6,price:8,unit:"km/kWh"}
+};
+function updateDriverFuelDefaults(){
+  const fuel=document.getElementById("dTripFuelType").value;
+  const preset=DRIVER_FUEL_DEFAULTS[fuel];
+  if(!preset)return;
+  document.getElementById("dTripMileage").value=preset.mileage;
+  document.getElementById("dTripFuelPrice").value=preset.price;
+  updateDriverOfferFare();
+}
+function updateDriverOfferFare(){
+  const get=id=>Number(document.getElementById(id)?.value);
+  const distance=get("dTripDistance"),toll=get("dTripToll"),seats=get("dPostSeats");
+  const mileage=get("dTripMileage"),fuelPrice=get("dTripFuelPrice"),rate=get("dTripRate");
+  const multiplier=get("dTripMultiplier"),gstRate=get("dTripGst"),commissionRate=get("dTripCommission");
+  const priceInput=document.getElementById("dPostPrice");
+  const preview=document.getElementById("dFarePreview");
+  if(!priceInput||!preview)return;
+  const values=[distance,toll,seats,mileage,fuelPrice,rate,multiplier,gstRate,commissionRate];
+  if(values.some(v=>!Number.isFinite(v))||distance<0.1||distance>2000||toll<0||!Number.isInteger(seats)||seats<1||mileage<=0||fuelPrice<=0||rate<=0||multiplier<=0||gstRate<0||gstRate>28||commissionRate<0||commissionRate>50){
+    priceInput.value="";
+    preview.textContent="Enter a valid pickup-to-drop road distance (0.1–2000 km), seats, mileage, fuel price and base rate.";
+    return null;
+  }
+  const baseFarePerSeat=distance*rate*multiplier;
+  const tollSharePerSeat=toll/seats;
+  const gstPerSeat=(baseFarePerSeat+tollSharePerSeat)*gstRate/100;
+  const commissionPerSeat=baseFarePerSeat*commissionRate/100;
+  const exactFare=baseFarePerSeat+tollSharePerSeat+gstPerSeat;
+  const farePerSeat=Math.ceil(exactFare);
+  const fuelQuantity=distance/mileage;
+  const fuelCost=fuelQuantity*fuelPrice;
+  // Passenger fare is rounded up to a whole rupee (price_per_seat is an integer column).
+  // Reconcile that rounding so 0% commission never creates a hidden shortfall.
+  const roundingAdjustment=farePerSeat-exactFare;
+  const driverPayoutPerSeat=farePerSeat-gstPerSeat-commissionPerSeat;
+  const fuelUnit=document.getElementById("dTripFuelType").value==="Electric"?"kWh":document.getElementById("dTripFuelType").value==="CNG"?"kg":"L";
+  priceInput.value=String(farePerSeat);
+  preview.innerHTML=`
+    <div style="display:flex;justify-content:space-between;gap:10px"><span>Pickup-to-drop distance</span><b>${distance.toFixed(1)} km</b></div>
+    <div style="display:flex;justify-content:space-between;gap:10px"><span>Estimated fuel use</span><b>${fuelQuantity.toFixed(2)} ${fuelUnit}</b></div>
+    <div style="display:flex;justify-content:space-between;gap:10px"><span>Estimated fuel expense</span><b>₹${fuelCost.toFixed(2)}</b></div>
+    <div style="display:flex;justify-content:space-between;gap:10px"><span>Toll share per seat</span><b>₹${tollSharePerSeat.toFixed(2)}</b></div>
+    <div style="display:flex;justify-content:space-between;gap:10px"><span>GST per seat</span><b>₹${gstPerSeat.toFixed(2)}</b></div>
+    <div style="display:flex;justify-content:space-between;gap:10px"><span>Commission per seat</span><b>₹${commissionPerSeat.toFixed(2)}</b></div>
+    <div style="display:flex;justify-content:space-between;gap:10px"><span>Whole-rupee rounding adjustment</span><b>₹${roundingAdjustment.toFixed(2)}</b></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid #dcebe2;padding-top:8px;margin-top:7px;color:#087b4e;font-size:15px"><span><b>Passenger fare per seat</b></span><b>₹${farePerSeat.toFixed(2)}</b></div>
+    <div style="display:flex;justify-content:space-between;gap:10px"><span>Total if all ${seats} seats are booked</span><b>₹${(farePerSeat*seats).toFixed(2)}</b></div>
+    <small style="display:block;color:#647782;margin-top:7px">Estimated driver payout per occupied seat before fuel and other vehicle expenses: ₹${driverPayoutPerSeat.toFixed(2)} (passenger fare less GST and platform commission). Fuel prices and mileage are editable estimates.</small>`;
+  return {distance,toll,seats,mileage,fuelPrice,rate,multiplier,gstRate,commissionRate,baseFarePerSeat,tollSharePerSeat,gstPerSeat,commissionPerSeat,fuelCost,farePerSeat};
+}
+
+async function geocodeRideMitraAddress(address,inputId,nearPoint=null){
+  const input=document.getElementById(inputId);
+  const saved=input?.dataset?.rmLatLng;
+  if(saved){
+    const parts=saved.split(",").map(Number);
+    if(parts.length===2&&parts.every(Number.isFinite))return {lat:parts[0],lng:parts[1]};
+  }
+  const query=String(address||"").trim();
+  if(query.length<3)throw new Error("Please enter a complete pickup/drop address or select a nearby suggestion.");
+  const params={format:"jsonv2",limit:"10",countrycodes:"in",q:query,addressdetails:"1"};
+  if(nearPoint){
+    const lat=Number(nearPoint.lat),lng=Number(nearPoint.lng);
+    const dy=30/111,dx=30/(111*Math.max(.2,Math.cos(lat*Math.PI/180)));
+    params.viewbox=[lng-dx,lat+dy,lng+dx,lat-dy].join(",");
+    params.bounded="1";
+  }
+  const url="https://nominatim.openstreetmap.org/search?"+new URLSearchParams(params);
+  const response=await fetch(url,{headers:{Accept:"application/json","Accept-Language":"en"}});
+  if(!response.ok)throw new Error("Could not locate \""+query+"\". Check your internet connection and try again.");
+  const results=await response.json();
+  if(!results.length){
+    if(nearPoint)throw new Error("Could not find \""+query+"\" near the pickup point. Please enter the full place name with city/area, e.g. Valsad Railway Station.");
+    throw new Error("Location not found: "+query+". Please enter a more specific address with city/area.");
+  }
+  const ranked=results.map(x=>({...x,_distance:nearPoint?Math.hypot((Number(x.lat)-nearPoint.lat)*111,(Number(x.lon)-nearPoint.lng)*111*Math.cos(nearPoint.lat*Math.PI/180)):0}))
+    .sort((a,b)=>a._distance-b._distance);
+  const best=ranked[0];
+  return {lat:Number(best.lat),lng:Number(best.lon)};
+}
+async function getRideMitraDrivingRoute(pickup,drop){
+  const url="https://router.project-osrm.org/route/v1/driving/"+pickup.lng+","+pickup.lat+";"+drop.lng+","+drop.lat+"?overview=full&geometries=geojson&steps=false";
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Road route service is unavailable. Please try again.");
+  const data=await response.json();
+  if(data.code!=="Ok"||!data.routes?.length)throw new Error("No drivable road route found between these locations.");
+  const route=data.routes[0],distanceKm=route.distance/1000;
+  if(!Number.isFinite(distanceKm)||distanceKm<0.1||!route.geometry?.coordinates?.length)throw new Error("No valid road route found. Please check pickup and drop locations.");
+  return {distanceKm:Number(distanceKm.toFixed(1)),durationMinutes:Math.round(route.duration/60),geometry:route.geometry};
+}
+
+async function publishDriverRide(event) {
+  event.preventDefault();
+  const button = document.getElementById("dPublishRideBtn");
+  const message = document.getElementById("dPostMessage");
+  button.disabled = true;
+  button.textContent = "Publishing...";
+  message.textContent = "";
+  try {
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError || !sessionData.session) throw new Error("Please login again as Driver.");
+    const user = sessionData.session.user;
+
+    const { data: verification, error: verificationError } = await supabaseClient
+      .from("driver_verifications").select("status").eq("user_id", user.id).maybeSingle();
+    if (verificationError) throw verificationError;
+    if (!verification || verification.status !== "verified") throw new Error("Driver verification approval is required before publishing.");
+
+    const from = document.getElementById("dPostFrom").value.trim();
+    const to = document.getElementById("dPostTo").value.trim();
+    const date = document.getElementById("dPostDate").value;
+    const time = document.getElementById("dPostTime").value;
+    const seats = Number(document.getElementById("dPostSeats").value);
+    const driver = document.getElementById("dPostDriver").value.trim();
+    const phone = document.getElementById("dPostPhone").value.trim();
+    const email = document.getElementById("dPostEmail").value.trim();
+    const vehicle = document.getElementById("dPostVehicle").value.trim();
+    const photo = document.getElementById("dPostPhoto").files[0];
+    if (!from || !to || !date || !time || !driver || !phone || !email || !Number.isInteger(seats) || seats < 1) throw new Error("Please complete all required fields.");
+
+    const distanceInput=document.getElementById("dTripDistance");
+    const manualDistance=Number(distanceInput.value);
+    if(!Number.isFinite(manualDistance)||manualDistance<0.1||manualDistance>2000)throw new Error("Please manually enter a valid trip distance between 0.1 and 2000 KM.");
+    const fareCalculation=updateDriverOfferFare();
+    if(!fareCalculation)throw new Error("Please tap Calculate Fare and complete valid trip fare details.");
+    const price=fareCalculation.farePerSeat;
+    if(!Number.isFinite(price)||price<1)throw new Error("Calculated fare is invalid. Please check trip details.");
+    message.textContent="Using verified route distance: "+manualDistance.toFixed(1)+" km.";
+
+    let photoUrl = null;
+    if (photo) {
+      if (!["image/jpeg","image/png","image/webp"].includes(photo.type) || photo.size > 5*1024*1024) throw new Error("Vehicle photo must be JPG, PNG or WEBP and up to 5 MB.");
+      const ext = photo.name.split(".").pop().toLowerCase();
+      const path = user.id + "/" + Date.now() + "." + ext;
+      const { data: uploaded, error: uploadError } = await supabaseClient.storage.from("ride-photos").upload(path, photo, {cacheControl:"3600",upsert:false});
+      if (uploadError) throw uploadError;
+      photoUrl = supabaseClient.storage.from("ride-photos").getPublicUrl(uploaded.path).data.publicUrl;
+    }
+
+    const { error } = await supabaseClient.from("rides").insert([{
+      owner_id:user.id, from_city:from, to_city:to, ride_date:date+"T"+time+":00",
+      driver_phone:phone, driver_email:email, seats_available:seats, price_per_seat:price,
+      driver_name:driver, vehicle_details:vehicle, vehicle_image_url:photoUrl,
+      pickup_latitude:Number.isFinite(Number(document.getElementById("dPostFrom").dataset.rmLatLng?.split(",")[0]))?Number(document.getElementById("dPostFrom").dataset.rmLatLng.split(",")[0]):null,
+      pickup_longitude:Number.isFinite(Number(document.getElementById("dPostFrom").dataset.rmLatLng?.split(",")[1]))?Number(document.getElementById("dPostFrom").dataset.rmLatLng.split(",")[1]):null,
+      drop_latitude:Number.isFinite(Number(document.getElementById("dPostTo").dataset.rmLatLng?.split(",")[0]))?Number(document.getElementById("dPostTo").dataset.rmLatLng.split(",")[0]):null,
+      drop_longitude:Number.isFinite(Number(document.getElementById("dPostTo").dataset.rmLatLng?.split(",")[1]))?Number(document.getElementById("dPostTo").dataset.rmLatLng.split(",")[1]):null,
+      trip_distance_km:fareCalculation.distance,
+      trip_toll_total:fareCalculation.toll,
+      trip_fuel_type:document.getElementById("dTripFuelType").value,
+      trip_mileage:fareCalculation.mileage,
+      trip_fuel_price:fareCalculation.fuelPrice,
+      trip_base_rate:fareCalculation.rate,
+      trip_fare_multiplier:fareCalculation.multiplier,
+      trip_gst_rate:fareCalculation.gstRate,
+      trip_gst_per_seat:fareCalculation.gstPerSeat,
+      trip_toll_share_per_seat:fareCalculation.tollSharePerSeat,
+      trip_commission_rate:fareCalculation.commissionRate,
+      trip_commission_per_seat:fareCalculation.commissionPerSeat
+    }]);
+    if (error) throw error;
+
+    document.getElementById("driverOfferRideForm").reset();
+    updateDriverOfferFare();
+    message.textContent = "Ride published successfully! Road distance: "+manualDistance.toFixed(1)+" km.";
+    await loadDriverRides(user.id);
+    await loadDriverAccount();
+    setTimeout(closeOfferRideModal, 900);
+  } catch (err) {
+    console.error("Publish ride:",err);
+    message.textContent = err.message || "Unable to publish ride.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Publish Ride";
+  }
+}
+
+async function saveDriverProfile(event){
+  event.preventDefault();
+  const button=document.getElementById("saveDriverProfileButton");
+  const message=document.getElementById("driverProfileMessage");
+  const name=document.getElementById("editDriverName")?.value.trim()||"";
+  const phone=(document.getElementById("editDriverPhone")?.value||"").replace(/\D/g,"");
+  if(!name){message.textContent="Please enter your full name.";return;}
+  if(!/^\d{10}$/.test(phone)){message.textContent="Please enter a valid 10-digit mobile number.";return;}
+  button.disabled=true;button.textContent="Saving...";message.textContent="";
+  try{
+    const {data:authData,error:authError}=await supabaseClient.auth.getUser();
+    if(authError||!authData?.user)throw new Error("Session expired. Please log in again.");
+    const meta=authData.user.user_metadata||{};
+    const {data,error}=await supabaseClient.auth.updateUser({data:{...meta,full_name:name,name,mobile:phone,phone}});
+    if(error)throw error;
+    document.getElementById("userName").textContent=name;
+    const row=document.getElementById("userPhone");
+    if(row){row.hidden=false;row.querySelector("span").textContent=phone;}
+    message.style.color="#087b58";message.textContent="Driver profile updated successfully.";
+    button.textContent="Saved";
+    setTimeout(closeDriverPanel,800);
+  }catch(error){
+    message.style.color="#b42318";message.textContent=error.message||"Unable to update profile.";
+    button.disabled=false;button.textContent="Save Profile";
+  }
+}
+
+function closeDriverPanel(){
+  const modal=document.getElementById("driverPanelModal");
+  if(modal)modal.classList.remove("open");
+  document.body.style.overflow="";
+}
+function safeDriverPanel(value){
+  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+async function submitDriverVerificationDocs(event) {
+  event.preventDefault();
+  const button = document.getElementById("rmDriverVerificationSubmit");
+  const message = document.getElementById("rmDriverVerificationMessage");
+  const license = document.getElementById("rmDriverDlFile")?.files?.[0];
+  const rc = document.getElementById("rmDriverRcFile")?.files?.[0];
+  const allowed = ["image/jpeg", "image/png", "application/pdf"];
+  if (!license || !rc) { message.textContent = "Please select both documents."; return; }
+  if (![license, rc].every(file => allowed.includes(file.type) && file.size <= 10 * 1024 * 1024)) {
+    message.textContent = "Use JPG, PNG or PDF files up to 10 MB each."; return;
+  }
+  button.disabled = true; button.textContent = "Uploading..."; message.textContent = "";
+  try {
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError || !sessionData.session) throw new Error("Please login again.");
+    const user = sessionData.session.user;
+
+    // One-time verification: never upload or submit documents again after approval.
+    const { data: existingVerification, error: existingVerificationError } = await supabaseClient
+      .from("driver_verifications")
+      .select("status")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (existingVerificationError) throw existingVerificationError;
+
+    const existingStatus = String(existingVerification?.status || "").toLowerCase();
+    if (existingStatus === "verified") {
+      message.textContent = "Your driver account is already verified. No re-verification is required.";
+      button.disabled = false;
+      button.textContent = "Already Verified";
+      return;
+    }
+    if (existingStatus === "pending") {
+      message.textContent = "Your documents are already submitted and under review. Please wait for admin approval.";
+      button.disabled = false;
+      button.textContent = "Already Submitted";
+      return;
+    }
+    if (existingStatus && existingStatus !== "rejected") {
+      throw new Error("Your verification cannot be resubmitted in its current status. Please contact RideMitra support.");
+    }
+
+    const upload = async (file, label) => {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = user.id + "/" + Date.now() + "_" + label + "_" + safeName;
+      const { error } = await supabaseClient.storage.from("driver-verification-docs").upload(path, file, { upsert: false });
+      if (error) throw error;
+      return path;
+    };
+    const licensePath = await upload(license, "license");
+    const rcPath = await upload(rc, "vehicle_rc");
+    const { error } = await supabaseClient.from("driver_verifications").upsert({
+      user_id: user.id, driver_license_path: licensePath, vehicle_rc_path: rcPath,
+      status: "pending", admin_note: null, reviewed_by: null, reviewed_at: null,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "user_id" });
+    if (error) throw error;
+    alert("Documents submitted successfully. Waiting for admin approval.");
+    await openDriverPanel("verification");
+  } catch (error) {
+    console.error("Driver verification submission:", error);
+    message.textContent = error.message || "Unable to submit documents.";
+    button.disabled = false; button.textContent = "Submit for Verification";
+  }
+}
+
+async function openDriverPanel(type){
+  const modal=document.getElementById("driverPanelModal");
+  const title=document.getElementById("driverPanelTitle");
+  const box=document.getElementById("driverPanelContent");
+  const titles={rides:"My Rides",bookings:"Booking Requests",verification:"Driver Verification",earnings:"Earnings",account:"My Account",profile:"Edit Driver Profile",logout:"Confirm Logout"};
+  title.textContent=titles[type]||"Driver Account";
+  box.innerHTML="<p style='text-align:center;padding:20px'>Loading...</p>";
+  modal.classList.add("open");
+  document.body.style.overflow="hidden";
+  try{
+    const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+    if(sessionError||!sessionData.session)throw new Error("Your session has expired. Please log in again.");
+    const user=sessionData.session.user;
+    if(type==="profile"){
+      const meta=user.user_metadata||{};
+      const phone=String(meta.mobile||meta.phone||user.phone||"").replace(/\D/g,"").replace(/^(?:91|0)(?=\d{10}$)/,"");
+      box.innerHTML=`<form class="driver-profile-form" onsubmit="saveDriverProfile(event)">
+        <label>Full name<input id="editDriverName" type="text" maxlength="80" required autocomplete="name" value="${safeDriverPanel(meta.full_name||meta.name||"")}" placeholder="Enter your full name"></label>
+        <label>10-digit mobile number<input id="editDriverPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required autocomplete="tel-national" value="${safeDriverPanel(phone)}" placeholder="Enter 10-digit mobile number"></label>
+        <p style="margin:0;color:#607783;font-size:13px">These details are used for your driver account and ride listings.</p>
+        <div id="driverProfileMessage" role="status"></div>
+        <button class="driver-profile-save" id="saveDriverProfileButton" type="submit">Save Profile</button>
+      </form>`;
+    }else if(type==="rides"){
+      await loadDriverRides(user.id);
+      box.innerHTML=document.getElementById("driverRidesList").innerHTML;
+    }else if(type==="bookings"){
+      const {data:rides,error:ridesError}=await supabaseClient.from("rides").select("id,from_city,to_city,ride_date,price_per_seat").eq("owner_id",user.id);
+      if(ridesError)throw ridesError;
+      const ids=(rides||[]).map(r=>r.id);
+      if(!ids.length){box.innerHTML="<p>No booking requests yet.</p>";return;}
+      const {data:bookings,error}=await supabaseClient.from("booking_requests").select("id,ride_id,passenger_name,passenger_phone,seats_requested,status,created_at,driver_completed_at,passenger_confirmed_at,completed_at").in("ride_id",ids).order("created_at",{ascending:false});
+      if(error)throw error;
+      if(!bookings?.length){box.innerHTML="<p>No booking requests yet.</p>";return;}
+      box.innerHTML=bookings.map(b=>{
+        const ride=rides.find(r=>String(r.id)===String(b.ride_id));
+        const bookingSeats=Number(b.seats_requested||1);
+        const bookingFarePerSeat=Number(b.fare_per_seat??ride?.price_per_seat??0);
+        const bookingTotalFare=Number(b.total_fare??(bookingFarePerSeat*bookingSeats));
+        const rideDateTime=ride?.ride_date ? new Date(ride.ride_date) : null;
+        const validRideDateTime=rideDateTime && !Number.isNaN(rideDateTime.getTime());
+        const rideDate=validRideDateTime ? rideDateTime.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) : "Not available";
+        const rideTime=validRideDateTime ? rideDateTime.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true}) : "Not available";
+        return `<article class="tile" style="text-align:left;margin:10px 0">
+          <h3>${safeDriverPanel(ride?.from_city||"—")} → ${safeDriverPanel(ride?.to_city||"—")}</h3>
+          <p><b>Ride Date:</b> ${safeDriverPanel(rideDate)}</p>
+          <p><b>Departure Time:</b> ${safeDriverPanel(rideTime)}</p>
+          <p><b>Booking ID:</b> #${Number(b.id)}</p>
+          <p><b>Passenger:</b> ${safeDriverPanel(b.passenger_name||"Passenger")}</p>
+          <p><b>Phone:</b> ${safeDriverPanel(b.passenger_phone||"Not provided")}</p>
+          <p><b>Seats:</b> ${bookingSeats}</p>
+          <p><b>Fare per seat:</b> ₹${bookingFarePerSeat.toFixed(2)}</p>
+          <p><b>Total booking fare:</b> <strong style="color:#087b4e">₹${bookingTotalFare.toFixed(2)}</strong></p>
+          ${Number(b.toll_share_per_seat||0)>0?`<p><b>Toll share per seat:</b> ₹${Number(b.toll_share_per_seat).toFixed(2)}</p>`:""}
+          ${Number(b.gst_amount||0)>0?`<p><b>GST included:</b> ₹${Number(b.gst_amount).toFixed(2)}</p>`:""}
+          ${Number(b.platform_commission||0)>0?`<p><b>Platform commission:</b> ₹${Number(b.platform_commission).toFixed(2)}</p>`:""}
+          <p><b>Status:</b> ${safeDriverPanel(String(b.status||"pending").toUpperCase())}</p>
+          ${String(b.status||"pending").trim().toLowerCase()==="pending"?`<button class="action green" type="button" onclick="acceptDriverBooking(${Number(b.id)});openDriverPanel('bookings')">Accept</button> <button class="action" type="button" onclick="rejectDriverBooking(${Number(b.id)});openDriverPanel('bookings')">Reject</button>`:""}
+          ${String(b.status||"pending").trim().toLowerCase()==="accepted" && !b.driver_completed_at ? `<button class="action green rm-mark-journey-completed" style="width:100%;margin-top:12px;background:#087b4e;color:#fff;font-weight:700" type="button" onclick="markDriverTripCompleted(${Number(b.id)})">✓ Mark Journey Completed</button>` : ""}
+          ${b.driver_completed_at && !b.completed_at ? `<p style="margin-top:12px;color:#946200;font-weight:700">✓ Driver marked journey completed · Waiting for passenger confirmation</p>` : ""}
+          ${b.completed_at && String(b.status||"").trim().toLowerCase()==="completed" ? `<p style="margin-top:12px;color:#087b4e;font-weight:700">✓ JOURNEY COMPLETED</p>` : ""}
+        </article>`;
+      }).join("");
+    }else if(type==="verification"){
+      const {data,error}=await supabaseClient.from("driver_verifications").select("*").eq("user_id",user.id).maybeSingle();
+      if(error)throw error;
+
+      const verificationStatus=String(data?.status||"PENDING").toUpperCase();
+      const isVerified=verificationStatus==="VERIFIED";
+      const {data:ratingSummary,error:ratingSummaryError}=await supabaseClient
+        .from("driver_rating_summary")
+        .select("average_rating,rating_count")
+        .eq("driver_id",user.id)
+        .maybeSingle();
+      if(ratingSummaryError)throw ratingSummaryError;
+      const driverRating=Number(ratingSummary?.average_rating||0);
+      const ratingCount=Number(ratingSummary?.rating_count||0);
+      const hasRating=ratingCount>0 && Number.isFinite(driverRating) && driverRating>=0 && driverRating<=5;
+      const fullStars=hasRating?Math.floor(driverRating):0;
+      const hasHalfStar=hasRating && driverRating-fullStars>=0.25 && driverRating-fullStars<0.75;
+      const roundedRating=hasRating?Math.round(driverRating):0;
+      const ratingStars=hasRating
+        ?"★".repeat(fullStars)+(hasHalfStar?"⯪":"") +"☆".repeat(Math.max(0,5-fullStars-(hasHalfStar?1:0)))
+        :"☆☆☆☆☆";
+
+      const findDocumentUrl=(keys)=>{
+        for(const key of keys){
+          const value=data?.[key];
+          if(typeof value==="string" && /^https?:\/\//i.test(value.trim()))return value.trim();
+        }
+        return "";
+      };
+      const dlUrl=findDocumentUrl(["driving_license_url","driver_license_url","license_url","dl_url","driving_licence_url","license_document_url"]);
+      const rcUrl=findDocumentUrl(["vehicle_rc_url","rc_url","registration_certificate_url","vehicle_registration_url","rc_document_url"]);
+      const verifiedDateValue=data?.verified_at||data?.verification_date||data?.updated_at||data?.created_at;
+      const verifiedDate=verifiedDateValue?new Date(verifiedDateValue):null;
+      const dateText=isVerified&&verifiedDate&&!Number.isNaN(verifiedDate.getTime())
+        ?verifiedDate.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})
+        :"Date not available";
+
+      const documentRow=(icon,label,url)=>{
+        const docStatus=isVerified?"Verified":"Verification pending";
+        return `<div class="verification-doc-row">
+          <div class="verification-doc-icon">${icon}</div>
+          <div class="verification-doc-info"><strong>${label}</strong><small>${isVerified?"✓ "+docStatus:docStatus}</small></div>
+          ${url?`<a class="verification-view" href="${safeDriverPanel(url)}" target="_blank" rel="noopener noreferrer">◉ View</a>`:""}
+        </div>`;
+      };
+
+      box.innerHTML=`<div class="verification-showcase">
+        <article class="verification-main">
+          <div class="verification-topline">
+            <div class="verification-title"><span class="verification-shield">✓</span><span>Driver Verification</span></div>
+            ${isVerified?`<div class="verification-stamp" aria-label="Verified seal"><span>✓</span><strong>VERIFIED</strong><small>RIDEMITRA</small></div>`:""}
+          </div>
+          <p style="margin:8px 0 0;font-weight:850;color:#12334b">Status:
+            <span class="verification-status-pill">${isVerified?"✓ ":""}${safeDriverPanel(verificationStatus)}</span>
+          </p>
+          <p class="verification-description">${isVerified?"Your driving licence and vehicle RC verification has been completed successfully.":"Your driver documents are awaiting verification. The verified seal will appear after approval."}</p>
+
+          <div class="verification-docs">
+            ${documentRow("▤","Driving Licence (DL)",dlUrl)}
+            ${documentRow("🚘","Vehicle RC (Registration Certificate)",rcUrl)}
+          </div>
+
+          <div class="verification-rating">
+            <div class="verification-rating-label">⭐ Driver Rating</div>
+            <div class="verification-rating-value">${hasRating?driverRating.toFixed(1)+" / 5":"Not rated yet"}</div>
+            <div>
+              <div class="verification-stars" aria-label="${hasRating?driverRating.toFixed(1)+" out of 5 stars":"No ratings yet"}">${ratingStars}</div>
+              <div class="verification-rating-count">${hasRating?ratingCount+" "+(ratingCount===1?"Rating":"Ratings"):"No ratings yet"}</div>
+            </div>
+          </div>
+
+          <div class="verification-date">
+            <span style="font-size:22px;color:#078b3e">✓</span>
+            <span>${isVerified?"Verification completed on:":"Verification date:"} <b>${safeDriverPanel(dateText)}</b></span>
+          </div>
+        </article>
+      </div>`;
+      if (!isVerified) {
+        box.innerHTML += (!data || verificationStatus === "REJECTED")
+          ? '<form id="rmDriverVerificationUploadForm" onsubmit="submitDriverVerificationDocs(event)" style="margin-top:18px;padding:18px;border:1px solid #d9e9e2;border-radius:16px;background:#f7fcf9;display:grid;gap:12px"><strong>Submit documents for approval</strong><label>Driving Licence (JPG, PNG or PDF)<input id="rmDriverDlFile" type="file" accept="image/jpeg,image/png,application/pdf" required></label><label>Vehicle RC (JPG, PNG or PDF)<input id="rmDriverRcFile" type="file" accept="image/jpeg,image/png,application/pdf" required></label><small>Maximum 10 MB per document. Ride publishing unlocks only after admin approval.</small><p id="rmDriverVerificationMessage" role="status"></p><button id="rmDriverVerificationSubmit" type="submit" class="action green">Submit for Verification</button></form>'
+          : '<p style="margin-top:16px;padding:12px;border-radius:12px;background:#fff8e7;color:#815b12">Your documents are under review. You can offer a ride after approval.</p>';
+      } else {
+        box.innerHTML += '<p style="margin-top:16px;padding:12px;border-radius:12px;background:#eaf8f0;color:#087b4e;font-weight:800">✓ You are verified. Offer a Ride is now available.</p>';
+      }
+    }else if(type==="earnings"){
+      box.innerHTML="<article class='tile' style='text-align:left'><p>Loading your captured payments...</p></article>";
+      const {data:earningsData,error:earningsError}=await supabaseClient.functions.invoke("driver-earnings",{body:{}});
+      if(earningsError)throw earningsError;
+      if(earningsData?.error)throw new Error(earningsData.error);
+      const summary=earningsData?.summary||{};
+      const money=value=>"₹"+Number(value||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+      const cards=[
+        ["Passenger collections",summary.gross],
+        ["RideMitra commission",summary.commission],
+        ["Driver net earnings",summary.net],
+        ["Eligible for settlement review",summary.pendingSettlement]
+      ];
+      const payoutLabels={"24_hours_hold":"24 Hours Hold","payable":"Payable","processing":"Processing","paid":"Paid","disputed_on_hold":"Disputed / On Hold","Pending passenger confirmation":"Pending passenger confirmation","Awaiting trip completion":"Awaiting trip completion"};
+      const rows=(earningsData.items||[]).map(item=>`<article class="tile" style="text-align:left;margin:10px 0">
+        <h3>Booking #${Number(item.booking_id)}</h3>
+        <p><b>Passenger:</b> ${safeDriverPanel(item.passenger_name||"Passenger")}</p>
+        <p><b>Passenger paid:</b> ${money(item.amount)} · <b>GST:</b> ${money(item.gst)} · <b>Commission:</b> ${money(item.commission)}</p>
+        <p><b>Net:</b> <strong style="color:#087b4e">${money(item.net)}</strong></p>
+        <p><b>Trip status:</b> ${safeDriverPanel(String(item.booking_status||"").toUpperCase())}</p>
+        <p><b>Payout status:</b> <strong>${safeDriverPanel(payoutLabels[item.settlement_status]||item.settlement_status||"Awaiting trip completion")}</strong></p>
+        ${item.dispute_deadline?`<p><b>24-hour dispute window ends:</b> ${safeDriverPanel(new Date(item.dispute_deadline).toLocaleString("en-IN"))}</p>`:""}
+        ${item.paid_at?`<p><b>Paid on:</b> ${safeDriverPanel(new Date(item.paid_at).toLocaleString("en-IN"))}</p>`:""}
+        <small>Payment ID: ${safeDriverPanel(item.payment_id||"Not available")}</small>
+      </article>`).join("");
+      box.innerHTML=`<div style="text-align:left">
+        <p style="color:#607080">Only successful captured payments are included.</p>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          ${cards.map(([label,value])=>`<article class="tile" style="text-align:left;padding:14px"><strong style="font-size:22px;color:#078b72">${money(value)}</strong><small style="display:block;margin-top:6px">${label}</small></article>`).join("")}
+        </div>
+        <article class="tile" style="text-align:left;margin-top:12px">
+          <b>Commission:</b> ${summary.commissionConfigured?"Booking-wise commission applied":"Not configured — current booking commission values are used as saved."}
+          <p style="margin-bottom:0"><b>Payout policy:</b> Passenger confirmation ke baad 24-hour dispute window. No valid dispute hone par payout Payable hoga. Admin manual bank transfer karega; processing start hone ke baad 1–3 working days ka target hai.</p>
+        </article>
+        <h3 style="margin-top:20px">Payment history</h3>
+        ${rows||"<article class='tile' style='text-align:left'>No captured passenger payments found yet.</article>"}
+        <button class="action" type="button" onclick="openDriverPanel('earnings')">↻ Refresh Earnings</button>
+      </div>`;
+    }else if(type==="account"){
+      const name=user.user_metadata?.full_name||user.user_metadata?.name||"Driver";
+      box.innerHTML=`<article class="tile" style="text-align:left">
+        <h3>${safeDriverPanel(name)}</h3>
+        <p><b>Email:</b> ${safeDriverPanel(user.email||"Not added")}</p>
+        <p><b>Mobile:</b> ${safeDriverPanel(user.phone||user.user_metadata?.phone||user.user_metadata?.mobile||"Not added")}</p>
+        <p><b>Account Type:</b> Driver</p>
+        <button class="action" type="button" onclick="closeDriverPanel();openDriverPanel('logout')">Logout</button>
+      </article>`;
+    }else if(type==="logout"){
+      box.innerHTML="<p>Are you sure you want to log out of your Driver account?</p><div class='actions'><button class='action' type='button' onclick='closeDriverPanel()'>Cancel</button><button class='action green' type='button' onclick='confirmDriverLogout()'>Yes, Logout</button></div>";
+    }
+  }catch(error){
+    box.innerHTML="<p>Unable to load: "+safeDriverPanel(error.message)+"</p>";
+  }
+}
+async function confirmDriverLogout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){document.getElementById("driverPanelContent").innerHTML="<p>"+safeDriverPanel(error.message)+"</p>";return;}
+  location.replace("index.html");
+}
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDriverPanel();});
+
+async function logout() {
+
+  const {error} = await supabaseClient.auth.signOut();
+
+  if(error) {
+    document.getElementById("statusMessage").textContent = error.message;
+    return;
+  }
+
+  location.replace("index.html");
+}
+
+loadDriverAccount();
+
+/* SECURITY: browser/system Back from Driver Account signs the user out. */
+(function installDriverAccountBackLogout(){
+  let leavingAccount = false;
+  history.pushState({ rideMitraAccountGuard: true }, "", location.href);
+  window.addEventListener("popstate", async function(){
+    if (leavingAccount) return;
+    leavingAccount = true;
+    try {
+      await supabaseClient.auth.signOut();
+    } catch (error) {
+      console.error("Driver account logout on Back failed:", error);
+    } finally {
+      location.replace("index.html");
+    }
+  });
+})();
+
+</script>
+
+
+<style>
+/* UNIFIED PASSENGER / DRIVER / ADMIN LOGIN HEADER BRANDING */
+.rm-site-header{
+  width:100%!important;min-height:92px!important;height:92px!important;
+  padding:8px 0!important;box-sizing:border-box!important;
+  background:linear-gradient(105deg,#d9efff 0%,#e6fff4 52%,#cdf4dc 100%)!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:0 0 20px 20px!important;
+  box-shadow:0 8px 24px rgba(17,55,83,.10)!important;
+}
+.rm-site-nav{
+  width:100%!important;max-width:none!important;
+  height:76px!important;min-height:76px!important;
+  padding:0 18px!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;
+}
+.rm-site-brand{
+  display:flex!important;align-items:center!important;gap:7px!important;
+  min-width:0!important;text-decoration:none!important;color:#12334b!important;
+}
+.ridemitra-logo-icon,.ridemitra-logo-icon svg{
+  display:block!important;width:52px!important;height:60px!important;
+  flex:0 0 52px!important;object-fit:contain!important;
+}
+.rm-site-brand-copy{display:block!important;min-width:0!important;}
+.rm-site-brand-name{
+  display:block!important;color:#12334b!important;
+  font-size:30px!important;font-weight:900!important;
+  line-height:1.05!important;letter-spacing:-.5px!important;white-space:nowrap!important;
+}
+.rm-site-brand-name b{color:#18a77f!important;}
+.rm-site-brand-tag{
+  display:block!important;margin-top:3px!important;color:#35576b!important;
+  font-size:11px!important;font-weight:700!important;line-height:1.15!important;
+  white-space:nowrap!important;
+}
+@media(max-width:700px){
+  .rm-site-header{height:88px!important;min-height:88px!important;padding:8px 0!important;}
+  .rm-site-nav{height:72px!important;min-height:72px!important;padding:0 10px!important;gap:7px!important;}
+  .rm-site-brand{gap:5px!important;}
+  .ridemitra-logo-icon,.ridemitra-logo-icon svg{width:44px!important;height:54px!important;flex-basis:44px!important;}
+  .rm-site-brand-name{font-size:20px!important;}
+  .rm-site-brand-tag{font-size:9px!important;}
+}
+@media(max-width:390px){
+  .rm-site-nav{padding:0 8px!important;gap:5px!important;}
+  .ridemitra-logo-icon,.ridemitra-logo-icon svg{width:40px!important;height:50px!important;flex-basis:40px!important;}
+  .rm-site-brand-name{font-size:18px!important;}
+  .rm-site-brand-tag{font-size:8px!important;}
+}
+</style>
+
+
+<style>
+/* FINAL DRIVER HEADER OVERRIDE — EXACT SAME DIMENSIONS AS OTHER ROLE LOGIN PAGES */
+body{padding-top:92px!important;}
+.rm-site-header{
+  height:92px!important;min-height:92px!important;
+  padding:8px 0!important;box-sizing:border-box!important;
+}
+.rm-site-header .rm-site-nav{
+  height:76px!important;min-height:76px!important;
+  max-height:76px!important;width:100%!important;max-width:none!important;
+  padding:0 18px!important;margin:0!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  box-sizing:border-box!important;gap:0!important;
+}
+.rm-site-header .rm-site-nav > .rm-site-brand{
+  position:relative!important;left:auto!important;right:auto!important;top:auto!important;
+  transform:none!important;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;gap:7px!important;
+  width:auto!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;flex:0 1 auto!important;
+}
+.rm-site-header .rm-site-nav > .rm-site-brand .ridemitra-logo-icon,
+.rm-site-header .rm-site-nav > .rm-site-brand .ridemitra-logo-icon svg{
+  display:block!important;width:52px!important;height:60px!important;
+  min-width:52px!important;max-width:52px!important;flex:0 0 52px!important;
+}
+.rm-site-header .rm-site-nav .rm-site-brand-name{
+  display:block!important;font-size:30px!important;font-weight:900!important;
+  line-height:1.05!important;letter-spacing:-.5px!important;white-space:nowrap!important;
+  color:#12334b!important;
+}
+.rm-site-header .rm-site-nav .rm-site-brand-name b{color:#18a77f!important;}
+.rm-site-header .rm-site-nav .rm-site-brand-tag{
+  display:block!important;margin-top:3px!important;font-size:11px!important;
+  line-height:1.15!important;white-space:nowrap!important;color:#35576b!important;
+}
+@media(max-width:700px){
+  body{padding-top:88px!important;}
+  .rm-site-header{height:88px!important;min-height:88px!important;padding:8px 0!important;}
+  .rm-site-header .rm-site-nav{
+    height:72px!important;min-height:72px!important;max-height:72px!important;
+    padding:0 10px!important;gap:7px!important;
+  }
+  .rm-site-header .rm-site-nav > .rm-site-brand{gap:5px!important;}
+  .rm-site-header .rm-site-nav > .rm-site-brand .ridemitra-logo-icon,
+  .rm-site-header .rm-site-nav > .rm-site-brand .ridemitra-logo-icon svg{
+    width:44px!important;height:54px!important;min-width:44px!important;
+    max-width:44px!important;flex-basis:44px!important;
+  }
+  .rm-site-header .rm-site-nav .rm-site-brand-name{font-size:20px!important;}
+  .rm-site-header .rm-site-nav .rm-site-brand-tag{font-size:9px!important;}
+}
+@media(max-width:390px){
+  .rm-site-header .rm-site-nav{padding:0 8px!important;gap:5px!important;}
+  .rm-site-header .rm-site-nav > .rm-site-brand .ridemitra-logo-icon,
+  .rm-site-header .rm-site-nav > .rm-site-brand .ridemitra-logo-icon svg{
+    width:40px!important;height:50px!important;min-width:40px!important;
+    max-width:40px!important;flex-basis:40px!important;
+  }
+  .rm-site-header .rm-site-nav .rm-site-brand-name{font-size:18px!important;}
+  .rm-site-header .rm-site-nav .rm-site-brand-tag{font-size:8px!important;}
+}
+</style>
+
+<style id="rm-poi-location-style">
+.rm-location-wrap{position:relative;width:100%;min-width:0}.rm-location-wrap>input{width:100%;box-sizing:border-box}
+.rm-location-menu{display:none;position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:1000001;background:#fff;border:1px solid #d8e5e0;border-radius:12px;box-shadow:0 12px 30px #12334b22;max-height:300px;overflow:auto;padding:5px}
+.rm-location-menu.open{display:block}.rm-location-option{display:block;width:100%;padding:11px;text-align:left;border:0;border-bottom:1px solid #edf2ef;background:#fff;color:#12334b;font-size:14px;cursor:pointer}
+.rm-location-option:hover{background:#eaf8f1}.rm-location-hint{padding:10px 12px;color:#607783;font-size:12px}.rm-location-current{font-weight:800;color:#087b58}
+.rm-location-chip{display:inline-flex;width:auto;margin:4px;padding:8px 10px;border:1px solid #cfe7dc;border-radius:20px;background:#f1fbf6;color:#087b58;font-size:12px;font-weight:700}
+</style>
+<script>
+(function(){
+ const ids=['searchFrom','searchTo','postFrom','postTo','dPostFrom','dPostTo','accountSearchFrom','accountSearchTo'];
+ let gpsCenter=null;
+ const categories={
+  'Railway Station':'rail','Bus Stand':'bus','D-Mart':'market','Supermarket':'market','PVR / Cinema':'cinema','Pizza / Restaurant':'food','High Court':'court'
+ };
+ const rad=n=>n*Math.PI/180;
+ function km(a,b){const d1=rad(b.lat-a.lat),d2=rad(b.lon-a.lon),v=Math.sin(d1/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(v));}
+ async function reverse(lat,lon){const r=await fetch('https://nominatim.openstreetmap.org/reverse?'+new URLSearchParams({format:'jsonv2',lat,lon,zoom:16}),{headers:{'Accept-Language':'en'}});if(!r.ok)throw Error();return (await r.json()).display_name||'Current Location';}
+ function showMenu(menu,html){menu.innerHTML=html;menu.classList.add('open');}
+ function choose(input,menu,value,coords){input.value=value;if(coords)input.dataset.rmLatLng=coords.lat+','+coords.lon;else delete input.dataset.rmLatLng;menu.classList.remove('open');input.dispatchEvent(new Event('change',{bubbles:true}));}
+ function gps(input,menu){if(!navigator.geolocation){showMenu(menu,'<div class="rm-location-hint">GPS not supported. You can enter a location manually.</div>');return;}showMenu(menu,'<div class="rm-location-hint">Getting current location…</div>');navigator.geolocation.getCurrentPosition(async p=>{try{gpsCenter={lat:p.coords.latitude,lon:p.coords.longitude};const label=await reverse(gpsCenter.lat,gpsCenter.lon);choose(input,menu,label,gpsCenter);}catch(e){showMenu(menu,'<div class="rm-location-hint">Could not identify location. Enter it manually.</div>');}},()=>showMenu(menu,'<div class="rm-location-hint">Allow location permission or enter it manually.</div>'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}
+ async function getCenter(input){
+  const pickupId=({'dPostTo':'dPostFrom','searchTo':'searchFrom','postTo':'postFrom','accountSearchTo':'accountSearchFrom'})[input.id];
+  const pickup=pickupId&&document.getElementById(pickupId);
+  const saved=pickup?.dataset?.rmLatLng||input.dataset.rmLatLng;
+  if(saved){const [lat,lon]=saved.split(',').map(Number);if(Number.isFinite(lat)&&Number.isFinite(lon))return {lat,lon};}
+  if(pickup?.value?.trim()){
+   const u='https://nominatim.openstreetmap.org/search?'+new URLSearchParams({format:'jsonv2',limit:'1',countrycodes:'in',q:pickup.value});
+   const r=await fetch(u);if(r.ok){const d=await r.json();if(d[0])return {lat:+d[0].lat,lon:+d[0].lon};}
+  }
+  if(gpsCenter)return gpsCenter;
+  if(navigator.geolocation)return await new Promise(resolve=>navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude}),()=>resolve(null),{timeout:4000,maximumAge:120000}));
+  return null;
+ }
+ function overpassQuery(type,lat,lon){
+  const around='(around:20000,'+lat+','+lon+')';
+  const filters={
+   rail:'node'+around+'[railway~"station|halt"];way'+around+'[railway~"station|halt"];relation'+around+'[railway~"station|halt"];',
+   bus:'node'+around+'[amenity=bus_station];way'+around+'[amenity=bus_station];relation'+around+'[amenity=bus_station];node'+around+'[highway=bus_stop];',
+   market:'node'+around+'[shop=supermarket];way'+around+'[shop=supermarket];relation'+around+'[shop=supermarket];node'+around+'[brand~"DMart|D-Mart",i];way'+around+'[brand~"DMart|D-Mart",i];',
+   cinema:'node'+around+'[amenity=cinema];way'+around+'[amenity=cinema];relation'+around+'[amenity=cinema];',
+   food:'node'+around+'[cuisine~"pizza",i];way'+around+'[cuisine~"pizza",i];node'+around+'[amenity=restaurant];way'+around+'[amenity=restaurant];',
+   court:'node'+around+'[amenity=courthouse];way'+around+'[amenity=courthouse];relation'+around+'[amenity=courthouse];'
+  };
+  return '[out:json][timeout:15];('+filters[type]+');out center tags;';
+ }
+ async function nearbyPOI(input,menu,type,label){
+  showMenu(menu,'<div class="rm-location-hint">Finding '+label+' within 20 km of pickup…</div>');
+  try{
+   const center=await getCenter(input);
+   if(!center){showMenu(menu,'<div class="rm-location-hint">Select or enter Pickup Location first, or allow GPS, to find nearby '+label+'.</div>');return;}
+   const q=overpassQuery(type,center.lat,center.lon);
+   const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+   let data=null;
+   for(const endpoint of endpoints){try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(r.ok){data=await r.json();break;}}catch(e){}}
+   if(!data)throw Error('Nearby place search temporarily unavailable.');
+   const rows=(data.elements||[]).map(x=>{const lat=x.lat??x.center?.lat,lon=x.lon??x.center?.lon,t=x.tags||{};return {lat:+lat,lon:+lon,name:t.name||t.brand||t.operator||label,kind:t.amenity||t.railway||t.shop||'',dist:km(center,{lat:+lat,lon:+lon})};}).filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lon)&&x.dist<=20).sort((a,b)=>a.dist-b.dist);
+   menu.innerHTML='';
+   if(!rows.length){const h=document.createElement('div');h.className='rm-location-hint';h.textContent='No mapped '+label+' found within 20 km. Use manual entry or try another category.';menu.appendChild(h);}
+   rows.slice(0,20).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='rm-location-option';b.textContent=x.name+' · '+x.dist.toFixed(1)+' km';b.onclick=()=>choose(input,menu,x.name+', '+label,{lat:x.lat,lon:x.lon});menu.appendChild(b);});
+   const manual=document.createElement('button');manual.type='button';manual.className='rm-location-option';manual.textContent='✎ Enter '+label+' manually';manual.onclick=()=>{input.focus();menu.classList.remove('open');};menu.appendChild(manual);
+   menu.classList.add('open');
+  }catch(e){showMenu(menu,'<div class="rm-location-hint">'+e.message+' You can still type the full location manually.</div>');}
+ }
+ async function search(input,menu,q){
+  const text=String(q||'').trim().toLowerCase();
+  const match=[
+   {type:'rail',label:'Railway Station',words:['railway station','railway','train station','rail station']},
+   {type:'bus',label:'Bus Stand',words:['bus stand','bus station','bus stop','bus depot']},
+   {type:'market',label:'D-Mart / Supermarket',words:['d-mart','dmart','supermarket','mart']},
+   {type:'cinema',label:'PVR / Cinema',words:['pvr','cinema','movie theatre','movie theater']},
+   {type:'food',label:'Pizza / Restaurant',words:['pizza','restaurant']},
+   {type:'court',label:'High Court / Courthouse',words:['high court','courthouse','court']}
+  ].find(x=>x.words.some(w=>text.includes(w)||w.startsWith(text)||text.startsWith(w.slice(0,Math.min(4,w.length)))));
+  if(match){await nearbyPOI(input,menu,match.type,match.label);return;}
+  showMenu(menu,'<div class="rm-location-hint">Searching matching places within 20 km of Pickup Location…</div>');
+  try{
+   const center=await getCenter(input);
+   const p={format:'jsonv2',addressdetails:'1',limit:'20',dedupe:'1',countrycodes:'in',q};
+   if(center){const dy=20/111,dx=20/(111*Math.max(.2,Math.cos(rad(center.lat))));p.viewbox=[center.lon-dx,center.lat+dy,center.lon+dx,center.lat-dy].join(',');p.bounded='1';}
+   const r=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams(p),{headers:{'Accept-Language':'en'}});
+   if(!r.ok)throw Error();
+   const data=await r.json();
+   menu.innerHTML='';
+   const current=document.createElement('button');current.type='button';current.className='rm-location-option rm-location-current';current.textContent='◎ Use Current Location';current.onclick=()=>gps(input,menu);menu.appendChild(current);
+   const rows=data.map(x=>({...x,dist:center?km(center,{lat:+x.lat,lon:+x.lon}):null})).filter(x=>x.dist===null||x.dist<=20).sort((a,b)=>(a.dist??999)-(b.dist??999));
+   if(!rows.length){const h=document.createElement('div');h.className='rm-location-hint';h.textContent='No matching places found within 20 km. Try a category or enter manually.';menu.appendChild(h);}
+   rows.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='rm-location-option';b.textContent=x.display_name+(x.dist===null?'':' · '+x.dist.toFixed(1)+' km');b.onclick=()=>choose(input,menu,x.display_name,{lat:+x.lat,lon:+x.lon});menu.appendChild(b);});
+   const manual=document.createElement('button');manual.type='button';manual.className='rm-location-option';manual.textContent='✎ Use manual entry: '+q;manual.onclick=()=>choose(input,menu,q,null);menu.appendChild(manual);
+  }catch(e){showMenu(menu,'<div class="rm-location-hint">Nearby search unavailable. You can still enter the location manually.</div>');}
+}
+ function menuStart(input,menu){const chips=Object.keys(categories).map(x=>'<button type="button" class="rm-location-chip" data-category="'+x+'">'+x+'</button>').join('');showMenu(menu,'<button type="button" class="rm-location-option rm-location-current">◎ Use Current Location</button><div class="rm-location-hint">Popular nearby points · 20 km from Pickup Location</div><div>'+chips+'</div><div class="rm-location-hint">Type any place, landmark, address or custom pickup/drop point.</div>');menu.querySelector('.rm-location-current').onclick=()=>gps(input,menu);menu.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>nearbyPOI(input,menu,categories[b.dataset.category],b.dataset.category));}
+ function attach(input){if(input.dataset.rmPoiReady)return;input.dataset.rmPoiReady='1';const wrap=document.createElement('div');wrap.className='rm-location-wrap';input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);const menu=document.createElement('div');menu.className='rm-location-menu';wrap.appendChild(menu);let timer;input.autocomplete='off';input.placeholder=input.placeholder||'Search nearby station, bus stand, D-Mart, PVR, pizza, High Court or enter manually';input.addEventListener('input',()=>{clearTimeout(timer);delete input.dataset.rmLatLng;const q=input.value.trim();if(q.length<2){menuStart(input,menu);return;}const category=Object.keys(categories).find(k=>k.toLowerCase()===q.toLowerCase());if(category){nearbyPOI(input,menu,categories[category],category);return;}timer=setTimeout(()=>search(input,menu,q),300);});input.addEventListener('focus',()=>{const q=input.value.trim();if(!q)menuStart(input,menu);else{clearTimeout(timer);timer=setTimeout(()=>search(input,menu,q),150);}});document.addEventListener('click',e=>{if(!wrap.contains(e.target))menu.classList.remove('open');});}
+ function init(){ids.forEach(id=>{const el=document.getElementById(id);if(el)attach(el);});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<!-- RIDEMITRA POI + MANUAL LOCATION PICKER -->
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+let driverOfferMap=null,driverOfferRouteLayer=null,driverOfferMarkers=[];
+function ensureDriverOfferMap(){
+  const el=document.getElementById("dDriverRouteMap");
+  if(!el||typeof L==="undefined")throw new Error("Map library did not load. Please refresh and try again.");
+  if(!driverOfferMap){
+    driverOfferMap=L.map(el,{scrollWheelZoom:false}).setView([22.5,79],5);
+    // Satellite imagery is the default basemap; users can switch to the street map.
+    const satellite=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
+      maxZoom:19,
+      attribution:'Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+    });
+    const streets=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+      maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    });
+    satellite.addTo(driverOfferMap);
+    L.control.layers({"Satellite":satellite,"Street Map":streets},null,{collapsed:true,position:"topright"}).addTo(driverOfferMap);
+  }
+  setTimeout(()=>driverOfferMap.invalidateSize(),120);
+  return driverOfferMap;
+}
+async function rideMitraGooglePinIcon(color){
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="44" height="56" viewBox="0 0 44 56"><path d="M22 1C10.4 1 1 10.4 1 22c0 15.2 21 33 21 33s21-17.8 21-33C43 10.4 33.6 1 22 1Z" fill="'+color+'" stroke="#fff" stroke-width="2"/><circle cx="22" cy="22" r="8" fill="#fff"/><circle cx="22" cy="22" r="3.5" fill="'+color+'"/></svg>';
+  return L.divIcon({className:"rm-google-map-pin",html:svg,iconSize:[44,56],iconAnchor:[22,55],popupAnchor:[0,-52]});
+}
+function useDriverLiveGps(){
+  const btn=document.getElementById("dUseLiveGpsBtn");
+  const status=document.getElementById("dRouteMapStatus");
+  const input=document.getElementById("dPostFrom");
+  if(!navigator.geolocation){status.textContent="This browser does not support GPS. Enter pickup manually.";return;}
+  btn.disabled=true;btn.textContent="📡 Getting live GPS…";
+  status.textContent="Requesting precise device location. Please allow location permission.";
+  navigator.geolocation.getCurrentPosition(async position=>{
+    try{
+      const point={lat:position.coords.latitude,lng:position.coords.longitude};
+      input.dataset.rmLatLng=point.lat+","+point.lng;
+      try{
+        const url="https://nominatim.openstreetmap.org/reverse?"+new URLSearchParams({format:"jsonv2",lat:point.lat,lon:point.lng,zoom:17});
+        const response=await fetch(url,{headers:{"Accept":"application/json","Accept-Language":"en"}});
+        if(response.ok){const place=await response.json();input.value=place.display_name||"Current GPS Location";}
+        else input.value="Current GPS Location ("+point.lat.toFixed(5)+", "+point.lng.toFixed(5)+")";
+      }catch(_){input.value="Current GPS Location ("+point.lat.toFixed(5)+", "+point.lng.toFixed(5)+")";}
+      const map=ensureDriverOfferMap();
+      driverOfferMarkers.forEach(marker=>map.removeLayer(marker));driverOfferMarkers=[];
+      if(driverOfferRouteLayer){map.removeLayer(driverOfferRouteLayer);driverOfferRouteLayer=null;}
+      map.setView([point.lat,point.lng],16);
+      driverOfferMarkers.push(L.marker([point.lat,point.lng],{icon:rideMitraGooglePinIcon("#16a34a")}).addTo(map).bindPopup("Pickup: Your current GPS location").openPopup());
+      const accuracy=Number(position.coords.accuracy);
+      if(Number.isFinite(accuracy)&&accuracy>0)driverOfferMarkers.push(L.circle([point.lat,point.lng],{radius:accuracy,color:"#168b4b",fillColor:"#22c55e",fillOpacity:.10,weight:1}).addTo(map));
+      document.getElementById("dTripDistance").value="";
+      updateDriverOfferFare();
+      document.getElementById("dRouteDistanceSummary").textContent="";
+      status.textContent="GPS pickup captured (accuracy about "+Math.round(accuracy)+" m). Now enter Drop Location and show the green road route.";
+    }catch(error){status.textContent=error.message||"Could not display GPS location on map.";}
+    finally{btn.disabled=false;btn.textContent="📍 Refresh / Use Live GPS as Pickup";}
+  },error=>{
+    const messages={1:"Location permission denied. Allow location access for this site in browser settings.",2:"GPS position unavailable. Move outdoors or enable device location.",3:"GPS request timed out. Please try again."};
+    status.textContent=messages[error.code]||"Unable to read GPS location. You can enter pickup manually.";
+    btn.disabled=false;btn.textContent="📍 Retry Live GPS";
+  },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+}
+async function previewDriverOfferRoute(){
+  const btn=document.getElementById("dShowRouteBtn"),status=document.getElementById("dRouteMapStatus"),summary=document.getElementById("dRouteDistanceSummary");
+  const fromInput=document.getElementById("dPostFrom"),toInput=document.getElementById("dPostTo");
+  const distanceInput=document.getElementById("dTripDistance");
+  if(!fromInput?.value.trim()||!toInput?.value.trim()){
+    status.textContent="Please enter both pickup and drop locations first.";return;
+  }
+  btn.disabled=true;btn.textContent="Finding road route...";
+  status.textContent="Locating both points and calculating the driving route...";
+  summary.textContent="";
+  try{
+    const pickup=await geocodeRideMitraAddress(fromInput.value,"dPostFrom");
+    const drop=await geocodeRideMitraAddress(toInput.value,"dPostTo",pickup);
+    fromInput.dataset.rmLatLng=pickup.lat+","+pickup.lng;
+    toInput.dataset.rmLatLng=drop.lat+","+drop.lng;
+    const route=await getRideMitraDrivingRoute(pickup,drop);
+    const map=ensureDriverOfferMap();
+    if(driverOfferRouteLayer)map.removeLayer(driverOfferRouteLayer);
+    driverOfferMarkers.forEach(marker=>map.removeLayer(marker));driverOfferMarkers=[];
+    driverOfferRouteLayer=L.geoJSON(route.geometry,{style:{color:"#16a34a",weight:6,opacity:.95,lineCap:"round",lineJoin:"round"}}).addTo(map);
+    driverOfferMarkers.push(L.marker([pickup.lat,pickup.lng],{icon:L.divIcon({className:"rm-map-marker",html:'<div style="width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#16a34a;border:3px solid #fff;box-shadow:0 2px 7px #0006;display:flex;align-items:center;justify-content:center"><span style="transform:rotate(45deg);color:#fff;font-size:16px;font-weight:900">P</span></div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-32]})}).addTo(map).bindPopup("Pickup: "+fromInput.value.trim()));
+    driverOfferMarkers.push(L.marker([drop.lat,drop.lng],{icon:rideMitraGooglePinIcon("#ea4335")}).addTo(map).bindPopup("Drop: "+toInput.value.trim()));
+    map.fitBounds(driverOfferRouteLayer.getBounds(),{padding:[28,28]});
+    distanceInput.value=route.distanceKm.toFixed(1);
+    updateDriverOfferFare();
+    status.textContent="Green line shows the driving route between the selected pickup and drop points.";
+    summary.textContent="Road distance: "+route.distanceKm.toFixed(1)+" km · Estimated drive: "+route.durationMinutes+" min";
+    btn.textContent="↻ Recalculate Route";
+  }catch(err){
+    distanceInput.value="";
+    updateDriverOfferFare();
+    status.textContent=String(err.message||err);
+    btn.textContent="🗺️ Try Route Again";
+  }finally{btn.disabled=false;}
+}
+["dPostFrom","dPostTo"].forEach(id=>{
+  document.addEventListener("input",e=>{
+    if(e.target?.id===id){
+      e.target.dataset.rmLatLng="";
+      const status=document.getElementById("dRouteMapStatus");
+      if(status)status.textContent="Location changed. Tap “Show Green Route & Calculate Road Distance” again.";
+    }
+  });
+});
+</script>
+
+</body>
+</html>
