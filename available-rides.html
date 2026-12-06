@@ -8725,5 +8725,55 @@ body.rm-offer-embed .toast{z-index:1000005!important}
 })();
 </script>
 
+
+<style id="rm-find-mobile-alignment-fix">
+/* Consistent Find Ride page alignment on phones */
+#ridesSection{box-sizing:border-box!important;width:100%!important;overflow-x:clip!important}
+#ridesSection>.container{
+  width:min(100% - 32px,1100px)!important;max-width:1100px!important;
+  margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;
+  box-sizing:border-box!important
+}
+#ridesSection .heading{width:100%!important;box-sizing:border-box!important}
+#ridesSection .rm-find-panel{
+  width:100%!important;max-width:920px!important;margin:20px auto!important;
+  box-sizing:border-box!important
+}
+#ridesSection .rm-find-form,
+#ridesSection .rm-find-route,
+#ridesSection .rm-find-options,
+#ridesSection .rm-map-route-box,
+#ridesSection .rm-find-actions{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#ridesSection .rm-map-route-box{width:100%!important}
+#ridesSection .rm-map-route-canvas{width:100%!important;max-width:100%!important}
+#ridesSection .rm-location-wrap{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#ridesSection .rm-location-wrap input{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+@media(max-width:700px){
+  #ridesSection{padding-top:18px!important}
+  #ridesSection>.container{width:calc(100% - 28px)!important}
+  #ridesSection .rm-find-panel{padding:16px!important;margin:16px auto!important;border-radius:20px!important}
+  #ridesSection .rm-find-panel-head{align-items:center!important;margin-bottom:16px!important}
+  #ridesSection .rm-find-panel-head h3{font-size:22px!important;line-height:1.2!important}
+  #ridesSection .rm-find-panel-head p{font-size:14px!important;line-height:1.45!important}
+  #ridesSection .rm-find-route{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;align-items:stretch!important}
+  #ridesSection .rm-find-route>.rm-find-field{grid-column:1!important;width:100%!important}
+  #ridesSection .rm-find-route .rm-route-swap{grid-column:1!important;justify-self:center!important;width:54px!important;height:48px!important;margin:0!important}
+  #ridesSection .rm-find-options{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+  #ridesSection .rm-find-options .rm-find-field:last-child{grid-column:1!important}
+  #ridesSection .rm-find-field input,#ridesSection .rm-find-field select{width:100%!important;height:50px!important;font-size:15px!important}
+  #ridesSection .rm-map-route-box{margin-top:12px!important;padding:12px!important}
+  #ridesSection .rm-map-route-btn{min-height:50px!important;font-size:15px!important}
+  #ridesSection .rm-map-route-canvas{height:250px!important}
+  #ridesSection .rm-find-actions{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  #ridesSection .rm-find-actions>*{width:100%!important;min-width:0!important}
+  #ridesSection .rm-find-summary{width:100%!important;box-sizing:border-box!important}
+}
+@media(max-width:390px){
+  #ridesSection>.container{width:calc(100% - 22px)!important}
+  #ridesSection .rm-find-panel{padding:13px!important}
+  #ridesSection .rm-map-route-canvas{height:220px!important}
+}
+</style>
+
 </body>
 </html>
