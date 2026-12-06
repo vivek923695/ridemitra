@@ -4609,6 +4609,10 @@ function handleHeaderAccountAction() {
 }
 
 function openLogin() {
+    if (document.body.dataset.page === "offer-ride") {
+        showLoginPage("driverLoginPage");
+        return;
+    }
     document.getElementById("authModal").classList.add("show");
 }
 function closeLogin() {
