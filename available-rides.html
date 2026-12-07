@@ -3659,7 +3659,12 @@ main>*:not(#ridesSection){display:none!important}
 }
 @media(max-width:370px){.rm-find-route{grid-template-columns:1fr 36px 1fr}.rm-find-field input{font-size:12px;padding:0 7px}}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style id="rm-google-places-ui">
+.rm-google-place-wrap{width:100%;min-width:0}
+.rm-google-place-wrap>input[type="hidden"]{display:none!important}
+.rm-google-place-input{display:block;width:100%;max-width:100%;min-height:48px;box-sizing:border-box;--gmpx-color-surface:#fff;--gmpx-color-on-surface:#16324f;--gmpx-font-family:inherit}
+.rm-google-place-input::part(input){min-height:48px;font:inherit}
+</style>
 <style id="rm-map-route-ui">
 .rm-map-route-box{grid-column:1/-1;margin-top:12px;padding:13px;border:1px solid #cfe8da;border-radius:16px;background:#f4fff8}
 .rm-map-route-btn{width:100%;min-height:48px;border:0;border-radius:11px;background:linear-gradient(100deg,#07865f,#18b783);color:#fff;font-weight:850;font-size:14px;cursor:pointer}
@@ -8663,87 +8668,8 @@ body.rm-offer-embed .toast{z-index:1000005!important}
 </style>
 
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script id="rm-map-based-route-calculator">
-(function(){
- const maps={find:null,offer:null},layers={find:null,offer:null},markers={find:[],offer:[]};
- const cfg={
-  find:{from:"searchFrom",to:"searchTo",map:"rmFindRouteMap",status:"rmFindMapStatus",result:"rmFindMapResult",button:0},
-  offer:{from:"postFrom",to:"postTo",map:"rmOfferRouteMap",status:"rmOfferMapStatus",result:"rmOfferMapResult",button:1}
- };
- const wait=ms=>new Promise(r=>setTimeout(r,ms));
- async function pointFor(input){
-  const lat=Number(input.dataset.rmLat),lon=Number(input.dataset.rmLon);
-  if(input.dataset.rmLat&&input.dataset.rmLon&&Number.isFinite(lat)&&Number.isFinite(lon))return {lat,lon};
-  const url="https://nominatim.openstreetmap.org/search?"+new URLSearchParams({format:"jsonv2",limit:"1",q:input.value.trim()});
-  const res=await fetch(url,{headers:{"Accept-Language":"en"}});
-  if(!res.ok)throw Error("Location lookup failed. Please select a suggested place.");
-  const rows=await res.json();if(!rows.length)throw Error("Location not found. Select a valid pickup and drop suggestion.");
-  const p={lat:Number(rows[0].lat),lon:Number(rows[0].lon)};
-  input.dataset.rmLat=String(p.lat);input.dataset.rmLon=String(p.lon);return p;
- }
- function mapFor(kind){
-  const c=cfg[kind],el=document.getElementById(c.map);
-  if(!el||!window.L)throw Error("Map did not load. Check internet and refresh.");
-  if(!maps[kind]){
-   maps[kind]=L.map(el,{scrollWheelZoom:false}).setView([22.9734,78.6569],5);
-   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(maps[kind]);
-  }
-  setTimeout(()=>maps[kind].invalidateSize(),100);return maps[kind];
- }
- window.calculateRideMitraMapRoute=async function(kind){
-  const c=cfg[kind],box=document.getElementById(kind==="find"?"rmFindMapBox":"rmOfferMapBox");
-  const btn=box?.querySelector(".rm-map-route-btn"),status=document.getElementById(c.status),result=document.getElementById(c.result);
-  const from=document.getElementById(c.from),to=document.getElementById(c.to);
-  if(!from?.value.trim()||!to?.value.trim()){status.textContent="Enter both pickup and drop locations first.";return;}
-  if(btn){btn.disabled=true;btn.textContent="Calculating road route…";}
-  status.textContent="Finding selected points and calculating driving distance…";result.textContent="";
-  try{
-   const a=await pointFor(from);await wait(1050);const b=await pointFor(to);
-   const url="https://router.project-osrm.org/route/v1/driving/"+a.lon+","+a.lat+";"+b.lon+","+b.lat+"?overview=full&geometries=geojson&steps=false";
-   const res=await fetch(url);if(!res.ok)throw Error("Road route service unavailable. Try again.");
-   const data=await res.json();if(data.code!=="Ok"||!data.routes?.length)throw Error("No driving road route found for these locations.");
-   const route=data.routes[0],km=route.distance/1000,mins=Math.max(1,Math.round(route.duration/60));
-   const map=mapFor(kind);if(layers[kind])map.removeLayer(layers[kind]);markers[kind].forEach(m=>map.removeLayer(m));markers[kind]=[];
-   layers[kind]=L.geoJSON(route.geometry,{style:{color:"#16a34a",weight:6,opacity:.95,lineCap:"round",lineJoin:"round"}}).addTo(map);
-   markers[kind].push(L.marker([a.lat,a.lon]).addTo(map).bindPopup("Pickup: "+from.value.trim()));
-   markers[kind].push(L.marker([b.lat,b.lon]).addTo(map).bindPopup("Drop: "+to.value.trim()));
-   map.fitBounds(layers[kind].getBounds(),{padding:[24,24]});
-   const distance=km.toFixed(1);
-   result.textContent="Road distance: "+distance+" km · Estimated driving time: "+mins+" min";
-   status.textContent="Green line shows the driving route between your selected pickup and drop.";
-   if(kind==="offer"){
-    const distanceInput=document.getElementById("tripDistanceKm");
-    if(distanceInput){distanceInput.value=distance;distanceInput.dispatchEvent(new Event("input",{bubbles:true}));}
-    if(typeof calculateTripEstimate==="function")calculateTripEstimate();
-   }
-   if(btn)btn.textContent="↻ Recalculate Route";
-  }catch(err){status.textContent=err.message||"Unable to calculate route.";if(btn)btn.textContent="Try Route Again";}
-  finally{if(btn)btn.disabled=false;}
- };
- function locationChanged(input){
-  const ids=["searchFrom","searchTo","postFrom","postTo"];
-  if(!ids.includes(input?.id))return;
-  const kind=input.id.startsWith("search")?"find":"offer",c=cfg[kind];
-  const status=document.getElementById(c.status),result=document.getElementById(c.result);
-  if(status)status.textContent="Location selected. Calculating road distance automatically…";
-  if(result)result.textContent="";
-  if(kind==="offer"){const d=document.getElementById("tripDistanceKm");if(d){d.value="";if(typeof calculateTripEstimate==="function")calculateTripEstimate();}}
-  const from=document.getElementById(c.from),to=document.getElementById(c.to);
-  if(from?.dataset.rmLat&&from?.dataset.rmLon&&to?.dataset.rmLat&&to?.dataset.rmLon){
-   clearTimeout(autoTimers[kind]);
-   autoTimers[kind]=setTimeout(()=>window.calculateRideMitraMapRoute(kind),250);
-  }
- }
- const autoTimers={find:null,offer:null};
- document.addEventListener("input",e=>locationChanged(e.target));
- document.addEventListener("change",e=>locationChanged(e.target));
- document.addEventListener("click",e=>{
-  for(const kind of ["find","offer"]){const el=document.getElementById(kind==="find"?"rmFindMapBox":"rmOfferMapBox");if(el&&el.contains(e.target)&&maps[kind])setTimeout(()=>maps[kind].invalidateSize(),120);}
- });
-})();
-</script>
-
+<script src="assets/google-maps-config.js"></script>
+<script src="assets/ridemitra-google-maps.js"></script>
 
 <style id="rm-find-mobile-alignment-fix">
 /* Consistent Find Ride page alignment on phones */
