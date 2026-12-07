@@ -4602,6 +4602,39 @@ function handleOfferRideClick() {
     openPost();
 }
 
+async function saveOfferRidePhoneToProfile(showStatus = false) {
+    const input = document.getElementById("postPhone");
+    const phone = input?.value.trim() || "";
+    if (!currentUser || !phone) return false;
+
+    const hint = document.getElementById("postPhoneHint");
+    if (showStatus && hint) hint.textContent = "Saving mobile number to your account…";
+
+    try {
+        const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+        if (authError || !authData?.user) throw new Error("Please login again.");
+        const user = authData.user;
+        const meta = user.user_metadata || {};
+        if ((meta.mobile || meta.phone || "") === phone) {
+            currentUser = user;
+            if (showStatus && hint) hint.textContent = "Mobile number saved in your account.";
+            return true;
+        }
+
+        const { data, error } = await supabaseClient.auth.updateUser({
+            data: { ...meta, mobile: phone, phone }
+        });
+        if (error) throw error;
+        currentUser = data?.user || user;
+        if (showStatus && hint) hint.textContent = "Mobile number saved in your account.";
+        return true;
+    } catch (error) {
+        console.error("Offer Ride phone save error:", error);
+        if (showStatus && hint) hint.textContent = "Could not save automatically. Please try again.";
+        return false;
+    }
+}
+
 async function populateOfferRideProfile() {
     const { data, error } = await supabaseClient.auth.getUser();
     if (error) throw error;
@@ -4619,11 +4652,16 @@ async function populateOfferRideProfile() {
     Object.entries(values).forEach(([id, value]) => {
         const input = document.getElementById(id);
         if (!input) return;
-        // Refresh from the signed-in account on every open. Keep known account
-        // details editable in case the user needs to correct their contact info.
         input.value = value;
         input.dataset.accountPrefilled = value ? "true" : "false";
     });
+
+    const phoneInput = document.getElementById("postPhone");
+    if (phoneInput && phoneInput.dataset.profileSaveBound !== "true") {
+        phoneInput.dataset.profileSaveBound = "true";
+        phoneInput.addEventListener("change", () => saveOfferRidePhoneToProfile(true));
+        phoneInput.addEventListener("blur", () => saveOfferRidePhoneToProfile(true));
+    }
 }
 
 async function openPost() {
@@ -5581,6 +5619,11 @@ async function postRide(event) {
         if (!verification || String(verification.status || "").toLowerCase() !== "verified") {
             throw new Error("Driver verification is not approved yet. Submit your documents and wait for Admin approval.");
         }
+
+        // Persist the entered phone number in Supabase Auth metadata so it
+        // is restored the next time the driver opens Offer a Ride.
+        const phoneSaved = await saveOfferRidePhoneToProfile(false);
+        if (!phoneSaved) throw new Error("Mobile number could not be saved to your account. Please check your connection and try again.");
 
         let photoUrl = null;
         if (photoFile) photoUrl = await uploadVehiclePhoto(photoFile);
