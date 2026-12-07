@@ -1155,7 +1155,7 @@ header .menu-toggle { color:#12334b !important; }
 .rm-driver-rating strong{color:#12334b;font-size:14px;font-weight:900}
 .rm-driver-rating-stars{color:#e2a400;font-size:17px;line-height:1}
 .rm-driver-rating-new{background:#f4f8f6;color:#607783;border-color:#e0e9e4}
-</style>      
+.rm-phone-autofill-hint{display:block;grid-column:1/-1;margin:-8px 0 2px;color:#71838b;font-size:12px;line-height:1.45}@media(max-width:600px){.rm-phone-autofill-hint{font-size:11px}}</style>      
 <style>
 :root{
 --navy:#12334b;
@@ -3845,7 +3845,7 @@ function returnToPassengerAccount(){window.location.href='account.html';}
         <div class="rm-form-section-title"><span>01</span><div><strong>Driver details</strong><small>Your signed-in account information</small></div></div>
         <div class="rm-form-card-grid">
           <label>Full name<input id="postDriver" required type="text" autocomplete="name" placeholder="Your full name"></label>
-          <label>Mobile number<input id="postPhone" required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,18}" placeholder="Your contact number"></label>
+          <label>Mobile number<input id="postPhone" name="tel" required type="tel" inputmode="numeric" autocomplete="tel-national" autocapitalize="off" spellcheck="false" pattern="[0-9+() -]{8,18}" placeholder="Auto-fill or enter 10-digit mobile number" aria-describedby="postPhoneHint"></label><small id="postPhoneHint" class="rm-phone-autofill-hint">Your phone may be suggested by Android/Chrome Autofill when you tap this field. You can edit it before publishing.</small>
           <label class="rm-field-full">Email address<input id="postEmail" required type="email" autocomplete="email" placeholder="Your email address"></label>
         </div>
       </div>
