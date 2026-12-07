@@ -94,12 +94,11 @@ h1 {
   font-size:42px;
 }
 
-.user-name {
-  text-align:center;
-  font-size:24px;
-  font-weight:700;
-  margin:0 0 12px;
-}
+.driver-name-row{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 12px}
+.user-name{ text-align:center;font-size:24px;font-weight:700;margin:0;overflow-wrap:anywhere}
+.driver-edit-name-btn{width:36px;height:36px;flex:0 0 36px;display:inline-grid;place-items:center;border:1px solid #dce5e8;border-radius:50%;background:#fff;color:#087b58;cursor:pointer;padding:8px;box-shadow:0 2px 7px #0b2e5912}
+.driver-edit-name-btn svg{width:19px;height:19px;display:block;fill:currentColor}
+.driver-edit-name-btn:active{transform:scale(.94)}
 
 .contact {
   font-size:14px;
@@ -513,9 +512,12 @@ body{padding-top:84px !important;}
 
   <div class="avatar">🚗</div>
 
-  <p class="user-name" id="userName">
-    RideMitra Driver ✓
-  </p>
+  <div class="driver-name-row">
+    <p class="user-name" id="userName">RideMitra Driver ✓</p>
+    <button type="button" class="driver-edit-name-btn" onclick="openDriverPanel('profile')" aria-label="Edit profile" title="Edit profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.95l-3.75-3.75L3 17.25zm17.7-10.04a1 1 0 0 0 0-1.41l-2.5-2.5a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.99-1.67z"/></svg>
+    </button>
+  </div>
 
   <p class="contact">
     ✉ <span id="userEmail">Loading account...</span>
@@ -531,7 +533,6 @@ body{padding-top:84px !important;}
     <button type="button" onclick="openDriverPanel('verification')"><b>♢</b>Verification</button>
     <button type="button" onclick="openDriverPanel('earnings')"><b>₹</b>Earnings</button>
   </div>
-  <button type="button" class="driver-edit-profile-btn" onclick="openDriverPanel('profile')">✏️ Edit Profile</button>
 
   <p id="statusMessage"></p>
 
