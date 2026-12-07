@@ -8126,7 +8126,7 @@ body > header .logo-tag{
 </style>
 <script>
 (function(){
- const ids=['searchFrom','searchTo','postFrom','postTo','dPostFrom','dPostTo'];let center=null;
+ const ids=['dPostFrom','dPostTo'];let center=null; // Find Ride and Offer Ride now use Google Places Autocomplete.
  const rad=n=>n*Math.PI/180;
  function km(a,b){const d1=rad(b.lat-a.lat),d2=rad(b.lon-a.lon),v=Math.sin(d1/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(v));}
  async function reverse(lat,lon){const u='https://nominatim.openstreetmap.org/reverse?'+new URLSearchParams({format:'jsonv2',lat,lon,zoom:16});const r=await fetch(u);if(!r.ok)throw Error();return (await r.json()).display_name||'Current Location';}
