@@ -432,6 +432,8 @@ body{padding-top:84px !important;}
 
 @media(max-width:480px){.driver-panel-modal{padding:9px}.driver-panel-card{padding:15px;border-radius:18px;max-height:87vh}}
 
+.driver-offer-cta{margin:0 0 18px}
+.driver-offer-cta .action{display:block;width:100%;min-height:54px;font-size:16px;}
 </style>
 <!-- Leaflet map for pickup-to-drop road route -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -538,6 +540,10 @@ body{padding-top:84px !important;}
 
 </section>
 
+<div class="driver-offer-cta">
+  <button class="action green" type="button" onclick="offerRide()">＋ Offer a Ride</button>
+</div>
+
 <h2 class="section-title">Your Driver Activity</h2>
 
 <section class="grid">
@@ -595,10 +601,6 @@ body{padding-top:84px !important;}
 </section>
 
 <div class="actions">
-
-  <button class="action green" onclick="offerRide()">
-    ＋ Offer a Ride
-  </button>
 
   <button class="action" type="button" onclick="openDriverPanel('logout')">
     Logout
