@@ -76,3 +76,15 @@ The current implementation has manual admin transfers and a 24-hour hold. Before
 - Admin MFA and least-privilege access.
 
 **Important:** This document describes the current RideMitra workflow and recommended operating controls. It is not legal, tax, or banking advice. Have the final customer-facing terms and tax treatment reviewed by qualified Indian legal and finance professionals before launch.
+
+
+## 8. Admin payout concurrency and audit log (implemented 19 December 2026)
+
+- Admin payout state changes use a compare-and-set update: the row is updated only if its status still matches the status the admin originally read. If another admin changed it first, the request returns a conflict and must be refreshed.
+- Every successful admin payout transition is recorded in `driver_payout_audit`, including the admin user, action, previous/new status, transfer reference, note, and timestamp.
+- The audit table has RLS enabled and explicitly denies direct browser-role access. Trusted server-side functions write audit entries.
+- If the payout status update succeeds but audit insertion fails, the API returns an error instructing the operator not to repeat the bank transfer; support must reconcile the payout and audit trail.
+
+## 9. Known payment-order reconciliation item
+
+The audit found five historical `created` payment attempts for booking 28, each with a different Razorpay order ID and no saved payment ID. They were left unchanged because their final gateway state must be reconciled before closing or altering them. Before adding a strict one-open-order-per-booking database constraint, reconcile these attempts with Razorpay and verify that no payment was authorized/captured. The create-order path should also be upgraded with a server-side booking-level lock/idempotency mechanism to prevent concurrent order creation.
