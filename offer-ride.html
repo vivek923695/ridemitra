@@ -6241,13 +6241,13 @@ async function rejectBooking(bookingId) {
             throw new Error("Unauthorized.");
         }
 
-        const {error} = await supabaseClient
-            .from("booking_requests")
-            .update({status:"rejected"})
-            .eq("id",bookingId)
-            .eq("status","pending");
+        const {data:rejectResult,error} = await supabaseClient
+            .rpc("reject_booking", { p_booking_id: Number(bookingId) });
 
         if (error) throw error;
+        if (rejectResult !== "Booking rejected successfully") {
+            throw new Error(rejectResult || "Unable to reject booking.");
+        }
 
         showToast("Booking rejected.");
 
