@@ -1946,9 +1946,11 @@ Refresh Rides
   <div class="panel admin-payments-panel">
     <div class="admin-payments-heading">
       <div><h2>💳 Payment Management</h2><p>Monitor passenger collections, refunds, driver payouts and RideMitra commission.</p></div>
-      <div class="admin-payments-actions"><button class="btn primary" id="adminPaymentsRefresh" type="button" onclick="loadAdminPayments()">↻ Refresh</button><button class="btn outline" type="button" onclick="exportAdminPaymentsCSV()">⬇ Export CSV</button></div>
+      <div class="admin-payments-actions"><button class="btn primary" id="adminPaymentsRefresh" type="button" onclick="loadAdminPayments()">↻ Refresh</button><button class="btn outline" type="button" onclick="exportAdminPaymentsCSV()">⬇ Export CSV</button><button class="btn outline" id="adminPaymentReconcileBtn" type="button" onclick="runAdminPaymentReconciliation()">🔎 Reconcile Gateway</button></div>
     </div>
     <div class="admin-payments-notice" id="adminPaymentsNotice" role="status" aria-live="polite">Payment records will appear here after the secure admin payment data source is configured.</div>
+    <div class="admin-payments-notice" id="adminPaymentReconcileNotice" role="status" aria-live="polite">Gateway reconciliation has not been run.</div>
+    <div class="admin-payments-table-wrap" id="adminPaymentReconcileResults"><div class="admin-payment-empty">Click “Reconcile Gateway” to compare pending local transactions with Razorpay.</div></div>
     <div class="admin-payments-stats">
       <div class="admin-payment-stat"><strong id="paymentStatTotal">—</strong><span>Total Transactions</span></div>
       <div class="admin-payment-stat"><strong id="paymentStatSuccess">—</strong><span>Successful Amount</span></div>
@@ -2288,6 +2290,55 @@ async function loadAdminPayments() {
         if (refresh) { refresh.disabled = false; refresh.textContent = "↻ Refresh"; }
     }
 }
+let rideMitraReconciliationResults = [];
+
+function renderAdminPaymentReconciliation(results) {
+    const box = document.getElementById("adminPaymentReconcileResults");
+    if (!box) return;
+    if (!Array.isArray(results) || !results.length) {
+        box.innerHTML = '<div class="admin-payment-empty">No pending transactions with a Razorpay order ID were found.</div>';
+        return;
+    }
+    const esc = value => escapeHTML(value == null || value === "" ? "—" : String(value));
+    box.innerHTML = '<table class="admin-payments-table"><thead><tr><th>Transaction</th><th>Booking</th><th>Local Status</th><th>Gateway Order</th><th>Gateway Status</th><th>Finding</th><th>Payment Evidence</th></tr></thead><tbody>' +
+      results.map(r => {
+        const evidence = Array.isArray(r.payments) && r.payments.length
+          ? r.payments.map(p => esc(p.payment_id) + ' · ' + esc(p.status) + ' · ' + adminPaymentValue(Number(p.amount_paise || 0) / 100, p.currency)).join('<br>')
+          : esc(r.check_status || 'No payment found');
+        const finding = r.finding || r.check_status || 'unknown';
+        const badge = finding.includes('captured') ? 'success' : finding.includes('mismatch') || finding.includes('error') ? 'failed' : 'pending';
+        return '<tr><td>#' + esc(r.transaction_id) + '</td><td>#' + esc(r.booking_id) + '</td><td>' + esc(r.local_status) + '</td><td>' + esc(r.gateway_order_id) + '</td><td>' + esc(r.gateway_order_status || '—') + '</td><td><span class="admin-payment-badge ' + badge + '">' + esc(finding.replaceAll('_',' ')) + '</span></td><td>' + evidence + '</td></tr>';
+      }).join('') + '</tbody></table>';
+}
+
+async function runAdminPaymentReconciliation() {
+    const notice = document.getElementById("adminPaymentReconcileNotice");
+    const box = document.getElementById("adminPaymentReconcileResults");
+    const button = document.getElementById("adminPaymentReconcileBtn");
+    if (!currentUser || !isRideMitraAdmin) {
+        if (notice) notice.textContent = "Admin access required.";
+        return;
+    }
+    if (button) { button.disabled = true; button.textContent = "Checking…"; }
+    if (box) box.innerHTML = '<div class="admin-payment-empty">Checking pending transactions with Razorpay…</div>';
+    if (notice) notice.textContent = "Read-only check running. Local payment records will not be changed.";
+    try {
+        const { data, error } = await supabaseClient.functions.invoke("admin-payment-management", { body: { action: "reconcile" } });
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+        rideMitraReconciliationResults = Array.isArray(data?.results) ? data.results : [];
+        renderAdminPaymentReconciliation(rideMitraReconciliationResults);
+        const flagged = rideMitraReconciliationResults.filter(r => r.finding && r.finding !== "order_open_no_payment").length;
+        if (notice) notice.textContent = "Read-only reconciliation complete: " + Number(data?.checked || 0) + " checked, " + flagged + " require review. Local records changed: " + Number(data?.changed_local_records || 0) + ".";
+    } catch (error) {
+        console.error("Payment reconciliation error:", error);
+        if (box) box.innerHTML = '<div class="admin-payment-empty">Reconciliation could not be completed.</div>';
+        if (notice) notice.textContent = error.message || "Gateway reconciliation failed. Verify server-side Razorpay API credentials.";
+    } finally {
+        if (button) { button.disabled = false; button.textContent = "🔎 Reconcile Gateway"; }
+    }
+}
+
 function exportAdminPaymentsCSV() {
     if (!Array.isArray(rideMitraAdminPayments) || !rideMitraAdminPayments.length) {
         showToast("No payment records available to export.");
