@@ -1965,7 +1965,19 @@ Refresh Rides
       <select id="adminPaymentType" onchange="filterAdminPayments()"><option value="all">All payment types</option><option value="passenger">Passenger payment</option><option value="refund">Refund</option></select>
     </div>
     <div class="admin-payments-table-wrap" id="adminPaymentsTable"><div class="admin-payment-empty">No payment data loaded.</div></div>
-    <div class="admin-payments-footnote">Security: this panel is read-only. Refunds and driver payouts must be executed through a verified payment gateway and server-side admin authorization. No payment or refund is initiated from this screen.</div>
+    <section class="admin-refund-panel" aria-labelledby="adminRefundHeading" style="margin-top:22px;padding:18px;border:1px solid #d7e8e2;border-radius:14px;background:#f8fcfa">
+      <div class="admin-payments-heading"><div><h3 id="adminRefundHeading">↩️ Refund Management</h3><p>Request → approval by a second Admin → issue by a third Admin. All actions are server-authorized.</p></div><button class="btn outline" id="adminRefundRefresh" type="button" onclick="loadAdminRefundRequests()">↻ Refresh Refunds</button></div>
+      <div class="admin-payments-notice" role="note">Only captured payments can be requested for refund. Creating a request does not send money. The actual Razorpay refund is initiated only after two separate administrators complete approval and issue steps.</div>
+      <form id="adminRefundRequestForm" onsubmit="submitAdminRefundRequest(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0">
+        <label>Payment transaction ID<input id="adminRefundTransactionId" type="number" min="1" step="1" required placeholder="e.g. 123" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+        <label>Refund amount (₹)<input id="adminRefundAmount" type="number" min="1" step="0.01" required placeholder="e.g. 500" style="display:block;width:100%;padding:10px;margin-top:5px"></label>
+        <label style="grid-column:1/-1">Reason<textarea id="adminRefundReason" minlength="3" maxlength="500" required placeholder="Explain why the refund is requested" style="display:block;width:100%;padding:10px;margin-top:5px;min-height:72px"></textarea></label>
+        <div style="grid-column:1/-1"><button class="btn primary" id="adminRefundSubmit" type="submit">Submit Refund Request</button></div>
+      </form>
+      <div id="adminRefundNotice" class="admin-payments-notice" role="status" aria-live="polite">Refund requests have not been loaded.</div>
+      <div id="adminRefundRequests" class="admin-payments-table-wrap"><div class="admin-payment-empty">Click “Refresh Refunds” to load requests.</div></div>
+    </section>
+    <div class="admin-payments-footnote">Security: payment records remain read-only in this panel. Refund requests use a separate approval workflow; no direct client-side payment or refund database updates are permitted.</div>
   </div>
 </div>
 <div id="adminView-payouts" class="admin-view">
@@ -2339,6 +2351,51 @@ async function runAdminPaymentReconciliation() {
     }
 }
 
+let rideMitraAdminRefundRequests = [];
+function adminRefundMoney(paise,currency="INR"){return new Intl.NumberFormat("en-IN",{style:"currency",currency}).format(Number(paise||0)/100);}
+async function loadAdminRefundRequests(){
+ const box=document.getElementById("adminRefundRequests"),notice=document.getElementById("adminRefundNotice"),btn=document.getElementById("adminRefundRefresh");
+ if(!currentUser||!isRideMitraAdmin){if(notice)notice.textContent="Admin access required.";return;}
+ if(btn){btn.disabled=true;btn.textContent="Loading…";} if(box)box.innerHTML='<div class="admin-payment-empty">Loading refund requests…</div>';
+ try{const {data,error}=await supabaseClient.functions.invoke("admin-payment-management",{body:{action:"refund_list"}});if(error)throw error;if(data?.error)throw new Error(data.error);
+ rideMitraAdminRefundRequests=Array.isArray(data?.requests)?data.requests:[];renderAdminRefundRequests();if(notice)notice.textContent="Loaded "+rideMitraAdminRefundRequests.length+" refund request(s). Server checks approval and issue permissions.";
+ }catch(error){console.error("Refund list error:",error);if(box)box.innerHTML='<div class="admin-payment-empty">Unable to load refund requests.</div>';if(notice)notice.textContent=error.message||"Refund request service unavailable.";}
+ finally{if(btn){btn.disabled=false;btn.textContent="↻ Refresh Refunds";}}
+}
+function renderAdminRefundRequests(){
+ const box=document.getElementById("adminRefundRequests");if(!box)return;if(!rideMitraAdminRefundRequests.length){box.innerHTML='<div class="admin-payment-empty">No refund requests found.</div>';return;}
+ const esc=v=>escapeHTML(v==null||v===""?"—":String(v)),date=v=>v?new Date(v).toLocaleString("en-IN"):"—";
+ box.innerHTML='<table class="admin-payments-table"><thead><tr><th>Request</th><th>Transaction / Booking</th><th>Amount</th><th>Reason</th><th>Status</th><th>Gateway</th><th>Admin Actions</th></tr></thead><tbody>'+rideMitraAdminRefundRequests.map(r=>{
+ const action=r.status==="pending_approval"?'<button class="btn outline" type="button" onclick="approveAdminRefundRequest('+Number(r.id)+')">Approve</button>':r.status==="approved"?'<button class="btn primary" type="button" onclick="issueAdminRefundRequest('+Number(r.id)+')">Issue Refund</button>':"—";
+ return '<tr><td>#'+esc(r.id)+'<br><small>'+esc(date(r.created_at))+'</small></td><td>#'+esc(r.payment_transaction_id)+' / #'+esc(r.booking_id)+'<br><small>'+esc(r.payment_id)+'</small></td><td>'+esc(adminRefundMoney(r.amount_paise,r.currency))+'</td><td>'+esc(r.reason)+'</td><td><strong>'+esc(r.status)+'</strong><br><small>'+esc(r.gateway_status)+'</small></td><td>'+esc(r.gateway_refund_id)+'<br><small>'+esc(r.gateway_error_message)+'</small></td><td>'+action+'<br><small>Requested: '+esc(r.requested_by)+'<br>Approved: '+esc(r.approved_by)+'<br>Issued: '+esc(r.issued_by)+'</small></td></tr>';
+ }).join("")+'</tbody></table>';
+}
+async function submitAdminRefundRequest(event){
+ event.preventDefault();const notice=document.getElementById("adminRefundNotice"),button=document.getElementById("adminRefundSubmit");if(!currentUser||!isRideMitraAdmin){if(notice)notice.textContent="Admin access required.";return;}
+ const transactionId=Number(document.getElementById("adminRefundTransactionId").value),amount=Number(document.getElementById("adminRefundAmount").value),reason=document.getElementById("adminRefundReason").value.trim(),amountPaise=Math.round(amount*100);
+ if(!Number.isSafeInteger(transactionId)||transactionId<=0||!Number.isFinite(amount)||amount<=0||!Number.isSafeInteger(amountPaise)||reason.length<3||reason.length>500){if(notice)notice.textContent="Enter a valid transaction ID, amount and reason.";return;}
+ if(!confirm("Create a refund request for ₹"+(amountPaise/100).toFixed(2)+"? This will NOT issue the refund yet."))return;
+ if(button){button.disabled=true;button.textContent="Submitting…";}
+ try{const key=(crypto.randomUUID?crypto.randomUUID():("rm"+Date.now()+"-"+Math.random().toString(36).slice(2))).replace(/[^A-Za-z0-9_-]/g,"").slice(0,64);
+ const {data,error}=await supabaseClient.functions.invoke("admin-payment-management",{body:{action:"refund_request",transaction_id:transactionId,amount_paise:amountPaise,reason,idempotency_key:key}});
+ if(error)throw error;if(data?.error)throw new Error(data.error);if(notice)notice.textContent=data?.message||"Refund request created; awaiting another Admin's approval.";document.getElementById("adminRefundRequestForm").reset();await loadAdminRefundRequests();
+ }catch(error){console.error("Refund request error:",error);if(notice)notice.textContent=error.message||"Refund request could not be submitted.";}
+ finally{if(button){button.disabled=false;button.textContent="Submit Refund Request";}}
+}
+async function approveAdminRefundRequest(id){
+ if(!currentUser||!isRideMitraAdmin)return;const note=prompt("Optional approval note (max 500 characters):","");if(note===null)return;if(!confirm("Approve refund request #"+id+"? A different third Admin must issue it."))return;
+ try{const {data,error}=await supabaseClient.functions.invoke("admin-payment-management",{body:{action:"refund_approve",refund_request_id:id,admin_note:note}});if(error)throw error;if(data?.error)throw new Error(data.error);
+ const notice=document.getElementById("adminRefundNotice");if(notice)notice.textContent=data?.message||"Approved. A different Admin can now issue the refund.";await loadAdminRefundRequests();
+ }catch(error){console.error("Refund approval error:",error);const notice=document.getElementById("adminRefundNotice");if(notice)notice.textContent=error.message||"Approval failed; server enforces separate-admin approval.";}
+}
+async function issueAdminRefundRequest(id){
+ if(!currentUser||!isRideMitraAdmin)return;if(!confirm("Issue refund request #"+id+" through Razorpay now? This sends a refund request to the gateway."))return;
+ const notice=document.getElementById("adminRefundNotice");if(notice)notice.textContent="Issuing refund… If the response is uncertain, do not retry; refresh this same request.";
+ try{const {data,error}=await supabaseClient.functions.invoke("admin-payment-management",{body:{action:"refund_issue",refund_request_id:id}});if(error)throw error;if(data?.error)throw new Error(data.error);
+ if(notice)notice.textContent=data?.message||"Refund submitted to Razorpay. Check gateway status below.";await loadAdminRefundRequests();
+ }catch(error){console.error("Refund issue error:",error);if(notice)notice.textContent=(error.message||"Refund result is uncertain.")+" Do not create another request; refresh and reconcile this request first.";}
+}
+
 function exportAdminPaymentsCSV() {
     if (!Array.isArray(rideMitraAdminPayments) || !rideMitraAdminPayments.length) {
         showToast("No payment records available to export.");
@@ -2395,6 +2452,7 @@ function showAdminTab(tab, button) {
     if (tab === "payments") {
         loadAdminPayments();
     }
+        loadAdminRefundRequests();
     if (tab === "payouts") {
         loadAdminPayouts();
     }
