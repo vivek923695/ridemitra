@@ -2014,6 +2014,7 @@ Refresh Rides
       <div class="admin-payment-stat"><strong id="payoutStatAmount">₹0</strong><span>Outstanding Amount</span></div>
     </div>
     <div id="adminPayoutsMessage" class="admin-payments-notice" role="status">Loading payout records…</div>
+    <div id="adminPayoutReadiness" class="admin-payments-notice" role="status">Bank verification readiness will appear here.</div>
     <div id="adminPayoutsList" class="admin-verification-list"><div class="admin-payment-empty">Payout records will appear here.</div></div>
   </div>
 </div>
@@ -4840,5 +4841,27 @@ async function loadAdminPayouts(){
   }).join("");
  }catch(error){if(message)message.textContent=error.message||"Unable to load payouts.";if(box)box.innerHTML='<div class="admin-payment-empty">Unable to load payout records.</div>';}
 }
+
+// Read-only bank-beneficiary and transfer-readiness check; never initiates a transfer.
+const loadAdminPayoutsBase = loadAdminPayouts;
+loadAdminPayouts = async function(){
+  await loadAdminPayoutsBase();
+  const box=document.getElementById("adminPayoutReadiness");
+  if(!box||!currentUser||!isRideMitraAdmin)return;
+  box.textContent="Checking verified bank beneficiaries and payout eligibility…";
+  try{
+    const {data,error}=await supabaseClient.functions.invoke("admin-payout-readiness",{body:{}});
+    if(error)throw error;if(data?.error)throw new Error(data.error);
+    const s=data.summary||{};
+    box.textContent="Transfer readiness (no money moved): "+Number(s.transfer_ready_count||0)+" ready · "+
+      Number(s.bank_verification_pending_count||0)+" awaiting bank verification · "+
+      Number(s.stale_processing_count||0)+" processing records need review. Eligible amount: "+
+      payoutMoney(s.transfer_ready_amount||0)+".";
+  }catch(error){
+    console.warn("Payout readiness check failed:",error);
+    box.textContent="Bank verification readiness is temporarily unavailable. Payout controls remain manual; no transfer was initiated.";
+  }
+};
+
 </script></body>
 </html>
