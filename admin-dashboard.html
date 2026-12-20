@@ -1953,6 +1953,22 @@ Refresh Rides
     <div class="admin-payments-notice" id="adminRefundReconcileNotice" role="status" aria-live="polite">Refund reconciliation has not been run. This check is read-only.</div>
     <div class="admin-payments-table-wrap" id="adminRefundReconcileResults"><div class="admin-payment-empty">Click “Reconcile Refunds” to compare local refund requests with Razorpay.</div></div>
     <div class="admin-payments-table-wrap" id="adminPaymentReconcileResults"><div class="admin-payment-empty">Click “Reconcile Gateway” to compare pending local transactions with Razorpay.</div></div>
+    <section id="adminFinancialAnalytics" style="margin:18px 0;padding:18px;border:1px solid #d7e8e2;border-radius:16px;background:#f8fcfa">
+      <div class="admin-payments-heading">
+        <div><h3>📊 Financial Analytics</h3><p>Read-only summary of captured collections, recorded commission, processed refunds and driver payouts.</p></div>
+        <button class="btn outline" id="adminFinancialRefresh" type="button" onclick="loadAdminFinancialAnalytics()">↻ Refresh Analytics</button>
+      </div>
+      <div class="admin-payments-notice" id="adminFinancialNotice" role="status" aria-live="polite">Click Refresh Analytics to load verified financial totals.</div>
+      <div class="admin-payments-stats">
+        <div class="admin-payment-stat"><strong id="finCaptured">—</strong><span>Captured Collections</span></div>
+        <div class="admin-payment-stat"><strong id="finCommission">—</strong><span>Recorded Commission</span></div>
+        <div class="admin-payment-stat"><strong id="finRefunds">—</strong><span>Processed Refunds</span></div>
+        <div class="admin-payment-stat"><strong id="finPaidPayouts">—</strong><span>Driver Payouts Paid</span></div>
+        <div class="admin-payment-stat"><strong id="finPendingPayouts">—</strong><span>Payouts Outstanding</span></div>
+        <div class="admin-payment-stat"><strong id="finCapturedCount">—</strong><span>Captured Transactions</span></div>
+      </div>
+      <div class="admin-payments-table-wrap" id="adminFinancialMonthly"><div class="admin-payment-empty">Monthly trend will appear here.</div></div>
+    </section>
     <div class="admin-payments-stats">
       <div class="admin-payment-stat"><strong id="paymentStatTotal">—</strong><span>Total Transactions</span></div>
       <div class="admin-payment-stat"><strong id="paymentStatSuccess">—</strong><span>Successful Amount</span></div>
@@ -2305,6 +2321,48 @@ async function loadAdminPayments() {
         if (refresh) { refresh.disabled = false; refresh.textContent = "↻ Refresh"; }
     }
 }
+async function loadAdminFinancialAnalytics() {
+    const notice = document.getElementById("adminFinancialNotice");
+    const button = document.getElementById("adminFinancialRefresh");
+    if (!currentUser || !isRideMitraAdmin) {
+      if (notice) notice.textContent = "Admin access required.";
+      return;
+    }
+    if (button) { button.disabled = true; button.textContent = "Loading…"; }
+    if (notice) notice.textContent = "Loading verified financial records…";
+    try {
+      const { data, error } = await supabaseClient.functions.invoke("admin-payment-management", {
+        body: { action: "financial_analytics" }
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      const t = data?.totals || {};
+      const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+      set("finCaptured", adminPaymentValue(t.captured_amount));
+      set("finCommission", adminPaymentValue(t.recorded_commission));
+      set("finRefunds", adminPaymentValue(t.processed_refunds));
+      set("finPaidPayouts", adminPaymentValue(t.paid_driver_payouts));
+      set("finPendingPayouts", adminPaymentValue(t.outstanding_driver_payouts));
+      set("finCapturedCount", Number(t.captured_count || 0).toLocaleString("en-IN"));
+      const rows = Array.isArray(data.monthly) ? data.monthly : [];
+      const box = document.getElementById("adminFinancialMonthly");
+      if (box) {
+        box.innerHTML = rows.length
+          ? '<table class="admin-payments-table"><thead><tr><th>Month</th><th>Captured Collections</th><th>Recorded Commission</th><th>Processed Refunds</th><th>Transactions</th></tr></thead><tbody>' +
+            rows.map(r => '<tr><td>' + escapeHTML(r.month) + '</td><td>' + adminPaymentValue(r.captured_amount) + '</td><td>' + adminPaymentValue(r.commission_amount) + '</td><td>' + adminPaymentValue(r.processed_refunds) + '</td><td>' + Number(r.transactions || 0) + '</td></tr>').join("") +
+            '</tbody></table>'
+          : '<div class="admin-payment-empty">No monthly financial records found.</div>';
+      }
+      if (notice) notice.textContent = "Read-only analytics refreshed " + new Date(data.generated_at).toLocaleString("en-IN") +
+        ". Source coverage: " + Object.entries(data.coverage || {}).map(([k,v]) => k + " " + v).join(" · ") + ".";
+    } catch (error) {
+      console.error("Financial analytics error:", error);
+      if (notice) notice.textContent = error.message || "Unable to load financial analytics.";
+    } finally {
+      if (button) { button.disabled = false; button.textContent = "↻ Refresh Analytics"; }
+    }
+}
+
 let rideMitraReconciliationResults = [];
 
 function renderAdminPaymentReconciliation(results) {
