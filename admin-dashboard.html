@@ -1946,10 +1946,12 @@ Refresh Rides
   <div class="panel admin-payments-panel">
     <div class="admin-payments-heading">
       <div><h2>💳 Payment Management</h2><p>Monitor passenger collections, refunds, driver payouts and RideMitra commission.</p></div>
-      <div class="admin-payments-actions"><button class="btn primary" id="adminPaymentsRefresh" type="button" onclick="loadAdminPayments()">↻ Refresh</button><button class="btn outline" type="button" onclick="exportAdminPaymentsCSV()">⬇ Export CSV</button><button class="btn outline" id="adminPaymentReconcileBtn" type="button" onclick="runAdminPaymentReconciliation()">🔎 Reconcile Gateway</button></div>
+      <div class="admin-payments-actions"><button class="btn primary" id="adminPaymentsRefresh" type="button" onclick="loadAdminPayments()">↻ Refresh</button><button class="btn outline" type="button" onclick="exportAdminPaymentsCSV()">⬇ Export CSV</button><button class="btn outline" id="adminPaymentReconcileBtn" type="button" onclick="runAdminPaymentReconciliation()">🔎 Reconcile Payments</button><button class="btn outline" id="adminRefundReconcileBtn" type="button" onclick="runAdminRefundReconciliation()">↩ Reconcile Refunds</button></div>
     </div>
     <div class="admin-payments-notice" id="adminPaymentsNotice" role="status" aria-live="polite">Payment records will appear here after the secure admin payment data source is configured.</div>
     <div class="admin-payments-notice" id="adminPaymentReconcileNotice" role="status" aria-live="polite">Gateway reconciliation has not been run.</div>
+    <div class="admin-payments-notice" id="adminRefundReconcileNotice" role="status" aria-live="polite">Refund reconciliation has not been run. This check is read-only.</div>
+    <div class="admin-payments-table-wrap" id="adminRefundReconcileResults"><div class="admin-payment-empty">Click “Reconcile Refunds” to compare local refund requests with Razorpay.</div></div>
     <div class="admin-payments-table-wrap" id="adminPaymentReconcileResults"><div class="admin-payment-empty">Click “Reconcile Gateway” to compare pending local transactions with Razorpay.</div></div>
     <div class="admin-payments-stats">
       <div class="admin-payment-stat"><strong id="paymentStatTotal">—</strong><span>Total Transactions</span></div>
@@ -2290,7 +2292,8 @@ async function loadAdminPayments() {
         document.getElementById("paymentStatPending").textContent = pending.length;
         document.getElementById("paymentStatFailed").textContent = failed.length;
         document.getElementById("paymentStatRefunds").textContent = adminPaymentValue(sum(refunded,"amount"));
-        document.getElementById("paymentStatCommission").textContent = "Not set";
+        const commissionTotal = successful.reduce((n,p) => n + Number(p.commission_amount || 0), 0);
+        document.getElementById("paymentStatCommission").textContent = adminPaymentValue(commissionTotal);
         if (notice) notice.textContent = "Loaded " + rows.length + " transaction(s). Commission and driver payouts are not yet configured.";
         filterAdminPayments();
     } catch (error) {
@@ -2351,6 +2354,34 @@ async function runAdminPaymentReconciliation() {
     }
 }
 
+let rideMitraRefundReconciliationResults = [];
+function renderAdminRefundReconciliation(results) {
+ const box=document.getElementById("adminRefundReconcileResults");if(!box)return;
+ if(!Array.isArray(results)||!results.length){box.innerHTML='<div class="admin-payment-empty">No pending/processing refund requests were found for reconciliation.</div>';return;}
+ const esc=v=>escapeHTML(v==null||v===""?"—":String(v));
+ box.innerHTML='<table class="admin-payments-table"><thead><tr><th>Refund Request</th><th>Booking</th><th>Local Status</th><th>Gateway Status</th><th>Local Amount</th><th>Gateway Amount</th><th>Finding</th></tr></thead><tbody>'+
+ results.map(r=>{
+  const finding=String(r.finding||r.check_status||"unknown");
+  const badge=finding.includes("mismatch")||finding.includes("error")||finding.includes("not_found")?"failed":finding.includes("found")?"success":"pending";
+  return '<tr><td>#'+esc(r.refund_request_id)+'</td><td>#'+esc(r.booking_id)+'</td><td>'+esc(r.local_status)+'</td><td>'+esc(r.gateway_refund_status||r.gateway_payment_status||r.check_status)+'</td><td>'+esc(r.local_refund_amount_paise==null?"—":adminRefundMoney(r.local_refund_amount_paise)) + '</td><td>'+esc(r.gateway_refund_amount_paise==null?"—":adminRefundMoney(r.gateway_refund_amount_paise)) + '</td><td><span class="admin-payment-badge '+badge+'">'+esc(finding.replaceAll("_"," ")) + '</span></td></tr>';
+ }).join("")+'</tbody></table>';
+}
+async function runAdminRefundReconciliation(){
+ const notice=document.getElementById("adminRefundReconcileNotice"),box=document.getElementById("adminRefundReconcileResults"),button=document.getElementById("adminRefundReconcileBtn");
+ if(!currentUser||!isRideMitraAdmin){if(notice)notice.textContent="Admin access required.";return;}
+ if(button){button.disabled=true;button.textContent="Checking…";}
+ if(box)box.innerHTML='<div class="admin-payment-empty">Comparing pending refund requests with Razorpay…</div>';
+ if(notice)notice.textContent="Read-only refund check running. No refunds will be created and no local records will be changed.";
+ try{
+  const {data,error}=await supabaseClient.functions.invoke("admin-payment-management",{body:{action:"refund_reconcile"}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  rideMitraRefundReconciliationResults=Array.isArray(data?.results)?data.results:[];
+  renderAdminRefundReconciliation(rideMitraRefundReconciliationResults);
+  const flagged=rideMitraRefundReconciliationResults.filter(r=>r.finding!=="gateway_refund_found").length;
+  if(notice)notice.textContent="Read-only refund reconciliation complete: "+Number(data?.checked||0)+" checked, "+flagged+" require review. Local records changed: "+Number(data?.changed_local_records||0)+".";
+ }catch(error){console.error("Refund reconciliation error:",error);if(box)box.innerHTML='<div class="admin-payment-empty">Refund reconciliation could not be completed.</div>';if(notice)notice.textContent=error.message||"Refund gateway reconciliation failed. Verify server-side Razorpay credentials.";}
+ finally{if(button){button.disabled=false;button.textContent="↩ Reconcile Refunds";}}
+}
 let rideMitraAdminRefundRequests = [];
 function adminRefundMoney(paise,currency="INR"){return new Intl.NumberFormat("en-IN",{style:"currency",currency}).format(Number(paise||0)/100);}
 async function loadAdminRefundRequests(){
@@ -2451,8 +2482,8 @@ function showAdminTab(tab, button) {
 }
     if (tab === "payments") {
         loadAdminPayments();
-    }
         loadAdminRefundRequests();
+    }
     if (tab === "payouts") {
         loadAdminPayouts();
     }
