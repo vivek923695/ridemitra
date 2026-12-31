@@ -1469,6 +1469,7 @@ body{padding-top:92px!important}
 <a href="#adminView-users" onclick="openAdminMenuTab('users');return false;">👥 User Management</a>
 <a href="#adminView-verification" onclick="openAdminMenuTab('verification');return false;">🪪 Driver Verification</a>
 <a href="#adminView-payments" onclick="openAdminMenuTab('payments');return false;">💳 Payment Management</a>
+<a href="#adminView-bank-accounts" onclick="openAdminMenuTab('bank-accounts');return false;">🏦 Driver Bank Accounts</a>
 <a href="#adminView-payouts" onclick="openAdminMenuTab('payouts');return false;">💸 Driver Payouts</a>
 <a href="#adminView-settings" onclick="openAdminMenuTab('settings');return false;">⚙️ Admin Settings</a>
 <a href="#adminAuditLogs" onclick="openAdminMenuTab('users','audit');return false;">🔐 Security &amp; Audit Logs</a>
@@ -1532,6 +1533,7 @@ onclick="showAdminTab('users',this)">
     💳 Payment Management
 </button>
 
+<button class="admin-tab" onclick="showAdminTab('bank-accounts',this)">🏦 Driver Bank Accounts</button>
 <button class="admin-tab" onclick="showAdminTab('payouts',this)">💸 Driver Payouts</button>
 
 </aside>
@@ -2016,6 +2018,17 @@ Refresh Rides
     <div id="adminPayoutsMessage" class="admin-payments-notice" role="status">Loading payout records…</div>
     <div id="adminPayoutReadiness" class="admin-payments-notice" role="status">Bank verification readiness will appear here.</div>
     <div id="adminPayoutsList" class="admin-verification-list"><div class="admin-payment-empty">Payout records will appear here.</div></div>
+  </div>
+</div>
+<div id="adminView-bank-accounts" class="admin-view">
+  <div class="panel admin-payments-panel">
+    <div class="admin-payments-heading">
+      <div><h2>🏦 Driver Bank Account Verification</h2><p>Review submitted bank details. Only verified accounts can be used for manual driver payouts.</p></div>
+      <div class="admin-payments-actions"><button class="btn primary" type="button" onclick="loadAdminBankAccounts()">↻ Refresh</button></div>
+    </div>
+    <div class="admin-payments-notice">Bank account numbers and IFSC codes are encrypted in the database. Full details are shown only in this authenticated Admin view. No automatic bank transfer is enabled.</div>
+    <div id="adminBankAccountsMessage" class="admin-payments-notice" role="status">Click Refresh to load driver bank accounts.</div>
+    <div id="adminBankAccountsList" class="admin-verification-list"><div class="admin-payment-empty">No bank accounts loaded.</div></div>
   </div>
 </div>
 <div id="adminView-settings"
@@ -2545,6 +2558,9 @@ function showAdminTab(tab, button) {
     }
     if (tab === "payouts") {
         loadAdminPayouts();
+    }
+    if (tab === "bank-accounts") {
+        loadAdminBankAccounts();
     }
 }
 
