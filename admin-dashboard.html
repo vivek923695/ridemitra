@@ -4849,7 +4849,7 @@ async function loadAdminPayouts(){
   box.innerHTML=rows.map(p=>{
    const deadline=p.dispute_deadline?formatDate(p.dispute_deadline):"—";
    let actions="";
-   if(p.status==="payable" && p.bank_account?.status==="verified")actions+='<button class="admin-booking-action" onclick="adminPayoutAction(\\'mark_processing\\','+Number(p.id)+')">Start Processing</button>';
+   if(p.status==="payable" && p.bank_account?.status==="verified")actions+='<button class="admin-booking-action" onclick="adminPayoutAction(\'mark_processing\','+Number(p.id)+')">Start Processing</button>';
    else if(p.status==="payable")actions+='<span style="display:inline-block;padding:9px 12px;border-radius:9px;background:#fff7e6;color:#946200;font-weight:700">Bank account verification required</span>';
    if(p.status==="processing")actions+='<button class="admin-booking-action" onclick="adminPayoutAction(\'mark_paid\','+Number(p.id)+')">Mark Paid</button>';
    if(!["paid","disputed_on_hold"].includes(p.status))actions+='<button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="adminPayoutAction(\'mark_disputed\','+Number(p.id)+')">Place on Hold</button>';
