@@ -4879,5 +4879,45 @@ loadAdminPayouts = async function(){
   }
 };
 
+
+async function loadAdminBankAccounts(){
+ const box=document.getElementById("adminBankAccountsList");
+ const message=document.getElementById("adminBankAccountsMessage");
+ if(!currentUser||!isRideMitraAdmin){if(message)message.textContent="Admin access required.";return;}
+ if(box)box.innerHTML='<div class="admin-payment-empty">Loading driver bank accounts…</div>';
+ try{
+  const {data,error}=await supabaseClient.functions.invoke("driver-bank-account",{body:{action:"admin_list"}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  const rows=Array.isArray(data?.accounts)?data.accounts:[];
+  if(message)message.textContent=rows.length+" bank account record(s). Review pending accounts before any manual payout.";
+  if(!rows.length){box.innerHTML='<div class="admin-payment-empty">No driver bank accounts submitted yet.</div>';return;}
+  box.innerHTML=rows.map(a=>{
+   const status=String(a.status||"pending");
+   const badge=status==="verified"?"verified":status==="rejected"?"rejected":"";
+   const submitted=a.updated_at?formatDate(a.updated_at):"—";
+   const actions=status==="pending"
+    ? '<button class="admin-booking-action" onclick="reviewDriverBankAccount(\''+escapeHTML(a.driver_id)+'\',\'verified\')">✓ Verify Account</button><button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="reviewDriverBankAccount(\''+escapeHTML(a.driver_id)+'\',\'rejected\')">Reject</button>'
+    : '<button class="admin-booking-action" onclick="reviewDriverBankAccount(\''+escapeHTML(a.driver_id)+'\',\'verified\')">Re-verify</button>';
+   return '<article class="admin-verification-card"><div class="admin-verification-card-head"><h3>'+escapeHTML(a.account_holder_name||"Driver")+'</h3><span class="admin-verification-badge '+badge+'">'+escapeHTML(status.toUpperCase())+'</span></div><div class="admin-verification-meta"><div><small>Driver User ID</small><strong>'+escapeHTML(a.driver_id)+'</strong></div><div><small>Bank</small><strong>'+escapeHTML(a.bank_name||"—")+'</strong></div><div><small>Account Number</small><strong>'+escapeHTML(a.account_number||"—")+'</strong></div><div><small>IFSC</small><strong>'+escapeHTML(a.ifsc||"—")+'</strong></div><div><small>Last Updated</small><strong>'+escapeHTML(submitted)+'</strong></div><div><small>Admin Note</small><strong>'+escapeHTML(a.admin_note||"—")+'</strong></div></div><div class="admin-verification-actions">'+actions+'</div></article>';
+  }).join("");
+ }catch(error){
+  console.error("Admin bank account load failed:",error);
+  if(message)message.textContent="Unable to load bank accounts: "+(error.message||"Unknown error");
+  if(box)box.innerHTML='<div class="admin-payment-empty">Bank account list unavailable. No payout was initiated.</div>';
+ }
+}
+async function reviewDriverBankAccount(driverId,status){
+ const note=prompt(status==="verified"?"Optional verification note:":"Enter rejection reason:");
+ if(note===null)return;
+ if(status==="rejected"&&!note.trim()){showToast("Please enter a rejection reason.");return;}
+ if(!confirm("Confirm "+status+" for this driver's bank account?"))return;
+ try{
+  const {data,error}=await supabaseClient.functions.invoke("driver-bank-account",{body:{action:"admin_review",driver_id:driverId,status,note}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  showToast("Driver bank account "+status+".");
+  await loadAdminBankAccounts();
+ }catch(error){showToast(error.message||"Unable to update bank verification.");}
+}
+
 </script></body>
 </html>
