@@ -88,3 +88,13 @@ The current implementation has manual admin transfers and a 24-hour hold. Before
 ## 9. Known payment-order reconciliation item
 
 The audit found five historical `created` payment attempts for booking 28, each with a different Razorpay order ID and no saved payment ID. They were left unchanged because their final gateway state must be reconciled before closing or altering them. Before adding a strict one-open-order-per-booking database constraint, reconcile these attempts with Razorpay and verify that no payment was authorized/captured. The create-order path should also be upgraded with a server-side booking-level lock/idempotency mechanism to prevent concurrent order creation.
+
+
+## 10. Driver bank account onboarding (implemented 31 December 2026)
+
+- Drivers submit account holder name, bank name, account number, confirmation of account number, and IFSC through the authenticated `driver-bank-account` Edge Function.
+- Full account numbers and IFSC codes are encrypted at rest with pgcrypto using a key stored in Supabase Vault. The public browser roles have no direct table privileges; service-side functions are the only database path.
+- Drivers can retrieve only their own bank details through the authenticated Edge Function. Admin bank review requires membership in `admin_users`.
+- New or changed bank details always return to `pending`; an admin must explicitly mark the account `verified` or `rejected`. Admin review is written to `admin_audit_logs`.
+- Payout readiness now uses the verified driver bank account. The admin payout function rejects transition to `processing` unless the driver's bank account is verified.
+- Payout transfers remain manual. The bank account feature does not create beneficiaries or initiate bank transfers.
