@@ -37,8 +37,8 @@ Deno.serve(async (req: Request) => {
     if (action === "save") {
       const holder = String(body?.account_holder_name || "").trim();
       const bank = String(body?.bank_name || "").trim();
-      const account = String(body?.account_number || "").replace(/\\s+/g, "");
-      const confirm = String(body?.confirm_account_number || "").replace(/\\s+/g, "");
+      const account = String(body?.account_number || "").replace(/\s+/g, "");
+      const confirm = String(body?.confirm_account_number || "").replace(/\s+/g, "");
       const ifsc = String(body?.ifsc || "").trim().toUpperCase();
       if (holder.length < 2 || holder.length > 120 || bank.length < 2 || bank.length > 120 ||
           !/^[0-9]{9,18}$/.test(account) || account !== confirm ||
