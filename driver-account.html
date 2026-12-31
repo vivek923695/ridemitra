@@ -1336,11 +1336,18 @@ async function openDriverPanel(type){
       const {data:bookings,error}=await supabaseClient.from("booking_requests").select("id,ride_id,passenger_name,passenger_phone,seats_requested,status,created_at,driver_completed_at,passenger_confirmed_at,completed_at").in("ride_id",ids).order("created_at",{ascending:false});
       if(error)throw error;
       if(!bookings?.length){box.innerHTML="<p>No booking requests yet.</p>";return;}
+      const bookingIds=bookings.map(b=>Number(b.id)).filter(Number.isFinite);
+      const {data:paymentRows,error:paymentStatusError}=await supabaseClient.rpc("get_driver_booking_payment_statuses",{p_booking_ids:bookingIds});
+      if(paymentStatusError)console.warn("Driver payment status unavailable:",paymentStatusError.message);
+      const paymentByBooking=new Map((paymentRows||[]).map(p=>[Number(p.booking_id),String(p.payment_status||"").toLowerCase()]));
       box.innerHTML=bookings.map(b=>{
         const ride=rides.find(r=>String(r.id)===String(b.ride_id));
         const bookingSeats=Number(b.seats_requested||1);
         const bookingFarePerSeat=Number(b.fare_per_seat??ride?.price_per_seat??0);
         const bookingTotalFare=Number(b.total_fare??(bookingFarePerSeat*bookingSeats));
+        const rawPaymentStatus=paymentByBooking.get(Number(b.id))||"not_initiated";
+        const paymentStatusLabel=({captured:"PAID",authorized:"AUTHORIZED",created:"PENDING",failed:"FAILED",refunded:"REFUNDED",partially_refunded:"PARTIALLY REFUNDED"})[rawPaymentStatus]||"NOT INITIATED";
+        const paymentStatusColor=rawPaymentStatus==="captured"?"#087b4e":rawPaymentStatus==="failed"?"#b42318":rawPaymentStatus==="refunded"||rawPaymentStatus==="partially_refunded"?"#6b4eff":rawPaymentStatus==="created"||rawPaymentStatus==="authorized"?"#946200":"#64748b";
         const rideDateTime=ride?.ride_date ? new Date(ride.ride_date) : null;
         const validRideDateTime=rideDateTime && !Number.isNaN(rideDateTime.getTime());
         const rideDate=validRideDateTime ? rideDateTime.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) : "Not available";
@@ -1355,6 +1362,7 @@ async function openDriverPanel(type){
           <p><b>Seats:</b> ${bookingSeats}</p>
           <p><b>Fare per seat:</b> ₹${bookingFarePerSeat.toFixed(2)}</p>
           <p><b>Total booking fare:</b> <strong style="color:#087b4e">₹${bookingTotalFare.toFixed(2)}</strong></p>
+          <p><b>Payment Status:</b> <strong style="color:${paymentStatusColor}">${safeDriverPanel(paymentStatusLabel)}</strong></p>
           ${Number(b.toll_share_per_seat||0)>0?`<p><b>Toll share per seat:</b> ₹${Number(b.toll_share_per_seat).toFixed(2)}</p>`:""}
           ${Number(b.gst_amount||0)>0?`<p><b>GST included:</b> ₹${Number(b.gst_amount).toFixed(2)}</p>`:""}
           ${Number(b.platform_commission||0)>0?`<p><b>Platform commission:</b> ₹${Number(b.platform_commission).toFixed(2)}</p>`:""}
