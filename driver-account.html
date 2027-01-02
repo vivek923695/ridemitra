@@ -1776,6 +1776,8 @@ async function openDriverBankPanel(){
       <div style="padding:13px;border-radius:12px;background:#f3f8f6;margin-bottom:14px">
         <b>Verification status:</b> <span style="font-weight:800;color:${statusColor}">${safeDriverPanel(status.replace("_"," ").toUpperCase())}</span>
         ${a.account_last4?`<p style="margin:8px 0 0">Saved account: •••• ${safeDriverPanel(a.account_last4)} · ${safeDriverPanel(a.ifsc_masked||"")}</p>`:"<p style='margin:8px 0 0'>No bank account added yet.</p>"}
+        ${a.upi_id_masked?`<p style="margin:8px 0 0"><b>UPI ID:</b> ${safeDriverPanel(a.upi_id_masked)} · <b>Status:</b> ${safeDriverPanel(String(a.upi_status||"pending").toUpperCase())}</p>`:""}
+        ${a.upi_admin_note?`<p style="margin:8px 0 0"><b>UPI admin note:</b> ${safeDriverPanel(a.upi_admin_note)}</p>`:""}
         ${a.admin_note?`<p style="margin:8px 0 0"><b>Admin note:</b> ${safeDriverPanel(a.admin_note)}</p>`:""}
       </div>
       <form id="rmDriverBankForm" onsubmit="saveDriverBankAccount(event)" style="display:grid;gap:12px">
@@ -1784,11 +1786,13 @@ async function openDriverBankPanel(){
         <label>Account number<input id="rmBankAccount" required inputmode="numeric" autocomplete="off" minlength="9" maxlength="18" pattern="[0-9]{9,18}" placeholder="Enter account number" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
         <label>Confirm account number<input id="rmBankAccountConfirm" required inputmode="numeric" autocomplete="off" minlength="9" maxlength="18" pattern="[0-9]{9,18}" placeholder="Re-enter account number" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
         <label>IFSC code<input id="rmBankIfsc" required maxlength="11" minlength="11" pattern="[A-Za-z]{4}0[A-Za-z0-9]{6}" autocapitalize="characters" value="" placeholder="e.g. SBIN0001234" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px;text-transform:uppercase"></label>
-        <p style="font-size:12px;color:#607783;margin:0">Bank details are encrypted before storage. Only authorised RideMitra admins can review them. Updating details resets verification to Pending.</p>
+        <label>UPI ID (optional)<input id="rmBankUpi" maxlength="80" autocapitalize="none" autocomplete="off" value="${safeDriverPanel(a.upi_id||"")}" placeholder="e.g. name@okaxis" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
+        <p style="font-size:12px;color:#607783;margin:0">Bank and UPI details are encrypted before storage. Admin verification is required. Updating a payout detail resets its verification to Pending. Never enter your UPI PIN.</p>
         <div id="rmDriverBankMessage" role="status" style="font-weight:700"></div>
         <button id="rmDriverBankSave" type="submit" class="action green">Save Bank Details</button>
       </form>`;
     if(a.ifsc)document.getElementById("rmBankIfsc").value=a.ifsc;
+    if(a.upi_id)document.getElementById("rmBankUpi").value=a.upi_id;
   }catch(err){
     box.innerHTML="<p style='color:#b42318'>Unable to load bank account details: "+safeDriverPanel(err.message||err)+"</p>";
   }
@@ -1806,7 +1810,7 @@ async function saveDriverBankAccount(event){
     const {data,error}=await supabaseClient.functions.invoke("driver-bank-account",{body:{
       action:"save",account_holder_name:document.getElementById("rmBankHolder").value.trim(),
       bank_name:document.getElementById("rmBankName").value.trim(),account_number:account,
-      confirm_account_number:confirm,ifsc
+      confirm_account_number:confirm,ifsc,upi_id:document.getElementById("rmBankUpi").value.trim()
     }});
     if(error)throw error;
     if(data?.error)throw new Error(data.error);
