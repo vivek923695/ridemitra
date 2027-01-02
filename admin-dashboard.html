@@ -4899,11 +4899,11 @@ async function loadAdminBankAccounts(){
    const submitted=a.updated_at?formatDate(a.updated_at):"—";
    const docStatus=String(a.verification_doc_status||"not_submitted");
    const docActions=a.verification_doc_url && docStatus!=="verified"
-    ? '<button class="admin-booking-action" onclick="reviewDriverBankDocument(\\''+escapeHTML(a.driver_id)+'\\',\\'verified\\')">✓ Verify Document</button><button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="reviewDriverBankDocument(\\''+escapeHTML(a.driver_id)+'\\',\\'rejected\\')">Reject Document</button>'
-    : (a.verification_doc_url ? '<button class="admin-booking-action" onclick="reviewDriverBankDocument(\\''+escapeHTML(a.driver_id)+'\\',\\'verified\\')">Re-verify Document</button>' : '');
+    ? '<button class="admin-booking-action" onclick="reviewDriverBankDocument(\''+escapeHTML(a.driver_id)+'\',\'verified\')">✓ Verify Document</button><button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="reviewDriverBankDocument(\''+escapeHTML(a.driver_id)+'\',\'rejected\')">Reject Document</button>'
+    : (a.verification_doc_url ? '<button class="admin-booking-action" onclick="reviewDriverBankDocument(\''+escapeHTML(a.driver_id)+'\',\'verified\')">Re-verify Document</button>' : '');
    const actions=a.account_number && docStatus==="verified" ? (status==="pending"
-    ? '<button class="admin-booking-action" onclick="reviewDriverBankAccount(\\''+escapeHTML(a.driver_id)+'\\',\\'verified\\')">✓ Verify Account</button><button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="reviewDriverBankAccount(\\''+escapeHTML(a.driver_id)+'\\',\\'rejected\\')">Reject</button>'
-    : '<button class="admin-booking-action" onclick="reviewDriverBankAccount(\\''+escapeHTML(a.driver_id)+'\\',\\'verified\\')">Re-verify</button>') : '';
+    ? '<button class="admin-booking-action" onclick="reviewDriverBankAccount(\''+escapeHTML(a.driver_id)+'\',\'verified\')">✓ Verify Account</button><button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="reviewDriverBankAccount(\''+escapeHTML(a.driver_id)+'\',\'rejected\')">Reject</button>'
+    : '<button class="admin-booking-action" onclick="reviewDriverBankAccount(\''+escapeHTML(a.driver_id)+'\',\'verified\')">Re-verify</button>') : '';
    const upiStatus=String(a.upi_status||"not_submitted");
    const upiActions=a.upi_id && upiStatus!=="verified"
     ? '<button class="admin-booking-action" onclick="reviewDriverUpiAccount(\''+escapeHTML(a.driver_id)+'\',\'verified\')">✓ Verify UPI</button><button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="reviewDriverUpiAccount(\''+escapeHTML(a.driver_id)+'\',\'rejected\')">Reject UPI</button>'
