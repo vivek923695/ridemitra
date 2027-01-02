@@ -4850,7 +4850,7 @@ async function loadAdminPayouts(){
    const deadline=p.dispute_deadline?formatDate(p.dispute_deadline):"—";
    let actions="";
    const payoutDestinationVerified=p.bank_account?.status==="verified"||p.bank_account?.upi_status==="verified";
-   if(p.status==="payable" && payoutDestinationVerified)actions+='<button class="admin-booking-action" onclick="adminPayoutAction(\\'mark_processing\\','+Number(p.id)+')">Start Processing</button>';
+   if(p.status==="payable" && payoutDestinationVerified)actions+='<button class="admin-booking-action" onclick="adminPayoutAction(\'mark_processing\','+Number(p.id)+')">Start Processing</button>';
    else if(p.status==="payable")actions+='<span style="display:inline-block;padding:9px 12px;border-radius:9px;background:#fff7e6;color:#946200;font-weight:700">Verified bank account or UPI ID required</span>';
    if(p.status==="processing")actions+='<button class="admin-booking-action" onclick="adminPayoutAction(\'mark_paid\','+Number(p.id)+')">Mark Paid</button>';
    if(!["paid","disputed_on_hold"].includes(p.status))actions+='<button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="adminPayoutAction(\'mark_disputed\','+Number(p.id)+')">Place on Hold</button>';
@@ -4898,12 +4898,12 @@ async function loadAdminBankAccounts(){
    const badge=status==="verified"?"verified":status==="rejected"?"rejected":"";
    const submitted=a.updated_at?formatDate(a.updated_at):"—";
    const actions=status==="pending"
-    ? '<button class="admin-booking-action" onclick="reviewDriverBankAccount(\\''+escapeHTML(a.driver_id)+'\\',\\'verified\\')">✓ Verify Account</button><button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="reviewDriverBankAccount(\\''+escapeHTML(a.driver_id)+'\\',\\'rejected\\')">Reject</button>'
-    : '<button class="admin-booking-action" onclick="reviewDriverBankAccount(\\''+escapeHTML(a.driver_id)+'\\',\\'verified\\')">Re-verify</button>';
+    ? '<button class="admin-booking-action" onclick="reviewDriverBankAccount(\''+escapeHTML(a.driver_id)+'\',\'verified\')">✓ Verify Account</button><button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="reviewDriverBankAccount(\''+escapeHTML(a.driver_id)+'\',\'rejected\')">Reject</button>'
+    : '<button class="admin-booking-action" onclick="reviewDriverBankAccount(\''+escapeHTML(a.driver_id)+'\',\'verified\')">Re-verify</button>';
    const upiStatus=String(a.upi_status||"not_submitted");
    const upiActions=a.upi_id && upiStatus!=="verified"
-    ? '<button class="admin-booking-action" onclick="reviewDriverUpiAccount(\\''+escapeHTML(a.driver_id)+'\\',\\'verified\\')">✓ Verify UPI</button><button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="reviewDriverUpiAccount(\\''+escapeHTML(a.driver_id)+'\\',\\'rejected\\')">Reject UPI</button>'
-    : (a.upi_id ? '<button class="admin-booking-action" onclick="reviewDriverUpiAccount(\\''+escapeHTML(a.driver_id)+'\\',\\'verified\\')">Re-verify UPI</button>' : '');
+    ? '<button class="admin-booking-action" onclick="reviewDriverUpiAccount(\''+escapeHTML(a.driver_id)+'\',\'verified\')">✓ Verify UPI</button><button class="admin-booking-action" style="background:#fff0ef;color:#b42318" onclick="reviewDriverUpiAccount(\''+escapeHTML(a.driver_id)+'\',\'rejected\')">Reject UPI</button>'
+    : (a.upi_id ? '<button class="admin-booking-action" onclick="reviewDriverUpiAccount(\''+escapeHTML(a.driver_id)+'\',\'verified\')">Re-verify UPI</button>' : '');
    return '<article class="admin-verification-card"><div class="admin-verification-card-head"><h3>'+escapeHTML(a.account_holder_name||"Driver")+'</h3><span class="admin-verification-badge '+badge+'">'+escapeHTML(status.toUpperCase())+'</span></div><div class="admin-verification-meta"><div><small>Driver User ID</small><strong>'+escapeHTML(a.driver_id)+'</strong></div><div><small>Bank</small><strong>'+escapeHTML(a.bank_name||"—")+'</strong></div><div><small>Account Number</small><strong>'+escapeHTML(a.account_number||"—")+'</strong></div><div><small>IFSC</small><strong>'+escapeHTML(a.ifsc||"—")+'</strong></div><div><small>UPI ID</small><strong>'+escapeHTML(a.upi_id||"Not submitted")+'</strong></div><div><small>UPI Status</small><strong>'+escapeHTML(upiStatus.toUpperCase())+'</strong></div><div><small>Last Updated</small><strong>'+escapeHTML(submitted)+'</strong></div><div><small>Admin Note</small><strong>'+escapeHTML(a.admin_note||"—")+'</strong></div><div><small>UPI Admin Note</small><strong>'+escapeHTML(a.upi_admin_note||"—")+'</strong></div></div><div class="admin-verification-actions">'+actions+upiActions+'</div></article>';
   }).join("");
  }catch(error){
