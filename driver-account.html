@@ -1779,7 +1779,16 @@ async function openDriverBankPanel(){
         ${a.upi_id_masked?`<p style="margin:8px 0 0"><b>UPI ID:</b> ${safeDriverPanel(a.upi_id_masked)} · <b>Status:</b> ${safeDriverPanel(String(a.upi_status||"pending").toUpperCase())}</p>`:""}
         ${a.upi_admin_note?`<p style="margin:8px 0 0"><b>UPI admin note:</b> ${safeDriverPanel(a.upi_admin_note)}</p>`:""}
         ${a.admin_note?`<p style="margin:8px 0 0"><b>Admin note:</b> ${safeDriverPanel(a.admin_note)}</p>`:""}
+        <p style="margin:8px 0 0"><b>Passbook / Cancelled Cheque:</b> ${safeDriverPanel(String(a.verification_doc_status||"not_submitted").replace("_"," ").toUpperCase())}</p>
+        ${a.verification_doc_note?`<p style="margin:8px 0 0"><b>Document review note:</b> ${safeDriverPanel(a.verification_doc_note)}</p>`:""}
       </div>
+      <form id="rmDriverDocumentForm" onsubmit="uploadDriverVerificationDocument(event)" style="display:grid;gap:10px;padding:14px;border:1px solid #dce9e3;border-radius:12px;margin-bottom:14px">
+        <b>Bank proof upload</b>
+        <p style="font-size:12px;color:#607783;margin:0">Upload passbook first page or cancelled cheque showing account holder name, account number and IFSC. JPG, PNG, WEBP or PDF · Maximum 5 MB. Keep other sensitive information covered where possible.</p>
+        <input id="rmBankProofFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" required style="width:100%;padding:10px;border:1px solid #ccd6df;border-radius:10px">
+        <div id="rmBankProofMessage" role="status" style="font-weight:700"></div>
+        <button id="rmBankProofUpload" type="submit" class="action green">Upload Bank Proof</button>
+      </form>
       <form id="rmDriverBankForm" onsubmit="saveDriverBankAccount(event)" style="display:grid;gap:12px">
         <label>Account holder name<input id="rmBankHolder" minlength="2" maxlength="120" autocomplete="name" value="${safeDriverPanel(a.account_holder_name||"")}" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
         <label>Bank name<input id="rmBankName" minlength="2" maxlength="120" value="${safeDriverPanel(a.bank_name||"")}" placeholder="e.g. State Bank of India" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px"></label>
@@ -1795,6 +1804,37 @@ async function openDriverBankPanel(){
     if(a.upi_id)document.getElementById("rmBankUpi").value=a.upi_id;
   }catch(err){
     box.innerHTML="<p style='color:#b42318'>Unable to load bank account details: "+safeDriverPanel(err.message||err)+"</p>";
+  }
+}
+async function uploadDriverVerificationDocument(event){
+  event.preventDefault();
+  const input=document.getElementById("rmBankProofFile");
+  const button=document.getElementById("rmBankProofUpload");
+  const message=document.getElementById("rmBankProofMessage");
+  const file=input.files&&input.files[0];
+  const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
+  if(!file){message.textContent="Select a passbook image or cancelled cheque PDF.";return;}
+  if(!allowed.includes(file.type)||file.size<=0||file.size>5*1024*1024){
+    message.style.color="#b42318";message.textContent="Only JPG, PNG, WEBP or PDF files up to 5 MB are allowed.";return;
+  }
+  const extension=(file.name.split(".").pop()||"").toLowerCase();
+  if(!["jpg","jpeg","png","webp","pdf"].includes(extension)){
+    message.style.color="#b42318";message.textContent="Unsupported file extension.";return;
+  }
+  button.disabled=true;button.textContent="Uploading securely…";message.textContent="";
+  try{
+    const safeName=extension;
+    const path=currentUser.id+"/"+Date.now()+"-"+crypto.randomUUID().replaceAll("-","")+"."+safeName;
+    const {error:uploadError}=await supabaseClient.storage.from("driver-verification-docs").upload(path,file,{upsert:false,contentType:file.type});
+    if(uploadError)throw uploadError;
+    const {data,error}=await supabaseClient.functions.invoke("driver-bank-account",{body:{action:"save_document",document_path:path}});
+    if(error)throw error;if(data?.error)throw new Error(data.error);
+    message.style.color="#087b4e";message.textContent="Bank proof uploaded. Admin review is Pending.";
+    input.value="";
+    await openDriverBankPanel();
+  }catch(err){
+    message.style.color="#b42318";message.textContent=err.message||"Unable to upload bank proof.";
+    button.disabled=false;button.textContent="Upload Bank Proof";
   }
 }
 async function saveDriverBankAccount(event){
