@@ -1823,8 +1823,14 @@ async function uploadDriverVerificationDocument(event){
   }
   button.disabled=true;button.textContent="Uploading securely…";message.textContent="";
   try{
+    // Resolve the authenticated driver from the active Supabase session.
+    // currentUser is not a page-level variable on driver-account.html.
+    const {data:authData,error:authError}=await supabaseClient.auth.getUser();
+    const authenticatedUser=authData?.user;
+    if(authError||!authenticatedUser?.id) throw new Error("Your login session has expired. Please log in again.");
+
     const safeName=extension;
-    const path=currentUser.id+"/"+Date.now()+"-"+crypto.randomUUID().replaceAll("-","")+"."+safeName;
+    const path=authenticatedUser.id+"/"+Date.now()+"-"+crypto.randomUUID().replaceAll("-","")+"."+safeName;
     const {error:uploadError}=await supabaseClient.storage.from("driver-verification-docs").upload(path,file,{upsert:false,contentType:file.type});
     if(uploadError)throw uploadError;
     const {data,error}=await supabaseClient.functions.invoke("driver-bank-account",{body:{action:"save_document",document_path:path}});
